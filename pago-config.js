@@ -10,4 +10,4 @@
 
    Este archivo es tuyo: las actualizaciones del sitio no lo reemplazan.
    =========================================================== */
-window.PAGO_CONFIG = { modo: "prueba" };
+window.PAGO_CONFIG = { modo: "activo" };
