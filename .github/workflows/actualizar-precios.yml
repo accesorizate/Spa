@@ -1,0 +1,35 @@
+# Mantiene precios.json al día: cada vez que cambias catalogo.js, ocultos.js o index.html en GitHub,
+# esta automatización vuelve a calcular precios.json (la lista de precios que usa el pago con tarjeta) y lo guarda sola.
+# Es gratis y no necesitas hacer nada: tarda 1 o 2 minutos después de cada cambio.
+name: Actualizar precios.json
+on:
+  push:
+    paths:
+      - "catalogo.js"
+      - "ocultos.js"
+      - "index.html"
+      - ".github/scripts/generar-precios.js"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  precios:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Calcular precios.json
+        run: node .github/scripts/generar-precios.js .
+      - name: Guardar si cambió
+        run: |
+          if [ -n "$(git status --porcelain precios.json)" ]; then
+            git config user.name "actualizar-precios"
+            git config user.email "actualizar-precios@users.noreply.github.com"
+            git add precios.json
+            git commit -m "Actualizar precios.json"
+            git push
+          else
+            echo "precios.json ya estaba al día"
+          fi
