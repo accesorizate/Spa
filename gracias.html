@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Gracias por tu compra | Accesorizate</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tienda.css?v=20261129a">
+</head>
+<body>
+<main class="resultado-pago">
+  <div class="wrap">
+    <a href="/" class="logo-link" aria-label="Accesorizate, ir al inicio"><img src="imagenes/logo.png" alt="Accesorizate" class="logo"></a>
+    <h1 id="titulo">¡Gracias por tu compra!</h1>
+    <p class="intro" id="intro">Recibimos tu pago con tarjeta. Flow te envió el comprobante al correo que indicaste.</p>
+    <p class="pedido-numero" id="pedidoBloque" hidden><small>Tu número de pedido</small><span id="pedidoNumero"></span></p>
+    <div class="pedido-resumen" id="pedidoResumen" hidden>
+      <ul id="resumenLista"></ul>
+      <p class="pedido-total" id="resumenTotal"></p>
+    </div>
+    <h2>Qué sigue</h2>
+    <ol class="pasos" id="pasos">
+      <li>Envíanos las fotos o los diseños de tu pedido a <strong>venta.accesorizate@gmail.com</strong>, indicando tu número de pedido. También puedes enviarlos por WhatsApp.</li>
+      <li>Preparamos tu pedido y coordinamos contigo el envío o el retiro en Maipú.</li>
+      <li>Guarda tu número de pedido: lo necesitas si quieres consultarnos por él.</li>
+    </ol>
+    <div class="resultado-acciones">
+      <a class="btn btn-primary" id="wspBtn" href="https://wa.me/56920635715" target="_blank" rel="noopener">Enviar mis fotos por WhatsApp</a>
+      <a class="btn btn-secondary" href="/">Seguir viendo productos</a>
+    </div>
+  </div>
+</main>
+<footer class="footer-bottom">© 2026 AccesorizateSpA. Todos los derechos reservados. · <a href="/envios/">Envíos y plazos</a> · <a href="/cambios-y-devoluciones/">Cambios y devoluciones</a> · <a href="/politica-de-privacidad/">Política de privacidad</a></footer>
+<script>
+(function () {
+  var PEDIDO = /^A\d{6}-[A-Z0-9]{5}$/;
+  var params = new URLSearchParams(location.search);
+  var pedido = params.get("pedido"); if (!PEDIDO.test(pedido || "")) pedido = null;
+  var ultimo = null;
+  try { ultimo = JSON.parse(localStorage.getItem("ultimoPedidoFlow") || "null"); } catch (e) {}
+  if (ultimo && (!pedido || ultimo.pedido !== pedido)) { if (pedido) ultimo = null; }
+  function clp(n) { return Number(n).toLocaleString("es-CL", { style: "currency", currency: "CLP", maximumFractionDigits: 0 }); }
+  function el(id) { return document.getElementById(id); }
+  function resumen() {
+    if (!ultimo || !ultimo.items || !ultimo.items.length) return;
+    var ul = el("resumenLista");
+    ultimo.items.forEach(function (l) {
+      var li = document.createElement("li");
+      li.textContent = l.cantidad + " x " + l.nombre + (l.detalle ? " (" + l.detalle + ")" : "") + " — " + clp(l.total);
+      ul.appendChild(li);
+    });
+    if (ultimo.envio) { var e = document.createElement("li"); e.textContent = "Envío: " + ultimo.envio; ul.appendChild(e); }
+    el("resumenTotal").textContent = "Total pagado: " + clp(ultimo.total);
+    el("pedidoResumen").hidden = false;
+  }
+  function whatsapp(texto) { el("wspBtn").href = "https://wa.me/56920635715?text=" + encodeURIComponent(texto); }
+
+  var pendiente = params.get("estado") === "pendiente";
+  if (!pedido) ultimo = null;   // sin número de pedido en la dirección no se muestra ningún resumen
+  if (pedido) { el("pedidoNumero").textContent = "#" + pedido; el("pedidoBloque").hidden = false; }
+  resumen();
+  if (pendiente) {
+    el("titulo").textContent = "Recibimos tu pedido: falta confirmar el pago";
+    el("intro").textContent = "Elegiste un medio de pago que se confirma después. Cuando Flow nos avise que el pago llegó, preparamos tu pedido. Mientras tanto, tu carrito se mantiene.";
+    el("pasos").firstElementChild.textContent = "Cuando se confirme el pago, envíanos las fotos o los diseños a venta.accesorizate@gmail.com, indicando tu número de pedido.";
+    whatsapp("Hola! Hice el pedido " + (pedido ? "#" + pedido : "") + " con un pago pendiente de confirmación. ¿Me ayudan a revisarlo?");
+  } else {
+    // Pago confirmado: recién ahora se vacía el carrito (solo si es el pedido que se pagó desde este navegador).
+    try { if (ultimo && pedido && ultimo.pedido === pedido) localStorage.setItem("carrito", "[]"); } catch (e) {}
+    whatsapp("Hola! Pagué con tarjeta mi pedido " + (pedido ? "#" + pedido : "") + (ultimo && ultimo.total ? " por " + clp(ultimo.total) : "") + ". Te envío mis fotos o diseños.");
+  }
+})();
+</script>
+</body>
+</html>

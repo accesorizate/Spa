@@ -20,11 +20,11 @@
 <script type="application/ld+json" id="ld-migas">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://accesorizate.cl/"},{"@type":"ListItem","position":2,"name":"Stickers","item":"https://accesorizate.cl/stickers/"},{"@type":"ListItem","position":3,"name":"Stickers troquelados","item":"https://accesorizate.cl/stickers-troquelados/"}]}</script>
 <script>
 // Pide los archivos de la tienda desde el comienzo de la carga (antes de que el navegador llegue al final de la página).
-// ocultos.js y catalogo.js llevan un número que cambia cada minuto: así los cambios de stock y de precios se ven enseguida
+// ocultos.js, pago-config.js y catalogo.js llevan un número que cambia cada minuto: así los cambios de stock y de precios se ven enseguida
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261122b"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261129a"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261122b">
+<link rel="stylesheet" href="tienda.css?v=20261129a">
 </head>
 <body>
 
@@ -382,6 +382,11 @@
           <input type="text" id="envioCodigoPostal" aria-label="Código postal (opcional)" class="full campo-direccion" placeholder="Código postal (opcional)">
         </div>
       </div>
+      <div class="forma-pago" id="formaPago" role="radiogroup" aria-labelledby="formaPagoTitulo">
+        <span class="forma-pago-titulo" id="formaPagoTitulo">Forma de pago</span>
+        <label class="forma-pago-op"><input type="radio" name="formaPago" value="tarjeta" checked><span><b>Pagar con tarjeta</b><small>Pagas en línea, de forma segura, con Flow.</small></span></label>
+        <label class="forma-pago-op"><input type="radio" name="formaPago" value="transferencia"><span><b>Pagar por transferencia (WhatsApp)</b><small>Transfieres y nos envías el comprobante por WhatsApp.</small></span></label>
+      </div>
       <div class="datos-transferencia" id="datosTransferencia">
         <p class="cuentas-aviso">Puedes transferir a cualquiera de estas dos cuentas. Si no puedes pagar en una, usa la otra.</p>
         <p class="cuenta-bancaria">
@@ -410,7 +415,10 @@
     <div class="cart-resumen-linea"><span>Envío</span><span id="cartEnvio">$0</span></div>
     <div class="cart-total"><span>Total</span><span id="cartTotal">$0</span></div>
     <button class="checkout-btn" id="checkoutBtn" disabled>Ya transferí, enviar comprobante</button>
-    <p class="checkout-note">Se abre WhatsApp con el resumen de tu pedido para que envíes el comprobante de la transferencia.</p>
+    <p class="checkout-note" id="checkoutNota">Se abre WhatsApp con el resumen de tu pedido para que envíes el comprobante de la transferencia.</p>
+    <p class="pago-error" id="pagoError" role="alert" hidden></p>
+    <button class="checkout-btn checkout-flow" id="checkoutFlowBtn" type="button" disabled>Pagar con tarjeta</button>
+    <p class="checkout-note checkout-flow-nota" id="checkoutFlowNota">Te llevamos a Flow, nuestra plataforma de pago, y al terminar vuelves aquí. Tu carrito se conserva hasta que el pago se confirme.</p>
   </div>
 </aside>
 
@@ -422,7 +430,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261122b"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261129a"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");
@@ -433,6 +441,6 @@
   setTimeout(function () { document.body.classList.add("tienda-lista"); }, 6000);
 })();
 </script>
-<script src="medicion.js?v=20261122b" data-ga="G-68D6H2FVEW" defer></script>
+<script src="medicion.js?v=20261129a" data-ga="G-68D6H2FVEW" defer></script>
 </body>
 </html>

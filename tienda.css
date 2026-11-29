@@ -826,3 +826,43 @@
     .prueba-social .galeria-mini { grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .galeria-pedidos { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   }
+
+  /* --- Pago con tarjeta (Flow) ---
+     Todo esto queda oculto mientras el panel del carrito no tenga la clase "flow-activo" (ver pago-config.js):
+     sin esa clase el carrito se ve y funciona exactamente como antes. */
+  .forma-pago, .checkout-flow, .checkout-flow-nota { display: none; }
+  .pago-error[hidden] { display: none; }
+  .pago-error { margin: 0 0 8px; padding: 8px 10px; font-size: 0.8rem; line-height: 1.35; color: #7A1F28; background: #FBEDEE; border: 1px solid #E4B9BD; border-radius: 2px; }
+  .cart-panel.flow-activo .forma-pago { display: block; margin-bottom: 12px; }
+  .forma-pago-titulo { display: block; font-size: 0.78rem; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+  .forma-pago-op { display: flex; align-items: flex-start; gap: 8px; padding: 9px 10px; margin-bottom: 6px; border: 1px solid var(--line); border-radius: 2px; background: var(--bg); cursor: pointer; font-size: 0.85rem; color: var(--ink); }
+  .forma-pago-op:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .forma-pago-op:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .forma-pago-op input { margin-top: 3px; flex: none; accent-color: var(--accent); }
+  .forma-pago-op b { display: block; font-weight: 600; }
+  .forma-pago-op small { display: block; font-size: 0.75rem; color: var(--ink-soft); line-height: 1.35; margin-top: 1px; }
+  /* Con "Pagar con tarjeta" elegido: se ve el botón de Flow y se esconde lo de la transferencia (cuentas, botón y su nota). */
+  .cart-panel.flow-activo.pago-tarjeta .checkout-flow { display: block; width: 100%; }
+  .cart-panel.flow-activo.pago-tarjeta .checkout-flow-nota { display: block; }
+  .cart-panel.flow-activo.pago-tarjeta #checkoutBtn,
+  .cart-panel.flow-activo.pago-tarjeta #checkoutNota,
+  .cart-panel.flow-activo.pago-tarjeta #datosTransferencia { display: none; }
+  .checkout-flow[aria-busy="true"] { cursor: progress; }
+
+  /* --- Páginas de resultado del pago (gracias.html y pago-fallido.html) --- */
+  .resultado-pago { padding: 44px 0 56px; }
+  .resultado-pago .wrap { max-width: 720px; }
+  .resultado-pago .logo-link { display: inline-block; margin-bottom: 22px; }
+  .resultado-pago h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 0 0 12px; }
+  .resultado-pago .intro { max-width: 60ch; }
+  .pedido-numero { display: inline-block; margin: 4px 0 18px; padding: 10px 16px; font-family: 'Fraunces', serif; font-size: 1.25rem; letter-spacing: .02em; color: var(--ink); background: var(--bg-alt); border: 1px solid var(--line); border-radius: 2px; overflow-wrap: anywhere; }
+  .pedido-numero small { display: block; font-family: 'Work Sans', sans-serif; font-size: 0.75rem; letter-spacing: 0; color: var(--ink-soft); }
+  .pedido-numero[hidden], .pedido-resumen[hidden] { display: none; }
+  .pedido-resumen { margin: 0 0 18px; padding: 12px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 2px; font-size: 0.88rem; color: var(--ink-soft); }
+  .pedido-resumen ul { margin: 0 0 8px; padding-left: 18px; }
+  .pedido-resumen li { margin-bottom: 3px; }
+  .pedido-resumen .pedido-total { margin: 0; font-weight: 600; color: var(--ink); }
+  .resultado-pago .pasos { margin: 0 0 22px; padding-left: 20px; color: var(--ink-soft); }
+  .resultado-pago .pasos li { margin-bottom: 6px; }
+  .resultado-acciones { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 0; }
+  .resultado-acciones .btn { min-height: 44px; }

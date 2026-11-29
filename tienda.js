@@ -1474,6 +1474,8 @@ function renderizarCarrito() {
   document.getElementById("cartEnvio").textContent = formatoCLP(envio);
   document.getElementById("cartTotal").textContent = formatoCLP(subtotal + envio);
   document.getElementById("checkoutBtn").disabled = carrito.length === 0;
+  const btnFlow = document.getElementById("checkoutFlowBtn");
+  if (btnFlow && btnFlow.getAttribute("aria-busy") !== "true") btnFlow.disabled = carrito.length === 0;
 }
 
 function abrirCarrito() {
@@ -1580,6 +1582,159 @@ document.getElementById("checkoutBtn").addEventListener("click", () => {
   window.open(urlWhatsapp, "_blank");
   if (window.medirEvento) medirEvento("pedido_whatsapp");
 });
+
+// -- Pago con tarjeta (Flow) --
+// Se enciende desde pago-config.js: modo "apagado" (no se ve nada: el carrito queda como siempre), "prueba" (el botón solo se ve si abres
+// la tienda con ?probarflow=1; sirve para probar en el sandbox de Flow sin que lo vean los clientes) o "activo" (lo ven todos).
+// El navegador NO decide el cobro: envía al Worker (/api/pagar) solo los productos, las opciones, las cantidades y los datos del cliente;
+// el Worker calcula el total con su propia lista de precios y devuelve la dirección de pago de Flow. El carrito NO se vacía al irse a pagar:
+// se vacía en gracias.html, solo cuando el pago quedó confirmado.
+const FLOW_RUTA_PAGAR = "/api/pagar";
+function flowEncendido() {
+  const cfg = window.PAGO_CONFIG;
+  const modo = cfg && (cfg.modo === "activo" || cfg.modo === "prueba") ? cfg.modo : "apagado";
+  if (modo === "activo") return true;
+  if (modo !== "prueba") return false;
+  const q = new URLSearchParams(location.search).get("probarflow");
+  try {
+    if (q === "1") localStorage.setItem("probarFlow", "1");
+    else if (q === "0") localStorage.removeItem("probarFlow");
+    return localStorage.getItem("probarFlow") === "1";
+  } catch (e) { return q === "1"; }
+}
+const FLOW_ENCENDIDO = flowEncendido();
+const panelCarrito = document.getElementById("cartPanel");
+const botonFlow = document.getElementById("checkoutFlowBtn");
+const mensajePagoEl = document.getElementById("pagoError");
+
+function formaPagoElegida() {
+  const r = document.querySelector('input[name="formaPago"]:checked');
+  return r ? r.value : "tarjeta";
+}
+function mostrarErrorPago(texto, campoId) {
+  mensajePagoEl.textContent = texto || "";
+  mensajePagoEl.hidden = !texto;
+  if (texto && campoId) { const c = document.getElementById(campoId); if (c) c.focus(); }
+}
+function restablecerBotonFlow() {
+  botonFlow.removeAttribute("aria-busy");
+  botonFlow.textContent = "Pagar con tarjeta";
+  botonFlow.disabled = carrito.length === 0;
+}
+
+// Muestra u oculta lo de la tarjeta y, con "Pagar con tarjeta", pide el correo y el teléfono (Flow envía el comprobante al correo).
+function aplicarFormaPago() {
+  if (!FLOW_ENCENDIDO) return;
+  panelCarrito.classList.add("flow-activo");
+  const tarjeta = formaPagoElegida() === "tarjeta";
+  panelCarrito.classList.toggle("pago-tarjeta", tarjeta);
+  const textos = {
+    envioTelefono: ["Teléfono", "Teléfono"],
+    envioCorreo: ["Correo (ahí te llega el comprobante)", "Correo"],
+    envioRut: ["RUT (opcional)", "RUT (opcional)"]
+  };
+  Object.entries(textos).forEach(([id, [placeholder, etiqueta]]) => {
+    const el = document.getElementById(id);
+    if (!el.dataset.placeholderOriginal) { el.dataset.placeholderOriginal = el.placeholder; el.dataset.etiquetaOriginal = el.getAttribute("aria-label"); }
+    el.placeholder = tarjeta ? placeholder : el.dataset.placeholderOriginal;
+    el.setAttribute("aria-label", tarjeta ? etiqueta : el.dataset.etiquetaOriginal);
+  });
+  const ayuda = document.querySelector(".datos-envio-ayuda");
+  if (ayuda) {
+    if (!ayuda.dataset.textoOriginal) ayuda.dataset.textoOriginal = ayuda.textContent;
+    ayuda.textContent = tarjeta ? "Para pagar con tarjeta necesitamos tu correo (Flow envía ahí el comprobante) y tu teléfono." : ayuda.dataset.textoOriginal;
+  }
+}
+document.querySelectorAll('input[name="formaPago"]').forEach(r => r.addEventListener("change", () => { aplicarFormaPago(); mostrarErrorPago(""); }));
+
+// Si cambió algún precio del catálogo desde que el cliente agregó el producto, se actualiza el carrito antes de cobrar.
+function sincronizarPreciosConCatalogo() {
+  let cambio = false;
+  carrito.forEach(l => {
+    const prod = productos.find(p => p.id === l.id);
+    const nuevo = prod ? precioProducto(prod, l.seleccion, l.cantidad) : 0;
+    if (nuevo > 0 && nuevo !== l.precio) { l.precio = nuevo; cambio = true; }
+  });
+  if (cambio) guardarYRenderizarCarrito();
+  return cambio;
+}
+
+const CAMPO_DE_ERROR_FLOW = { cliente_nombre: "envioNombre", cliente_email: "envioCorreo", cliente_telefono: "envioTelefono", cliente_rut: "envioRut", cliente_ciudad: "envioCiudad", cliente_comuna: "envioComuna", cliente_direccion: "envioDireccion", cliente_codigoPostal: "envioCodigoPostal" };
+function errorDePago(datos) {
+  const c = datos && datos.error;
+  if (c && CAMPO_DE_ERROR_FLOW[c]) return [datos.mensaje || "Revisa tus datos.", CAMPO_DE_ERROR_FLOW[c]];
+  if (c === "precios_cambiaron") return ["Estamos actualizando los precios de la tienda. Intenta de nuevo en unos minutos o paga por transferencia (WhatsApp)."];
+  if (["producto_no_disponible", "producto_invalido", "seleccion", "cantidad_invalida", "precio_invalido", "falta_requisito"].includes(c)) return ["Algo de tu pedido cambió: un producto ya no está disponible o sus opciones se modificaron. Revisa tu carrito (puedes editar o quitar productos) y vuelve a intentar."];
+  if (["monto_minimo", "monto_maximo", "demasiadas_lineas", "carrito_vacio"].includes(c)) return [datos.mensaje];
+  return ["No pudimos iniciar el pago. Intenta de nuevo en unos minutos o paga por transferencia (WhatsApp)."];
+}
+
+async function pagarConTarjeta() {
+  if (botonFlow.getAttribute("aria-busy") === "true" || !carrito.length) return;
+  mostrarErrorPago("");
+  // No se cobra un producto a medio editar: el cliente debe guardar o cancelar.
+  if (edicion) {
+    mostrarErrorPago("Estás editando un producto del carrito. Presiona «Guardar cambios» (o «Cancelar») antes de pagar.");
+    const enEdicion = document.querySelector(".cart-line.editando");
+    if (enEdicion) traerALaVista(enEdicion);
+    return;
+  }
+  if (sincronizarPreciosConCatalogo()) {
+    mostrarErrorPago("Actualizamos los precios de tu carrito. Revisa el total y vuelve a presionar «Pagar con tarjeta».");
+    return;
+  }
+  const valor = id => document.getElementById(id).value.trim();
+  const retiro = esRetiro();
+  const pedir = [["envioNombre", "Escribe tu nombre completo."]];
+  if (!retiro) pedir.push(["envioCiudad", "Escribe la ciudad."], ["envioComuna", "Escribe la comuna."], ["envioDireccion", "Escribe la dirección."]);
+  for (const [id, mensaje] of pedir) if (!valor(id)) return mostrarErrorPago(mensaje, id);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor("envioCorreo"))) return mostrarErrorPago("Escribe tu correo (por ejemplo nombre@ejemplo.cl): Flow te envía ahí el comprobante.", "envioCorreo");
+  const digitos = valor("envioTelefono").replace(/\D/g, "");
+  if (!/^[+\d\s().-]+$/.test(valor("envioTelefono")) || digitos.length < 8 || digitos.length > 15) return mostrarErrorPago("Escribe tu teléfono con números (por ejemplo +56 9 1234 5678).", "envioTelefono");
+  if (valor("envioRut") && !/^[0-9kK.\-]{3,14}$/.test(valor("envioRut"))) return mostrarErrorPago("Revisa el RUT (por ejemplo 12.345.678-5) o déjalo en blanco.", "envioRut");
+
+  const radio = document.querySelector('input[name="metodoEnvio"]:checked');
+  const subtotal = carrito.reduce((s, l) => s + l.precio * l.cantidad, 0);
+  const total = subtotal + costoEnvioActual();
+  const cuerpo = {
+    items: carrito.map(l => ({ id: l.id, cantidad: l.cantidad, seleccion: l.seleccion })),
+    envio: { metodo: radio ? radio.value : "estandar", transportista: document.getElementById("selectTransportista").value },
+    cliente: { nombre: valor("envioNombre"), email: valor("envioCorreo"), telefono: valor("envioTelefono"), rut: valor("envioRut"), ciudad: valor("envioCiudad"), comuna: valor("envioComuna"), direccion: valor("envioDireccion"), codigoPostal: valor("envioCodigoPostal") },
+    nota: valor("notaPedido"),
+    totalMostrado: total
+  };
+
+  botonFlow.setAttribute("aria-busy", "true");
+  botonFlow.disabled = true;
+  botonFlow.textContent = "Conectando con Flow…";
+  const control = new AbortController();
+  const reloj = setTimeout(() => control.abort(), 25000);
+  try {
+    const r = await fetch(FLOW_RUTA_PAGAR, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo), signal: control.signal, credentials: "omit", cache: "no-store" });
+    let datos = null;
+    try { datos = await r.json(); } catch (e) { /* respuesta que no es JSON: se trata como error */ }
+    if (r.ok && datos && datos.ok && typeof datos.url === "string" && /^https:\/\/([a-z0-9-]+\.)*flow\.cl\//i.test(datos.url)) {
+      // Lo que se muestra en gracias.html (sin dirección ni teléfono). El carrito queda intacto hasta que el pago se confirme.
+      try {
+        localStorage.setItem("ultimoPedidoFlow", JSON.stringify({
+          pedido: datos.pedido, total: datos.total, fecha: new Date().toISOString(), envio: envioDescripcionActual(), correo: cuerpo.cliente.email,
+          items: carrito.map(l => ({ nombre: l.nombre, cantidad: l.cantidad, detalle: Object.values(l.seleccion).map(formatoValorSeleccion).join(", "), total: l.precio * l.cantidad }))
+        }));
+      } catch (e) { /* sin almacenamiento: gracias.html igual muestra el número de pedido que llega en la dirección */ }
+      location.assign(datos.url);
+      return;   // el botón sigue ocupado hasta que se abre Flow
+    }
+    const [texto, campo] = errorDePago(datos);
+    mostrarErrorPago(texto, campo);
+  } catch (e) {
+    mostrarErrorPago(e && e.name === "AbortError" ? "Flow tardó demasiado en responder. Intenta de nuevo en unos segundos." : "No pudimos conectar con el pago. Revisa tu conexión e intenta de nuevo, o paga por transferencia (WhatsApp).");
+  } finally { clearTimeout(reloj); }
+  restablecerBotonFlow();
+}
+botonFlow.addEventListener("click", pagarConTarjeta);
+// Al volver con la flecha "atrás" desde Flow el navegador puede mostrar esta página tal como estaba: el botón vuelve a estar disponible.
+window.addEventListener("pageshow", e => { if (e.persisted) restablecerBotonFlow(); });
+aplicarFormaPago();
 
 // -- Buscador: filtra las tarjetas del catálogo por nombre o descripción --
 const btnBuscar = document.getElementById("btnBuscar");
@@ -1693,3 +1848,9 @@ aplicarRequisitosDelCarrito();
 guardarCarrito();
 repreciarCarrito();
 renderizarCarrito();
+
+// "Volver a mi carrito" (pago-fallido.html) llega con ?carrito=1: se abre el carrito tal como lo dejó el cliente.
+if (new URLSearchParams(location.search).get("carrito") === "1") {
+  abrirCarrito();
+  try { const q = new URLSearchParams(location.search); q.delete("carrito"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); } catch (e) { /* no importa */ }
+}
