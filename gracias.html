@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261129a">
+<link rel="stylesheet" href="tienda.css?v=20261129b">
 </head>
 <body>
 <main class="resultado-pago">
@@ -35,6 +35,7 @@
   </div>
 </main>
 <footer class="footer-bottom">© 2026 AccesorizateSpA. Todos los derechos reservados. · <a href="/envios/">Envíos y plazos</a> · <a href="/cambios-y-devoluciones/">Cambios y devoluciones</a> · <a href="/politica-de-privacidad/">Política de privacidad</a></footer>
+<script src="medicion.js?v=20261129b" data-ga="G-68D6H2FVEW" defer></script>
 <script>
 (function () {
   var PEDIDO = /^A\d{6}-[A-Z0-9]{5}$/;
@@ -71,6 +72,10 @@
   } else {
     // Pago confirmado: recién ahora se vacía el carrito (solo si es el pedido que se pagó desde este navegador).
     try { if (ultimo && pedido && ultimo.pedido === pedido) localStorage.setItem("carrito", "[]"); } catch (e) {}
+    window.addEventListener("load", function () {
+      if (!window.medirEvento || !ultimo || !pedido || ultimo.pedido !== pedido) return;
+      window.medirEvento("purchase", { transaction_id: pedido, value: Number(ultimo.total) || 0, currency: "CLP", items: (ultimo.items || []).map(function (l) { return { item_name: l.nombre, quantity: l.cantidad, price: l.cantidad ? Math.round(l.total / l.cantidad) : l.total }; }) });
+    });
     whatsapp("Hola! Pagué con tarjeta mi pedido " + (pedido ? "#" + pedido : "") + (ultimo && ultimo.total ? " por " + clp(ultimo.total) : "") + ". Te envío mis fotos o diseños.");
   }
 })();

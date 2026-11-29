@@ -24,7 +24,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261129a"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261129b"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261129a">
+<link rel="stylesheet" href="tienda.css?v=20261129b">
 </head>
 <body>
 
@@ -91,8 +91,10 @@
   <li>Indica tu número de pedido y envía fotos que muestren el problema (y, si se trata de un vidrio, la boleta de compra del vidrio nuevo).</li>
   <li>Te respondemos con la solución que corresponde.</li>
 </ol>
+<h2>Cómo te devolvemos el dinero</h2>
+<p>Si corresponde devolverte dinero y pagaste en línea a través de Flow, el reembolso se hace por el mismo medio con el que pagaste: a la misma tarjeta, o a tu cuenta bancaria si pagaste con transferencia a través de Flow; el tiempo en que lo ves en tu cuenta depende de tu banco.</p>
 <p>Si todavía no hiciste tu pedido, mira cómo son los <a href="/envios/">envíos, retiros y plazos</a>.</p>
-<p><small>Última actualización: 16 de noviembre de 2026.</small></p>
+<p><small>Última actualización: 29 de noviembre de 2026.</small></p>
     </div>
   </div>
 </section>
@@ -254,7 +256,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261129a"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261129b"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");
@@ -265,6 +267,6 @@
   setTimeout(function () { document.body.classList.add("tienda-lista"); }, 6000);
 })();
 </script>
-<script src="medicion.js?v=20261129a" data-ga="G-68D6H2FVEW" defer></script>
+<script src="medicion.js?v=20261129b" data-ga="G-68D6H2FVEW" defer></script>
 </body>
 </html>

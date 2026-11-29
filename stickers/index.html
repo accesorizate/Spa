@@ -24,7 +24,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261129a"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261129b"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261129a">
+<link rel="stylesheet" href="tienda.css?v=20261129b">
 </head>
 <body>
 
@@ -67,7 +67,7 @@
   <div class="wrap">
     <nav class="migas" aria-label="Ruta de navegación"><a href="/">Inicio</a><span aria-hidden="true">›</span><span>Stickers</span></nav>
     <h1>Stickers troquelados y stickers personalizados</h1>
-    <p class="intro">Elige entre sets de stickers ya diseñados, listos para pegar, o stickers personalizados con tu logo o tu imagen. Paga por transferencia y recibe tu pedido en todo Chile o retíralo en Maipú.</p>
+    <p class="intro">Elige entre sets de stickers ya diseñados, listos para pegar, o stickers personalizados con tu logo o tu imagen. Paga con tarjeta o transferencia y recibe tu pedido en todo Chile o retíralo en Maipú.</p>
   </div>
 </section>
 
@@ -100,7 +100,7 @@
 <h3>¿Hacen envíos a regiones?</h3>
 <p>Sí. El envío estándar es solo dentro de Santiago y su costo lo ves en el carrito. Para periferia y regiones enviamos con Starken o Bluexpress, y el transporte se paga directamente a la empresa al recibir. También puedes retirar gratis en Maipú.</p>
 <h3>¿Cómo se paga?</h3>
-<p>Con transferencia bancaria. Cuando transfieres, el botón del carrito abre <a href="https://wa.me/56920635715" target="_blank" rel="noopener">WhatsApp</a> con el resumen de tu pedido para que envíes el comprobante.</p>
+<p>Puedes pagar con tarjeta, en línea, o con transferencia bancaria. Con tarjeta te llevamos a Flow, nuestra plataforma de pago, y al terminar vuelves al sitio; los datos de tu tarjeta los escribes en Flow, no en este sitio. Con transferencia, el botón del carrito abre <a href="https://wa.me/56920635715" target="_blank" rel="noopener">WhatsApp</a> con el resumen de tu pedido para que envíes el comprobante.</p>
 </div>
     </div>
   </div>
@@ -264,7 +264,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261129a"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261129b"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");
@@ -275,6 +275,6 @@
   setTimeout(function () { document.body.classList.add("tienda-lista"); }, 6000);
 })();
 </script>
-<script src="medicion.js?v=20261129a" data-ga="G-68D6H2FVEW" defer></script>
+<script src="medicion.js?v=20261129b" data-ga="G-68D6H2FVEW" defer></script>
 </body>
 </html>

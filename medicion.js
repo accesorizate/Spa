@@ -2,7 +2,7 @@
    - Nada de Google Analytics se descarga ni se guarda en el navegador hasta que la persona pulsa «Aceptar».
    - Su elección queda en el almacenamiento local del navegador (clave "medicionVisitas": "si" o "no") y puede cambiarla
      en la política de privacidad (elementos con data-medicion-eleccion y data-medicion-estado).
-   - Se mide la visita a cada página (page_view) y tres acciones, sin datos personales (ver window.medirEvento más abajo):
+   - Se mide la visita a cada página (page_view) y tres acciones, sin datos personales (ver window.medirEvento más abajo; en gracias.html, solo en la versión con pago con tarjeta, también la compra confirmada: número de pedido, monto y productos):
      agregar un producto al carrito (producto y valor), pulsar «cotizar/avísame» por WhatsApp (producto) y abrir WhatsApp con el pedido (sin datos).
      Nunca se envían el nombre, el RUT, la dirección, el teléfono, el correo ni lo que la persona escribe en el pedido.
    - Sin funciones de publicidad: señales de Google y personalización de anuncios desactivadas.

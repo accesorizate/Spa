@@ -24,7 +24,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261129a"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261129b"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261129a">
+<link rel="stylesheet" href="tienda.css?v=20261129b">
 </head>
 <body>
 
@@ -77,16 +77,20 @@
 <p>Este sitio lo administra AccesorizateSpA (RUT 78.367.632-K), con el nombre Accesorizate. Puedes escribirnos a <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=Venta.accesorizate@gmail.com" target="_blank" rel="noopener">venta.accesorizate@gmail.com</a> o por <a href="https://wa.me/56920635715" target="_blank" rel="noopener">WhatsApp</a>.</p>
 
 <h2>Qué datos usamos y para qué</h2>
-<p>En el sitio no hay cuentas de usuario ni formularios de registro. Los datos que nos entregas son los que escribes en el carrito (nombre, RUT, ciudad, comuna, dirección, código postal, teléfono, correo y un comentario; el código postal, el teléfono, el correo y el comentario son opcionales) y los que nos envías por <a href="https://wa.me/56920635715" target="_blank" rel="noopener">WhatsApp</a> o por correo, como tus fotos, tu logo o tu diseño.</p>
-<p>Usamos esos datos solo para preparar, enviar y coordinar tu pedido (incluido contactar a quien recibe o retira, si es otra persona) y para responder tus consultas.</p>
-<p>Cuando haces clic en el botón del carrito, se abre WhatsApp con el resumen de tu pedido y esos datos; el mensaje lo envías tú. No guardamos esos datos en un servidor del sitio.</p>
+<p>En el sitio no hay cuentas de usuario ni formularios de registro. Los datos que nos entregas son los que escribes en el carrito (nombre, RUT, ciudad, comuna, dirección, código postal, teléfono, correo y un comentario; el código postal, el teléfono, el correo y el comentario son opcionales; si pagas con tarjeta, el teléfono y el correo son obligatorios y el RUT es opcional) y los que nos envías por <a href="https://wa.me/56920635715" target="_blank" rel="noopener">WhatsApp</a> o por correo, como tus fotos, tu logo o tu diseño.</p>
+<p>Usamos esos datos solo para preparar, enviar y coordinar tu pedido (incluido contactar a quien recibe o retira, si es otra persona), confirmar tu pago, llevar el control de nuestras ventas y de nuestro inventario y para responder tus consultas.</p>
+<p>Si eliges transferencia y haces clic en «Ya transferí, enviar comprobante», se abre WhatsApp con el resumen de tu pedido y esos datos; el mensaje lo envías tú. Además, el sitio anota tu pedido en un registro (ver «Registro de pedidos» más abajo) para saber que estamos esperando tu transferencia.</p>
+<p>Cuando pagas en línea, te llevamos a Flow (flow.cl), la plataforma de pagos que procesa el cobro. Ahí eliges el medio de pago que Flow te ofrezca (tarjeta o transferencia bancaria, por ejemplo) y escribes tus datos de pago en la página de Flow: nosotros no los vemos ni los guardamos. A Flow le enviamos el monto, el número de pedido, una descripción del pedido, tu correo y, junto al pago, tu nombre, tu teléfono y tu comuna; Flow trata esos datos según sus propias políticas.</p>
+<h2>Registro de pedidos</h2>
+<p>Para confirmar pagos y preparar tus pedidos, el sitio guarda un registro de cada pedido: los productos, el monto, el estado del pago y los datos de contacto y de entrega que escribiste en el carrito (nombre, teléfono, correo, dirección o retiro y comentario). En los pagos con tarjeta también guardamos el RUT, si lo escribiste; en los pedidos por transferencia no lo guardamos. El pedido se anota cuando inicias el pago con tarjeta (aunque no lo termines) y cuando haces clic en el botón de WhatsApp para enviar tu comprobante.</p>
+<p>Ese registro está en Cloudflare, el servicio que aloja la parte de pagos del sitio, y solo podemos verlo nosotros con una clave. Lo usamos para confirmar tu pago, preparar y entregar tu pedido, atender cambios y reclamos y llevar el control de nuestras ventas y de nuestro inventario. Se elimina automáticamente a los 400 días de creado.</p>
 
 <h2>Qué se guarda en tu navegador</h2>
-<p>El sitio guarda en tu navegador (en el almacenamiento local) los productos que agregas al carrito, para que no los pierdas si recargas la página, y tu elección sobre la medición de visitas (ver más abajo), para no volver a preguntarte. Esa información queda en tu dispositivo y no se envía a nosotros. Puedes borrarla desde la configuración de tu navegador.</p>
+<p>El sitio guarda en tu navegador (en el almacenamiento local) los productos que agregas al carrito, para que no los pierdas si recargas la página, y tu elección sobre la medición de visitas (ver más abajo), para no volver a preguntarte. También guarda el número y el resumen de tu último pedido, para mostrarte la confirmación cuando vuelves de Flow y para no duplicar tu pedido si presionas el botón otra vez. Esa información queda en tu dispositivo y no se envía a nosotros. Puedes borrarla desde la configuración de tu navegador.</p>
 
 <h2 id="medicion">Medición de visitas (Google Analytics)</h2>
 <p>Para saber cuántas personas visitan el sitio, qué páginas ven y si agregan productos al carrito, usamos Google Analytics, un servicio de Google. La medición está desactivada: solo se activa si aceptas el aviso que aparece al entrar al sitio. Si lo rechazas, no se carga nada de Google Analytics.</p>
-<p>Si la aceptas, Google Analytics guarda en tu navegador dos cookies (_ga y otra que empieza con _ga_) que, según Google, duran 2 años, y recibe datos de tu visita: las páginas que ves, cómo llegaste al sitio, el tipo de dispositivo y de navegador que usas y tu ubicación aproximada. También recibe tres acciones: cuando agregas un producto al carrito (qué producto, cuántas unidades y su valor), cuando pulsas el botón para consultar o pedir aviso por WhatsApp (qué producto) y cuando abres WhatsApp para enviar tu pedido (solo que lo hiciste). Según la documentación de Google, Analytics no registra ni almacena direcciones IP. No le enviamos tu nombre, tu RUT, tu dirección, tu teléfono, tu correo, las fotos o diseños que nos mandas ni nada de lo que escribes en el pedido.</p>
+<p>Si la aceptas, Google Analytics guarda en tu navegador dos cookies (_ga y otra que empieza con _ga_) que, según Google, duran 2 años, y recibe datos de tu visita: las páginas que ves, cómo llegaste al sitio, el tipo de dispositivo y de navegador que usas y tu ubicación aproximada. También recibe cuatro acciones: cuando agregas un producto al carrito (qué producto, cuántas unidades y su valor), cuando pulsas el botón para consultar o pedir aviso por WhatsApp (qué producto), cuando abres WhatsApp para enviar tu pedido (solo que lo hiciste), y cuando se confirma un pago con tarjeta (el número de pedido, el monto y los productos, sin tus datos personales). Según la documentación de Google, Analytics no registra ni almacena direcciones IP. No le enviamos tu nombre, tu RUT, tu dirección, tu teléfono, tu correo, las fotos o diseños que nos mandas ni nada de lo que escribes en el pedido.</p>
 <p>Usamos esa información solo para entender qué partes del sitio se visitan más y mejorarlo. No activamos las funciones de publicidad de Google Analytics (las señales de Google y la personalización de anuncios). Los datos se conservan en Google Analytics hasta 14 meses.</p>
 <p>Google es una empresa internacional y puede tratar estos datos fuera de Chile. Puedes ver cómo usa Google la información de los sitios que usan sus servicios en <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">esta página de Google</a>.</p>
 <h3>Tu elección</h3>
@@ -94,13 +98,13 @@
 <p><button type="button" class="btn btn-secondary" data-medicion-eleccion="si" hidden>Permitir la medición</button> <button type="button" class="btn btn-secondary" data-medicion-eleccion="no" hidden>No permitir la medición</button></p>
 
 <h2>Otros servicios de terceros</h2>
-<p>El sitio no usa cookies de publicidad. Las tipografías se cargan desde Google Fonts, por lo que tu navegador se conecta a los servidores de Google para mostrarlas. Los enlaces a <a href="https://wa.me/56920635715" target="_blank" rel="noopener">WhatsApp</a>, Instagram y TikTok te llevan a sitios de terceros, que tienen sus propias políticas de privacidad.</p>
+<p>El sitio no usa cookies de publicidad. Para cobrar con tarjeta usamos Flow, y el sitio se publica en GitHub Pages y se entrega a través de Cloudflare: son empresas internacionales y pueden tratar datos técnicos de tu conexión (como la dirección IP) fuera de Chile. Las tipografías se cargan desde Google Fonts, por lo que tu navegador se conecta a los servidores de Google para mostrarlas. Los enlaces a <a href="https://wa.me/56920635715" target="_blank" rel="noopener">WhatsApp</a>, Instagram y TikTok te llevan a sitios de terceros, que tienen sus propias políticas de privacidad.</p>
 
 <h2>Tus derechos</h2>
 <p>Puedes pedirnos acceder a los datos que tenemos sobre ti, corregirlos o eliminarlos, de acuerdo con la legislación chilena sobre protección de datos personales. Escríbenos a <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=Venta.accesorizate@gmail.com" target="_blank" rel="noopener">venta.accesorizate@gmail.com</a> o por <a href="https://wa.me/56920635715" target="_blank" rel="noopener">WhatsApp</a> indicando tu nombre y tu número de pedido.</p>
 
 <h2>Cambios en esta política</h2>
-<p>Si el sitio cambia la forma de tratar los datos, actualizaremos esta página. Última actualización: 22 de noviembre de 2026.</p>
+<p>Si el sitio cambia la forma de tratar los datos, actualizaremos esta página. Última actualización: 29 de noviembre de 2026.</p>
     </div>
   </div>
 </section>
@@ -262,7 +266,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261129a"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261129b"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");
@@ -273,6 +277,6 @@
   setTimeout(function () { document.body.classList.add("tienda-lista"); }, 6000);
 })();
 </script>
-<script src="medicion.js?v=20261129a" data-ga="G-68D6H2FVEW" defer></script>
+<script src="medicion.js?v=20261129b" data-ga="G-68D6H2FVEW" defer></script>
 </body>
 </html>
