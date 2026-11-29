@@ -1499,7 +1499,7 @@ document.getElementById("overlay").addEventListener("click", cerrarCarrito);
 
 // Arma el mensaje de WhatsApp con el resumen del pedido, el envío elegido
 // y los datos del cliente (con la dirección de envío solo si no es retiro).
-function mensajePedidoParaWhatsapp() {
+function mensajePedidoParaWhatsapp(numeroPedido) {
   const lineas = carrito.map(l =>
     `• ${l.cantidad} x ${l.nombre} (${Object.values(l.seleccion).map(formatoValorSeleccion).join(", ")}) — ${formatoCLP(l.precio * l.cantidad)}`
   ).join("\n");
@@ -1528,7 +1528,8 @@ function mensajePedidoParaWhatsapp() {
   }
 
   const tituloDatos = retiro ? "Datos de quien retira:" : "Datos de envío:";
-  let mensaje = `Hola! Quiero confirmar mi pedido y enviar el comprobante de la transferencia:\n\n${lineas}\n\nEnvío: ${envioDescripcionActual()} — ${formatoCLP(envio)}\nTotal: ${formatoCLP(subtotal + envio)}\n\n${tituloDatos}\n${datosEnvio.join("\n")}`;
+  // El número de pedido solo aparece cuando el pedido también queda anotado en el registro (ver registrarPedidoTransferencia).
+  let mensaje = `Hola! Quiero confirmar mi pedido y enviar el comprobante de la transferencia:\n\n${numeroPedido ? `Número de pedido: #${numeroPedido}\n\n` : ""}${lineas}\n\nEnvío: ${envioDescripcionActual()} — ${formatoCLP(envio)}\nTotal: ${formatoCLP(subtotal + envio)}\n\n${tituloDatos}\n${datosEnvio.join("\n")}`;
   if (nota) mensaje += `\n\nNota: ${nota}`;
   return encodeURIComponent(mensaje);
 }
@@ -1578,7 +1579,9 @@ document.getElementById("checkoutBtn").addEventListener("click", () => {
     return;
   }
 
-  const urlWhatsapp = `https://wa.me/56920635715?text=${mensajePedidoParaWhatsapp()}`;
+  // Con el pago en línea encendido, el pedido también queda anotado como «esperando transferencia» (registro silencioso: si falla, WhatsApp se abre igual).
+  const numeroPedido = registrarPedidoTransferencia();
+  const urlWhatsapp = `https://wa.me/56920635715?text=${mensajePedidoParaWhatsapp(numeroPedido)}`;
   window.open(urlWhatsapp, "_blank");
   if (window.medirEvento) medirEvento("pedido_whatsapp");
 });
@@ -1735,6 +1738,48 @@ botonFlow.addEventListener("click", pagarConTarjeta);
 // Al volver con la flecha "atrás" desde Flow el navegador puede mostrar esta página tal como estaba: el botón vuelve a estar disponible.
 window.addEventListener("pageshow", e => { if (e.persisted) restablecerBotonFlow(); });
 aplicarFormaPago();
+
+// -- Pedidos por transferencia (WhatsApp): quedan anotados como «esperando transferencia» --
+// Solo cuando el pago en línea está encendido (el mismo interruptor de pago-config.js). El registro es silencioso y no bloquea nada: si falla,
+// el mensaje de WhatsApp sale igual. El número del pedido lo crea la web (W + fecha + 5 caracteres) y se repite si la persona vuelve a
+// presionar el botón con el mismo carrito, así no se duplica. El Worker recalcula el total con sus precios y no guarda el RUT.
+const FLOW_RUTA_TRANSFERENCIA = "/api/pedido-whatsapp";
+function numeroPedidoTransferencia() {
+  const hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()).split("-");
+  const letras = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  const azar = new Uint8Array(5);
+  if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(azar); else for (let i = 0; i < 5; i++) azar[i] = Math.floor(Math.random() * 256);
+  return `W${hoy[0].slice(2)}${hoy[1]}${hoy[2]}-${[...azar].map(b => letras[b % letras.length]).join("")}`;
+}
+function registrarPedidoTransferencia() {
+  if (!FLOW_ENCENDIDO) return "";
+  try {
+    const radio = document.querySelector('input[name="metodoEnvio"]:checked');
+    const metodo = radio ? radio.value : "estandar";
+    const items = carrito.map(l => ({ id: l.id, cantidad: l.cantidad, seleccion: l.seleccion }));
+    const firma = JSON.stringify([items, metodo]);
+    const nuevo = numeroPedidoTransferencia();
+    let numero = "";
+    try {
+      const g = JSON.parse(localStorage.getItem("ultimoPedidoTransferencia") || "null");
+      if (g && g.firma === firma && /^W\d{6}-[A-Z0-9]{5}$/.test(g.numero) && g.numero.slice(1, 7) === nuevo.slice(1, 7)) numero = g.numero;
+    } catch (e) { /* sin almacenamiento: se crea un número nuevo */ }
+    if (!numero) {
+      numero = nuevo;
+      try { localStorage.setItem("ultimoPedidoTransferencia", JSON.stringify({ firma, numero })); } catch (e) { /* sin almacenamiento */ }
+    }
+    const valor = id => document.getElementById(id).value.trim();
+    const total = carrito.reduce((s, l) => s + l.precio * l.cantidad, 0) + costoEnvioActual();
+    const cuerpo = {
+      pedido: numero, items,
+      envio: { metodo, transportista: document.getElementById("selectTransportista").value },
+      cliente: { nombre: valor("envioNombre"), telefono: valor("envioTelefono"), email: valor("envioCorreo"), ciudad: valor("envioCiudad"), comuna: valor("envioComuna"), direccion: valor("envioDireccion"), codigoPostal: valor("envioCodigoPostal") },
+      nota: valor("notaPedido"), totalMostrado: total
+    };
+    fetch(FLOW_RUTA_TRANSFERENCIA, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo), keepalive: true, credentials: "omit", cache: "no-store" }).catch(() => {});
+    return numero;
+  } catch (e) { return ""; }
+}
 
 // -- Buscador: filtra las tarjetas del catálogo por nombre o descripción --
 const btnBuscar = document.getElementById("btnBuscar");
