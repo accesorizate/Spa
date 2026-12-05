@@ -866,3 +866,34 @@
   .resultado-pago .pasos li { margin-bottom: 6px; }
   .resultado-acciones { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 0; }
   .resultado-acciones .btn { min-height: 44px; }
+
+  /* --- Guía de profesores: regalo del curso (cálculo, plazos, WhatsApp) y tarjetas con «Agregar» dentro de la guía --- */
+  .regalo-curso { padding: 32px 0 8px; }
+  .regalo-curso-caja { border: 1px solid var(--line); border-top: 4px solid var(--accent); background: var(--bg-alt); border-radius: 2px; padding: 26px 24px 24px; }
+  .regalo-curso-etiqueta { display: inline-block; margin: 0 0 12px; padding: 3px 12px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-ink); background: var(--accent); border-radius: 20px; }
+  .regalo-curso h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 10px; }
+  .regalo-curso-lead { max-width: 64ch; margin-bottom: 0; color: var(--ink); }
+  .regalo-curso-calculo { list-style: none; margin: 20px 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .regalo-curso-calculo li { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 16px 18px; background: var(--bg); border: 1px solid var(--line); }
+  .calculo-titulo { font-size: 0.95rem; font-weight: 600; color: var(--ink); }
+  .calculo-total { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 600; line-height: 1.2; color: var(--accent); }
+  .calculo-detalle { font-size: 0.88rem; color: var(--ink-soft); }
+  .regalo-curso-condiciones { margin: 0 0 18px; font-size: 0.95rem; font-weight: 600; line-height: 1.45; color: var(--ink); }
+  .regalo-curso-acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+  .regalo-curso-acciones .btn { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; text-align: center; }
+  .btn-wsp { background: #1E5B43; border-color: #1E5B43; color: #FBFAF7; }
+  .btn-wsp:hover, .btn-wsp:focus-visible { background: #164532; border-color: #164532; color: #FBFAF7; }
+  .regalo-curso-plazo { margin: 16px 0 0; font-size: 0.92rem; color: var(--ink); }
+  .regalo-curso-plazo [data-cuenta] { margin-left: 4px; font-weight: 600; color: var(--accent); }
+  .regalo-curso-plazo.cerrado [data-cuenta] { color: var(--ink-soft); }
+  .regalo-curso-nota { margin: 12px 0 0; font-size: 0.85rem; color: var(--ink-soft); }
+  #productos { scroll-margin-top: 84px; }
+  .total-unidades { margin: 0 0 8px; min-height: 1.2em; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
+  .total-unidades:empty { display: none; }
+  @media (min-width: 720px) {
+    .regalo-curso-caja { padding: 32px 36px 30px; }
+    .regalo-curso-calculo { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .regalo-curso-acciones .btn { flex: 1 1 100%; }
+  }

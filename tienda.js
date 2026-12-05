@@ -220,7 +220,8 @@ function imagenProducto(prod, seleccion, { priorizarPortada = false } = {}) {
   }
   if (prod.imagenesPorOpcion) {
     for (const opcionNombre in prod.imagenesPorOpcion) {
-      const valorElegido = seleccion[opcionNombre];
+      // Con una opción por unidad (multiplePorCantidad, como el diseño del papel de regalo) la foto es la del primer diseño elegido.
+      const valorElegido = [].concat(seleccion[opcionNombre])[0];
       const ruta = prod.imagenesPorOpcion[opcionNombre]?.[valorElegido];
       if (ruta) return ruta;
     }
@@ -250,6 +251,10 @@ document.addEventListener("error", e => {
 //   Página de temporada (/navidad/): { hub: true, secciones: [{ id, titulo, texto, productos: ["id", ...] }, ...] }
 //     Reúne productos de varias categorías, en secciones con su propio título.
 //   Guía o página de ideas (carpeta /ideas/): { guia: true }. No muestra catálogo; solo el menú, el carrito y el texto de la página.
+//     Una guía puede mostrar tarjetas de producto con su botón «Agregar»: { guia: true, productos: ["id", ...], tituloSeccion: "...",
+//     cantidadLibre: ["id", ...] }. La página trae escrito un <div id="catalogo"></div> donde se dibujan las tarjetas, y el nombre y la
+//     foto de cada tarjeta llevan a la página del producto. "cantidadLibre" (opcional) pide la cantidad escrita o sumada de 1 en 1
+//     en esos productos solo en esta página, sin cambiar catalogo.js (por ejemplo, un pedido con una libreta por alumno).
 //   Inicio: { inicio: true }. Muestra las 5 secciones principales (SECCIONES_PRINCIPALES en catalogo.js) como tarjetas con su "Desde $".
 //   Portada de una sección (/stickers/, /cuadros-personalizados/, /regalos-personalizados/, /pymes/...):
 //     { portada: true, seccionActiva: "stickers", tarjetas: [{ titulo, href, texto, categorias: [...] | productos: [...], imagen, alt }], secciones: [...] }
@@ -261,11 +266,14 @@ const PAGINA = window.CONFIG_PAGINA || {};
 const SECCIONES = typeof SECCIONES_PRINCIPALES !== "undefined" ? SECCIONES_PRINCIPALES : [];
 const esPaginaPropia = !!(PAGINA.categorias || PAGINA.productos || PAGINA.secciones || PAGINA.guia || PAGINA.portada || PAGINA.inicio);
 const esPortadaDeTarjetas = !!(PAGINA.inicio || PAGINA.portada);
+// Una página puede pedir cantidad escrita (cantidadLibre) en algunos productos aunque catalogo.js no lo diga. El precio no cambia:
+// el total es siempre precio por cantidad, igual que en el carrito y en el Worker de pagos.
+(PAGINA.cantidadLibre || []).forEach(id => { const p = productos.find(x => x.id === id); if (p) p.cantidadLibre = true; });
 
 // En las páginas de categoría, solo la primera foto se pide de inmediato y con prioridad alta (es lo primero que
 // ve el cliente); las demás esperan y van con prioridad baja para no quitarle velocidad a la primera.
 // En las portadas, esa primera foto es la de la primera tarjeta (ver más abajo). En el inicio todas cargan al acercarse.
-let fotosConPrioridad = esPaginaPropia && !esPortadaDeTarjetas ? 1 : 0;
+let fotosConPrioridad = esPaginaPropia && !esPortadaDeTarjetas && !PAGINA.guia ? 1 : 0; // en una guía las tarjetas van más abajo del texto: todas cargan al acercarse
 const categorias = [...new Set(productos.map(p => p.categoria))];
 const categoriasDeLaPagina = PAGINA.categorias ? categorias.filter(c => PAGINA.categorias.includes(c)) : (PAGINA.productos || PAGINA.secciones || PAGINA.guia || esPortadaDeTarjetas ? [] : categorias);
 const catalogoEl = document.getElementById("catalogo");
@@ -408,7 +416,9 @@ categoriasDeLaPagina.forEach(cat => {
 const productosVisiblesDePagina = PAGINA.productos ? productosDeLaPagina : productos.filter(p => categoriasDeLaPagina.includes(p.categoria));
 
 // Página de categoría cuyos productos están todos ocultos por ahora.
-if (esPortadaDeTarjetas ? !tarjetasVisibles.length : ((PAGINA.categorias && !categoriasDeLaPagina.length) || (PAGINA.productos && !productosDeLaPagina.length) || (PAGINA.secciones && !seccionesDeLaPagina.length))) {
+if (PAGINA.guia && PAGINA.productos && !productosDeLaPagina.length) {
+  if (catalogoEl) catalogoEl.remove(); // guía cuyos productos están todos ocultos por ahora: no se muestra la sección vacía
+} else if (esPortadaDeTarjetas ? !tarjetasVisibles.length : ((PAGINA.categorias && !categoriasDeLaPagina.length) || (PAGINA.productos && !productosDeLaPagina.length) || (PAGINA.secciones && !seccionesDeLaPagina.length))) {
   catalogoEl.innerHTML = `<p class="sin-productos">Por ahora no tenemos productos disponibles en esta categoría. <a href="/">Volver al inicio</a>.</p>`;
 }
 
@@ -493,7 +503,7 @@ function renderCard(prod) {
   // Si el producto tiene su propia página (PAGINAS_DE_PRODUCTO en catalogo.js), la foto y el nombre llevan a ella.
   // Dentro de esa misma página no se enlaza a sí misma.
   const fichaDelProducto = typeof PAGINAS_DE_PRODUCTO !== "undefined" && PAGINAS_DE_PRODUCTO[prod.id];
-  const enlazarFicha = fichaDelProducto && !(PAGINA.productos && PAGINA.productos.includes(prod.id));
+  const enlazarFicha = fichaDelProducto && !(PAGINA.productos && !PAGINA.guia && PAGINA.productos.includes(prod.id));
 
   let cargaFoto = esPaginaPropia ? 'loading="lazy" fetchpriority="low"' : 'loading="lazy"';
   if (fotosConPrioridad > 0) {
@@ -503,16 +513,20 @@ function renderCard(prod) {
 
   const opcionesHtml = opcionesHtmlDe(prod, seleccionInicial, `data-prod="${prod.id}"`);
 
+  // Si el producto ya tiene una opción llamada «Cantidad» (por ejemplo, el pack de 1 o de 3 marcapáginas), la cantidad escrita cuenta packs.
+  const esPack = prod.opciones.some(o => o.nombre === "Cantidad");
+  const etiquetaCantidad = esPack ? "Cantidad de packs" : "Cantidad";
   const cantidadHtml = prod.cantidadLibre ? `
         <div class="opcion opcion-cantidad">
-          <label for="cantidad-${prod.id}">Cantidad</label>
+          <label for="cantidad-${prod.id}">${etiquetaCantidad}</label>
           <div class="qty qty-card">
             <button type="button" data-cantidad-menos="${prod.id}" aria-label="Una unidad menos">−</button>
             <input type="number" id="cantidad-${prod.id}" class="qty-input" data-cantidad-de="${prod.id}" value="1" min="1" max="${CANTIDAD_MAXIMA}" step="1" inputmode="numeric" aria-label="Cantidad de ${prod.nombre}">
             <button type="button" data-cantidad-mas="${prod.id}" aria-label="Una unidad más">+</button>
           </div>
         </div>
-        ${prod.escalasPrecio ? `<p class="escalas-precio" data-escalas-de="${prod.id}">${textoEscalas(prod, seleccionInicial)}</p>` : ""}` : "";
+        ${prod.escalasPrecio ? `<p class="escalas-precio" data-escalas-de="${prod.id}">${textoEscalas(prod, seleccionInicial)}</p>` : ""}${esPack ? `
+        <p class="total-unidades" data-total-unidades-de="${prod.id}" aria-live="polite">${textoTotalUnidades(cantidadNumerica(seleccionInicial["Cantidad"]))}</p>` : ""}` : "";
 
   const notaHtml = prod.personalizable
     ? `<p class="nota-personalizada">Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>`
@@ -1022,6 +1036,11 @@ function leerCantidadDeCard(card) {
 }
 
 // Precio que se ve en la tarjeta: el de las opciones elegidas y, si el producto pide cantidad, el total de esas unidades.
+// Línea bajo la cantidad de los productos que se venden en packs (por ejemplo, los marcapáginas): cuántas unidades lleva el pedido.
+function textoTotalUnidades(unidades) {
+  return unidades === 1 ? "Es 1 unidad en total" : `Son ${unidades} unidades en total`;
+}
+
 function actualizarPrecioDeCard(prod, card) {
   const id = prod.id;
   const seleccion = leerSeleccionDeCard(card);
@@ -1031,15 +1050,27 @@ function actualizarPrecioDeCard(prod, card) {
   const cantidad = leerCantidadDeCard(card);
   const unitario = precioProducto(prod, seleccion, cantidad);
   card.querySelector(`[data-precio-de="${id}"]`).textContent = formatoCLP(prod.cantidadLibre ? unitario * cantidad : unitario);
+  const totalUnidadesEl = card.querySelector(`[data-total-unidades-de="${id}"]`);
+  if (totalUnidadesEl) {
+    const unidades = cantidadNumerica(seleccion["Cantidad"]) * cantidad;
+    totalUnidadesEl.textContent = textoTotalUnidades(unidades);
+  }
   const unidadEl = card.querySelector(`[data-unidad-de="${id}"]`);
   if (unidadEl) {
     const html = prod.cantidadLibre
-      ? (cantidad > 1 ? `${formatoCLP(unitario)} <abbr title="por unidad">c/u</abbr>` : "")
+      ? (cantidad > 1 ? (prod.opciones.some(o => o.nombre === "Cantidad") ? `${formatoCLP(unitario)} por pack` : `${formatoCLP(unitario)} <abbr title="por unidad">c/u</abbr>`) : "")
       : precioPorUnidadHtml(prod, seleccion);
     unidadEl.innerHTML = html;
     unidadEl.hidden = !html;
   }
 }
+
+// Enlaces de una página que llevan a WhatsApp para cotizar (por ejemplo, el regalo del curso en una guía): data-cotizar-whatsapp="codigo".
+// Se mide solo si la persona aceptó la medición (medirEvento no hace nada si no), y nunca con datos personales.
+document.addEventListener("click", e => {
+  const enlace = e.target.closest("[data-cotizar-whatsapp]");
+  if (enlace && window.medirEvento) medirEvento("cotizar_whatsapp", { item_id: enlace.getAttribute("data-cotizar-whatsapp") });
+});
 
 // Mientras se escribe la cantidad se actualiza el precio; al salir del campo se corrige lo que quedó mal escrito.
 document.addEventListener("input", e => {
@@ -1844,14 +1875,18 @@ function buscarEnTodoElCatalogo(termino) {
 function filtrarCatalogoPorBusqueda(termino) {
   if (esPortadaDeTarjetas) return buscarEnTodoElCatalogo(termino);
   const busqueda = termino.trim().toLowerCase();
+  // Igual que en la portada: cada palabra escrita debe estar en el nombre o la descripción, sin importar tildes ni el orden
+  // ("papel de regalo de stitch" encuentra el papel de regalo aunque la descripción diga "Papel de regalo con diseños de ... Stitch ...").
+  const palabras = normalizarTexto(termino).split(" ").filter(Boolean);
   let hayResultados = !busqueda;
 
   document.querySelectorAll("section.categoria").forEach(seccion => {
     let seccionTieneCoincidencia = false;
     seccion.querySelectorAll(".card").forEach(card => {
-      const nombre = card.querySelector(".card-body h3")?.textContent.toLowerCase() || "";
-      const desc = card.querySelector(".card-body .desc")?.textContent.toLowerCase() || "";
-      const coincide = !busqueda || nombre.includes(busqueda) || desc.includes(busqueda);
+      const nombre = card.querySelector(".card-body h3")?.textContent || "";
+      const desc = card.querySelector(".card-body .desc")?.textContent || "";
+      const texto = normalizarTexto(`${nombre} ${desc}`);
+      const coincide = !busqueda || palabras.every(w => texto.includes(w));
       card.style.display = coincide ? "" : "none";
       if (coincide) seccionTieneCoincidencia = true;
     });

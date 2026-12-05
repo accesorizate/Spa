@@ -1,0 +1,70 @@
+PAPEL DE REGALO CON 10 DISEÑOS + PRODUCTO NUEVO «FOTOGRAFÍA + CALENDARIO 2027»
+
+QUÉ SUBIR (repositorio accesorizate/Spa, cada archivo en la misma ubicación que aquí)
+
+  catalogo.js                                  (raíz)
+  tienda.js                                    (raíz)
+  sitemap.xml                                  (raíz)
+  calendarios-personalizados/index.html        (carpeta calendarios-personalizados)
+  regalos-personalizados/index.html            (carpeta regalos-personalizados)
+  imagenes/papel-de-regalo-bts.webp            (carpeta imagenes, las 11 fotos)
+  imagenes/papel-de-regalo-colo-colo.webp
+  imagenes/papel-de-regalo-dragon-ball.webp
+  imagenes/papel-de-regalo-hello-kitty.webp
+  imagenes/papel-de-regalo-mickey-mouse.webp
+  imagenes/papel-de-regalo-minnie-mouse.webp
+  imagenes/papel-de-regalo-princesas-disney.webp
+  imagenes/papel-de-regalo-spider-man.webp
+  imagenes/papel-de-regalo-stitch.webp
+  imagenes/papel-de-regalo-u-de-chile.webp
+  imagenes/fotografia-calendario-2027.webp
+
+NO subas precios.json ni ocultos.js: precios.json lo genera solo la automatización de GitHub cuando cambia catalogo.js
+(entra a la pestaña "Actions" y espera a que termine en verde; hasta entonces el producto nuevo no se puede pagar con tarjeta),
+y ocultos.js es tuyo y aquí no se toca.
+
+En GitHub: "Add file" > "Upload files". Para las carpetas, entra primero a la carpeta y sube ahí el archivo
+(reemplaza al que existe). Mensaje sugerido: "Papel de regalo con 10 diseños y fotografía + calendario 2027".
+Después de unos minutos, revisa en una ventana de incógnito. Si no ves los cambios, en Cloudflare ve a
+Caching > Configuration > Purge Cache > "Custom purge" y purga https://accesorizate.cl/tienda.js,
+https://accesorizate.cl/regalos-personalizados/ y https://accesorizate.cl/calendarios-personalizados/.
+
+SI CAMBIASTE catalogo.js EN GITHUB DESPUÉS DEL 4 DE DICIEMBRE
+Este catalogo.js reemplaza al tuyo completo. Si tienes cambios nuevos que no quieres perder, no lo subas: abre
+catalogo-bloques-para-pegar.txt y pega los dos bloques en tu catalogo.js (las instrucciones están en ese archivo).
+
+SI AÚN NO SUBISTE EL ZIP DE LA GUÍA DE PROFESORES (4-guia-profesores.zip)
+Este tienda.js y este sitemap.xml ya incluyen todo lo de ese zip, pero la guía necesita además su tienda.css y su index.html:
+sube también esos dos archivos del zip 4.
+
+EL PAPEL DE REGALO SIGUE OCULTO
+En tu ocultos.js todavía está la línea "Papel de regalo". Mientras esté, el papel y el servicio de envoltorio no se muestran.
+Cuando quieras venderlo, borra esa línea (o ponle # al comienzo). Al hacerlo reaparecen los 10 diseños y el servicio de envoltorio.
+
+CÓMO FUNCIONA EL PAPEL DE REGALO
+Es un solo producto con la opción «Diseño». Con 1 unidad eliges un diseño ($300). Con 2 unidades eliges un diseño por cada una
+($500, y pueden ser distintos). La galería de la tarjeta muestra la foto del rollo y las 10 fotos de los diseños, y al elegir un
+diseño la foto cambia.
+
+BÚSQUEDA
+Los nombres de los diseños están en la descripción del papel, con las palabras que la gente usa (K-pop, Goku, Hombre Araña,
+Universidad de Chile). Así, «papel de regalo de bts», «papel de regalo de stitch», «papel de regalo de la u», «hombre araña» o
+«goku» encuentran el papel. También cambié el buscador de las páginas de categoría: antes pedía la frase exacta y ahora, igual
+que en la portada, busca todas las palabras (sin importar el orden ni las tildes).
+
+FOTOGRAFÍA + CALENDARIO 2027
+Producto nuevo en la categoría Calendarios: 1 unidad $800, 2 unidades $1.500, 6 unidades $4.000. Cada unidad puede llevar una
+imagen distinta (el cliente envía sus fotos por correo después de pagar). No es el calendario imantado de pymes (en Imanes), que
+lleva un solo diseño en todo el pack. La página de calendarios explica la diferencia y enlaza al imantado.
+Como la página de calendarios ahora tiene 2 productos, la portada de Regalos muestra «Calendarios · Desde $800» y, igual que
+Libretas (que ya tiene varias), esa página deja de llevar los datos de producto de un solo artículo para buscadores.
+
+REVISAR
+1) Los nombres de los diseños: BTS, Colo-Colo, Dragon Ball, Hello Kitty, Mickey Mouse, Minnie Mouse, Princesas Disney, Spider-Man,
+   Stitch y U de Chile. Si quieres otro nombre, cámbialo en las 3 partes del bloque del papel en catalogo.js (valores, imagenesPorOpcion y
+   la lista de fotos) y en la descripción.
+2) La foto de «Fotografía + calendario 2027» muestra rostros de personas que parecen figuras públicas. Revisa que tengas derecho a
+   usarla en tu tienda o reemplázala por una con tus propias fotos (el archivo imagenes/fotografia-calendario-2027.webp).
+3) Los diseños del papel son de marcas y equipos (BTS, Disney, Colo-Colo, la U, etc.). Es tu decisión comercial venderlos; ten presente
+   que son marcas registradas de terceros.
+4) No escribí ningún tamaño para la fotografía + calendario porque no lo sé. Si quieres, agrégalo a la descripción (por ejemplo «de 10 x 15 cm»).

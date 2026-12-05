@@ -407,6 +407,19 @@ const TODOS_LOS_PRODUCTOS = [
     ],
     personalizable:true },
 
+  // Fotografía + calendario 2027: pensada para regalar, cada unidad puede llevar una imagen distinta (se envían después de pagar).
+  // No es el calendario imantado de pymes (categoría Imanes), que lleva un solo diseño en todo el pack.
+  { id:"fotografia-calendario", categoria:"Calendarios", nombre:"Fotografía + calendario 2027",
+    descripcion:"Fotografía con calendario 2027 impreso, pensada para regalos. Cada una puede llevar una imagen distinta: elige la cantidad y envíanos tus fotos después de pagar.",
+    imagen:"imagenes/fotografia-calendario-2027.webp",
+    alt:"Mano sosteniendo varias fotografías con un calendario de enero 2027 impreso debajo, cada una con una foto distinta",
+    grupoPrecio:"Cantidad",
+    precios:{ "1 unidad":800, "2 unidades":1500, "6 unidades":4000 },
+    opciones:[
+      { nombre:"Cantidad", valores:["1 unidad","2 unidades","6 unidades"] }
+    ],
+    personalizable:true },
+
   // Imanes: imán solo (7x7 o 5x5 cm) e imán de 7x7 con mini calendario. Cada uno se vende por pack de unidades.
   { id:"imanes", categoria:"Imanes", nombre:"Imanes personalizados",
     descripcion:"Imanes con tu foto o diseño, de 7x7 cm o de 5x5 cm. Elige la medida y la cantidad. Envíanos tu imagen después de pagar.",
@@ -502,16 +515,34 @@ const TODOS_LOS_PRODUCTOS = [
     tapa:"una tapa ilustrada con temática de princesas",
     alt:"Trece diseños de tapas de libreta de princesas (castillos, jardines, joyas y más), numerados del 1 al 13; cada tapa tiene un marco para tu foto" }),
 
-  // Papel de regalo: 1 unidad o 2 unidades (la de 2 cuesta menos por unidad). Los diseños (10) se agregan más adelante como opción "Diseño".
+  // Papel de regalo: 1 unidad o 2 unidades (la de 2 cuesta menos por unidad). Hay 10 diseños (opción "Diseño"): con 2 unidades se elige un
+  // diseño por cada una, como en los marcapáginas de princesas. Los nombres de los diseños van en la descripción, con sus palabras de uso
+  // común (K-pop, Hombre Araña, Goku, Universidad de Chile...), para que el buscador encuentre, por ejemplo, "papel de regalo de bts".
+  // La primera foto es el rollo de siempre; después van los 10 diseños en el mismo orden de la lista. Para sacar o agregar un diseño,
+  // cámbialo en las 3 partes: "valores", "imagenesPorOpcion" y la lista de fotos de "imagen".
   { id:"papel-regalo", categoria:"Envoltorio de regalo", nombre:"Papel de regalo",
-    descripcion:"Papel para envolver tus regalos. Si llevas 2 unidades, el valor por unidad baja.",
-    imagen:"imagenes/papel-de-regalo.webp",
-    alt:"Rollo de papel de regalo rosado con diseños navideños de gatitas, estrellas y copos de nieve, a medio desenrollar",
+    descripcion:"Papel de regalo de BTS (K-pop), de Colo-Colo, de Dragon Ball (Goku), de Hello Kitty, de Mickey Mouse, de Minnie Mouse, de Princesas Disney, de Spider-Man (Hombre Araña), de Stitch y de la U (Universidad de Chile). Con 2 unidades eliges un diseño por cada una y el valor por unidad baja.",
+    imagen:[
+      "imagenes/papel-de-regalo.webp",
+      "imagenes/papel-de-regalo-bts.webp", "imagenes/papel-de-regalo-colo-colo.webp", "imagenes/papel-de-regalo-dragon-ball.webp",
+      "imagenes/papel-de-regalo-hello-kitty.webp", "imagenes/papel-de-regalo-mickey-mouse.webp", "imagenes/papel-de-regalo-minnie-mouse.webp",
+      "imagenes/papel-de-regalo-princesas-disney.webp", "imagenes/papel-de-regalo-spider-man.webp", "imagenes/papel-de-regalo-stitch.webp",
+      "imagenes/papel-de-regalo-u-de-chile.webp"
+    ],
+    alt:"Papel de regalo con diseños de BTS, Colo-Colo, Dragon Ball, Hello Kitty, Mickey Mouse, Minnie Mouse, Princesas Disney, Spider-Man, Stitch y la U",
     grupoPrecio:"Cantidad",
     precios:{ "1 unidad":300, "2 unidades":500 },
     opciones:[
-      { nombre:"Cantidad", valores:["1 unidad","2 unidades"] }
+      { nombre:"Cantidad", valores:["1 unidad","2 unidades"] },
+      { nombre:"Diseño", multiplePorCantidad:"Cantidad", valores:["BTS","Colo-Colo","Dragon Ball","Hello Kitty","Mickey Mouse","Minnie Mouse","Princesas Disney","Spider-Man","Stitch","U de Chile"] }
     ],
+    imagenesPorOpcion:{ "Diseño":{
+      "BTS":"imagenes/papel-de-regalo-bts.webp", "Colo-Colo":"imagenes/papel-de-regalo-colo-colo.webp",
+      "Dragon Ball":"imagenes/papel-de-regalo-dragon-ball.webp", "Hello Kitty":"imagenes/papel-de-regalo-hello-kitty.webp",
+      "Mickey Mouse":"imagenes/papel-de-regalo-mickey-mouse.webp", "Minnie Mouse":"imagenes/papel-de-regalo-minnie-mouse.webp",
+      "Princesas Disney":"imagenes/papel-de-regalo-princesas-disney.webp", "Spider-Man":"imagenes/papel-de-regalo-spider-man.webp",
+      "Stitch":"imagenes/papel-de-regalo-stitch.webp", "U de Chile":"imagenes/papel-de-regalo-u-de-chile.webp"
+    } },
     personalizable:false },
 
   // Servicio de envoltorio: se cobra por regalo, aparte del papel. Solo se puede agregar si el pedido ya tiene papel de regalo
