@@ -4,50 +4,75 @@ BLOQUES DEL CATÁLOGO PARA PEGAR A MANO (solo si no quieres reemplazar todo cata
 Úsalos únicamente si cambiaste catalogo.js en GitHub después del 4 de diciembre y no quieres perder esos cambios.
 Si no lo tocaste, es más fácil subir el catalogo.js completo de este zip y listo.
 
-BLOQUE 1 · PAPEL DE REGALO (reemplaza completo el bloque del papel de regalo que ya existe, el de id:"papel-regalo")
+PASO 1 · Pega este bloque en la parte de arriba de catalogo.js, en la sección 0 (atajos), justo antes de la línea que dice
+"// Libretas con diseño listo: portada y vista previa de cada diseño ..."
 -----------------------------------------------------------------------------------------------------------------
-  // Papel de regalo: 1 unidad o 2 unidades (la de 2 cuesta menos por unidad). Hay 10 diseños (opción "Diseño"): con 2 unidades se elige un
-  // diseño por cada una, como en los marcapáginas de princesas. Los nombres de los diseños van en la descripción, con sus palabras de uso
-  // común (K-pop, Hombre Araña, Goku, Universidad de Chile...), para que el buscador encuentre, por ejemplo, "papel de regalo de bts".
-  // La primera foto es el rollo de siempre; después van los 10 diseños en el mismo orden de la lista. Para sacar o agregar un diseño,
-  // cámbialo en las 3 partes: "valores", "imagenesPorOpcion" y la lista de fotos de "imagen".
-  { id:"papel-regalo", categoria:"Envoltorio de regalo", nombre:"Papel de regalo",
-    descripcion:"Papel de regalo de BTS (K-pop), de Colo-Colo, de Dragon Ball (Goku), de Hello Kitty, de Mickey Mouse, de Minnie Mouse, de Princesas Disney, de Spider-Man (Hombre Araña), de Stitch y de la U (Universidad de Chile). Con 2 unidades eliges un diseño por cada una y el valor por unidad baja.",
-    imagen:[
-      "imagenes/papel-de-regalo.webp",
-      "imagenes/papel-de-regalo-bts.webp", "imagenes/papel-de-regalo-colo-colo.webp", "imagenes/papel-de-regalo-dragon-ball.webp",
-      "imagenes/papel-de-regalo-hello-kitty.webp", "imagenes/papel-de-regalo-mickey-mouse.webp", "imagenes/papel-de-regalo-minnie-mouse.webp",
-      "imagenes/papel-de-regalo-princesas-disney.webp", "imagenes/papel-de-regalo-spider-man.webp", "imagenes/papel-de-regalo-stitch.webp",
-      "imagenes/papel-de-regalo-u-de-chile.webp"
-    ],
-    alt:"Papel de regalo con diseños de BTS, Colo-Colo, Dragon Ball, Hello Kitty, Mickey Mouse, Minnie Mouse, Princesas Disney, Spider-Man, Stitch y la U",
-    grupoPrecio:"Cantidad",
-    precios:{ "1 unidad":300, "2 unidades":500 },
-    opciones:[
-      { nombre:"Cantidad", valores:["1 unidad","2 unidades"] },
-      { nombre:"Diseño", multiplePorCantidad:"Cantidad", valores:["BTS","Colo-Colo","Dragon Ball","Hello Kitty","Mickey Mouse","Minnie Mouse","Princesas Disney","Spider-Man","Stitch","U de Chile"] }
-    ],
-    imagenesPorOpcion:{ "Diseño":{
-      "BTS":"imagenes/papel-de-regalo-bts.webp", "Colo-Colo":"imagenes/papel-de-regalo-colo-colo.webp",
-      "Dragon Ball":"imagenes/papel-de-regalo-dragon-ball.webp", "Hello Kitty":"imagenes/papel-de-regalo-hello-kitty.webp",
-      "Mickey Mouse":"imagenes/papel-de-regalo-mickey-mouse.webp", "Minnie Mouse":"imagenes/papel-de-regalo-minnie-mouse.webp",
-      "Princesas Disney":"imagenes/papel-de-regalo-princesas-disney.webp", "Spider-Man":"imagenes/papel-de-regalo-spider-man.webp",
-      "Stitch":"imagenes/papel-de-regalo-stitch.webp", "U de Chile":"imagenes/papel-de-regalo-u-de-chile.webp"
-    } },
-    personalizable:false },
+// Cuadro + foto: cada marco es un producto (su medida va en el nombre) y el color del marco se elige en la tarjeta.
+// Las 5 fotos muestran las medidas y los colores (en cada foto sale la medida de cada marco); las comparten varios productos.
+const FOTO_CAFE_CON_BLANCO = "imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp";
+const FOTO_CAFE = "imagenes/cuadro-con-foto-13x18-18x24-marco-cafe.webp";
+const FOTO_GRIS_BEIGE = "imagenes/cuadro-con-foto-20x30-marco-gris-y-beige.webp";
+const FOTO_CAFE_33X48 = "imagenes/cuadro-con-foto-33x48-marco-cafe.webp";
+const FOTO_4_COLORES = "imagenes/cuadro-con-foto-20x30-21x29-30x40-marco-blanco-negro-madera.webp";
+const ALT_CAFE_CON_BLANCO = "Cuatro cuadros con marco café con blanco, de 18x24, 15x20, 13x18 y 10x15 cm, con la foto de un gato";
+const ALT_CAFE = "Dos cuadros con marco de madera color café, de 18x24 y 13x18 cm, con la foto de un gato";
+const ALT_GRIS_BEIGE = "Dos marcos de 20x30 cm, uno gris y otro beige, con una foto de tulipanes rosados";
+const ALT_CAFE_33X48 = "Cuadro de 33x48 cm con marco café y un collage navideño con fotos de una familia";
+const ALT_4_COLORES = "Cuatro cuadros con la foto de una pareja: 30x40 blanco, 21x29 negro, 20x30 madera clara y 20x30 madera naranjo";
+const COLORES_4 = ["Blanco","Negro","Madera clara","Madera naranjo"];
+function crearCuadroConFoto({ medida, nombreExtra = "", idExtra = "", precio, descripcion, colores, imagen, alt, imagenesPorColor }) {
+  return {
+    id:`cuadro-foto-${medida}${idExtra}`, categoria:"Cuadros", nombre:`Cuadro + foto ${medida} cm${nombreExtra}`,
+    descripcion, imagen, alt,
+    precioBase:precio,
+    opciones:[ { nombre:"Color del marco", valores:colores } ],
+    ...(imagenesPorColor ? { imagenesPorOpcion:{ "Color del marco":imagenesPorColor } } : {}),
+    personalizable:true
+  };
+}
 
 
-BLOQUE 2 · FOTOGRAFÍA + CALENDARIO 2027 (agrégalo como producto nuevo, por ejemplo justo antes del bloque de Imanes, dentro de la lista)
-------------------------------------------------------------------------------------------------------------------------------------
-  // Fotografía + calendario 2027: pensada para regalar, cada unidad puede llevar una imagen distinta (se envían después de pagar).
-  // No es el calendario imantado de pymes (categoría Imanes), que lleva un solo diseño en todo el pack.
-  { id:"fotografia-calendario", categoria:"Calendarios", nombre:"Fotografía + calendario 2027",
-    descripcion:"Fotografía con calendario 2027 impreso, pensada para regalos. Cada una puede llevar una imagen distinta: elige la cantidad y envíanos tus fotos después de pagar.",
-    imagen:"imagenes/fotografia-calendario-2027.webp",
-    alt:"Mano sosteniendo varias fotografías con un calendario de enero 2027 impreso debajo, cada una con una foto distinta",
-    grupoPrecio:"Cantidad",
-    precios:{ "1 unidad":800, "2 unidades":1500, "6 unidades":4000 },
-    opciones:[
-      { nombre:"Cantidad", valores:["1 unidad","2 unidades","6 unidades"] }
-    ],
-    personalizable:true },
+PASO 2 · Busca el producto que empieza con  { id:"cuadro-foto", categoria:"Cuadros", nombre:"Cuadro + foto",
+y termina en  personalizable:true },  (el que tiene 10x15, 13x18, 15x20 y 18x24). BÓRRALO COMPLETO y en su lugar pega esto
+(es la lista de los 9 marcos; queda justo antes de "// --- Cuadros personalizados ---")
+-----------------------------------------------------------------------------------------------------------------
+  // --- Cuadro + foto: un producto por marco ---
+  // Precio y colores de cada uno. Para cambiar un precio, cambia el número de "precio"; para sacar o agregar un color, edita "colores"
+  // (si el color tiene su propia foto, agrégalo también en "imagenesPorColor").
+  crearCuadroConFoto({ medida:"10x15", precio:3500,
+    descripcion:"Cuadro con foto de 10x15 cm: imprimimos tu fotografía y la ponemos en un marco de madera café con blanco.",
+    colores:["Café con blanco"], imagen:FOTO_CAFE_CON_BLANCO, alt:ALT_CAFE_CON_BLANCO }),
+
+  crearCuadroConFoto({ medida:"13x18", precio:4500,
+    descripcion:"Cuadro con foto de 13x18 cm: imprimimos tu fotografía en un marco de madera. Elige el marco: café con blanco o café.",
+    colores:["Café con blanco","Café"], imagen:[FOTO_CAFE_CON_BLANCO, FOTO_CAFE], alt:ALT_CAFE_CON_BLANCO,
+    imagenesPorColor:{ "Café con blanco":FOTO_CAFE_CON_BLANCO, "Café":FOTO_CAFE } }),
+
+  crearCuadroConFoto({ medida:"15x20", precio:5500,
+    descripcion:"Cuadro con foto de 15x20 cm: imprimimos tu fotografía y la ponemos en un marco de madera café con blanco.",
+    colores:["Café con blanco"], imagen:FOTO_CAFE_CON_BLANCO, alt:ALT_CAFE_CON_BLANCO }),
+
+  crearCuadroConFoto({ medida:"18x24", precio:6000,
+    descripcion:"Cuadro con foto de 18x24 cm: imprimimos tu fotografía en un marco de madera. Elige el marco: café con blanco o café.",
+    colores:["Café con blanco","Café"], imagen:[FOTO_CAFE_CON_BLANCO, FOTO_CAFE], alt:ALT_CAFE_CON_BLANCO,
+    imagenesPorColor:{ "Café con blanco":FOTO_CAFE_CON_BLANCO, "Café":FOTO_CAFE } }),
+
+  crearCuadroConFoto({ medida:"20x30", nombreExtra:" gris o beige", idExtra:"-gris-beige", precio:10990,
+    descripcion:"Cuadro con foto de 20x30 cm: imprimimos tu fotografía en un marco gris o beige. Elige el color del marco.",
+    colores:["Gris","Beige"], imagen:FOTO_GRIS_BEIGE, alt:ALT_GRIS_BEIGE }),
+
+  crearCuadroConFoto({ medida:"20x30", precio:9990,
+    descripcion:"Cuadro con foto de 20x30 cm: imprimimos tu fotografía en un marco blanco, negro, madera clara o madera naranjo. Elige el color del marco.",
+    colores:COLORES_4, imagen:FOTO_4_COLORES, alt:ALT_4_COLORES }),
+
+  crearCuadroConFoto({ medida:"21x29", precio:9990,
+    descripcion:"Cuadro con foto de 21x29 cm: imprimimos tu fotografía en un marco blanco, negro, madera clara o madera naranjo. Elige el color del marco.",
+    colores:COLORES_4, imagen:FOTO_4_COLORES, alt:ALT_4_COLORES }),
+
+  crearCuadroConFoto({ medida:"30x40", precio:12990,
+    descripcion:"Cuadro con foto de 30x40 cm: imprimimos tu fotografía en un marco blanco, negro, madera clara o madera naranjo. Elige el color del marco.",
+    colores:COLORES_4, imagen:FOTO_4_COLORES, alt:ALT_4_COLORES }),
+
+  crearCuadroConFoto({ medida:"33x48", precio:16990,
+    descripcion:"Cuadro grande con foto de 33x48 cm: imprimimos tu fotografía en un marco color café.",
+    colores:["Café"], imagen:FOTO_CAFE_33X48, alt:ALT_CAFE_33X48 }),

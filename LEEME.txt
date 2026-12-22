@@ -1,70 +1,76 @@
-PAPEL DE REGALO CON 10 DISEÑOS + PRODUCTO NUEVO «FOTOGRAFÍA + CALENDARIO 2027»
+CUADRO + FOTO SEPARADO EN 9 PRODUCTOS (UNO POR MARCO)
 
 QUÉ SUBIR (repositorio accesorizate/Spa, cada archivo en la misma ubicación que aquí)
 
-  catalogo.js                                  (raíz)
-  tienda.js                                    (raíz)
-  sitemap.xml                                  (raíz)
-  calendarios-personalizados/index.html        (carpeta calendarios-personalizados)
-  regalos-personalizados/index.html            (carpeta regalos-personalizados)
-  imagenes/papel-de-regalo-bts.webp            (carpeta imagenes, las 11 fotos)
-  imagenes/papel-de-regalo-colo-colo.webp
-  imagenes/papel-de-regalo-dragon-ball.webp
-  imagenes/papel-de-regalo-hello-kitty.webp
-  imagenes/papel-de-regalo-mickey-mouse.webp
-  imagenes/papel-de-regalo-minnie-mouse.webp
-  imagenes/papel-de-regalo-princesas-disney.webp
-  imagenes/papel-de-regalo-spider-man.webp
-  imagenes/papel-de-regalo-stitch.webp
-  imagenes/papel-de-regalo-u-de-chile.webp
-  imagenes/fotografia-calendario-2027.webp
+  catalogo.js                                                              (raíz)
+  tienda.js                                                                (raíz)
+  sitemap.xml                                                              (raíz)
+  cuadros-con-foto/index.html
+  cuadros-personalizados/index.html
+  ideas/como-crear-un-cuadro-personalizado-con-tus-fotos/index.html
+  ideas/regalos-para-profesores-fin-de-ano/index.html
+  imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp   (las 5 fotos, carpeta imagenes)
+  imagenes/cuadro-con-foto-13x18-18x24-marco-cafe.webp
+  imagenes/cuadro-con-foto-20x30-marco-gris-y-beige.webp
+  imagenes/cuadro-con-foto-33x48-marco-cafe.webp
+  imagenes/cuadro-con-foto-20x30-21x29-30x40-marco-blanco-negro-madera.webp
 
-NO subas precios.json ni ocultos.js: precios.json lo genera solo la automatización de GitHub cuando cambia catalogo.js
-(entra a la pestaña "Actions" y espera a que termine en verde; hasta entonces el producto nuevo no se puede pagar con tarjeta),
-y ocultos.js es tuyo y aquí no se toca.
+NO subas precios.json ni ocultos.js. precios.json lo genera solo la automatización de GitHub cuando cambia catalogo.js:
+entra a la pestaña "Actions" y espera a que termine en verde; hasta entonces los marcos nuevos no se pueden pagar con tarjeta.
+ocultos.js es tuyo y no se toca.
 
-En GitHub: "Add file" > "Upload files". Para las carpetas, entra primero a la carpeta y sube ahí el archivo
-(reemplaza al que existe). Mensaje sugerido: "Papel de regalo con 10 diseños y fotografía + calendario 2027".
-Después de unos minutos, revisa en una ventana de incógnito. Si no ves los cambios, en Cloudflare ve a
-Caching > Configuration > Purge Cache > "Custom purge" y purga https://accesorizate.cl/tienda.js,
-https://accesorizate.cl/regalos-personalizados/ y https://accesorizate.cl/calendarios-personalizados/.
+En GitHub: "Add file" > "Upload files". Para las carpetas, entra primero a la carpeta y sube ahí el archivo (reemplaza al que existe).
+Mensaje sugerido: "Cuadro + foto: un producto por marco". Después de unos minutos revisa en una ventana de incógnito.
+Si no ves los cambios, en Cloudflare ve a Caching > Configuration > Purge Cache > "Custom purge" y purga
+https://accesorizate.cl/cuadros-con-foto/ , https://accesorizate.cl/tienda.js y https://accesorizate.cl/
+
+LOS 9 PRODUCTOS (todos en la categoría Cuadros, página /cuadros-con-foto/, en el orden que escribiste)
+
+  Cuadro + foto 10x15 cm                $3.500    café con blanco
+  Cuadro + foto 13x18 cm                $4.500    café con blanco, café
+  Cuadro + foto 15x20 cm                $5.500    café con blanco
+  Cuadro + foto 18x24 cm                $6.000    café con blanco, café
+  Cuadro + foto 20x30 cm gris o beige   $10.990   gris, beige            (el de la foto de las flores)
+  Cuadro + foto 20x30 cm                $9.990    blanco, negro, madera clara, madera naranjo
+  Cuadro + foto 21x29 cm                $9.990    blanco, negro, madera clara, madera naranjo
+  Cuadro + foto 30x40 cm                $12.990   blanco, negro, madera clara, madera naranjo
+  Cuadro + foto 33x48 cm                $16.990   café
+
+El producto único «Cuadro + foto» ya no existe. Quien lo tenga en su carrito de antes lo verá avisado y quitado («ya no está
+disponible por ahora»), y puede elegir su marco de nuevo. Los precios se cambian en catalogo.js, en el número «precio:» de cada marco.
+
+LAS FOTOS
+Pasé las 5 imágenes a WebP de 1000x1000 px (de unos 1,8 MB cada una a entre 65 y 95 KB) y les puse nombre con la medida y el color,
+sin tildes ni espacios, para que Google Imágenes las entienda. Las medidas y los colores se ven en la foto misma. Cada foto la
+comparten los productos a los que corresponde. En 13x18 y 18x24, al elegir el color del marco la tarjeta cambia a la foto de ese
+color. Cada foto también lleva su texto alternativo (para lectores de pantalla y buscadores).
+
+BUSCADOR
+Cada nombre lleva la medida, y las descripciones dicen «cuadro con foto de 30x40 cm» y los colores del marco. Así «cuadro con foto 30x40»,
+«marco negro 30x40», «marco gris 20x30», «marco beige» o «madera naranjo» encuentran su producto.
+
+OTROS CAMBIOS
+- Página /cuadros-con-foto/: título, descripción, textos y preguntas frecuentes nuevos (8 tamaños y sus marcos). Ya no lleva los datos
+  de «un solo producto» para buscadores, porque ahora hay 9 (igual que Libretas).
+- /cuadros-personalizados/ y la guía «Cómo crear un cuadro personalizado»: el texto ya no dice «cuatro tamaños».
+- Guía de regalos para profesores: ahora ofrece los marcos 13x18 y 18x24, que son los que nombra su texto.
+- Inicio: el cuadro destacado es el de 10x15 cm, «desde $3.500». tienda.js tiene un solo cambio: ese destacado.
+- sitemap.xml: solo cambian las fechas de las 4 páginas anteriores.
 
 SI CAMBIASTE catalogo.js EN GITHUB DESPUÉS DEL 4 DE DICIEMBRE
 Este catalogo.js reemplaza al tuyo completo. Si tienes cambios nuevos que no quieres perder, no lo subas: abre
-catalogo-bloques-para-pegar.txt y pega los dos bloques en tu catalogo.js (las instrucciones están en ese archivo).
-
-SI AÚN NO SUBISTE EL ZIP DE LA GUÍA DE PROFESORES (4-guia-profesores.zip)
-Este tienda.js y este sitemap.xml ya incluyen todo lo de ese zip, pero la guía necesita además su tienda.css y su index.html:
-sube también esos dos archivos del zip 4.
-
-EL PAPEL DE REGALO SIGUE OCULTO
-En tu ocultos.js todavía está la línea "Papel de regalo". Mientras esté, el papel y el servicio de envoltorio no se muestran.
-Cuando quieras venderlo, borra esa línea (o ponle # al comienzo). Al hacerlo reaparecen los 10 diseños y el servicio de envoltorio.
-
-CÓMO FUNCIONA EL PAPEL DE REGALO
-Es un solo producto con la opción «Diseño». Con 1 unidad eliges un diseño ($300). Con 2 unidades eliges un diseño por cada una
-($500, y pueden ser distintos). La galería de la tarjeta muestra la foto del rollo y las 10 fotos de los diseños, y al elegir un
-diseño la foto cambia.
-
-BÚSQUEDA
-Los nombres de los diseños están en la descripción del papel, con las palabras que la gente usa (K-pop, Goku, Hombre Araña,
-Universidad de Chile). Así, «papel de regalo de bts», «papel de regalo de stitch», «papel de regalo de la u», «hombre araña» o
-«goku» encuentran el papel. También cambié el buscador de las páginas de categoría: antes pedía la frase exacta y ahora, igual
-que en la portada, busca todas las palabras (sin importar el orden ni las tildes).
-
-FOTOGRAFÍA + CALENDARIO 2027
-Producto nuevo en la categoría Calendarios: 1 unidad $800, 2 unidades $1.500, 6 unidades $4.000. Cada unidad puede llevar una
-imagen distinta (el cliente envía sus fotos por correo después de pagar). No es el calendario imantado de pymes (en Imanes), que
-lleva un solo diseño en todo el pack. La página de calendarios explica la diferencia y enlaza al imantado.
-Como la página de calendarios ahora tiene 2 productos, la portada de Regalos muestra «Calendarios · Desde $800» y, igual que
-Libretas (que ya tiene varias), esa página deja de llevar los datos de producto de un solo artículo para buscadores.
+catalogo-bloques-para-pegar.txt y sigue los 2 pasos (pegar un bloque nuevo y reemplazar el producto antiguo).
 
 REVISAR
-1) Los nombres de los diseños: BTS, Colo-Colo, Dragon Ball, Hello Kitty, Mickey Mouse, Minnie Mouse, Princesas Disney, Spider-Man,
-   Stitch y U de Chile. Si quieres otro nombre, cámbialo en las 3 partes del bloque del papel en catalogo.js (valores, imagenesPorOpcion y
-   la lista de fotos) y en la descripción.
-2) La foto de «Fotografía + calendario 2027» muestra rostros de personas que parecen figuras públicas. Revisa que tengas derecho a
-   usarla en tu tienda o reemplázala por una con tus propias fotos (el archivo imagenes/fotografia-calendario-2027.webp).
-3) Los diseños del papel son de marcas y equipos (BTS, Disney, Colo-Colo, la U, etc.). Es tu decisión comercial venderlos; ten presente
-   que son marcas registradas de terceros.
-4) No escribí ningún tamaño para la fotografía + calendario porque no lo sé. Si quieres, agrégalo a la descripción (por ejemplo «de 10 x 15 cm»).
+1) Los colores, según los nombres de tus fotos. Cambió respecto al producto anterior:
+   - 10x15 antes tenía 2 diseños de café con blanco; ahora tiene uno solo (tu foto dice «solo color»).
+   - 18x24 antes solo venía en café; ahora tiene café con blanco y café (la primera foto lo muestra en café con blanco).
+   Si alguno no corresponde, se corrige en «colores:» de ese marco en catalogo.js.
+2) La foto del 20x30 gris o beige trae la etiqueta del fabricante (Q&X, código de barras, «Hecho en China»). La dejé tal cual; si prefieres
+   una sin etiqueta, reemplaza imagenes/cuadro-con-foto-20x30-marco-gris-y-beige.webp con el mismo nombre.
+3) Si en ocultos.js tenías una línea que dice «Cuadro + foto», ya no coincide con ningún producto. Escribe en su lugar
+   «categoría: Cuadros» (oculta todos los marcos) o el nombre exacto del marco que quieras ocultar.
+4) Escribí «marco de madera» solo en los marcos café (como ya decía el producto). En los demás puse «marco blanco, negro, madera
+   clara o madera naranjo» y «marco gris o beige», sin afirmar el material.
+5) Google Merchant Center: el producto «cuadro-foto» de tu archivo de productos ya no existe en la tienda, y las fotos nuevas llevan las
+   medidas escritas encima, algo que Merchant no acepta como foto principal. No toqué ese archivo.
