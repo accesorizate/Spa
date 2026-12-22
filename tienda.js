@@ -498,7 +498,337 @@ function opcionesHtmlDe(prod, seleccion, attrId) {
   }).join("");
 }
 
+// -- Vista grande de producto (por ahora, los cuadros personalizados): fotos grandes con miniaturas, zoom y los datos a la derecha --
+// Se activa con "vistaGrande:true" en el producto de catalogo.js y SOLO en la página propia del producto (la que muestra ese único
+// producto). En listados, portadas, páginas de temporada y guías el producto sigue con la tarjeta de siempre.
+//   - La descripción no se muestra en esta vista (el texto de la página ya explica tamaños y marcos), pero el buscador sí la usa.
+//   - Fotos: las de portada del producto y, al final, la de la variante elegida (por ejemplo, el diseño en ese marco).
+//     Al cambiar una opción, la galería salta a la foto de esa variante.
+//   - Zoom en computador: al pasar el mouse sobre la foto aparece una lupa y, a la derecha, el detalle ampliado.
+//   - Al hacer clic (o tocar, en el celular) se abre la foto a pantalla completa: flechas, deslizar para cambiar de foto y tocar para acercar.
+//   - "fotosGrandes: { sufijo:'-grande', salvo:[...] }": cada foto tiene una versión de más resolución para el zoom
+//     («foto.webp» -> «foto-grande.webp»); "salvo" lista las que no la tienen. Sin ese campo se usa la misma foto, y si no tiene
+//     resolución suficiente para acercar, el zoom del mouse no aparece (el clic igual abre la foto grande).
+function iconoAmpliar() { return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>`; }
+function jsonEnAtributo(valor) { return JSON.stringify(valor).replace(/&/g, "&amp;").replace(/'/g, "&#39;"); }
+function zoomConMouse() { return window.matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)").matches; }
+
+function usaVistaGrande(prod) {
+  // Solo en la página propia del producto (las listas, el inicio y las guías siguen con la tarjeta normal)
+  return !!prod.vistaGrande && !prod.cantidadLibre && !prod.escalasPrecio && !PAGINA.guia && !PAGINA.hub
+    && Array.isArray(PAGINA.productos) && PAGINA.productos.includes(prod.id);
+}
+
+// Fotos de la galería: la portada del producto y, al final, la de la variante elegida si no es una de ellas.
+function fotosDeGaleria(prod, seleccion) {
+  const portada = [].concat(prod.imagen || []);
+  const variante = listaImagenesProducto(prod, seleccion);
+  const fotos = [...portada];
+  variante.forEach(ruta => { if (!fotos.includes(ruta)) fotos.push(ruta); });
+  if (!fotos.length) fotos.push("imagenes/logo.png");
+  return { fotos, portadas: portada.length, indiceVariante: Math.max(0, fotos.indexOf(variante[0])) };
+}
+
+function altsDeGaleria(prod, galeria, seleccion) {
+  const detalle = Object.entries(seleccion).map(([k, v]) => `${k}: ${formatoValorSeleccion(v)}`).join(", ");
+  return galeria.fotos.map((_, i) =>
+    i >= galeria.portadas ? `${prod.nombre}, ${detalle}` : i === 0 ? (prod.alt || prod.nombre) : `${prod.nombre}, foto ${i + 1}`);
+}
+
+function miniaturasHtml(prod, fotos, activa) {
+  return fotos.map((f, i) => `<button type="button" class="miniatura${i === activa ? " active" : ""}" data-indice="${i}" aria-label="Ver foto ${i + 1}" aria-current="${i === activa}"><img src="${f}" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="${imagenRespaldo(prod)}"></button>`).join("");
+}
+
+function renderCardGrande(prod) {
+  const seleccionInicial = valoresPorDefecto(prod);
+  const galeria = fotosDeGaleria(prod, seleccionInicial);
+  const alts = altsDeGaleria(prod, galeria, seleccionInicial);
+  const fotos = galeria.fotos;
+
+  let cargaFoto = 'loading="lazy" fetchpriority="low"';
+  if (fotosConPrioridad > 0) { fotosConPrioridad--; cargaFoto = 'loading="eager" fetchpriority="high"'; }
+
+  const notaHtml = prod.personalizable
+    ? `<p class="nota-personalizada">Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>`
+    : "";
+  const botonHtml = prod.accionPersonalizada?.tipo === "whatsapp"
+    ? `<button type="button" class="add-btn" onclick="cotizarPorWhatsapp('${prod.id}')">${prod.accionPersonalizada.boton || "Cotizar por WhatsApp"}</button>`
+    : `<button type="button" class="add-btn" onclick="agregarAlCarrito('${prod.id}')">Agregar</button>`;
+  const precioHtml = prod.sinPrecio
+    ? ""
+    : `<p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="${prod.id}">${formatoCLP(precioProducto(prod, seleccionInicial))}</span>${
+        (txt => `<span class="precio-unidad" data-unidad-de="${prod.id}"${txt ? "" : " hidden"}>${txt}</span>`)(precioPorUnidadHtml(prod, seleccionInicial))
+      }</span></p>`;
+
+  return `
+    <article class="card card-grande" data-card-id="${prod.id}">
+      <div class="galeria">
+        <div class="galeria-miniaturas" role="group" aria-label="Fotos del producto"${fotos.length > 1 ? "" : " hidden"}>${miniaturasHtml(prod, fotos, 0)}</div>
+        <div class="card-media galeria-principal" data-media-de="${prod.id}" data-imagenes='${jsonEnAtributo(fotos)}' data-alts='${jsonEnAtributo(alts)}' data-activa="0">
+          <img data-imagen-de="${prod.id}" src="${fotos[0]}" data-respaldo="${imagenRespaldo(prod)}" alt="${alts[0]}" ${cargaFoto} decoding="async">
+          <span class="zoom-lente" hidden></span>
+          <button type="button" class="galeria-ampliar" aria-label="Ver la foto a pantalla completa">${iconoAmpliar()}</button>
+          <span class="galeria-contador" aria-hidden="true"${fotos.length > 1 ? "" : " hidden"}>1 / ${fotos.length}</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>${prod.nombre}</h3>
+        ${precioHtml}
+        ${opcionesHtmlDe(prod, seleccionInicial, `data-prod="${prod.id}"`)}
+        ${notaHtml}
+        ${prod.requiere ? `<p class="aviso-requisito" data-aviso-de="${prod.id}" role="status" hidden></p>` : ""}
+        <div class="card-foot${prod.sinPrecio ? " sin-precio" : ""}">${botonHtml}</div>
+      </div>
+      <div class="zoom-panel" hidden aria-hidden="true"></div>
+    </article>
+  `;
+}
+
+// Muestra la foto número "indice" en la foto grande y marca su miniatura.
+function mostrarFotoGaleria(card, indice) {
+  const media = card.querySelector(".galeria-principal");
+  if (!media) return;
+  const fotos = JSON.parse(media.dataset.imagenes || "[]"), alts = JSON.parse(media.dataset.alts || "[]");
+  if (!fotos[indice]) return;
+  const img = media.querySelector("img");
+  if (img.getAttribute("src") !== fotos[indice]) img.src = fotos[indice];
+  img.alt = alts[indice] || img.alt;
+  media.dataset.activa = String(indice);
+  card.querySelectorAll(".miniatura").forEach((m, i) => { m.classList.toggle("active", i === indice); m.setAttribute("aria-current", String(i === indice)); });
+  const contador = media.querySelector(".galeria-contador");
+  if (contador) contador.textContent = `${indice + 1} / ${fotos.length}`;
+  finalizarZoom();
+  if (zoomConMouse()) { const prod = productos.find(p => p.id === card.dataset.cardId); setTimeout(() => datosDeZoom(prod, fotos[indice]), 250); }
+}
+
+// Al cambiar el tamaño, el marco o el diseño: se rehace la galería y se muestra la foto de esa variante.
+function actualizarGaleriaGrande(prod, card, seleccion) {
+  const media = card.querySelector(".galeria-principal");
+  if (!media) return;
+  const galeria = fotosDeGaleria(prod, seleccion);
+  media.dataset.imagenes = JSON.stringify(galeria.fotos);
+  media.dataset.alts = JSON.stringify(altsDeGaleria(prod, galeria, seleccion));
+  const tira = card.querySelector(".galeria-miniaturas");
+  if (tira) {
+    // Si son las mismas miniaturas, solo se cambia la foto de la última: así no se mueve nada bajo el mouse
+    const botones = tira.querySelectorAll(".miniatura");
+    if (botones.length === galeria.fotos.length) {
+      botones.forEach((b, i) => { const im = b.querySelector("img"); if (im && im.getAttribute("src") !== galeria.fotos[i]) im.src = galeria.fotos[i]; });
+    } else {
+      tira.innerHTML = miniaturasHtml(prod, galeria.fotos, galeria.indiceVariante);
+    }
+    tira.hidden = galeria.fotos.length <= 1;
+  }
+  const contador = media.querySelector(".galeria-contador");
+  if (contador) contador.hidden = galeria.fotos.length <= 1;
+  mostrarFotoGaleria(card, galeria.indiceVariante);
+}
+
+// -- Fotos de más resolución para el zoom --
+function fotoGrandeDe(prod, ruta) {
+  const g = prod.fotosGrandes;
+  if (!g || !ruta || (g.salvo || []).includes(ruta)) return ruta;
+  return ruta.replace(/(\.[a-z0-9]+)$/i, `${g.sufijo || "-grande"}$1`);
+}
+const fotosCargadas = new Map();
+function cargarFoto(url) {
+  if (!fotosCargadas.has(url)) {
+    fotosCargadas.set(url, new Promise(resolver => {
+      const i = new Image();
+      i.onload = () => resolver({ url, w: i.naturalWidth, h: i.naturalHeight });
+      i.onerror = () => resolver(null);
+      i.src = url;
+    }));
+  }
+  return fotosCargadas.get(url);
+}
+// La mejor versión disponible de una foto: la grande si existe y, si no, la misma. Devuelve { url, w, h } o null.
+async function datosDeZoom(prod, ruta) {
+  const grande = fotoGrandeDe(prod, ruta);
+  for (const url of grande === ruta ? [ruta] : [grande, ruta]) {
+    const d = await cargarFoto(url);
+    if (d) return d;
+  }
+  return null;
+}
+
+// -- Zoom con el mouse (solo en computador) --
+const zoomEstado = { media: null, datos: null, ficha: 0, x: 0, y: 0 };
+function finalizarZoom() {
+  zoomEstado.ficha++; zoomEstado.media = null; zoomEstado.datos = null;
+  document.querySelectorAll(".zoom-lente, .zoom-panel").forEach(el => { el.hidden = true; });
+}
+function iniciarZoom(media) {
+  const card = media.closest(".card-grande"), prod = productos.find(p => p.id === card.dataset.cardId);
+  const ficha = ++zoomEstado.ficha; zoomEstado.media = media; zoomEstado.datos = null;
+  datosDeZoom(prod, media.querySelector("img").getAttribute("src")).then(d => {
+    if (ficha !== zoomEstado.ficha || !d) return;
+    const aumento = Math.min(3, d.w / media.clientWidth);
+    if (aumento < 1.3) return; // la foto no tiene resolución para acercar
+    const panel = card.querySelector(".zoom-panel"), cuerpo = card.querySelector(".card-body");
+    const rc = card.getBoundingClientRect(), rb = cuerpo.getBoundingClientRect(), rm = media.getBoundingClientRect();
+    panel.style.left = `${rb.left - rc.left}px`; panel.style.top = `${rm.top - rc.top}px`;
+    panel.style.width = `${rb.width}px`; panel.style.height = `${rm.height}px`;
+    panel.style.backgroundImage = `url("${d.url}")`;
+    zoomEstado.datos = { ...d, aumento, panel, lente: media.querySelector(".zoom-lente") };
+    moverZoom();
+  });
+}
+function moverZoom() {
+  const z = zoomEstado.datos, media = zoomEstado.media;
+  if (!z || !media) return;
+  const cw = media.clientWidth, ch = media.clientHeight;
+  const escala = Math.min(cw / z.w, ch / z.h), dw = z.w * escala, dh = z.h * escala, ox = (cw - dw) / 2, oy = (ch - dh) / 2; // la foto cabe entera dentro del cuadro
+  const pw = parseFloat(z.panel.style.width), ph = parseFloat(z.panel.style.height);
+  const lw = Math.min(pw / z.aumento, dw), lh = Math.min(ph / z.aumento, dh);
+  const lx = Math.min(Math.max(zoomEstado.x - lw / 2, ox), ox + dw - lw), ly = Math.min(Math.max(zoomEstado.y - lh / 2, oy), oy + dh - lh);
+  z.lente.style.cssText = `width:${lw}px;height:${lh}px;left:${lx}px;top:${ly}px`;
+  z.panel.style.backgroundSize = `${dw * pw / lw}px ${dh * ph / lh}px`;
+  z.panel.style.backgroundPosition = `${-(lx - ox) * pw / lw}px ${-(ly - oy) * ph / lh}px`;
+  z.lente.hidden = false; z.panel.hidden = false;
+}
+document.addEventListener("mousemove", e => {
+  if (!zoomConMouse()) return;
+  const media = e.target.closest && e.target.closest(".card-grande .galeria-principal");
+  if (!media) return;
+  const r = media.getBoundingClientRect();
+  zoomEstado.x = e.clientX - r.left; zoomEstado.y = e.clientY - r.top;
+  if (zoomEstado.media !== media) iniciarZoom(media); else moverZoom();
+});
+document.addEventListener("mouseout", e => {
+  const media = e.target.closest && e.target.closest(".card-grande .galeria-principal");
+  if (media && !media.contains(e.relatedTarget)) finalizarZoom();
+});
+document.addEventListener("mouseover", e => {
+  const mini = zoomConMouse() && e.target.closest && e.target.closest(".card-grande .miniatura");
+  if (mini) mostrarFotoGaleria(mini.closest(".card-grande"), Number(mini.dataset.indice));
+});
+document.addEventListener("click", e => {
+  const mini = e.target.closest(".card-grande .miniatura");
+  if (mini) { mostrarFotoGaleria(mini.closest(".card-grande"), Number(mini.dataset.indice)); return; }
+  const media = e.target.closest(".card-grande .galeria-principal");
+  if (media) abrirVisor(media.closest(".card-grande"), Number(media.dataset.activa || 0), e.target.closest(".galeria-ampliar") || media.querySelector("img"));
+});
+// En el celular, deslizar la foto cambia a la siguiente o a la anterior.
+let deslizar = null;
+document.addEventListener("touchstart", e => {
+  const media = e.touches.length === 1 && e.target.closest && e.target.closest(".card-grande .galeria-principal");
+  deslizar = media ? { media, x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+}, { passive: true });
+document.addEventListener("touchend", e => {
+  if (!deslizar) return;
+  const t = e.changedTouches[0], dx = t.clientX - deslizar.x, dy = t.clientY - deslizar.y, media = deslizar.media; deslizar = null;
+  if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+  const n = JSON.parse(media.dataset.imagenes || "[]").length, i = Number(media.dataset.activa || 0) + (dx < 0 ? 1 : -1);
+  if (n > 1) mostrarFotoGaleria(media.closest(".card-grande"), (i + n) % n);
+}, { passive: true });
+
+// -- Visor a pantalla completa: flechas, deslizar y acercar --
+const visor = { el: null, card: null, prod: null, fotos: [], alts: [], indice: 0, acercada: false, previo: null, arrastre: null, toque: null };
+function crearVisor() {
+  const el = document.createElement("div");
+  el.id = "visorFotos"; el.className = "visor"; el.hidden = true;
+  el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Fotos del producto");
+  el.innerHTML = `
+    <div class="visor-barra"><span class="visor-contador" aria-live="polite"></span><button type="button" class="visor-cerrar" aria-label="Cerrar las fotos">×</button></div>
+    <button type="button" class="visor-flecha visor-anterior" aria-label="Foto anterior">‹</button>
+    <div class="visor-lienzo"><img class="visor-img" alt="" draggable="false"></div>
+    <button type="button" class="visor-flecha visor-siguiente" aria-label="Foto siguiente">›</button>
+    <p class="visor-ayuda">Toca o haz clic en la foto para acercar</p>`;
+  document.body.appendChild(el);
+  visor.el = el;
+  const lienzo = el.querySelector(".visor-lienzo"), img = el.querySelector(".visor-img");
+  el.querySelector(".visor-cerrar").addEventListener("click", cerrarVisor);
+  el.querySelector(".visor-anterior").addEventListener("click", () => mostrarEnVisor(visor.indice - 1));
+  el.querySelector(".visor-siguiente").addEventListener("click", () => mostrarEnVisor(visor.indice + 1));
+  img.addEventListener("load", ajustarVisor);
+  window.addEventListener("resize", () => { if (!el.hidden) ajustarVisor(); });
+  img.addEventListener("click", e => { if (visor.arrastre && visor.arrastre.movido) { visor.arrastre = null; return; } alternarAcercar(e); });
+  lienzo.addEventListener("click", e => { if (e.target === lienzo && !visor.acercada) cerrarVisor(); });
+  // Arrastrar con el mouse para recorrer la foto acercada (con el dedo, la foto se desplaza sola)
+  lienzo.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && visor.acercada) visor.arrastre = { x: e.clientX, y: e.clientY, sl: lienzo.scrollLeft, st: lienzo.scrollTop, movido: false }; });
+  lienzo.addEventListener("pointermove", e => {
+    const a = visor.arrastre; if (!a || !(e.buttons & 1)) return;
+    if (Math.abs(e.clientX - a.x) + Math.abs(e.clientY - a.y) > 5) a.movido = true;
+    lienzo.scrollLeft = a.sl - (e.clientX - a.x); lienzo.scrollTop = a.st - (e.clientY - a.y);
+  });
+  lienzo.addEventListener("pointerup", () => { setTimeout(() => { if (visor.arrastre) visor.arrastre = null; }, 0); });
+  // Deslizar para cambiar de foto (cuando no está acercada)
+  lienzo.addEventListener("touchstart", e => { visor.toque = e.touches.length === 1 && !visor.acercada ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+  lienzo.addEventListener("touchend", e => {
+    const t0 = visor.toque; visor.toque = null; if (!t0 || visor.acercada) return;
+    const t = e.changedTouches[0], dx = t.clientX - t0.x, dy = t.clientY - t0.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mostrarEnVisor(visor.indice + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  document.addEventListener("keydown", e => {
+    if (el.hidden) return;
+    if (e.key === "Escape") cerrarVisor();
+    else if (e.key === "ArrowLeft") mostrarEnVisor(visor.indice - 1);
+    else if (e.key === "ArrowRight") mostrarEnVisor(visor.indice + 1);
+    else if (e.key === "Tab") {
+      const botones = [...el.querySelectorAll("button")].filter(b => b.offsetParent !== null);
+      if (!botones.length) return;
+      const i = botones.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); botones[botones.length - 1].focus(); }
+      else if (!e.shiftKey && (i === -1 || i === botones.length - 1)) { e.preventDefault(); botones[0].focus(); }
+    }
+  });
+}
+function abrirVisor(card, indice, disparador) {
+  if (!visor.el) crearVisor();
+  const media = card.querySelector(".galeria-principal");
+  visor.card = card; visor.prod = productos.find(p => p.id === card.dataset.cardId);
+  visor.fotos = JSON.parse(media.dataset.imagenes || "[]"); visor.alts = JSON.parse(media.dataset.alts || "[]");
+  visor.previo = disparador || document.activeElement;
+  visor.el.hidden = false; document.documentElement.style.overflow = "hidden";
+  const unica = visor.fotos.length <= 1;
+  visor.el.querySelectorAll(".visor-flecha").forEach(b => { b.hidden = unica; });
+  mostrarEnVisor(indice);
+  visor.el.querySelector(".visor-cerrar").focus();
+}
+function cerrarVisor() {
+  if (!visor.el || visor.el.hidden) return;
+  visor.el.hidden = true; document.documentElement.style.overflow = "";
+  visor.acercada = false; visor.arrastre = null;
+  if (visor.card && visor.fotos.length) mostrarFotoGaleria(visor.card, visor.indice); // la galería queda en la última foto que se miró
+  if (visor.previo && visor.previo.focus) visor.previo.focus();
+}
+function mostrarEnVisor(i) {
+  const n = visor.fotos.length; if (!n) return;
+  visor.indice = ((i % n) + n) % n;
+  const ruta = visor.fotos[visor.indice], indice = visor.indice;
+  const img = visor.el.querySelector(".visor-img");
+  visor.acercada = false;
+  img.removeAttribute("data-grande"); img.style.width = img.style.height = "";
+  img.alt = visor.alts[indice] || ""; img.src = ruta;
+  if (img.complete) ajustarVisor();
+  visor.el.querySelector(".visor-contador").textContent = n > 1 ? `${indice + 1} / ${n}` : "";
+  visor.el.querySelector(".visor-lienzo").scrollTo(0, 0);
+  datosDeZoom(visor.prod, ruta).then(d => { if (d && indice === visor.indice && !visor.el.hidden && d.url !== ruta) { img.dataset.grande = "1"; img.src = d.url; } });
+}
+// Tamaño de la foto en el visor: entera dentro de la pantalla o, acercada, más grande que ella.
+function ajustarVisor() {
+  const img = visor.el.querySelector(".visor-img"), lienzo = visor.el.querySelector(".visor-lienzo");
+  if (!img.naturalWidth) return;
+  const nw = img.naturalWidth, nh = img.naturalHeight, cw = lienzo.clientWidth, ch = lienzo.clientHeight;
+  const escala = Math.min(cw / nw, ch / nh, 2), ancho = nw * escala;
+  const w = visor.acercada ? Math.max(ancho * 1.8, Math.min(nw, ancho * 3.2)) : ancho;
+  img.style.width = `${w}px`; img.style.height = `${w * nh / nw}px`;
+  lienzo.classList.toggle("acercada", visor.acercada);
+  visor.el.classList.toggle("visor-acercado", visor.acercada);
+}
+function alternarAcercar(e) {
+  const img = visor.el.querySelector(".visor-img"), lienzo = visor.el.querySelector(".visor-lienzo");
+  const r = img.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+  visor.acercada = !visor.acercada; ajustarVisor();
+  if (visor.acercada) {
+    lienzo.scrollLeft = fx * img.offsetWidth - lienzo.clientWidth / 2;
+    lienzo.scrollTop = fy * img.offsetHeight - lienzo.clientHeight / 2;
+  } else lienzo.scrollTo(0, 0);
+}
+
 function renderCard(prod) {
+  if (usaVistaGrande(prod)) return renderCardGrande(prod);
   const seleccionInicial = valoresPorDefecto(prod);
   // Si el producto tiene su propia página (PAGINAS_DE_PRODUCTO en catalogo.js), la foto y el nombre llevan a ella.
   // Dentro de esa misma página no se enlaza a sí misma.
@@ -1110,6 +1440,7 @@ document.addEventListener("change", e => {
   const seleccion = leerSeleccionDeCard(card);
   actualizarPrecioDeCard(prod, card);
 
+  if (card.classList.contains("card-grande")) { actualizarGaleriaGrande(prod, card, seleccion); return; }
   const mediaEl = card.querySelector(`[data-media-de="${id}"]`);
   if (mediaEl) {
     const imagenes = listaImagenesProducto(prod, seleccion);
@@ -1200,7 +1531,9 @@ function agregarAlCarrito(id) {
   const precio = precioProducto(prod, seleccion, cantidad);
   // Foto que el cliente está viendo en la tarjeta (la de la variante elegida).
   const imgCard = card.querySelector(".card-media img");
-  const imagen = (imgCard && imgCard.getAttribute("src")) || imagenRespaldo(prod);
+  const imagen = card.classList.contains("card-grande")
+    ? listaImagenesProducto(prod, seleccion)[0] || imagenRespaldo(prod) // vista grande: la foto de la variante elegida (puede que se esté mirando otra)
+    : (imgCard && imgCard.getAttribute("src")) || imagenRespaldo(prod);
   const lineaId = Date.now() + Math.random();
 
   carrito.push({
@@ -1884,7 +2217,7 @@ function filtrarCatalogoPorBusqueda(termino) {
     let seccionTieneCoincidencia = false;
     seccion.querySelectorAll(".card").forEach(card => {
       const nombre = card.querySelector(".card-body h3")?.textContent || "";
-      const desc = card.querySelector(".card-body .desc")?.textContent || "";
+      const desc = card.querySelector(".card-body .desc")?.textContent ?? (productos.find(p => p.id === card.dataset.cardId)?.descripcion || "");
       const texto = normalizarTexto(`${nombre} ${desc}`);
       const coincide = !busqueda || palabras.every(w => texto.includes(w));
       card.style.display = coincide ? "" : "none";

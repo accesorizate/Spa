@@ -1,85 +1,72 @@
-CUADRO PERSONALIZADO NAVIDEÑO: TAMAÑO, MARCO Y DISEÑO, CON LA FOTO SEGÚN LO QUE ELIGE EL CLIENTE (PRUEBA)
+CUADROS PERSONALIZADOS: VISTA GRANDE ESTILO MERCADO LIBRE (FOTO GRANDE, MINIATURAS Y ZOOM)
 
 QUÉ SUBIR (repositorio accesorizate/Spa, cada archivo en la misma ubicación que aquí)
 
-  catalogo.js                                                              (raíz)
-  sitemap.xml                                                              (raíz)
+  tienda.js                                                       (raíz)
+  tienda.css                                                      (raíz)
+  catalogo.js                                                     (raíz)
+  sitemap.xml                                                     (raíz)
   cuadros-personalizados/navidad/index.html
-  cuadros-personalizados/por-ocasion/index.html
-  navidad/index.html
-  ideas/regalos-personalizados-con-fotos-para-navidad/index.html
-  imagenes/  las 38 fotos nuevas, todas con nombre «cuadro-navidad-...» (sube la carpeta completa)
+  cuadros-personalizados/san-valentin/index.html
+  cuadros-personalizados/spotify/index.html
+  imagenes/  las 38 fotos nuevas «...-grande.webp» (sube la carpeta completa; no reemplazan a ninguna foto que ya tengas)
 
-NO subas precios.json ni ocultos.js. precios.json lo genera solo la automatización de GitHub cuando cambia catalogo.js:
-entra a la pestaña "Actions" y espera a que termine en verde; hasta entonces las combinaciones nuevas no se pueden pagar con tarjeta.
-ocultos.js es tuyo y no se toca. tienda.js no cambia en esta entrega.
+NO subas precios.json ni ocultos.js. precios.json lo genera solo la automatización de GitHub; ocultos.js es tuyo y no se toca.
+Los precios, las opciones y el carrito no cambian: no hay que esperar a que la automatización termine para pagar con tarjeta.
 
-Este catalogo.js incluye también los cambios del zip anterior (Cuadro + foto en 9 productos). Si todavía no subiste ese zip,
-súbelo también (su tienda.js y sus páginas), si no el inicio no mostrará el cuadro destacado.
+Este paquete se apoya en el anterior (cuadro navideño por marco y diseño, zip 7). Si todavía no lo subiste, súbelo primero:
+este catalogo.js y este tienda.js ya incluyen todo lo anterior.
 
 En GitHub: "Add file" > "Upload files". Para las carpetas, entra primero a la carpeta y sube ahí el archivo (reemplaza al que existe).
-Mensaje sugerido: "Cuadro navideño: foto según marco y diseño". Después de unos minutos revisa en una ventana de incógnito.
+Son 45 archivos: si GitHub no los acepta de una vez, sube las fotos de imagenes/ en dos tandas.
+Mensaje sugerido: "Cuadros personalizados: vista grande con zoom". Después de unos minutos revisa en una ventana de incógnito.
 Si no ves los cambios, en Cloudflare ve a Caching > Configuration > Purge Cache > "Custom purge" y purga
-https://accesorizate.cl/cuadros-personalizados/navidad/ , https://accesorizate.cl/navidad/ y https://accesorizate.cl/cuadros-personalizados/por-ocasion/
+https://accesorizate.cl/cuadros-personalizados/navidad/ , https://accesorizate.cl/cuadros-personalizados/san-valentin/ y https://accesorizate.cl/cuadros-personalizados/spotify/
+(tienda.js y tienda.css no necesitan purga: estas 3 páginas los piden con un número de versión nuevo, 20261222a).
 
-CÓMO QUEDÓ (un solo producto: «Cuadro personalizado navideño», mismo código, misma tarjeta en Navidad y en Cuadros por ocasión)
+CÓMO QUEDÓ (solo la página propia de cada cuadro personalizado: Navidad, San Valentín y Spotify)
 
-  1) Fotos de la tarjeta al abrir la página, en este orden: la portada de siempre, los diseños del 1 al 6 y los diseños del 7 al 12.
-  2) El cliente elige 3 cosas: Tamaño, Color del marco (cambia según el tamaño) y Número de diseño (1 a 12).
-  3) Apenas elige cualquiera de las 3, la foto pasa a ser la de ese diseño en ese marco:
-       Gris o Beige                                -> foto con los marcos gris y beige
-       Blanco, Negro, Madera clara, Madera naranjo -> foto con los 4 marcos (30x40, 21x29 y 20x30)
-       Café (33x48)                                -> foto del marco café
-     Ejemplo: diseño 1 + marco gris o beige = «cuadro-navidad-diseno-1-20x30-marco-gris-y-beige.webp».
+  - Dos columnas, como en Mercado Libre: a la izquierda las miniaturas en columna y la foto grande (de unos 550 px, antes eran 290);
+    a la derecha el nombre, el precio, las opciones, el aviso de que envíen su foto y el botón Agregar a todo el ancho.
+  - La descripción ya no aparece en la tarjeta. Sigue en el producto y el buscador la usa: «cuadro navideño marco beige 30x40» lo sigue encontrando.
+    Los textos de la página (tamaños, marcos, preguntas frecuentes) no cambian.
+  - Miniaturas del cuadro navideño: la portada, los diseños 1 al 6, los diseños 7 al 12 y la foto del marco y diseño que está eligiendo el cliente
+    (esa cambia sola al elegir tamaño, marco o diseño, y se muestra de inmediato).
+  - Computador, con mouse:
+      * Pasar el mouse por una miniatura cambia la foto grande.
+      * Pasar el mouse por la foto grande muestra una lupa gris sobre la foto y, a la derecha (sobre los datos), un recuadro con ese detalle ampliado hasta 3 veces.
+      * Hacer clic en la foto (o en el botón con la lupa) la abre a pantalla completa: flechas ‹ › o del teclado para cambiar de foto,
+        clic en la foto para acercarla y arrastrar para recorrerla, otro clic para volver, Esc o la × para cerrar.
+  - Celular (sin mouse):
+      * La foto ocupa todo el ancho de la pantalla, con las miniaturas deslizables debajo y el contador «1 / 4».
+      * Deslizar la foto con el dedo cambia a la siguiente o la anterior; tocarla la abre a pantalla completa
+        (deslizar cambia de foto, tocar acerca, la × cierra).
+  - El carrito guarda siempre la foto del marco y diseño elegidos, aunque el cliente esté mirando la portada u otra miniatura cuando toca Agregar.
+  - Las listas (Cuadros por ocasión, Navidad, guías, inicio) siguen con la tarjeta de siempre. Ahí no cambia nada.
 
-  TAMAÑO   MARCOS QUE TIENE                                       PRECIO
-  20x30    Blanco, Negro, Madera clara, Madera naranjo            $9.990
-  20x30    Gris, Beige                                            $10.990
-  21x29    Blanco, Negro, Madera clara, Madera naranjo            $9.990
-  30x40    Blanco, Negro, Madera clara, Madera naranjo            $12.990
-  33x48    Café                                                   $16.990
+LAS FOTOS GRANDES (para que el zoom se vea nítido)
+  Cada foto del cuadro navideño (las 36 con marcos y los 2 collages) tiene una versión «-grande» de 2000x2000 px (200 a 410 KB). Solo se
+  descargan cuando alguien hace zoom o abre la pantalla completa; la página normal sigue cargando las de 1000 px. Ejemplo:
+    cuadro-navidad-diseno-1-20x30-marco-gris-y-beige.webp          (la que se ve en la tarjeta, 1000 px)
+    cuadro-navidad-diseno-1-20x30-marco-gris-y-beige-grande.webp   (la del zoom, 2000 px)
+  Verifiqué que cada versión grande es la misma foto que su versión normal.
+  Si una foto no tiene versión grande, el zoom usa la normal y, si ni así hay resolución suficiente, no se acerca (para que no se vea borrosa).
+  IMPORTANTE: la portada (cuadro-navidad-personalizado-portada.webp) mide solo 600 px, así que su zoom no se activa. Si me pasas la
+  original en tamaño grande, le agrego su versión «-grande» y queda con zoom como las demás.
+  San Valentín y Spotify usan sus fotos actuales (1000 px o menos): el zoom funciona con lo que tengan.
 
-  Los precios se cambian en catalogo.js, en la lista MARCOS_CUADRO_PERSONALIZADO (cada fila es un tamaño con sus marcos y su precio).
-  El diseño 12 es horizontal: la descripción lo dice.
+CÓMO SE PRENDE Y SE APAGA (en catalogo.js)
+  La vista grande se activa con la línea «vistaGrande:true». Hoy está en las dos funciones que crean los cuadros personalizados
+  (crearCuadroPersonalizado y crearCuadroPersonalizadoPorMarco), así que la tienen los 9 cuadros por ocasión. Para quitarla de todos,
+  borra esas dos líneas; para probarla en otro producto, escribe vistaGrande:true dentro de ese producto (solo se ve en la página propia del producto).
+  Las fotos de zoom de un producto se declaran con «fotosGrandes:{ sufijo:"-grande", salvo:[...] }», como en el cuadro navideño.
 
-LAS FOTOS
-Pasé los 38 PNG del .rar (de 2508 y 3000 px, unos 6 MB cada uno) a WebP de 1000x1000 px: las mock ups pesan entre 84 y 126 KB y las dos
-con diseños del 1 al 6 y del 7 al 12 unos 144 KB (de unos 230 MB a 4,3 MB en total). Nombres con el diseño, la medida y el color, sin tildes
-ni espacios:
-  cuadro-navidad-diseno-N-20x30-marco-gris-y-beige.webp                          (N = 1 a 12)
-  cuadro-navidad-diseno-N-20x30-21x29-30x40-marco-blanco-negro-madera.webp
-  cuadro-navidad-diseno-N-33x48-marco-cafe.webp
-  cuadro-navidad-disenos-1-6.webp  y  cuadro-navidad-disenos-7-12.webp
-Verifiqué una por una que cada archivo sea la foto correcta (diseño y marco) comparándola con el original del .rar.
-La portada (cuadro-navidad-personalizado-portada.webp) no se toca: ya está en tu sitio.
+PÁGINAS QUE CAMBIAN
+  Las 3 páginas de cuadros llevan escrita en su HTML la tarjeta grande (para Google y para quien no tenga JavaScript) y piden tienda.js y tienda.css
+  con versión nueva. El sitemap sube su fecha a 2026-12-22. Los precios de la página («desde $9.990», etc.) no cambian.
 
-BUSCADOR
-La descripción nombra Navidad, navideño, los 4 tamaños, los 7 colores y los 12 diseños. Así «cuadro navidad 30x40», «cuadro navideño marco gris»,
-«marco beige», «madera naranjo» o «33x48 café» encuentran el producto.
-
-OTRAS PÁGINAS QUE CAMBIAN
-- /cuadros-personalizados/navidad/: textos de tamaños y marcos (con lista por tamaño), descripción, nueva pregunta frecuente
-  «¿Cómo veo cómo queda cada diseño en cada marco?».
-- /cuadros-personalizados/por-ocasion/ y /navidad/: la tarjeta navideña nueva. En por ocasión, el texto aclara que el cuadro navideño tiene más
-  tamaños y marcos que los otros, y los precios dicen «desde $9.990».
-- Guía de regalos de Navidad con fotos: nombra los nuevos tamaños y marcos.
-- sitemap.xml: solo cambian las fechas de esas 4 páginas.
-- Los otros cuadros por ocasión (Enamorados, San Valentín, Día de la Madre, etc.) no cambian: siguen con 21x29 y 33x48 y marcos café, blanco o negro.
-
-SI CAMBIASTE catalogo.js EN GITHUB DESPUÉS DEL 22 DE DICIEMBRE
-Este catalogo.js reemplaza al tuyo completo. Si tienes cambios que no quieres perder, no lo subas: abre catalogo-bloques-para-pegar.txt
-y sigue los 2 pasos (pegar un bloque nuevo y reemplazar el producto navideño).
-
-PARA REVISAR
-1) Elegí «un solo producto» y no 3, porque «Cuadros por ocasión», «Navidad» y las guías muestran una tarjeta por cuadro; con 3 saldrían
-   3 tarjetas casi iguales por ocasión. Si prefieres 3 productos (gris o beige, 4 colores y café 33x48), se cambia en una pasada.
-2) Precios: usé los mismos del Cuadro + foto para los mismos marcos (20x30 gris o beige $10.990, 20x30 $9.990, 21x29 $9.990, 30x40 $12.990,
-   33x48 $16.990). Los de 21x29 y 33x48 ya eran $9.990 y $16.990, así que no cambian.
-3) Los marcos gris y beige los dejé solo en 20x30 (las fotos no traen medida; es la que tienen en Cuadro + foto). Si también existen en otro tamaño, se agrega.
-4) Marco café: antes el cliente podía elegir café en 21x29 y blanco o negro en 33x48. Ahora 21x29 es blanco, negro o maderas, y 33x48 solo café.
-   Si alguien dejó en el carrito antes del cambio un 21x29 café, un 33x48 blanco o un 33x48 negro, el carrito se lo muestra igual, pero al pagar
-   con tarjeta aparece «Algo de tu pedido cambió...» y puede usar «Editar» para elegir otro marco. Con transferencia no hay revisión automática.
-5) La foto de la portada y las 2 de diseños salen en las tres tarjetas de Navidad (hub, por ocasión y página del cuadro) porque es el mismo producto.
-6) No borres imagenes/cuadro-navidad-disenos-1-12.webp: el inicio todavía la usa. Las 12 imágenes sueltas cuadro-navidad-diseno-N.webp ya no se usan
-   en ninguna página y las puedes borrar si quieres.
-7) La descripción de la página navideña (la que ve Google) todavía dice «Último día para pedir con envío: 17 de diciembre». No la toqué.
+PRUEBAS QUE HICE
+  Computador (1280, 1024, 900 y 800 px) y celular (390 px, con toque y deslizar): 80 comprobaciones de la vista grande (tamaños, miniaturas, mouse sobre
+  miniaturas, lupa y recuadro de zoom, pantalla completa con flechas, teclado, acercar y arrastrar, carrito, buscador de la página, sin scroll horizontal)
+  y las 123 de precios, fotos por marco y diseño, carrito, buscador y carritos antiguos del cuadro navideño. Revisé las 37 páginas del sitio:
+  sin errores de JavaScript, mismos productos y mismos precios que antes, sin enlaces rotos.

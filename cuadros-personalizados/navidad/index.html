@@ -25,7 +25,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261129b"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261222a"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261129b">
+<link rel="stylesheet" href="tienda.css?v=20261222a">
 </head>
 <body>
 
@@ -73,19 +73,19 @@
 </section>
 
 <main id="catalogo" class="wrap"><div data-catalogo-base><section class="categoria" id="productos"><div class="wrap"><h2>Elige tu cuadro navideño</h2><div class="grid">
-    <article class="card" data-card-id="cuadro-navideno">
-      
-    <div class="card-media" data-media-de="cuadro-navideno" data-imagenes="[&quot;imagenes/cuadro-navidad-personalizado-portada.webp&quot;,&quot;imagenes/cuadro-navidad-disenos-1-6.webp&quot;,&quot;imagenes/cuadro-navidad-disenos-7-12.webp&quot;]">
-      <img data-imagen-de="cuadro-navideno" src="imagenes/cuadro-navidad-personalizado-portada.webp" data-respaldo="imagenes/cuadro-navidad-personalizado-portada.webp" alt="Cuadro personalizado navideño con marco de madera y un diseño de copo de nieve con las fotos de una familia" loading="eager" fetchpriority="high" decoding="async">
-      
-      <div class="card-media-dots"><button type="button" class="media-dot active" data-indice="0" aria-label="Ver foto 1"></button><button type="button" class="media-dot" data-indice="1" aria-label="Ver foto 2"></button><button type="button" class="media-dot" data-indice="2" aria-label="Ver foto 3"></button></div>
-    </div>
-  
+    <article class="card card-grande" data-card-id="cuadro-navideno">
+      <div class="galeria">
+        <div class="galeria-miniaturas" role="group" aria-label="Fotos del producto"><button type="button" class="miniatura active" data-indice="0" aria-label="Ver foto 1" aria-current="true"><img src="imagenes/cuadro-navidad-personalizado-portada.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/cuadro-navidad-personalizado-portada.webp"></button><button type="button" class="miniatura" data-indice="1" aria-label="Ver foto 2" aria-current="false"><img src="imagenes/cuadro-navidad-disenos-1-6.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/cuadro-navidad-personalizado-portada.webp"></button><button type="button" class="miniatura" data-indice="2" aria-label="Ver foto 3" aria-current="false"><img src="imagenes/cuadro-navidad-disenos-7-12.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/cuadro-navidad-personalizado-portada.webp"></button><button type="button" class="miniatura" data-indice="3" aria-label="Ver foto 4" aria-current="false"><img src="imagenes/cuadro-navidad-diseno-1-20x30-21x29-30x40-marco-blanco-negro-madera.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/cuadro-navidad-personalizado-portada.webp"></button></div>
+        <div class="card-media galeria-principal" data-media-de="cuadro-navideno" data-imagenes="[&quot;imagenes/cuadro-navidad-personalizado-portada.webp&quot;,&quot;imagenes/cuadro-navidad-disenos-1-6.webp&quot;,&quot;imagenes/cuadro-navidad-disenos-7-12.webp&quot;,&quot;imagenes/cuadro-navidad-diseno-1-20x30-21x29-30x40-marco-blanco-negro-madera.webp&quot;]" data-alts="[&quot;Cuadro personalizado navideño con marco de madera y un diseño de copo de nieve con las fotos de una familia&quot;,&quot;Cuadro personalizado navideño, foto 2&quot;,&quot;Cuadro personalizado navideño, foto 3&quot;,&quot;Cuadro personalizado navideño, Tamaño: 20x30, Color del marco: Blanco, Número de diseño: 1&quot;]" data-activa="0">
+          <img data-imagen-de="cuadro-navideno" src="imagenes/cuadro-navidad-personalizado-portada.webp" data-respaldo="imagenes/cuadro-navidad-personalizado-portada.webp" alt="Cuadro personalizado navideño con marco de madera y un diseño de copo de nieve con las fotos de una familia" loading="eager" fetchpriority="high" decoding="async">
+          <span class="zoom-lente" hidden=""></span>
+          <button type="button" class="galeria-ampliar" aria-label="Ver la foto a pantalla completa"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></button>
+          <span class="galeria-contador" aria-hidden="true">1 / 4</span>
+        </div>
+      </div>
       <div class="card-body">
-        
         <h3>Cuadro personalizado navideño</h3>
-        <p class="desc">Cuadro grande de Navidad con tu diseño navideño personalizado. Elige entre 12 diseños, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café. El diseño 12 es horizontal.</p>
-        
+        <p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="cuadro-navideno">$9.990</span><span class="precio-unidad" data-unidad-de="cuadro-navideno" hidden=""></span></span></p>
         
       <div class="opcion">
         <label>Tamaño</label>
@@ -116,11 +116,9 @@
     
         <p class="nota-personalizada">Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
         
-        <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="cuadro-navideno">$9.990</span><span class="precio-unidad" data-unidad-de="cuadro-navideno" hidden=""></span></span>
-          <button type="button" class="add-btn" onclick="agregarAlCarrito('cuadro-navideno')">Agregar</button>
-        </div>
+        <div class="card-foot"><button type="button" class="add-btn" onclick="agregarAlCarrito('cuadro-navideno')">Agregar</button></div>
       </div>
+      <div class="zoom-panel" hidden="" aria-hidden="true"></div>
     </article>
   </div></div></section></div></main>
 
@@ -333,7 +331,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261129b"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261222a"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");

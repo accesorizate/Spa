@@ -9,10 +9,13 @@ const rango = (desde, hasta) =>
 // Todos los cuadros personalizados comparten precios, tamaños y colores de marco.
 //   - "disenos": cuántos números de diseño tiene (por defecto 4).
 //   - "imagen": su foto de portada (una ruta, o un arreglo de rutas).
+//   - "vistaGrande:true": en su página propia se ve con fotos grandes, miniaturas y zoom (ver tienda.js). Para probarlo en otro producto,
+//     agrega esa línea al producto; para quitarlo de los cuadros, bórrala o cámbiala a false aquí abajo.
 const PRECIOS_CUADRO_PERSONALIZADO = { "21x29":9990, "33x48":16990 };
 function crearCuadroPersonalizado({ id, nombre, descripcion, imagen = "", disenos = 4, ...extra }) {
   return {
     id, categoria:"Cuadros personalizados", nombre, descripcion, imagen,
+    vistaGrande:true,
     grupoPrecio:"Tamaño", precios:PRECIOS_CUADRO_PERSONALIZADO,
     opciones:[
       { nombre:"Tamaño", valores:["21x29","33x48"] },
@@ -40,6 +43,8 @@ const MARCOS_CUADRO_PERSONALIZADO = [
 // Un cuadro de esta lista tiene 3 opciones: Tamaño, Color del marco (según el tamaño) y Número de diseño.
 //   - "imagen": las fotos de portada, que se ven al abrir la página (una ruta o un arreglo de rutas).
 //   - "mockups": la ruta de la foto de cada modelo de marco; "{n}" se cambia por el número de diseño.
+//   - "fotosGrandes": { sufijo:"-grande", salvo:[fotos que no tienen versión grande] }. Cada foto tiene una versión de más resolución
+//     («foto.webp» y «foto-grande.webp») que se usa solo para el zoom y la pantalla completa.
 function crearCuadroPersonalizadoPorMarco({ id, nombre, descripcion, imagen = "", disenos = 12, mockups, ...extra }) {
   const tamanos = [...new Set(MARCOS_CUADRO_PERSONALIZADO.map(m => m.tamano))];
   const coloresPorTamano = {}, preciosPorCombinacion = {}, modeloDeColor = {};
@@ -56,6 +61,7 @@ function crearCuadroPersonalizadoPorMarco({ id, nombre, descripcion, imagen = ""
   });
   return {
     id, categoria:"Cuadros personalizados", nombre, descripcion, imagen,
+    vistaGrande:true,
     opciones:[
       { nombre:"Tamaño", valores:tamanos },
       { nombre:"Color del marco", dependeDe:"Tamaño", valoresPorPadre:coloresPorTamano },
@@ -256,6 +262,7 @@ const TODOS_LOS_PRODUCTOS = [
     descripcion:"Cuadro grande de Navidad con tu diseño navideño personalizado. Elige entre 12 diseños, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café. El diseño 12 es horizontal.",
     imagen:["imagenes/cuadro-navidad-personalizado-portada.webp","imagenes/cuadro-navidad-disenos-1-6.webp","imagenes/cuadro-navidad-disenos-7-12.webp"],
     alt:"Cuadro personalizado navideño con marco de madera y un diseño de copo de nieve con las fotos de una familia",
+    fotosGrandes:{ sufijo:"-grande", salvo:["imagenes/cuadro-navidad-personalizado-portada.webp"] },
     disenos:12,
     mockups:{
       "4-colores":"imagenes/cuadro-navidad-diseno-{n}-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
