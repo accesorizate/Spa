@@ -1,78 +1,68 @@
 BLOQUES DEL CATÁLOGO PARA PEGAR A MANO (solo si no quieres reemplazar todo catalogo.js)
 =======================================================================================
 
-Úsalos únicamente si cambiaste catalogo.js en GitHub después del 4 de diciembre y no quieres perder esos cambios.
+Úsalos únicamente si cambiaste catalogo.js en GitHub después del 22 de diciembre y no quieres perder esos cambios.
 Si no lo tocaste, es más fácil subir el catalogo.js completo de este zip y listo.
 
-PASO 1 · Pega este bloque en la parte de arriba de catalogo.js, en la sección 0 (atajos), justo antes de la línea que dice
-"// Libretas con diseño listo: portada y vista previa de cada diseño ..."
+PASO 1 · Pega este bloque en la sección 0 (atajos) de catalogo.js, justo después de la función crearCuadroPersonalizado
+(la que termina con "...extra };" y una llave "}") y antes del comentario "// Cuadro + foto: cada marco es un producto ..."
 -----------------------------------------------------------------------------------------------------------------
-// Cuadro + foto: cada marco es un producto (su medida va en el nombre) y el color del marco se elige en la tarjeta.
-// Las 5 fotos muestran las medidas y los colores (en cada foto sale la medida de cada marco); las comparten varios productos.
-const FOTO_CAFE_CON_BLANCO = "imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp";
-const FOTO_CAFE = "imagenes/cuadro-con-foto-13x18-18x24-marco-cafe.webp";
-const FOTO_GRIS_BEIGE = "imagenes/cuadro-con-foto-20x30-marco-gris-y-beige.webp";
-const FOTO_CAFE_33X48 = "imagenes/cuadro-con-foto-33x48-marco-cafe.webp";
-const FOTO_4_COLORES = "imagenes/cuadro-con-foto-20x30-21x29-30x40-marco-blanco-negro-madera.webp";
-const ALT_CAFE_CON_BLANCO = "Cuatro cuadros con marco café con blanco, de 18x24, 15x20, 13x18 y 10x15 cm, con la foto de un gato";
-const ALT_CAFE = "Dos cuadros con marco de madera color café, de 18x24 y 13x18 cm, con la foto de un gato";
-const ALT_GRIS_BEIGE = "Dos marcos de 20x30 cm, uno gris y otro beige, con una foto de tulipanes rosados";
-const ALT_CAFE_33X48 = "Cuadro de 33x48 cm con marco café y un collage navideño con fotos de una familia";
-const ALT_4_COLORES = "Cuatro cuadros con la foto de una pareja: 30x40 blanco, 21x29 negro, 20x30 madera clara y 20x30 madera naranjo";
-const COLORES_4 = ["Blanco","Negro","Madera clara","Madera naranjo"];
-function crearCuadroConFoto({ medida, nombreExtra = "", idExtra = "", precio, descripcion, colores, imagen, alt, imagenesPorColor }) {
+// Cuadros personalizados con marcos de varios modelos y foto (mock up) según el diseño y el marco que se elige.
+// Navidad es el primero; los demás cuadros pasan a este modelo uno por uno (mientras tanto siguen con crearCuadroPersonalizado).
+// MARCOS_CUADRO_PERSONALIZADO: cada fila es un tamaño con los colores de marco que trae, su precio y el "modelo" de marco.
+//   - Para cambiar un precio, cambia el número de "precio" de esa fila.
+//   - El "modelo" dice qué foto se muestra: cada modelo tiene una foto por diseño (ver "mockups" en cada cuadro).
+//   - Un color pertenece a un solo modelo (Gris y Beige: "gris-beige"; Blanco, Negro y las dos maderas: "4-colores"; Café: "cafe-33x48").
+const MARCOS_CUADRO_PERSONALIZADO = [
+  { tamano:"20x30", precio:9990,  modelo:"4-colores",  colores:["Blanco","Negro","Madera clara","Madera naranjo"] },
+  { tamano:"20x30", precio:10990, modelo:"gris-beige", colores:["Gris","Beige"] },
+  { tamano:"21x29", precio:9990,  modelo:"4-colores",  colores:["Blanco","Negro","Madera clara","Madera naranjo"] },
+  { tamano:"30x40", precio:12990, modelo:"4-colores",  colores:["Blanco","Negro","Madera clara","Madera naranjo"] },
+  { tamano:"33x48", precio:16990, modelo:"cafe-33x48", colores:["Café"] }
+];
+// Un cuadro de esta lista tiene 3 opciones: Tamaño, Color del marco (según el tamaño) y Número de diseño.
+//   - "imagen": las fotos de portada, que se ven al abrir la página (una ruta o un arreglo de rutas).
+//   - "mockups": la ruta de la foto de cada modelo de marco; "{n}" se cambia por el número de diseño.
+function crearCuadroPersonalizadoPorMarco({ id, nombre, descripcion, imagen = "", disenos = 12, mockups, ...extra }) {
+  const tamanos = [...new Set(MARCOS_CUADRO_PERSONALIZADO.map(m => m.tamano))];
+  const coloresPorTamano = {}, preciosPorCombinacion = {}, modeloDeColor = {};
+  MARCOS_CUADRO_PERSONALIZADO.forEach(m => {
+    coloresPorTamano[m.tamano] = [...(coloresPorTamano[m.tamano] || []), ...m.colores];
+    m.colores.forEach(color => {
+      preciosPorCombinacion[`${m.tamano}|${color}`] = m.precio;
+      if (!(color in modeloDeColor)) modeloDeColor[color] = m.modelo;
+    });
+  });
+  const imagenesPorCombinacion = {};
+  Object.keys(modeloDeColor).forEach(color => {
+    for (let n = 1; n <= disenos; n++) imagenesPorCombinacion[`${color}|${n}`] = mockups[modeloDeColor[color]].replace("{n}", n);
+  });
   return {
-    id:`cuadro-foto-${medida}${idExtra}`, categoria:"Cuadros", nombre:`Cuadro + foto ${medida} cm${nombreExtra}`,
-    descripcion, imagen, alt,
-    precioBase:precio,
-    opciones:[ { nombre:"Color del marco", valores:colores } ],
-    ...(imagenesPorColor ? { imagenesPorOpcion:{ "Color del marco":imagenesPorColor } } : {}),
-    personalizable:true
+    id, categoria:"Cuadros personalizados", nombre, descripcion, imagen,
+    opciones:[
+      { nombre:"Tamaño", valores:tamanos },
+      { nombre:"Color del marco", dependeDe:"Tamaño", valoresPorPadre:coloresPorTamano },
+      { nombre:"Número de diseño", valores:rango(1, disenos) }
+    ],
+    combinacionPrecio:["Tamaño","Color del marco"], preciosPorCombinacion,
+    combinacionImagen:["Color del marco","Número de diseño"], imagenesPorCombinacion,
+    personalizable:true,
+    ...extra
   };
 }
 
 
-PASO 2 · Busca el producto que empieza con  { id:"cuadro-foto", categoria:"Cuadros", nombre:"Cuadro + foto",
-y termina en  personalizable:true },  (el que tiene 10x15, 13x18, 15x20 y 18x24). BÓRRALO COMPLETO y en su lugar pega esto
-(es la lista de los 9 marcos; queda justo antes de "// --- Cuadros personalizados ---")
+PASO 2 · Busca el producto que empieza con  crearCuadroPersonalizado({ id:"cuadro-navideno", nombre:"Cuadro personalizado navideño",
+y termina en  imagenPlantilla:"imagenes/cuadro-navidad-diseno-{Número de diseño}.webp"}),  BÓRRALO COMPLETO y en su lugar pega esto
 -----------------------------------------------------------------------------------------------------------------
-  // --- Cuadro + foto: un producto por marco ---
-  // Precio y colores de cada uno. Para cambiar un precio, cambia el número de "precio"; para sacar o agregar un color, edita "colores"
-  // (si el color tiene su propia foto, agrégalo también en "imagenesPorColor").
-  crearCuadroConFoto({ medida:"10x15", precio:3500,
-    descripcion:"Cuadro con foto de 10x15 cm: imprimimos tu fotografía y la ponemos en un marco de madera café con blanco.",
-    colores:["Café con blanco"], imagen:FOTO_CAFE_CON_BLANCO, alt:ALT_CAFE_CON_BLANCO }),
-
-  crearCuadroConFoto({ medida:"13x18", precio:4500,
-    descripcion:"Cuadro con foto de 13x18 cm: imprimimos tu fotografía en un marco de madera. Elige el marco: café con blanco o café.",
-    colores:["Café con blanco","Café"], imagen:[FOTO_CAFE_CON_BLANCO, FOTO_CAFE], alt:ALT_CAFE_CON_BLANCO,
-    imagenesPorColor:{ "Café con blanco":FOTO_CAFE_CON_BLANCO, "Café":FOTO_CAFE } }),
-
-  crearCuadroConFoto({ medida:"15x20", precio:5500,
-    descripcion:"Cuadro con foto de 15x20 cm: imprimimos tu fotografía y la ponemos en un marco de madera café con blanco.",
-    colores:["Café con blanco"], imagen:FOTO_CAFE_CON_BLANCO, alt:ALT_CAFE_CON_BLANCO }),
-
-  crearCuadroConFoto({ medida:"18x24", precio:6000,
-    descripcion:"Cuadro con foto de 18x24 cm: imprimimos tu fotografía en un marco de madera. Elige el marco: café con blanco o café.",
-    colores:["Café con blanco","Café"], imagen:[FOTO_CAFE_CON_BLANCO, FOTO_CAFE], alt:ALT_CAFE_CON_BLANCO,
-    imagenesPorColor:{ "Café con blanco":FOTO_CAFE_CON_BLANCO, "Café":FOTO_CAFE } }),
-
-  crearCuadroConFoto({ medida:"20x30", nombreExtra:" gris o beige", idExtra:"-gris-beige", precio:10990,
-    descripcion:"Cuadro con foto de 20x30 cm: imprimimos tu fotografía en un marco gris o beige. Elige el color del marco.",
-    colores:["Gris","Beige"], imagen:FOTO_GRIS_BEIGE, alt:ALT_GRIS_BEIGE }),
-
-  crearCuadroConFoto({ medida:"20x30", precio:9990,
-    descripcion:"Cuadro con foto de 20x30 cm: imprimimos tu fotografía en un marco blanco, negro, madera clara o madera naranjo. Elige el color del marco.",
-    colores:COLORES_4, imagen:FOTO_4_COLORES, alt:ALT_4_COLORES }),
-
-  crearCuadroConFoto({ medida:"21x29", precio:9990,
-    descripcion:"Cuadro con foto de 21x29 cm: imprimimos tu fotografía en un marco blanco, negro, madera clara o madera naranjo. Elige el color del marco.",
-    colores:COLORES_4, imagen:FOTO_4_COLORES, alt:ALT_4_COLORES }),
-
-  crearCuadroConFoto({ medida:"30x40", precio:12990,
-    descripcion:"Cuadro con foto de 30x40 cm: imprimimos tu fotografía en un marco blanco, negro, madera clara o madera naranjo. Elige el color del marco.",
-    colores:COLORES_4, imagen:FOTO_4_COLORES, alt:ALT_4_COLORES }),
-
-  crearCuadroConFoto({ medida:"33x48", precio:16990,
-    descripcion:"Cuadro grande con foto de 33x48 cm: imprimimos tu fotografía en un marco color café.",
-    colores:["Café"], imagen:FOTO_CAFE_33X48, alt:ALT_CAFE_33X48 }),
+  // Navidad: 12 diseños, 4 tamaños y 7 colores de marco; la foto cambia según el diseño y el marco que se elige.
+  crearCuadroPersonalizadoPorMarco({ id:"cuadro-navideno", nombre:"Cuadro personalizado navideño",
+    descripcion:"Cuadro grande de Navidad con tu diseño navideño personalizado. Elige entre 12 diseños, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café. El diseño 12 es horizontal.",
+    imagen:["imagenes/cuadro-navidad-personalizado-portada.webp","imagenes/cuadro-navidad-disenos-1-6.webp","imagenes/cuadro-navidad-disenos-7-12.webp"],
+    alt:"Cuadro personalizado navideño con marco de madera y un diseño de copo de nieve con las fotos de una familia",
+    disenos:12,
+    mockups:{
+      "4-colores":"imagenes/cuadro-navidad-diseno-{n}-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
+      "gris-beige":"imagenes/cuadro-navidad-diseno-{n}-20x30-marco-gris-y-beige.webp",
+      "cafe-33x48":"imagenes/cuadro-navidad-diseno-{n}-33x48-marco-cafe.webp"
+    } }),

@@ -24,6 +24,50 @@ function crearCuadroPersonalizado({ id, nombre, descripcion, imagen = "", diseno
   };
 }
 
+// Cuadros personalizados con marcos de varios modelos y foto (mock up) según el diseño y el marco que se elige.
+// Navidad es el primero; los demás cuadros pasan a este modelo uno por uno (mientras tanto siguen con crearCuadroPersonalizado).
+// MARCOS_CUADRO_PERSONALIZADO: cada fila es un tamaño con los colores de marco que trae, su precio y el "modelo" de marco.
+//   - Para cambiar un precio, cambia el número de "precio" de esa fila.
+//   - El "modelo" dice qué foto se muestra: cada modelo tiene una foto por diseño (ver "mockups" en cada cuadro).
+//   - Un color pertenece a un solo modelo (Gris y Beige: "gris-beige"; Blanco, Negro y las dos maderas: "4-colores"; Café: "cafe-33x48").
+const MARCOS_CUADRO_PERSONALIZADO = [
+  { tamano:"20x30", precio:9990,  modelo:"4-colores",  colores:["Blanco","Negro","Madera clara","Madera naranjo"] },
+  { tamano:"20x30", precio:10990, modelo:"gris-beige", colores:["Gris","Beige"] },
+  { tamano:"21x29", precio:9990,  modelo:"4-colores",  colores:["Blanco","Negro","Madera clara","Madera naranjo"] },
+  { tamano:"30x40", precio:12990, modelo:"4-colores",  colores:["Blanco","Negro","Madera clara","Madera naranjo"] },
+  { tamano:"33x48", precio:16990, modelo:"cafe-33x48", colores:["Café"] }
+];
+// Un cuadro de esta lista tiene 3 opciones: Tamaño, Color del marco (según el tamaño) y Número de diseño.
+//   - "imagen": las fotos de portada, que se ven al abrir la página (una ruta o un arreglo de rutas).
+//   - "mockups": la ruta de la foto de cada modelo de marco; "{n}" se cambia por el número de diseño.
+function crearCuadroPersonalizadoPorMarco({ id, nombre, descripcion, imagen = "", disenos = 12, mockups, ...extra }) {
+  const tamanos = [...new Set(MARCOS_CUADRO_PERSONALIZADO.map(m => m.tamano))];
+  const coloresPorTamano = {}, preciosPorCombinacion = {}, modeloDeColor = {};
+  MARCOS_CUADRO_PERSONALIZADO.forEach(m => {
+    coloresPorTamano[m.tamano] = [...(coloresPorTamano[m.tamano] || []), ...m.colores];
+    m.colores.forEach(color => {
+      preciosPorCombinacion[`${m.tamano}|${color}`] = m.precio;
+      if (!(color in modeloDeColor)) modeloDeColor[color] = m.modelo;
+    });
+  });
+  const imagenesPorCombinacion = {};
+  Object.keys(modeloDeColor).forEach(color => {
+    for (let n = 1; n <= disenos; n++) imagenesPorCombinacion[`${color}|${n}`] = mockups[modeloDeColor[color]].replace("{n}", n);
+  });
+  return {
+    id, categoria:"Cuadros personalizados", nombre, descripcion, imagen,
+    opciones:[
+      { nombre:"Tamaño", valores:tamanos },
+      { nombre:"Color del marco", dependeDe:"Tamaño", valoresPorPadre:coloresPorTamano },
+      { nombre:"Número de diseño", valores:rango(1, disenos) }
+    ],
+    combinacionPrecio:["Tamaño","Color del marco"], preciosPorCombinacion,
+    combinacionImagen:["Color del marco","Número de diseño"], imagenesPorCombinacion,
+    personalizable:true,
+    ...extra
+  };
+}
+
 // Cuadro + foto: cada marco es un producto (su medida va en el nombre) y el color del marco se elige en la tarjeta.
 // Las 5 fotos muestran las medidas y los colores (en cada foto sale la medida de cada marco); las comparten varios productos.
 const FOTO_CAFE_CON_BLANCO = "imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp";
@@ -207,11 +251,17 @@ const TODOS_LOS_PRODUCTOS = [
     colores:["Café"], imagen:FOTO_CAFE_33X48, alt:ALT_CAFE_33X48 }),
 
   // --- Cuadros personalizados ---
-  crearCuadroPersonalizado({ id:"cuadro-navideno", nombre:"Cuadro personalizado navideño",
-    descripcion:"Cuadro grande con tu diseño navideño personalizado.",
-    imagen:["imagenes/cuadro-navidad-personalizado-portada.webp","imagenes/cuadro-navidad-disenos-1-12.webp"],
+  // Navidad: 12 diseños, 4 tamaños y 7 colores de marco; la foto cambia según el diseño y el marco que se elige.
+  crearCuadroPersonalizadoPorMarco({ id:"cuadro-navideno", nombre:"Cuadro personalizado navideño",
+    descripcion:"Cuadro grande de Navidad con tu diseño navideño personalizado. Elige entre 12 diseños, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café. El diseño 12 es horizontal.",
+    imagen:["imagenes/cuadro-navidad-personalizado-portada.webp","imagenes/cuadro-navidad-disenos-1-6.webp","imagenes/cuadro-navidad-disenos-7-12.webp"],
+    alt:"Cuadro personalizado navideño con marco de madera y un diseño de copo de nieve con las fotos de una familia",
     disenos:12,
-    imagenPlantilla:"imagenes/cuadro-navidad-diseno-{Número de diseño}.webp"}),
+    mockups:{
+      "4-colores":"imagenes/cuadro-navidad-diseno-{n}-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
+      "gris-beige":"imagenes/cuadro-navidad-diseno-{n}-20x30-marco-gris-y-beige.webp",
+      "cafe-33x48":"imagenes/cuadro-navidad-diseno-{n}-33x48-marco-cafe.webp"
+    } }),
 
   crearCuadroPersonalizado({ id:"cuadro-enamorados", nombre:"Cuadro personalizado enamorados",
     descripcion:"Cuadro grande con tu diseño personalizado para tu pareja.",

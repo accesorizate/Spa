@@ -1,76 +1,85 @@
-CUADRO + FOTO SEPARADO EN 9 PRODUCTOS (UNO POR MARCO)
+CUADRO PERSONALIZADO NAVIDEÑO: TAMAÑO, MARCO Y DISEÑO, CON LA FOTO SEGÚN LO QUE ELIGE EL CLIENTE (PRUEBA)
 
 QUÉ SUBIR (repositorio accesorizate/Spa, cada archivo en la misma ubicación que aquí)
 
   catalogo.js                                                              (raíz)
-  tienda.js                                                                (raíz)
   sitemap.xml                                                              (raíz)
-  cuadros-con-foto/index.html
-  cuadros-personalizados/index.html
-  ideas/como-crear-un-cuadro-personalizado-con-tus-fotos/index.html
-  ideas/regalos-para-profesores-fin-de-ano/index.html
-  imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp   (las 5 fotos, carpeta imagenes)
-  imagenes/cuadro-con-foto-13x18-18x24-marco-cafe.webp
-  imagenes/cuadro-con-foto-20x30-marco-gris-y-beige.webp
-  imagenes/cuadro-con-foto-33x48-marco-cafe.webp
-  imagenes/cuadro-con-foto-20x30-21x29-30x40-marco-blanco-negro-madera.webp
+  cuadros-personalizados/navidad/index.html
+  cuadros-personalizados/por-ocasion/index.html
+  navidad/index.html
+  ideas/regalos-personalizados-con-fotos-para-navidad/index.html
+  imagenes/  las 38 fotos nuevas, todas con nombre «cuadro-navidad-...» (sube la carpeta completa)
 
 NO subas precios.json ni ocultos.js. precios.json lo genera solo la automatización de GitHub cuando cambia catalogo.js:
-entra a la pestaña "Actions" y espera a que termine en verde; hasta entonces los marcos nuevos no se pueden pagar con tarjeta.
-ocultos.js es tuyo y no se toca.
+entra a la pestaña "Actions" y espera a que termine en verde; hasta entonces las combinaciones nuevas no se pueden pagar con tarjeta.
+ocultos.js es tuyo y no se toca. tienda.js no cambia en esta entrega.
+
+Este catalogo.js incluye también los cambios del zip anterior (Cuadro + foto en 9 productos). Si todavía no subiste ese zip,
+súbelo también (su tienda.js y sus páginas), si no el inicio no mostrará el cuadro destacado.
 
 En GitHub: "Add file" > "Upload files". Para las carpetas, entra primero a la carpeta y sube ahí el archivo (reemplaza al que existe).
-Mensaje sugerido: "Cuadro + foto: un producto por marco". Después de unos minutos revisa en una ventana de incógnito.
+Mensaje sugerido: "Cuadro navideño: foto según marco y diseño". Después de unos minutos revisa en una ventana de incógnito.
 Si no ves los cambios, en Cloudflare ve a Caching > Configuration > Purge Cache > "Custom purge" y purga
-https://accesorizate.cl/cuadros-con-foto/ , https://accesorizate.cl/tienda.js y https://accesorizate.cl/
+https://accesorizate.cl/cuadros-personalizados/navidad/ , https://accesorizate.cl/navidad/ y https://accesorizate.cl/cuadros-personalizados/por-ocasion/
 
-LOS 9 PRODUCTOS (todos en la categoría Cuadros, página /cuadros-con-foto/, en el orden que escribiste)
+CÓMO QUEDÓ (un solo producto: «Cuadro personalizado navideño», mismo código, misma tarjeta en Navidad y en Cuadros por ocasión)
 
-  Cuadro + foto 10x15 cm                $3.500    café con blanco
-  Cuadro + foto 13x18 cm                $4.500    café con blanco, café
-  Cuadro + foto 15x20 cm                $5.500    café con blanco
-  Cuadro + foto 18x24 cm                $6.000    café con blanco, café
-  Cuadro + foto 20x30 cm gris o beige   $10.990   gris, beige            (el de la foto de las flores)
-  Cuadro + foto 20x30 cm                $9.990    blanco, negro, madera clara, madera naranjo
-  Cuadro + foto 21x29 cm                $9.990    blanco, negro, madera clara, madera naranjo
-  Cuadro + foto 30x40 cm                $12.990   blanco, negro, madera clara, madera naranjo
-  Cuadro + foto 33x48 cm                $16.990   café
+  1) Fotos de la tarjeta al abrir la página, en este orden: la portada de siempre, los diseños del 1 al 6 y los diseños del 7 al 12.
+  2) El cliente elige 3 cosas: Tamaño, Color del marco (cambia según el tamaño) y Número de diseño (1 a 12).
+  3) Apenas elige cualquiera de las 3, la foto pasa a ser la de ese diseño en ese marco:
+       Gris o Beige                                -> foto con los marcos gris y beige
+       Blanco, Negro, Madera clara, Madera naranjo -> foto con los 4 marcos (30x40, 21x29 y 20x30)
+       Café (33x48)                                -> foto del marco café
+     Ejemplo: diseño 1 + marco gris o beige = «cuadro-navidad-diseno-1-20x30-marco-gris-y-beige.webp».
 
-El producto único «Cuadro + foto» ya no existe. Quien lo tenga en su carrito de antes lo verá avisado y quitado («ya no está
-disponible por ahora»), y puede elegir su marco de nuevo. Los precios se cambian en catalogo.js, en el número «precio:» de cada marco.
+  TAMAÑO   MARCOS QUE TIENE                                       PRECIO
+  20x30    Blanco, Negro, Madera clara, Madera naranjo            $9.990
+  20x30    Gris, Beige                                            $10.990
+  21x29    Blanco, Negro, Madera clara, Madera naranjo            $9.990
+  30x40    Blanco, Negro, Madera clara, Madera naranjo            $12.990
+  33x48    Café                                                   $16.990
+
+  Los precios se cambian en catalogo.js, en la lista MARCOS_CUADRO_PERSONALIZADO (cada fila es un tamaño con sus marcos y su precio).
+  El diseño 12 es horizontal: la descripción lo dice.
 
 LAS FOTOS
-Pasé las 5 imágenes a WebP de 1000x1000 px (de unos 1,8 MB cada una a entre 65 y 95 KB) y les puse nombre con la medida y el color,
-sin tildes ni espacios, para que Google Imágenes las entienda. Las medidas y los colores se ven en la foto misma. Cada foto la
-comparten los productos a los que corresponde. En 13x18 y 18x24, al elegir el color del marco la tarjeta cambia a la foto de ese
-color. Cada foto también lleva su texto alternativo (para lectores de pantalla y buscadores).
+Pasé los 38 PNG del .rar (de 2508 y 3000 px, unos 6 MB cada uno) a WebP de 1000x1000 px: las mock ups pesan entre 84 y 126 KB y las dos
+con diseños del 1 al 6 y del 7 al 12 unos 144 KB (de unos 230 MB a 4,3 MB en total). Nombres con el diseño, la medida y el color, sin tildes
+ni espacios:
+  cuadro-navidad-diseno-N-20x30-marco-gris-y-beige.webp                          (N = 1 a 12)
+  cuadro-navidad-diseno-N-20x30-21x29-30x40-marco-blanco-negro-madera.webp
+  cuadro-navidad-diseno-N-33x48-marco-cafe.webp
+  cuadro-navidad-disenos-1-6.webp  y  cuadro-navidad-disenos-7-12.webp
+Verifiqué una por una que cada archivo sea la foto correcta (diseño y marco) comparándola con el original del .rar.
+La portada (cuadro-navidad-personalizado-portada.webp) no se toca: ya está en tu sitio.
 
 BUSCADOR
-Cada nombre lleva la medida, y las descripciones dicen «cuadro con foto de 30x40 cm» y los colores del marco. Así «cuadro con foto 30x40»,
-«marco negro 30x40», «marco gris 20x30», «marco beige» o «madera naranjo» encuentran su producto.
+La descripción nombra Navidad, navideño, los 4 tamaños, los 7 colores y los 12 diseños. Así «cuadro navidad 30x40», «cuadro navideño marco gris»,
+«marco beige», «madera naranjo» o «33x48 café» encuentran el producto.
 
-OTROS CAMBIOS
-- Página /cuadros-con-foto/: título, descripción, textos y preguntas frecuentes nuevos (8 tamaños y sus marcos). Ya no lleva los datos
-  de «un solo producto» para buscadores, porque ahora hay 9 (igual que Libretas).
-- /cuadros-personalizados/ y la guía «Cómo crear un cuadro personalizado»: el texto ya no dice «cuatro tamaños».
-- Guía de regalos para profesores: ahora ofrece los marcos 13x18 y 18x24, que son los que nombra su texto.
-- Inicio: el cuadro destacado es el de 10x15 cm, «desde $3.500». tienda.js tiene un solo cambio: ese destacado.
-- sitemap.xml: solo cambian las fechas de las 4 páginas anteriores.
+OTRAS PÁGINAS QUE CAMBIAN
+- /cuadros-personalizados/navidad/: textos de tamaños y marcos (con lista por tamaño), descripción, nueva pregunta frecuente
+  «¿Cómo veo cómo queda cada diseño en cada marco?».
+- /cuadros-personalizados/por-ocasion/ y /navidad/: la tarjeta navideña nueva. En por ocasión, el texto aclara que el cuadro navideño tiene más
+  tamaños y marcos que los otros, y los precios dicen «desde $9.990».
+- Guía de regalos de Navidad con fotos: nombra los nuevos tamaños y marcos.
+- sitemap.xml: solo cambian las fechas de esas 4 páginas.
+- Los otros cuadros por ocasión (Enamorados, San Valentín, Día de la Madre, etc.) no cambian: siguen con 21x29 y 33x48 y marcos café, blanco o negro.
 
-SI CAMBIASTE catalogo.js EN GITHUB DESPUÉS DEL 4 DE DICIEMBRE
-Este catalogo.js reemplaza al tuyo completo. Si tienes cambios nuevos que no quieres perder, no lo subas: abre
-catalogo-bloques-para-pegar.txt y sigue los 2 pasos (pegar un bloque nuevo y reemplazar el producto antiguo).
+SI CAMBIASTE catalogo.js EN GITHUB DESPUÉS DEL 22 DE DICIEMBRE
+Este catalogo.js reemplaza al tuyo completo. Si tienes cambios que no quieres perder, no lo subas: abre catalogo-bloques-para-pegar.txt
+y sigue los 2 pasos (pegar un bloque nuevo y reemplazar el producto navideño).
 
-REVISAR
-1) Los colores, según los nombres de tus fotos. Cambió respecto al producto anterior:
-   - 10x15 antes tenía 2 diseños de café con blanco; ahora tiene uno solo (tu foto dice «solo color»).
-   - 18x24 antes solo venía en café; ahora tiene café con blanco y café (la primera foto lo muestra en café con blanco).
-   Si alguno no corresponde, se corrige en «colores:» de ese marco en catalogo.js.
-2) La foto del 20x30 gris o beige trae la etiqueta del fabricante (Q&X, código de barras, «Hecho en China»). La dejé tal cual; si prefieres
-   una sin etiqueta, reemplaza imagenes/cuadro-con-foto-20x30-marco-gris-y-beige.webp con el mismo nombre.
-3) Si en ocultos.js tenías una línea que dice «Cuadro + foto», ya no coincide con ningún producto. Escribe en su lugar
-   «categoría: Cuadros» (oculta todos los marcos) o el nombre exacto del marco que quieras ocultar.
-4) Escribí «marco de madera» solo en los marcos café (como ya decía el producto). En los demás puse «marco blanco, negro, madera
-   clara o madera naranjo» y «marco gris o beige», sin afirmar el material.
-5) Google Merchant Center: el producto «cuadro-foto» de tu archivo de productos ya no existe en la tienda, y las fotos nuevas llevan las
-   medidas escritas encima, algo que Merchant no acepta como foto principal. No toqué ese archivo.
+PARA REVISAR
+1) Elegí «un solo producto» y no 3, porque «Cuadros por ocasión», «Navidad» y las guías muestran una tarjeta por cuadro; con 3 saldrían
+   3 tarjetas casi iguales por ocasión. Si prefieres 3 productos (gris o beige, 4 colores y café 33x48), se cambia en una pasada.
+2) Precios: usé los mismos del Cuadro + foto para los mismos marcos (20x30 gris o beige $10.990, 20x30 $9.990, 21x29 $9.990, 30x40 $12.990,
+   33x48 $16.990). Los de 21x29 y 33x48 ya eran $9.990 y $16.990, así que no cambian.
+3) Los marcos gris y beige los dejé solo en 20x30 (las fotos no traen medida; es la que tienen en Cuadro + foto). Si también existen en otro tamaño, se agrega.
+4) Marco café: antes el cliente podía elegir café en 21x29 y blanco o negro en 33x48. Ahora 21x29 es blanco, negro o maderas, y 33x48 solo café.
+   Si alguien dejó en el carrito antes del cambio un 21x29 café, un 33x48 blanco o un 33x48 negro, el carrito se lo muestra igual, pero al pagar
+   con tarjeta aparece «Algo de tu pedido cambió...» y puede usar «Editar» para elegir otro marco. Con transferencia no hay revisión automática.
+5) La foto de la portada y las 2 de diseños salen en las tres tarjetas de Navidad (hub, por ocasión y página del cuadro) porque es el mismo producto.
+6) No borres imagenes/cuadro-navidad-disenos-1-12.webp: el inicio todavía la usa. Las 12 imágenes sueltas cuadro-navidad-diseno-N.webp ya no se usan
+   en ninguna página y las puedes borrar si quieres.
+7) La descripción de la página navideña (la que ve Google) todavía dice «Último día para pedir con envío: 17 de diciembre». No la toqué.
