@@ -74,8 +74,8 @@ function crearCuadroPersonalizadoPorMarco({ id, nombre, descripcion, imagen = ""
   };
 }
 
-// Cuadro + foto: cada marco es un producto (su medida va en el nombre) y el color del marco se elige en la tarjeta.
-// Las 5 fotos muestran las medidas y los colores (en cada foto sale la medida de cada marco); las comparten varios productos.
+// Cuadro + foto: 5 productos, uno por tipo de marco. Las 5 fotos muestran las medidas y los colores (en cada foto sale la medida de cada marco);
+// cada una es la foto de su producto y tiene su versión «-grande» (1254 px) para el zoom.
 const FOTO_CAFE_CON_BLANCO = "imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp";
 const FOTO_CAFE = "imagenes/cuadro-con-foto-13x18-18x24-marco-cafe.webp";
 const FOTO_GRIS_BEIGE = "imagenes/cuadro-con-foto-20x30-marco-gris-y-beige.webp";
@@ -87,13 +87,29 @@ const ALT_GRIS_BEIGE = "Dos marcos de 20x30 cm, uno gris y otro beige, con una f
 const ALT_CAFE_33X48 = "Cuadro de 33x48 cm con marco café y un collage navideño con fotos de una familia";
 const ALT_4_COLORES = "Cuatro cuadros con la foto de una pareja: 30x40 blanco, 21x29 negro, 20x30 madera clara y 20x30 madera naranjo";
 const COLORES_4 = ["Blanco","Negro","Madera clara","Madera naranjo"];
-function crearCuadroConFoto({ medida, nombreExtra = "", idExtra = "", precio, descripcion, colores, imagen, alt, imagenesPorColor }) {
+function crearCuadroConFoto({ medida, nombreExtra = "", idExtra = "", precio, descripcion, colores, imagen, alt, imagenesPorColor, ...extra }) {
   return {
     id:`cuadro-foto-${medida}${idExtra}`, categoria:"Cuadros", nombre:`Cuadro + foto ${medida} cm${nombreExtra}`,
     descripcion, imagen, alt,
     precioBase:precio,
     opciones:[ { nombre:"Color del marco", valores:colores } ],
     ...(imagenesPorColor ? { imagenesPorOpcion:{ "Color del marco":imagenesPorColor } } : {}),
+    personalizable:true,
+    ...extra
+  };
+}
+
+// Cuadro + foto agrupado por tipo de marco (un producto por tipo): el tamaño se elige en la tarjeta y cada tamaño tiene su precio.
+//   - "precios": { tamaño: precio }. Para cambiar un precio, cambia el número; para agregar un tamaño, agrégalo aquí.
+//   - "colores": si el marco viene en varios colores, aparece la opción «Color del marco» (en los que traen un solo marco no se muestra).
+// Se ven con la vista grande (foto grande, zoom y los datos a la derecha), igual que los cuadros personalizados.
+function crearCuadroConFotoPorMarco({ id, nombre, descripcion, imagen, alt, precios, colores }) {
+  return {
+    id, categoria:"Cuadros", nombre, descripcion, imagen, alt,
+    vistaGrande:true,
+    fotosGrandes:{ sufijo:"-grande", salvo:[] },
+    grupoPrecio:"Tamaño", precios,
+    opciones:[ { nombre:"Tamaño", valores:Object.keys(precios) }, ...(colores ? [ { nombre:"Color del marco", valores:colores } ] : []) ],
     personalizable:true
   };
 }
@@ -215,46 +231,33 @@ function crearStickersPersonalizados() {
 // Si no lo pones, se usa el nombre del producto.
 const TODOS_LOS_PRODUCTOS = [
 
-  // --- Cuadro + foto: un producto por marco ---
-  // Precio y colores de cada uno. Para cambiar un precio, cambia el número de "precio"; para sacar o agregar un color, edita "colores"
-  // (si el color tiene su propia foto, agrégalo también en "imagenesPorColor").
-  crearCuadroConFoto({ medida:"10x15", precio:3500,
-    descripcion:"Cuadro con foto de 10x15 cm: imprimimos tu fotografía y la ponemos en un marco de madera café con blanco.",
-    colores:["Café con blanco"], imagen:FOTO_CAFE_CON_BLANCO, alt:ALT_CAFE_CON_BLANCO }),
+  // --- Cuadro + foto: 5 productos, uno por tipo de marco ---
+  // El tamaño (y, cuando hay varios, el color del marco) se eligen en la tarjeta. Para cambiar un precio, cambia el número de "precios";
+  // para sacar o agregar un color, edita "colores".
+  crearCuadroConFotoPorMarco({ id:"cuadro-foto-marco-cafe-con-blanco", nombre:"Cuadro + foto marco café con blanco",
+    descripcion:"Cuadro con foto en marco de madera café con blanco, en 4 tamaños: 10x15, 13x18, 15x20 y 18x24 cm. Imprimimos tu fotografía y la ponemos en el marco. Elige el tamaño.",
+    precios:{ "10x15":3500, "13x18":4500, "15x20":5500, "18x24":6000 },
+    imagen:FOTO_CAFE_CON_BLANCO, alt:ALT_CAFE_CON_BLANCO }),
 
-  crearCuadroConFoto({ medida:"13x18", precio:4500,
-    descripcion:"Cuadro con foto de 13x18 cm: imprimimos tu fotografía en un marco de madera. Elige el marco: café con blanco o café.",
-    colores:["Café con blanco","Café"], imagen:[FOTO_CAFE_CON_BLANCO, FOTO_CAFE], alt:ALT_CAFE_CON_BLANCO,
-    imagenesPorColor:{ "Café con blanco":FOTO_CAFE_CON_BLANCO, "Café":FOTO_CAFE } }),
+  crearCuadroConFotoPorMarco({ id:"cuadro-foto-marco-cafe", nombre:"Cuadro + foto marco café",
+    descripcion:"Cuadro con foto en marco de madera color café, en 2 tamaños: 13x18 y 18x24 cm. Imprimimos tu fotografía y la ponemos en el marco. Elige el tamaño.",
+    precios:{ "13x18":4500, "18x24":6000 },
+    imagen:FOTO_CAFE, alt:ALT_CAFE }),
 
-  crearCuadroConFoto({ medida:"15x20", precio:5500,
-    descripcion:"Cuadro con foto de 15x20 cm: imprimimos tu fotografía y la ponemos en un marco de madera café con blanco.",
-    colores:["Café con blanco"], imagen:FOTO_CAFE_CON_BLANCO, alt:ALT_CAFE_CON_BLANCO }),
-
-  crearCuadroConFoto({ medida:"18x24", precio:6000,
-    descripcion:"Cuadro con foto de 18x24 cm: imprimimos tu fotografía en un marco de madera. Elige el marco: café con blanco o café.",
-    colores:["Café con blanco","Café"], imagen:[FOTO_CAFE_CON_BLANCO, FOTO_CAFE], alt:ALT_CAFE_CON_BLANCO,
-    imagenesPorColor:{ "Café con blanco":FOTO_CAFE_CON_BLANCO, "Café":FOTO_CAFE } }),
+  crearCuadroConFotoPorMarco({ id:"cuadro-foto-marco-blanco-negro-madera", nombre:"Cuadro + foto marco blanco, negro o madera",
+    descripcion:"Cuadro con foto en marco blanco, negro, madera clara o madera naranjo, en 3 tamaños: 20x30, 21x29 y 30x40 cm. Imprimimos tu fotografía y la ponemos en el marco. Elige el tamaño y el color del marco.",
+    precios:{ "20x30":9990, "21x29":9990, "30x40":12990 }, colores:COLORES_4,
+    imagen:FOTO_4_COLORES, alt:ALT_4_COLORES }),
 
   crearCuadroConFoto({ medida:"20x30", nombreExtra:" gris o beige", idExtra:"-gris-beige", precio:10990,
     descripcion:"Cuadro con foto de 20x30 cm: imprimimos tu fotografía en un marco gris o beige. Elige el color del marco.",
-    colores:["Gris","Beige"], imagen:FOTO_GRIS_BEIGE, alt:ALT_GRIS_BEIGE }),
-
-  crearCuadroConFoto({ medida:"20x30", precio:9990,
-    descripcion:"Cuadro con foto de 20x30 cm: imprimimos tu fotografía en un marco blanco, negro, madera clara o madera naranjo. Elige el color del marco.",
-    colores:COLORES_4, imagen:FOTO_4_COLORES, alt:ALT_4_COLORES }),
-
-  crearCuadroConFoto({ medida:"21x29", precio:9990,
-    descripcion:"Cuadro con foto de 21x29 cm: imprimimos tu fotografía en un marco blanco, negro, madera clara o madera naranjo. Elige el color del marco.",
-    colores:COLORES_4, imagen:FOTO_4_COLORES, alt:ALT_4_COLORES }),
-
-  crearCuadroConFoto({ medida:"30x40", precio:12990,
-    descripcion:"Cuadro con foto de 30x40 cm: imprimimos tu fotografía en un marco blanco, negro, madera clara o madera naranjo. Elige el color del marco.",
-    colores:COLORES_4, imagen:FOTO_4_COLORES, alt:ALT_4_COLORES }),
+    colores:["Gris","Beige"], imagen:FOTO_GRIS_BEIGE, alt:ALT_GRIS_BEIGE,
+    vistaGrande:true, fotosGrandes:{ sufijo:"-grande", salvo:[] } }),
 
   crearCuadroConFoto({ medida:"33x48", precio:16990,
     descripcion:"Cuadro grande con foto de 33x48 cm: imprimimos tu fotografía en un marco color café.",
-    colores:["Café"], imagen:FOTO_CAFE_33X48, alt:ALT_CAFE_33X48 }),
+    colores:["Café"], imagen:FOTO_CAFE_33X48, alt:ALT_CAFE_33X48,
+    vistaGrande:true, fotosGrandes:{ sufijo:"-grande", salvo:[] } }),
 
   // --- Cuadros personalizados ---
   // Navidad: 12 diseños, 4 tamaños y 7 colores de marco; la foto cambia según el diseño y el marco que se elige.

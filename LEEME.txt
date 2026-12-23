@@ -1,30 +1,71 @@
-PORTADA NUEVA DEL CUADRO FÚNEBRE: «Siempre en Nuestro Corazón»
+CUADRO + FOTO: DE 9 PRODUCTOS A 5 TIPOS DE MARCO, CON LA VISTA GRANDE DE LOS CUADROS PERSONALIZADOS
 
 QUÉ CAMBIA
-  El cuadro fúnebre abre ahora con tu afiche nuevo como primera foto (en su página y en «Cuadros por ocasión»), con zoom de 2000x2000 px, imagen para compartir y datos de Google actualizados.
-  Texto alternativo nuevo: «Cuadros personalizados fúnebres con la foto de un ser querido y el texto «En memoria de», entre velas y flores blancas, bajo el título «Siempre en Nuestro Corazón»».
-  Precios, carrito, cobro y WhatsApp no se tocaron.
+  La página https://accesorizate.cl/cuadros-con-foto/ pasa de 9 tarjetas chicas a 5 productos, uno por tipo de marco (las mismas 5 fotos de siempre). Cada uno se ve como los cuadros personalizados:
+  foto grande a la izquierda con zoom (lupa con el mouse y pantalla completa al hacer clic o tocar) y, a la derecha, el nombre, el precio, las opciones y el botón «Agregar».
+  En celular la foto va arriba y los datos debajo, a todo el ancho. Alto de la lista de tarjetas en celular: antes 6.068 px, ahora 4.092 px (un tercio menos de scroll).
+
+  Los 5 productos (el tamaño se elige en un selector y el precio cambia solo; los precios son EXACTAMENTE los de antes):
+    1) Cuadro + foto marco café con blanco       Tamaño: 10x15 $3.500 · 13x18 $4.500 · 15x20 $5.500 · 18x24 $6.000
+    2) Cuadro + foto marco café                  Tamaño: 13x18 $4.500 · 18x24 $6.000
+    3) Cuadro + foto marco blanco, negro o madera  Tamaño: 20x30 $9.990 · 21x29 $9.990 · 30x40 $12.990, y Color del marco: Blanco, Negro, Madera clara, Madera naranjo
+    4) Cuadro + foto 20x30 cm gris o beige       Color del marco: Gris o Beige · $10.990   (igual que antes, mismo código de producto)
+    5) Cuadro + foto 33x48 cm                    Color del marco: Café · $16.990           (igual que antes, mismo código de producto)
+  Los 7 productos de antes que se juntaron (cuadro-foto-10x15, 13x18, 15x20, 18x24, 20x30, 21x29 y 30x40) dejan de existir; el gris/beige y el 33x48 conservan su código.
+  Cada pedido de antes (por ejemplo, 13x18 con marco café) sigue existiendo y cobra lo mismo: lo comprobé con el Worker de pagos, combinación por combinación.
+
+  Otras cosas que cambian:
+  - Fotos de zoom: usé tus 5 imágenes originales de 1254x1254 px, así que el zoom muestra más detalle que antes (que usaba la foto de 1000 px). Son los archivos «...-grande.webp» de abajo.
+  - Texto de la página: la sección «Tamaños y marcos» explica los 5 tipos y qué tamaños trae cada uno. El título, la introducción y las preguntas frecuentes siguen igual (siguen siendo 8 tamaños).
+  - Productos destacados del inicio: «Cuadro + foto 10x15 cm» pasa a «Cuadro + foto marco café con blanco» (sigue diciendo «Desde $3.500»). Es un cambio de una línea en tienda.js.
+  - Guía «Regalos para profesores de fin de año»: sus 2 tarjetas de cuadro con foto (13x18 y 18x24) pasan a las del marco café con blanco y café, que traen esos mismos tamaños y precios.
+  - El buscador de la tienda sigue encontrando todo (por ejemplo «13x18» muestra los dos marcos que tienen ese tamaño) y lleva a la página de Cuadro + foto.
+  - Si alguien tenía en el carrito uno de los 7 productos que se juntaron, esa línea se quita con el aviso «ya no está disponible por ahora» (pasa solo la primera vez que abre el carrito; los demás productos del carrito quedan). Es poco probable que ocurra.
 
 ORDEN PARA SUBIR
-  PRIMERO la foto grande: «19b-portada-funebre-foto-grande.zip» (1 imagen).
-  DESPUÉS este zip (3 archivos + 1 imagen + este LEEME).
-  El zip 18 (portadas de los otros 10 cuadros) tiene que estar subido antes: este catalogo.js parte de él.
+  PRIMERO las fotos grandes: «20b-cuadro-foto-5-tipos-fotos-grandes.zip» (5 fotos de zoom).
+  DESPUÉS este zip (6 archivos + este LEEME).
+  Los zips anteriores (7 al 19, incluidos los «b») tienen que estar subidos antes: este catalogo.js parte del estado del zip 19 (portada fúnebre).
 
 QUÉ SUBIR DE ESTE ZIP (repositorio accesorizate/Spa, cada archivo en la misma ubicación que aquí)
-  catalogo.js                                                    (raíz)  <- portada y texto de la foto del cuadro fúnebre
-  cuadros-personalizados/funebre/index.html                      (página del cuadro fúnebre)
-  cuadros-personalizados/por-ocasion/index.html                  (la tarjeta del cuadro fúnebre)
-  imagenes/cuadro-funebre-personalizado-afiche.webp              (imagen nueva, 67 KB)
-NO subas precios.json ni ocultos.js. precios.json lo genera la automatización de GitHub: en «Actions» espera a que termine en verde.
-La portada anterior (imagenes/publicuadrofunebre.png) ya no la usa ninguna página: no la borres todavía (por si Merchant Center o una publicación antigua apunta a ella).
+  catalogo.js                                                         (raíz)  <- los 9 productos pasan a 5
+  tienda.js                                                           (raíz)  <- cambia UNA línea (el destacado del inicio)
+  cuadros-con-foto/index.html                                         (la página, con las 5 tarjetas escritas en el HTML y el texto nuevo)
+  index.html                                                          (inicio)  <- solo el número de versión de tienda.js; ver «PÁGINAS FUERA DE CUADROS»
+  ideas/regalos-para-profesores-fin-de-ano/index.html                 (guía)    <- solo los 2 productos del carrito; ver «PÁGINAS FUERA DE CUADROS»
+  sitemap.xml                                                         (raíz)  <- fecha de la página de Cuadro + foto
+NO subas precios.json ni ocultos.js (ocultos.js es tuyo y no se toca). precios.json lo genera la automatización de GitHub cuando cambia catalogo.js: en «Actions» espera a que termine en verde ANTES de probar un pago
+(mientras tanto el Worker no conoce los productos nuevos y rechazaría un pago de Cuadro + foto).
+tienda.css no cambia.
+
+PÁGINAS FUERA DE CUADROS (inicio y guía de profesores)
+  Mi copia de esas dos páginas es la de la última vez que me pasaste el sitio. Si desde entonces las editaste a mano, NO las subas y haz tú el cambio mínimo (buscar y reemplazar):
+    index.html  (2 veces):                                     tienda.js?v=20261129b   ->   tienda.js?v=20261223b
+    ideas/regalos-para-profesores-fin-de-ano/index.html:       "cuadro-foto-13x18","cuadro-foto-18x24"   ->   "cuadro-foto-marco-cafe-con-blanco","cuadro-foto-marco-cafe"
+  Importante: la guía de profesores SÍ hay que cambiarla (si no, perdería sus 2 tarjetas de cuadro con foto). El inicio es solo para que el navegador baje el tienda.js nuevo; si no lo subes, el destacado
+  «Cuadro + foto» puede tardar en volver a verse en el inicio hasta que se renueve la memoria de Cloudflare (ver más abajo).
 
 DESPUÉS DE SUBIR
-  Mensaje sugerido: "Portada nueva del cuadro fúnebre".
-  Si en una ventana de incógnito no ves el cambio, en Cloudflare: Caching > Configuration > Purge Cache > "Custom purge":
-    https://accesorizate.cl/cuadros-personalizados/funebre/
-    https://accesorizate.cl/cuadros-personalizados/por-ocasion/
-  La imagen tiene nombre nuevo, así que no hace falta purgarla.
+  Mensaje sugerido: "Cuadro + foto: 5 tipos de marco con vista grande".
+  Revisa en una ventana de incógnito. Si no ves los cambios, en Cloudflare ve a Caching > Configuration > Purge Cache > "Custom purge" y purga:
+    https://accesorizate.cl/cuadros-con-foto/
+    https://accesorizate.cl/
+    https://accesorizate.cl/ideas/regalos-para-profesores-fin-de-ano/
+    https://accesorizate.cl/sitemap.xml
+  (tienda.js lleva número de versión nuevo en las páginas que cambian; las fotos «-grande» son nombres nuevos: no hace falta purgarlos.)
+  En Google Search Console puedes pedir de nuevo la indexación de https://accesorizate.cl/cuadros-con-foto/ (Inspección de URL > Solicitar indexación).
+
+COSAS QUE QUIERO QUE SEPAS
+  - Entendí «5 tipos de cuadro» como los 5 de tus fotos (café con blanco, café, 4 colores, gris y beige, y 33x48 café). El marco café con blanco y el café comparten los tamaños 13x18 y 18x24, así que se podrían juntar en un solo producto
+    con un selector de color; los dejé separados porque pediste 5. Avísame si prefieres 4.
+  - En 33x48 y en gris/beige no hay selector de tamaño (hay un solo tamaño). El 33x48 muestra el selector «Color del marco» con una única opción (Café), igual que antes; si lo quieres sin selector, se quita.
+  - En la página las 5 tarjetas van una bajo otra. Si quieres reducir aún más el scroll en celular, puedo agregar arriba una fila de botones (Café con blanco · Café · 4 colores · Gris y beige · 33x48) que lleven a cada tarjeta.
+  - Los nombres del carrito y de los pedidos cambian: ahora dicen, por ejemplo, «Cuadro + foto marco café con blanco, Tamaño: 13x18» en lugar de «Cuadro + foto 13x18 cm, Color del marco: Café con blanco».
+    Si tienes alguna planilla o aviso que busque el nombre antiguo del producto, tenlo en cuenta.
 
 PRUEBAS QUE HICE
-  125 comprobaciones de portadas (ahora con fúnebre incluido, en computador y celular): archivos, tarjeta, zoom a 2000 px, «Cuadros por ocasión», imagen para compartir y datos de Google, sin portadas viejas y sin errores;
-  las 80 de la vista grande (tarjeta escrita en el HTML igual a la que dibuja la tienda) y la revisión de las 44 páginas del sitio. Precios sin cambios.
+  88 comprobaciones de Cuadro + foto, en computador y celular: que sean 5 productos en el orden pedido y los demás productos del catálogo no cambien; que cada tamaño y color de antes cueste lo mismo; que los tamaños de cada marco sean los correctos;
+  el Worker de pagos con todas las combinaciones (tamaño y color) y los pedidos que debe rechazar (tamaño que ese marco no trae, color que no existe, sin elegir tamaño, productos viejos, opciones inventadas), y que precios.json solo cambie en los 3 productos nuevos;
+  la tarjeta escrita en el HTML idéntica a la que dibuja la tienda; la foto grande, el zoom con el mouse y la pantalla completa con la foto de 1254 px; el selector de tamaño y de color; agregar al carrito, editar la línea en el carrito y el subtotal;
+  el celular (foto a todo el ancho y datos debajo, agregar al carrito, tocar la foto); el destacado del inicio; la tarjeta «Cuadro + foto» del hub («Desde $3.500»); el buscador; la guía de profesores; el carrito viejo con un producto que ya no existe;
+  y sin errores de JavaScript ni archivos que no cargan. Además las 78 de la vista grande de los otros cuadros, las 125 de las portadas y la revisión de las 44 páginas del sitio (sin enlaces ni imágenes rotas).
