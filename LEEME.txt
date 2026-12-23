@@ -112,4 +112,4 @@ PRUEBAS QUE HICE
   zoom con la foto grande; la tira de 15 miniaturas; que la tarjeta escrita en el HTML sea idéntica a la que dibuja la tienda; «Cuadros por ocasión» (botón y mensaje de siempre, enlaces a la página y fotos que se alternan);
   buscador; título, ruta de navegación, enlaces y datos de la página; y los textos de por ocasión, cuadros y la guía.
   Además, con el tienda.js nuevo: las 80 de la vista grande (todas las páginas de cuadros con su tarjeta escrita igual a la dibujada), las 228 de navegador de los cuadros del Día del Niño y fúnebre
-  (tamaño, marco, diseño, carrito, zoom, buscador) y la revisión de las 44 páginas del sitio: sin errores de JavaScript, mismos productos y mismos precios que antes (cambia solo el producto de graduación).
+  (tamaño, marco, diseño, carrito, zoom, buscador) y la revisión de las 44 páginas del sitio: sin errores de JavaScript, mismos productos y mismos precios que antes (cambia solo el producto de graduación)..
