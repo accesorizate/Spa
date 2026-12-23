@@ -294,11 +294,17 @@ const TODOS_LOS_PRODUCTOS = [
       "cafe-33x48":"imagenes/cuadro-san-valentin-diseno-{n}-33x48-marco-cafe.webp"
     } }),
 
-  crearCuadroPersonalizado({ id:"cuadro-diamadre", nombre:"Cuadro personalizado Día de la Madre",
-    descripcion:"Cuadro grande con tu diseño personalizado para el Día de la Madre.",
-    imagen:["imagenes/cuadro-dia-de-la-madre-portada.webp","imagenes/cuadro-dia-de-la-madre-disenos-1-12.webp"],
+  crearCuadroPersonalizadoPorMarco({ id:"cuadro-diamadre", nombre:"Cuadro personalizado Día de la Madre",
+    descripcion:"Cuadro grande para regalar a mamá en el Día de la Madre, con tu diseño y tus fotos. Elige entre 12 diseños, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café. Los diseños 1 y 2 son verticales y del 3 al 12 son horizontales.",
+    imagen:["imagenes/cuadro-dia-de-la-madre-portada.webp","imagenes/cuadro-dia-de-la-madre-mama-disenos-1-6.webp","imagenes/cuadro-dia-de-la-madre-mama-disenos-7-12.webp"],
+    alt:"Cuadro personalizado para el Día de la Madre con marco de madera y fotos de una mamá con sus hijos",
+    fotosGrandes:{ sufijo:"-grande", salvo:["imagenes/cuadro-dia-de-la-madre-portada.webp"] },
     disenos:12,
-    imagenPlantilla:"imagenes/cuadro-dia-de-la-madre-diseno-{Número de diseño}.webp" }),
+    mockups:{
+      "4-colores":"imagenes/cuadro-dia-de-la-madre-mama-diseno-{n}-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
+      "gris-beige":"imagenes/cuadro-dia-de-la-madre-mama-diseno-{n}-20x30-marco-gris-y-beige.webp",
+      "cafe-33x48":"imagenes/cuadro-dia-de-la-madre-mama-diseno-{n}-33x48-marco-cafe.webp"
+    } }),
 
   crearCuadroPersonalizadoPorMarco({ id:"cuadro-diapadre", nombre:"Cuadro personalizado Día del Padre",
     descripcion:"Cuadro grande para regalar a papá, a un abuelo o a un futuro papá en el Día del Padre, con tu diseño y tus fotos. Elige entre 17 diseños, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café. Los diseños 6, 7, 9, 10, 12 y 13 son horizontales.",
@@ -886,6 +892,7 @@ const PAGINAS_DE_PRODUCTO = {
   "cuadro-enamorados": "cuadros-personalizados/san-valentin/",
   "cuadro-sanvalentin": "cuadros-personalizados/san-valentin/",
   "cuadro-spotify": "cuadros-personalizados/spotify/",
+  "cuadro-diamadre": "cuadros-personalizados/dia-de-la-madre/",
   "cuadro-nacimiento": "cuadros-personalizados/nacimiento/",
   "cuadro-diapadre": "cuadros-personalizados/dia-del-padre/",
   "cuadro-cumpleanos": "cuadros-personalizados/cumpleanos/",

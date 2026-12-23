@@ -1,64 +1,50 @@
-CUADRO DE CUMPLEAÑOS (PRODUCTO NUEVO) Y PÁGINA PROPIA PARA CUMPLEAÑOS, NACIMIENTO Y DÍA DEL PADRE
+CUADRO PERSONALIZADO DÍA DE LA MADRE: TAMAÑO, MARCO Y DISEÑO (1 AL 12), CON LA FOTO SEGÚN LO QUE ELIGE EL CLIENTE, Y PÁGINA PROPIA
 
 QUÉ HAY EN ESTA ENTREGA
-  1) El cuadro personalizado de cumpleaños, con tamaño, marco y diseño (1 al 20), igual que Navidad, San Valentín y Spotify.
-  2) Una página propia (con su dirección, la tarjeta grande con zoom y miniaturas, texto para buscadores y preguntas frecuentes) para:
-       https://accesorizate.cl/cuadros-personalizados/cumpleanos/
-       https://accesorizate.cl/cuadros-personalizados/nacimiento/
-       https://accesorizate.cl/cuadros-personalizados/dia-del-padre/
-     En «Cuadros por ocasión» la tarjeta de cada uno sigue igual, pero ahora la foto y el nombre llevan a su página (como ya pasaba con Navidad, San Valentín y Spotify).
-     También en el buscador de la tienda: al buscar «cuadro nacimiento» o «cuadro cumpleaños», el resultado lleva a la página propia.
+  1) El cuadro del Día de la Madre pasa a ser un solo producto con Tamaño, Color del marco y Número de diseño, igual que Navidad, San Valentín, Spotify, nacimiento, Día del Padre y cumpleaños.
+  2) Página propia con su dirección: https://accesorizate.cl/cuadros-personalizados/dia-de-la-madre/  (tarjeta grande con zoom y miniaturas, texto para buscadores y preguntas frecuentes).
+     En «Cuadros por ocasión» la tarjeta sigue igual, pero ahora la foto y el nombre llevan a esa página; el buscador de la tienda también.
 
-ORDEN PARA SUBIR (importante: las páginas nuevas usan fotos grandes para el zoom; si las subes después, el zoom se ve roto unos minutos)
-  PRIMERO las fotos grandes:
-     - «14b-cuadro-cumpleanos-fotos-grandes.zip»  (64 fotos nuevas, es de esta entrega)
-     - «11b-cuadro-nacimiento-fotos-grandes.zip»   (48 fotos)   <- ahora son OBLIGATORIAS: antes eran opcionales, ahora el zoom del cuadro de nacimiento las usa
-     - «13b-cuadro-dia-del-padre-fotos-grandes.zip» (54 fotos)  <- ahora son OBLIGATORIAS por lo mismo
-     Si ya subiste 11b y 13b, no las repitas.
-  DESPUÉS este zip (74 archivos más el LEEME: caben en una sola subida de GitHub, el límite es de unos 100 por vez).
-  Los zips anteriores (7 al 13) tienen que estar subidos antes: este catalogo.js parte de ellos.
+ORDEN PARA SUBIR (las páginas usan fotos grandes para el zoom; si las subes después, el zoom se ve roto unos minutos)
+  PRIMERO las fotos grandes: «15b-cuadro-dia-de-la-madre-fotos-grandes.zip» (38 fotos).
+  DESPUÉS este zip (46 archivos más el LEEME: caben en una sola subida de GitHub, el límite es de unos 100 por vez).
+  Los zips anteriores (7 al 14, incluidos 11b, 13b y 14b) tienen que estar subidos antes: este catalogo.js parte de ellos.
 
 QUÉ SUBIR DE ESTE ZIP (repositorio accesorizate/Spa, cada archivo en la misma ubicación que aquí)
   catalogo.js                                                    (raíz)
-  sitemap.xml                                                    (raíz)  <- ojo: esta vez sí cambia (agrega las 3 páginas nuevas)
-  cuadros-personalizados/index.html                              (texto: enlaces a nacimiento, Día del Padre y cumpleaños)
-  cuadros-personalizados/por-ocasion/index.html                  (tarjetas que enlazan a cada página, tarjeta nueva de cumpleaños y textos)
-  cuadros-personalizados/navidad/index.html                      (solo suma un enlace «Cuadro de cumpleaños» abajo)
-  cuadros-personalizados/san-valentin/index.html                 (ídem)
-  cuadros-personalizados/spotify/index.html                      (ídem)
-  cuadros-personalizados/cumpleanos/index.html                   (página nueva)
-  cuadros-personalizados/nacimiento/index.html                   (página nueva)
-  cuadros-personalizados/dia-del-padre/index.html                (página nueva)
-  imagenes/  las 64 fotos «cuadro-cumpleanos-...» (60 maquetas y 4 collages de diseños). Sube la carpeta completa; no reemplazan ninguna foto que ya tengas.
+  sitemap.xml                                                    (raíz)  <- cambia: agrega la página nueva
+  cuadros-personalizados/index.html                              (texto: enlace al cuadro del Día de la Madre)
+  cuadros-personalizados/por-ocasion/index.html                  (tarjeta nueva que enlaza a su página y textos)
+  cuadros-personalizados/cumpleanos/index.html                   (solo suma un enlace «Cuadro para el Día de la Madre» abajo)
+  cuadros-personalizados/nacimiento/index.html                   (ídem)
+  cuadros-personalizados/dia-del-padre/index.html                (ídem)
+  cuadros-personalizados/dia-de-la-madre/index.html              (página nueva: carpeta nueva, puedes arrastrarla completa)
+  imagenes/  las 38 fotos «cuadro-dia-de-la-madre-mama-...» (36 maquetas y 2 collages de diseños). Sube la carpeta completa; no reemplazan ninguna foto que ya tengas.
 NO subas precios.json ni ocultos.js. precios.json lo genera solo la automatización de GitHub cuando cambia catalogo.js:
-entra a la pestaña "Actions" y espera a que termine en verde; hasta entonces el cuadro de cumpleaños no se puede pagar con tarjeta
-(con transferencia por WhatsApp no hay problema). ocultos.js es tuyo y no se toca. tienda.js y tienda.css no cambian.
+entra a la pestaña "Actions" y espera a que termine en verde; hasta entonces las combinaciones nuevas no se pueden pagar con tarjeta (con transferencia por WhatsApp no hay problema).
+ocultos.js es tuyo y no se toca. tienda.js y tienda.css no cambian.
 
-En GitHub: "Add file" > "Upload files". Para las carpetas, entra primero a la carpeta y sube ahí los archivos (reemplazan a los que existen; las 3 páginas de
-cuadros-personalizados/cumpleanos, nacimiento y dia-del-padre son carpetas nuevas: puedes arrastrar la carpeta completa).
-Mensaje sugerido: "Cuadro de cumpleaños y páginas propias de nacimiento y Día del Padre".
+En GitHub: "Add file" > "Upload files". Para las carpetas, entra primero a la carpeta y sube ahí los archivos (reemplazan a los que existen).
+Mensaje sugerido: "Cuadro Día de la Madre: foto según marco y diseño, con página propia".
 Después de unos minutos revisa en una ventana de incógnito. Si no ves los cambios, en Cloudflare ve a Caching > Configuration > Purge Cache > "Custom purge" y purga:
   https://accesorizate.cl/cuadros-personalizados/
   https://accesorizate.cl/cuadros-personalizados/por-ocasion/
+  https://accesorizate.cl/cuadros-personalizados/dia-de-la-madre/
   https://accesorizate.cl/cuadros-personalizados/cumpleanos/
   https://accesorizate.cl/cuadros-personalizados/nacimiento/
   https://accesorizate.cl/cuadros-personalizados/dia-del-padre/
-  https://accesorizate.cl/cuadros-personalizados/navidad/
-  https://accesorizate.cl/cuadros-personalizados/san-valentin/
-  https://accesorizate.cl/cuadros-personalizados/spotify/
   https://accesorizate.cl/sitemap.xml
-Y en Google Search Console puedes pedir la indexación de las 3 páginas nuevas (Inspección de URL > Solicitar indexación).
+Y en Google Search Console puedes pedir la indexación de la página nueva (Inspección de URL > Solicitar indexación).
 
-CÓMO QUEDÓ EL CUADRO DE CUMPLEAÑOS (un solo producto, código «cuadro-cumpleanos», «Cuadro personalizado cumpleaños»)
-  1) Fotos de la tarjeta al abrir: los 4 collages de diseños (1-6, 7-12, 13-18 y 19-20), en ese orden. No me enviaste una portada de cumpleaños, así que el primer collage
-     hace de portada (también es la imagen que se ve al compartir el enlace). Si tienes una foto de ambiente (un cuadro colgado, por ejemplo), pásamela como
-     «cuadro-cumpleanos-portada.webp» y la dejo primera.
-  2) El cliente elige 3 cosas: Tamaño, Color del marco (cambia según el tamaño) y Número de diseño (1 a 20). Los 20 diseños son verticales.
-  3) Apenas elige cualquiera de las 3, la foto pasa a ser la de ese diseño en ese marco (igual que en los otros cuadros):
+CÓMO QUEDÓ (un solo producto: «Cuadro personalizado Día de la Madre», mismo código «cuadro-diamadre», misma tarjeta en Cuadros por ocasión)
+  1) Fotos de la tarjeta al abrir la página, en este orden: la portada de siempre (imagenes/cuadro-dia-de-la-madre-portada.webp, no se toca), los diseños del 1 al 6 y los del 7 al 12.
+  2) El cliente elige 3 cosas: Tamaño, Color del marco (cambia según el tamaño) y Número de diseño (1 a 12).
+  3) Apenas elige cualquiera de las 3, la foto pasa a ser la de ese diseño en ese marco:
        Gris o Beige                                -> foto con los marcos gris y beige
        Blanco, Negro, Madera clara, Madera naranjo -> foto con los 4 marcos (30x40, 21x29 y 20x30)
        Café (33x48)                                -> foto del marco café
-     Ejemplo: diseño 1 + marco gris o beige = «cuadro-cumpleanos-diseno-1-20x30-marco-gris-y-beige.webp».
+     Ejemplo: diseño 1 + marco gris o beige = «cuadro-dia-de-la-madre-mama-diseno-1-20x30-marco-gris-y-beige.webp».
+  4) Los diseños 1 y 2 son verticales; del 3 al 12 son horizontales (las maquetas ya vienen horizontales en los 3 modelos de marco). La descripción y la página lo dicen.
 
   TAMAÑO   MARCOS QUE TIENE                                       PRECIO
   20x30    Blanco, Negro, Madera clara, Madera naranjo            $9.990
@@ -68,46 +54,52 @@ CÓMO QUEDÓ EL CUADRO DE CUMPLEAÑOS (un solo producto, código «cuadro-cumple
   33x48    Café                                                   $16.990
 
   Son los mismos precios y marcos de los otros cuadros (lista MARCOS_CUADRO_PERSONALIZADO en catalogo.js: se cambian ahí y valen para todos).
-  7 colores x 20 diseños = 140 combinaciones, cada una con su foto.
-  Como es un producto nuevo, no hay carritos antiguos que se vean afectados.
+  7 colores x 12 diseños = 84 combinaciones, cada una con su foto.
 
-LAS PÁGINAS PROPIAS
-  Las 3 páginas se armaron igual que las de Navidad, San Valentín y Spotify: título y descripción para Google, ruta de navegación (Inicio > Cuadros > Cuadros por ocasión > el cuadro),
+CARRITOS DE ANTES
+  Quien dejó en el carrito el cuadro del Día de la Madre de antes (21x29 en café, o 33x48 en blanco o negro) lo ve sin errores y puede editarlo o quitarlo,
+  pero esas combinaciones ya no existen: con pago con tarjeta se rechazan hasta que las cambie por una nueva. Con transferencia (WhatsApp) no hay problema.
+
+LA PÁGINA PROPIA
+  Armada igual que las de Navidad, San Valentín, Spotify, cumpleaños, nacimiento y Día del Padre: título y descripción para Google, ruta de navegación (Inicio > Cuadros > Cuadros por ocasión > el cuadro),
   datos de producto (JSON-LD, desde $9.990), tarjeta grande escrita también en el HTML (se ve sin JavaScript), texto sobre el producto, tamaños y marcos, cómo pedir y preguntas frecuentes.
-  Los textos describen lo que se ve en tus diseños (animalitos del bosque en nacimiento, diseños para abuelo y para futuro papá en Día del Padre, diseños para amigas, hermanas, pareja
-  y familia y el de 15 años en cumpleaños). Léelos y dime si quieres cambiar algo.
-  Para el Día del Padre, la página aclara que los diseños 6, 7, 9, 10, 12 y 13 son horizontales.
-  Cuando convirtamos Día de la Madre, Día del Niño y fúnebre, cada uno tendrá también su página propia. Graduación sigue por cotización (WhatsApp).
+  El texto describe lo que se ve en tus diseños (flores, corazón, rollo de película, pizarra negra, mensajes como «Gracias mamá» y «Te amo hasta el infinito, mamá»). Léelo y dime si quieres cambiar algo.
+  En las otras páginas de cuadros por ocasión (cumpleaños, nacimiento y Día del Padre) se agrega un enlace abajo a esta.
 
 LAS FOTOS
-  Pasé los 64 PNG del .rar (de 2508 y 3000 px, unos 6 MB cada uno) a WebP de 1000x1000 px: las maquetas pesan entre 51 y 120 KB y los 4 collages entre 67 y 138 KB.
-  Las 64 versiones «-grande» (2000x2000 px, hasta 397 KB) van en «14b-cuadro-cumpleanos-fotos-grandes.zip» y son las que se ven al hacer zoom.
+  Pasé los 38 PNG del .rar (de 2508 y 3000 px, unos 6 MB cada uno) a WebP de 1000x1000 px: las maquetas pesan entre 67 y 124 KB y los 2 collages 145 y 148 KB
+  (llevan mucho texto y necesitan más peso para que se lea). Las 38 versiones «-grande» (2000x2000 px, hasta 404 KB) van en «15b-cuadro-dia-de-la-madre-fotos-grandes.zip» y son las del zoom.
   Nombres con el diseño, la medida y el color, sin tildes ni espacios:
-    cuadro-cumpleanos-diseno-N-20x30-marco-gris-y-beige.webp                      (N = 1 a 20)
-    cuadro-cumpleanos-diseno-N-20x30-21x29-30x40-marco-blanco-negro-madera.webp
-    cuadro-cumpleanos-diseno-N-33x48-marco-cafe.webp
-    cuadro-cumpleanos-disenos-1-6.webp, -7-12.webp, -13-18.webp y -19-20.webp
+    cuadro-dia-de-la-madre-mama-diseno-N-20x30-marco-gris-y-beige.webp                     (N = 1 a 12)
+    cuadro-dia-de-la-madre-mama-diseno-N-20x30-21x29-30x40-marco-blanco-negro-madera.webp
+    cuadro-dia-de-la-madre-mama-diseno-N-33x48-marco-cafe.webp
+    cuadro-dia-de-la-madre-mama-disenos-1-6.webp y cuadro-dia-de-la-madre-mama-disenos-7-12.webp
   Verifiqué una por una que cada maqueta (y cada foto grande) sea la del diseño que dice su número, comparándola con los originales del .rar, y a ojo que la numeración
-  es la misma en los 3 modelos de marco y en los collages.
+  y la orientación (vertical u horizontal) son las mismas en los 3 modelos de marco.
+  Elegí «dia-de-la-madre-mama» para el nombre de los archivos para que no choque con las fotos antiguas («cuadro-dia-de-la-madre-diseno-N.webp» y «...-disenos-1-12.webp»): así no hay que purgar el caché de las fotos.
+  Las fotos antiguas ya no se usan y puedes borrarlas del repositorio si existen (no es urgente):
+    imagenes/cuadro-dia-de-la-madre-diseno-1.webp a -12.webp e imagenes/cuadro-dia-de-la-madre-disenos-1-12.webp.
+  La portada (cuadro-dia-de-la-madre-portada.webp) sigue igual y es la primera foto.
+
+UN DETALLE DE LOS COLLAGES
+  En los collages 1-6 y 7-12 los diseños horizontales (3 al 12) aparecen girados de lado para caber en el cuadrado. Las maquetas por marco, que son las que se ven al elegir el diseño,
+  sí los muestran derechos. No toqué tus collages. Si quieres, envíame los collages con esos diseños derechos y los cambio.
 
 UNA REVISIÓN QUE TE PIDO
-  Las maquetas de los 20 diseños traen fotos de ejemplo de personas y nombres de ejemplo (Magdibel, Ricardo, Carmen, Melissa...). Confirma que tienes permiso para usar esas fotos
-  en el sitio y en lo que se comparte en redes; si no, avísame y las cambiamos por otras. Ningún diseño trae logos de marcas.
+  Las maquetas traen fotos de ejemplo de personas y nombres de ejemplo (María, Antofagasta 2020, Rocío...). Confirma que tienes permiso para usar esas fotos en el sitio y en lo que se comparte
+  en redes; si no, avísame y las cambiamos por otras. Ningún diseño trae logos de marcas.
 
 BUSCADOR
-  La descripción nombra cumpleaños, feliz cumpleaños, los 4 tamaños, los 7 colores, los 20 diseños y «15 años». Así «cuadro cumpleaños», «cuadro cumpleaños marco gris»,
-  «cuadro cumpleaños 30x40», «cuadro cumpleaños 33x48 café» o «cuadro cumpleaños 15 años» encuentran el producto y llevan a su página.
+  La descripción nombra Día de la Madre, mamá, los 4 tamaños, los 7 colores, los 12 diseños y cuáles son horizontales. Así «cuadro dia de la madre», «cuadro para mamá»,
+  «cuadro dia de la madre marco gris» o «cuadro dia de la madre 33x48 café» encuentran el producto y llevan a su página.
 
 OTRAS PÁGINAS QUE CAMBIAN
-  Cuadros por ocasión: la tarjeta nueva de cumpleaños (después de nacimiento), enlaces de nacimiento, Día del Padre, cumpleaños y Spotify a sus páginas, una sección «Para un cumpleaños»
-  y la descripción para Google nombra cumpleaños.
-  Cuadros (página principal de la categoría): enlaces a las páginas nuevas y una sección «Para un cumpleaños».
-  Navidad, San Valentín y Spotify: un enlace más en «Más productos personalizados».
-  sitemap.xml: las 3 páginas nuevas, con la fecha de hoy (2026-12-22).
+  Cuadros por ocasión: la tarjeta del Día de la Madre (con la descripción nueva y enlace a su página), una frase que cuenta que tiene 12 diseños casi todos horizontales y los textos
+  de tamaños y marcos (ahora incluyen al cuadro de la Madre). Cuadros (página principal de la categoría): enlace a la página nueva. sitemap.xml: la página nueva, con la fecha de hoy (2026-12-22).
+  Quedan sin convertir Día del Niño y fúnebre (cuando los convirtamos tendrán también su página propia). Graduación sigue por cotización (WhatsApp).
 
 PRUEBAS QUE HICE
-  326 comprobaciones de los 3 cuadros (catálogo; las 15 combinaciones de tamaño y marco x todos los diseños de cada cuadro, con su foto y su precio, en computador y celular;
-  las 64 fotos de cumpleaños y sus versiones grandes contra los originales; las de nacimiento y Día del Padre también; precios que cobra y que rechaza el Worker de pagos
-  para unos 800 pedidos; carrito y edición de una línea del carrito; zoom; que «Cuadros por ocasión» lleve a cada página; buscador; títulos, datos de producto y enlaces de las
-  3 páginas), las 80 de la vista grande y la revisión de las 40 páginas del sitio: sin errores de JavaScript, mismos productos y mismos precios que antes
-  (cambian solo los cuadros por ocasión, con el de cumpleaños nuevo).
+  130 comprobaciones del cuadro (catálogo; las 15 combinaciones de tamaño y marco x 12 diseños, con su foto y su precio, en computador y celular; las 38 fotos y sus versiones grandes
+  contra los originales; precios que cobra y que rechaza el Worker de pagos; carrito, edición de una línea y carritos antiguos; zoom; que «Cuadros por ocasión» lleve a la página;
+  buscador; título, datos de producto y enlaces de la página), las 80 de la vista grande y la revisión de las 41 páginas del sitio: sin errores de JavaScript, mismos productos
+  y mismos precios que antes (cambia solo el cuadro del Día de la Madre).
