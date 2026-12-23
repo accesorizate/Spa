@@ -1,39 +1,40 @@
-CUADRO PERSONALIZADO SAN VALENTÍN: TAMAÑO, MARCO Y DISEÑO (1 AL 12), CON LA FOTO SEGÚN LO QUE ELIGE EL CLIENTE
+CUADRO PERSONALIZADO NACIMIENTO: TAMAÑO, MARCO Y DISEÑO (1 AL 15), CON LA FOTO SEGÚN LO QUE ELIGE EL CLIENTE
 
 QUÉ SUBIR (repositorio accesorizate/Spa, cada archivo en la misma ubicación que aquí)
 
-  catalogo.js                                                              (raíz)
-  cuadros-personalizados/san-valentin/index.html
+  catalogo.js                                                  (raíz)
   cuadros-personalizados/por-ocasion/index.html
-  imagenes/  las 76 fotos «cuadro-san-valentin-...» (38 normales y 38 «-grande» para el zoom). Sube la carpeta completa;
+  imagenes/  las 48 fotos «cuadro-nacimiento-bebe-...» (45 maquetas y 3 collages de diseños). Sube la carpeta completa;
              no reemplazan a ninguna foto que ya tengas.
 
-Son 79 archivos en total: caben en una sola subida de GitHub (el límite es de unos 100 por vez).
+Son 50 archivos: caben en una sola subida de GitHub (el límite es de unos 100 por vez).
 NO subas precios.json ni ocultos.js. precios.json lo genera solo la automatización de GitHub cuando cambia catalogo.js:
 entra a la pestaña "Actions" y espera a que termine en verde; hasta entonces las combinaciones nuevas no se pueden pagar con tarjeta.
 ocultos.js es tuyo y no se toca. tienda.js, tienda.css y sitemap.xml no cambian en esta entrega.
 
-Este catalogo.js incluye todo lo anterior (cuadro navideño, vista grande y cuadro de enamorados). Si todavía no subiste los zips de enamorados
-(«9-cuadro-enamorados.zip» y «9b-cuadro-enamorados-fotos-grandes.zip») o el de la vista grande («8-cuadros-vista-grande.zip»), súbelos primero:
-esta entrega parte de ellos, y la página de San Valentín muestra las dos tarjetas.
+Este catalogo.js incluye todo lo anterior (cuadro navideño, vista grande, enamorados y San Valentín). Si todavía no subiste los zips anteriores
+(«8-cuadros-vista-grande.zip», «9-cuadro-enamorados.zip», «9b-cuadro-enamorados-fotos-grandes.zip» y «10-cuadro-san-valentin.zip»), súbelos primero:
+esta entrega parte de ellos y la página «Cuadros por ocasión» muestra las tarjetas de todos.
+
+«11b-cuadro-nacimiento-fotos-grandes.zip» (las 48 versiones de 2000 px para el zoom) es OPCIONAL: hoy el cuadro de nacimiento no tiene página propia
+(solo vive en «Cuadros por ocasión», que usa la tarjeta normal), así que esas fotos todavía no se usan. Quedan listas para cuando tenga su página.
 
 En GitHub: "Add file" > "Upload files". Para las carpetas, entra primero a la carpeta y sube ahí el archivo (reemplaza al que existe).
-Mensaje sugerido: "Cuadro San Valentín: foto según marco y diseño". Después de unos minutos revisa en una ventana de incógnito.
+Mensaje sugerido: "Cuadro nacimiento: foto según marco y diseño". Después de unos minutos revisa en una ventana de incógnito.
 Si no ves los cambios, en Cloudflare ve a Caching > Configuration > Purge Cache > "Custom purge" y purga
-https://accesorizate.cl/cuadros-personalizados/san-valentin/ y https://accesorizate.cl/cuadros-personalizados/por-ocasion/
+https://accesorizate.cl/cuadros-personalizados/por-ocasion/
 
-CÓMO QUEDÓ (un solo producto: «Cuadro personalizado San Valentín», mismo código, misma tarjeta en la página de San Valentín y en Cuadros por ocasión)
+CÓMO QUEDÓ (un solo producto: «Cuadro personalizado nacimiento», mismo código «cuadro-nacimiento», misma tarjeta en Cuadros por ocasión)
 
-  1) Fotos de la tarjeta al abrir la página, en este orden: la portada de siempre (imagenes/publicuadrovalentin1.png, no se toca),
-     los diseños del 1 al 6 y los diseños del 7 al 12.
-  2) El cliente elige 3 cosas: Tamaño, Color del marco (cambia según el tamaño) y Número de diseño (1 a 12).
+  1) Fotos de la tarjeta al abrir la página, en este orden: la portada de siempre (imagenes/cuadro-recien-nacido-portada.webp, no se toca),
+     los diseños del 1 al 6, los del 7 al 12 y los del 13 al 15.
+  2) El cliente elige 3 cosas: Tamaño, Color del marco (cambia según el tamaño) y Número de diseño (1 a 15).
   3) Apenas elige cualquiera de las 3, la foto pasa a ser la de ese diseño en ese marco:
        Gris o Beige                                -> foto con los marcos gris y beige
        Blanco, Negro, Madera clara, Madera naranjo -> foto con los 4 marcos (30x40, 21x29 y 20x30)
        Café (33x48)                                -> foto del marco café
-     Ejemplo: diseño 1 + marco gris o beige = «cuadro-san-valentin-diseno-1-20x30-marco-gris-y-beige.webp».
-  4) En la página de San Valentín se ve con la vista grande (foto grande, miniaturas, zoom y pantalla completa), igual que Navidad y enamorados.
-  5) Los diseños 5 y 6 son horizontales (las maquetas ya vienen horizontales); la descripción y la página lo dicen.
+     Ejemplo: diseño 1 + marco gris o beige = «cuadro-nacimiento-bebe-diseno-1-20x30-marco-gris-y-beige.webp».
+  4) Los 15 diseños son verticales y llevan un animalito del bosque (ardilla, conejo, mapache, oso y zorro, tres diseños con cada uno).
 
   TAMAÑO   MARCOS QUE TIENE                                       PRECIO
   20x30    Blanco, Negro, Madera clara, Madera naranjo            $9.990
@@ -42,37 +43,37 @@ CÓMO QUEDÓ (un solo producto: «Cuadro personalizado San Valentín», mismo c�
   30x40    Blanco, Negro, Madera clara, Madera naranjo            $12.990
   33x48    Café                                                   $16.990
 
-  Son los mismos precios y marcos de los cuadros navideño y de enamorados (lista MARCOS_CUADRO_PERSONALIZADO en catalogo.js: se cambian ahí, y valen para los tres).
-  7 colores x 12 diseños = 84 combinaciones, cada una con su foto.
+  Son los mismos precios y marcos de los cuadros navideño, de enamorados y de San Valentín (lista MARCOS_CUADRO_PERSONALIZADO en catalogo.js: se cambian ahí y valen para los cuatro).
+  7 colores x 15 diseños = 105 combinaciones, cada una con su foto.
 
 CARRITOS DE ANTES
-  Quien dejó en el carrito el cuadro de San Valentín de antes (21x29 en café, o 33x48 en blanco o negro) lo ve sin errores y puede editarlo o quitarlo,
+  Quien dejó en el carrito el cuadro de nacimiento de antes (21x29 en café, o 33x48 en blanco o negro) lo ve sin errores y puede editarlo o quitarlo,
   pero esas combinaciones ya no existen: con pago con tarjeta se rechazan hasta que las cambie por una nueva. Con transferencia (WhatsApp) no hay problema.
 
 LAS FOTOS
-  Pasé los 38 PNG del .rar (de 2508 y 3000 px, unos 5 MB cada uno) a WebP de 1000x1000 px: las maquetas pesan entre 60 y 110 KB y los 2 collages unos 125 KB.
+  Pasé los 48 PNG del .rar (de 2508 y 3000 px, unos 5 MB cada uno) a WebP de 1000x1000 px: las maquetas pesan entre 53 y 119 KB y los 3 collages entre 58 y 119 KB.
   Nombres con el diseño, la medida y el color, sin tildes ni espacios:
-    cuadro-san-valentin-diseno-N-20x30-marco-gris-y-beige.webp                     (N = 1 a 12)
-    cuadro-san-valentin-diseno-N-20x30-21x29-30x40-marco-blanco-negro-madera.webp
-    cuadro-san-valentin-diseno-N-33x48-marco-cafe.webp
-    cuadro-san-valentin-disenos-1-6.webp  y  cuadro-san-valentin-disenos-7-12.webp
-  Cada una tiene su versión «-grande» de 2000x2000 px (125 a 330 KB), que solo se descarga cuando alguien hace zoom o abre la pantalla completa.
-  Verifiqué una por una que cada maqueta sea la del diseño que dice su número (comparándola con la maqueta 33x48 y, en los horizontales 5 y 6, a ojo en los 3 modelos).
-  La portada de San Valentín sigue siendo un PNG (publicuadrovalentin1.png): funciona, pero pesa más que un WebP y su zoom no se activa. Si me envías la original,
-  la paso a WebP con un nombre descriptivo (y con versión grande) y actualizo la página.
+    cuadro-nacimiento-bebe-diseno-N-20x30-marco-gris-y-beige.webp                     (N = 1 a 15)
+    cuadro-nacimiento-bebe-diseno-N-20x30-21x29-30x40-marco-blanco-negro-madera.webp
+    cuadro-nacimiento-bebe-diseno-N-33x48-marco-cafe.webp
+    cuadro-nacimiento-bebe-disenos-1-6.webp, cuadro-nacimiento-bebe-disenos-7-12.webp y cuadro-nacimiento-bebe-disenos-13-15.webp
+  Verifiqué una por una que cada maqueta sea la del diseño que dice su número (comparándola con los originales del .rar, también los diseños que solo cambian el animalito y el nombre)
+  y a ojo que la numeración es la misma en los 3 modelos de marco.
+  Elegí «nacimiento-bebe» para el nombre de los archivos porque las fotos antiguas se llamaban «recien-nacido» y el collage 13-15 habría quedado con el mismo nombre
+  que el viejo (con distinto contenido): así no hay que purgar el caché de las fotos.
+  Las fotos antiguas ya no se usan y puedes borrarlas del repositorio si existen (no es urgente):
+    imagenes/cuadro-recien-nacido-disenos-1-12.webp, imagenes/cuadro-recien-nacido-disenos-13-15.webp e imagenes/cuadro-recien-nacido-diseno-1.webp a -15.webp.
+  La portada (cuadro-recien-nacido-portada.webp) sigue igual y es la primera foto.
 
 BUSCADOR
-  La descripción nombra San Valentín, pareja y 14 de febrero, los 4 tamaños, los 7 colores, los 12 diseños y que el 5 y el 6 son horizontales.
-  Así «cuadro san valentin», «cuadro san valentín marco gris», «cuadro 14 de febrero 30x40» o «san valentin 33x48 café» encuentran el producto.
+  La descripción nombra nacimiento, bebé y recién nacido, talla, peso y hora, los 4 tamaños, los 7 colores y los 15 diseños con animalitos del bosque.
+  Así «cuadro nacimiento», «cuadro recién nacido», «cuadro bebé personalizado», «cuadro nacimiento marco gris» o «cuadro nacimiento 33x48 café» encuentran el producto.
 
 OTRAS PÁGINAS QUE CAMBIAN
-  San Valentín: las dos tarjetas, y los textos «Tamaños, marcos y diseños» y «¿Qué tamaños y marcos hay?» (ahora explican que los dos cuadros tienen 4 tamaños y 7 marcos,
-  con 19 diseños en enamorados y 12 en San Valentín), una pregunta sobre cómo ver cada diseño en cada marco y otra sobre los diseños horizontales.
-  Cuadros por ocasión: la tarjeta de San Valentín y los textos de tamaños y marcos.
-  El sitemap no cambia: las dos páginas ya tenían la fecha de hoy.
+  Cuadros por ocasión: la tarjeta de nacimiento (con la descripción nueva) y los textos de tamaños y marcos (ahora incluyen al cuadro de nacimiento), con una frase
+  que cuenta que tiene 15 diseños con animalitos del bosque. El sitemap no cambia: la página ya tenía la fecha de hoy.
 
 PRUEBAS QUE HICE
-  126 comprobaciones del cuadro de San Valentín (catálogo, las 84 combinaciones de precio y foto en computador y celular, las 38 fotos contra los originales,
-  precios que cobra el Worker de pagos para 180 pedidos y los que rechaza, carrito, edición en el carrito, buscador, carritos antiguos), las 80 de la vista grande
-  (zoom, pantalla completa, celular) y la revisión de las 37 páginas del sitio: sin errores de JavaScript, mismos productos y mismos precios que antes
-  (cambia solo el cuadro de San Valentín).
+  121 comprobaciones del cuadro de nacimiento (catálogo, las 105 combinaciones de precio y foto en computador y celular, las 48 fotos y sus 48 versiones grandes contra los
+  originales, precios que cobra el Worker de pagos para 225 pedidos y los que rechaza, carrito, edición en el carrito, buscador, carritos antiguos), las 80 de la vista grande
+  y la revisión de las 37 páginas del sitio: sin errores de JavaScript, mismos productos y mismos precios que antes (cambia solo el cuadro de nacimiento).

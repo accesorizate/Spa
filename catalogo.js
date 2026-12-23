@@ -312,11 +312,17 @@ const TODOS_LOS_PRODUCTOS = [
     disenos:12,
     imagenPlantilla:"imagenes/spotify{Número de diseño}.png" }),
 
-  crearCuadroPersonalizado({ id:"cuadro-nacimiento", nombre:"Cuadro personalizado nacimiento",
-    descripcion:"Cuadro grande para anunciar o recordar el nacimiento de tu bebé.",
-    imagen:["imagenes/cuadro-recien-nacido-portada.webp","imagenes/cuadro-recien-nacido-disenos-1-12.webp","imagenes/cuadro-recien-nacido-disenos-13-15.webp"],
+  crearCuadroPersonalizadoPorMarco({ id:"cuadro-nacimiento", nombre:"Cuadro personalizado nacimiento",
+    descripcion:"Cuadro grande para anunciar o recordar el nacimiento de tu bebé, con su nombre, fecha, talla, peso, hora y las fotos del recién nacido. Elige entre 15 diseños con animalitos del bosque, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café.",
+    imagen:["imagenes/cuadro-recien-nacido-portada.webp","imagenes/cuadro-nacimiento-bebe-disenos-1-6.webp","imagenes/cuadro-nacimiento-bebe-disenos-7-12.webp","imagenes/cuadro-nacimiento-bebe-disenos-13-15.webp"],
+    alt:"Cuadro personalizado de nacimiento con marco de madera y las fotos de un recién nacido en un diseño con animalito del bosque",
+    fotosGrandes:{ sufijo:"-grande", salvo:["imagenes/cuadro-recien-nacido-portada.webp"] },
     disenos:15,
-    imagenPlantilla:"imagenes/cuadro-recien-nacido-diseno-{Número de diseño}.webp" }),
+    mockups:{
+      "4-colores":"imagenes/cuadro-nacimiento-bebe-diseno-{n}-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
+      "gris-beige":"imagenes/cuadro-nacimiento-bebe-diseno-{n}-20x30-marco-gris-y-beige.webp",
+      "cafe-33x48":"imagenes/cuadro-nacimiento-bebe-diseno-{n}-33x48-marco-cafe.webp"
+    } }),
 
   crearCuadroPersonalizado({ id:"cuadro-dianino", nombre:"Cuadro personalizado Día del Niño",
     descripcion:"Cuadro grande con tu diseño personalizado para el Día del Niño.",
