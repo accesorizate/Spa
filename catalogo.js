@@ -336,6 +336,18 @@ const TODOS_LOS_PRODUCTOS = [
       "cafe-33x48":"imagenes/cuadro-nacimiento-bebe-diseno-{n}-33x48-marco-cafe.webp"
     } }),
 
+  crearCuadroPersonalizadoPorMarco({ id:"cuadro-cumpleanos", nombre:"Cuadro personalizado cumpleaños",
+    descripcion:"Cuadro grande de cumpleaños con tu diseño y las fotos de quien cumple años, ideal para regalar a una amiga, a tu pareja, a un familiar o para unos 15 años. Elige entre 20 diseños de feliz cumpleaños, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café.",
+    imagen:["imagenes/cuadro-cumpleanos-disenos-1-6.webp","imagenes/cuadro-cumpleanos-disenos-7-12.webp","imagenes/cuadro-cumpleanos-disenos-13-18.webp","imagenes/cuadro-cumpleanos-disenos-19-20.webp"],
+    alt:"Seis diseños de cuadro personalizado de cumpleaños con fotos de amigas, pareja y familia",
+    fotosGrandes:{ sufijo:"-grande", salvo:[] },
+    disenos:20,
+    mockups:{
+      "4-colores":"imagenes/cuadro-cumpleanos-diseno-{n}-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
+      "gris-beige":"imagenes/cuadro-cumpleanos-diseno-{n}-20x30-marco-gris-y-beige.webp",
+      "cafe-33x48":"imagenes/cuadro-cumpleanos-diseno-{n}-33x48-marco-cafe.webp"
+    } }),
+
   crearCuadroPersonalizado({ id:"cuadro-dianino", nombre:"Cuadro personalizado Día del Niño",
     descripcion:"Cuadro grande con tu diseño personalizado para el Día del Niño.",
     imagen:"imagenes/publicuadrodianino.png",
@@ -874,4 +886,7 @@ const PAGINAS_DE_PRODUCTO = {
   "cuadro-enamorados": "cuadros-personalizados/san-valentin/",
   "cuadro-sanvalentin": "cuadros-personalizados/san-valentin/",
   "cuadro-spotify": "cuadros-personalizados/spotify/",
+  "cuadro-nacimiento": "cuadros-personalizados/nacimiento/",
+  "cuadro-diapadre": "cuadros-personalizados/dia-del-padre/",
+  "cuadro-cumpleanos": "cuadros-personalizados/cumpleanos/",
 };
