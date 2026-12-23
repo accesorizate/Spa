@@ -967,6 +967,56 @@
     .galeria-miniaturas { width: 100%; box-sizing: border-box; padding-inline: 48px; }
   }
 
+  /* Muchas fotos (producto con galeriaLarga): en computador, la tira de miniaturas mide lo mismo que la foto y se desliza hacia abajo */
+  @media (min-width: 900px) {
+    .card-grande .galeria.galeria-muchas { position: relative; padding-left: 76px; }
+    .galeria-muchas .galeria-miniaturas { position: absolute; left: 0; top: 0; bottom: 0; width: 68px; flex: none; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 4px; }
+    .galeria-muchas .miniatura { flex: none; }
+  }
+  /* Cambio suave cuando las fotos se alternan solas (producto con fotosAutomaticas) */
+  .card-media img, .galeria-principal img { transition: opacity .18s ease; }
+  .card-media img.foto-sale, .galeria-principal img.foto-sale { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { .card-media img, .galeria-principal img { transition: none; } }
+
+  /* Formulario de cotización (producto con "cotizador": el cuadro de graduación) */
+  .cotizador { display: flex; flex-direction: column; gap: 16px; padding: 18px; background: #fff; border: 1px solid var(--line); border-radius: 2px; }
+  .cot-titulo { margin: 0; font-size: 1.15rem; line-height: 1.25; }
+  .cot-intro { margin: -8px 0 0; font-size: 0.88rem; color: var(--ink-soft); }
+  .cot-campo { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .cot-campo > label, .cot-campo > legend { font-weight: 600; font-size: 0.95rem; padding: 0; }
+  .cot-ayuda { margin: 0; font-size: 0.82rem; line-height: 1.45; color: var(--ink-soft); }
+  .cot-input {
+    width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; padding: 10px; border: 1px solid var(--line);
+    border-radius: 2px; background: var(--bg); color: var(--ink);
+  }
+  textarea.cot-input { resize: vertical; min-height: 76px; }
+  .cot-numero { max-width: 160px; }
+  .cot-input:focus-visible, .cot-radio input:focus-visible + span, .cot-check input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .cot-sino { display: flex; gap: 10px; }
+  .cot-radio, .cot-check { position: relative; display: flex; align-items: flex-start; gap: 8px; cursor: pointer; font-size: 0.95rem; line-height: 1.35; }
+  .cot-radio input, .cot-check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .cot-radio span {
+    min-width: 76px; text-align: center; padding: 9px 16px; border: 1px solid var(--line); border-radius: 2px; background: var(--bg);
+    font-weight: 600; transition: background .15s, color .15s, border-color .15s;
+  }
+  .cot-radio input:checked + span { background: var(--ink); color: var(--accent-ink); border-color: var(--ink); }
+  .cot-radio:hover span { border-color: var(--ink-soft); }
+  .cot-checks { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cot-checks .cot-check span { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font-size: 0.9rem; }
+  .cot-checks .cot-check input:checked + span { background: var(--bg-alt); border-color: var(--ink); font-weight: 600; }
+  .cot-checks .cot-check input:checked + span::before { content: "✓ "; }
+  .cot-confirmar .cot-check { gap: 10px; }
+  .cot-confirmar .cot-check span { position: relative; padding-left: 30px; }
+  .cot-confirmar .cot-check span::before { content: ""; position: absolute; left: 0; top: 1px; width: 18px; height: 18px; border: 1.5px solid var(--ink); border-radius: 2px; background: #fff; }
+  .cot-confirmar .cot-check input:checked + span::before { background: var(--ink); box-shadow: inset 0 0 0 3px #fff; }
+  .cot-hijos { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; padding: 14px; border-left: 3px solid var(--accent); background: var(--bg); }
+  .cot-hijos[hidden] { display: none; }
+  .cot-aviso { margin: 0; font-size: 0.88rem; line-height: 1.5; background: var(--bg-alt); border: 1px solid var(--ink); padding: 10px 12px; border-radius: 2px; color: var(--ink); }
+  .cot-error { margin: 0; font-size: 0.85rem; font-weight: 600; color: #a1222b; }
+  .cot-error[hidden] { display: none; }
+  .cot-input[aria-invalid="true"] { border-color: #a1222b; }
+  @media (max-width: 640px) { .cotizador { padding: 14px; } .cot-numero { max-width: none; } .cot-hijos { padding: 12px; } }
+
   /* Visor de fotos a pantalla completa */
   .visor { position: fixed; inset: 0; z-index: 1000; background: #14100e; }
   .visor[hidden] { display: none; }

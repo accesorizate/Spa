@@ -378,14 +378,67 @@ const TODOS_LOS_PRODUCTOS = [
       "cafe-33x48":"imagenes/cuadro-funebre-recuerdo-diseno-{n}-33x48-marco-cafe.webp"
     } }),
 
-  // Solo cotiza por WhatsApp: no pasa por el carrito ni muestra precio.
+  // Graduación se cotiza (no tiene precio ni carrito): la persona responde el formulario de abajo y se arma un mensaje de WhatsApp.
+  // Sin selector de tamaño ni de marco: las fotos se van alternando solas para mostrar la variedad (portada, los 12 diseños juntos
+  // y los 12 diseños enmarcados). Las fotos grandes (zoom) llevan el sufijo -grande; la portada no tiene.
   { id:"cuadro-graduacion", categoria:"Cuadros personalizados", nombre:"Cuadro personalizado graduación",
-    descripcion:"Cuadro para celebrar una graduación. Escríbenos para cotizar tu diseño.",
-    imagen:"imagenes/cuadro-graduacion-personalizado-portada.webp",
+    descripcion:"Cuadros de graduación personalizados, de un niño o de todo el curso, con 12 diseños. Arma tu cotización (cantidad de niños, servicio fotográfico, diseño, cuadro de familia y accesorios) y la recibes por WhatsApp.",
+    imagen:[
+      "imagenes/cuadro-graduacion-personalizado-portada.webp",
+      "imagenes/cuadro-graduacion-disenos-1-6.webp",
+      "imagenes/cuadro-graduacion-disenos-7-12.webp",
+      "imagenes/cuadro-graduacion-diseno-1-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
+      "imagenes/cuadro-graduacion-diseno-7-20x30-marco-gris-y-beige.webp",
+      "imagenes/cuadro-graduacion-diseno-2-33x48-marco-cafe.webp",
+      "imagenes/cuadro-graduacion-diseno-8-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
+      "imagenes/cuadro-graduacion-diseno-3-20x30-marco-gris-y-beige.webp",
+      "imagenes/cuadro-graduacion-diseno-9-33x48-marco-cafe.webp",
+      "imagenes/cuadro-graduacion-diseno-4-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
+      "imagenes/cuadro-graduacion-diseno-10-20x30-marco-gris-y-beige.webp",
+      "imagenes/cuadro-graduacion-diseno-5-33x48-marco-cafe.webp",
+      "imagenes/cuadro-graduacion-diseno-11-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
+      "imagenes/cuadro-graduacion-diseno-6-20x30-marco-gris-y-beige.webp",
+      "imagenes/cuadro-graduacion-diseno-12-33x48-marco-cafe.webp"
+    ],
+    alt:"Cuadro personalizado de graduación con foto, nombre y carrera",
+    vistaGrande:true,
+    fotosGrandes:{ sufijo:"-grande", salvo:["imagenes/cuadro-graduacion-personalizado-portada.webp"] },
+    fotosAutomaticas:{ cadaMs:3500 },
+    galeriaLarga:true,   // 15 fotos: en computador la tira de miniaturas mide lo mismo que la foto y se desliza
     opciones:[],
     accionPersonalizada:{
       tipo:"whatsapp",
       mensaje:"Hola! Estoy interesad@ en cotizar un cuadro para la graduación de mi hij@."
+    },
+    cotizador:{
+      titulo:"Arma tu cotización",
+      intro:"Responde estas preguntas y se arma tu mensaje para cotizar por WhatsApp. Todavía no se cobra nada.",
+      campos:[
+        { id:"ninos", tipo:"numero", etiqueta:"¿Cuántos niños son?", resumen:"Cantidad de niños", min:1, max:999, placeholder:"Ej.: 25",
+          error:"Escribe cuántos niños son (un número, por ejemplo 25)." },
+        { id:"fotografico", tipo:"sino", etiqueta:"¿Necesita servicio fotográfico?", resumen:"Servicio fotográfico",
+          si:[
+            { id:"fotosPorCuadro", tipo:"numero", etiqueta:"¿Cuántas fotos van por cuadro?", resumen:"Fotos por cuadro", min:1, max:10, placeholder:"Ej.: 3",
+              ayuda:"Por ejemplo: niño solo + curso + familia son 3 fotos.", error:"Escribe cuántas fotos van por cuadro (un número, por ejemplo 3)." },
+            { id:"fotosTipos", tipo:"checks", etiqueta:"¿Cuáles fotos? (opcional)", resumen:"Tipos de foto", opciones:["Niño solo","Curso","Familia","Otra"] }
+          ],
+          no:[
+            { tipo:"aviso", texto:"Debes enviarnos tus fotografías a <strong>venta.accesorizate@gmail.com</strong> en un archivo <strong>.rar</strong>. Si una foto está borrosa, es de mala calidad o tiene algún defecto, <strong>no nos hacemos responsables</strong>." },
+            { id:"entiendeFotos", tipo:"confirmar", etiqueta:"Entiendo y enviaré mis fotografías a venta.accesorizate@gmail.com en un archivo .rar",
+              resumen:"Enviaré mis fotografías a venta.accesorizate@gmail.com en un archivo .rar y entiendo que no se responde por fotos borrosas, de mala calidad o con algún defecto",
+              error:"Marca la casilla para confirmar que lo entiendes." }
+          ] },
+        { id:"diseno", tipo:"sino", etiqueta:"¿Desea incluir diseño?", resumen:"Incluir diseño",
+          ayuda:"El diseño es la elaboración de tu cuadro a medida. Para hacerlo se toma en cuenta la cantidad de niños, si lo quieres con la temática del colegio o de la universidad y la cantidad de fotos.",
+          si:[
+            { id:"institucion", tipo:"texto", etiqueta:"Colegio o universidad para la temática (opcional)", resumen:"Colegio o universidad", max:80, placeholder:"Nombre del colegio o de la universidad" }
+          ] },
+        { id:"familiar", tipo:"sino", etiqueta:"¿Desea añadir un cuadro adicional exclusivamente de familia?", resumen:"Cuadro adicional solo de familia" },
+        { id:"accesorio", tipo:"checks", etiqueta:"¿Desea añadir un accesorio adicional?", resumen:"Accesorio adicional", ninguno:"Ninguno",
+          ayuda:"Es opcional: puedes marcar uno o varios.", opciones:["Peluche","Rosas eternas","Ramo de flores eternas","Llaveros","Sets de fotografías"] },
+        { id:"comentarios", tipo:"textarea", etiqueta:"¿Algo más que debamos saber? (opcional)", resumen:"Comentarios", max:300,
+          placeholder:"Por ejemplo: fecha de la ceremonia o fecha en que lo necesitas." }
+      ]
     },
     sinPrecio:true,
     personalizable:false },
@@ -907,6 +960,7 @@ const PAGINAS_DE_PRODUCTO = {
   "cuadro-diamadre": "cuadros-personalizados/dia-de-la-madre/",
   "cuadro-dianino": "cuadros-personalizados/dia-del-nino/",
   "cuadro-funebre": "cuadros-personalizados/funebre/",
+  "cuadro-graduacion": "cuadros-personalizados/graduacion/",
   "cuadro-nacimiento": "cuadros-personalizados/nacimiento/",
   "cuadro-diapadre": "cuadros-personalizados/dia-del-padre/",
   "cuadro-cumpleanos": "cuadros-personalizados/cumpleanos/",

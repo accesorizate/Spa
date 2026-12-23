@@ -562,9 +562,9 @@ function renderCardGrande(prod) {
 
   return `
     <article class="card card-grande" data-card-id="${prod.id}">
-      <div class="galeria">
+      <div class="galeria${prod.galeriaLarga ? " galeria-muchas" : ""}">
         <div class="galeria-miniaturas" role="group" aria-label="Fotos del producto"${fotos.length > 1 ? "" : " hidden"}>${miniaturasHtml(prod, fotos, 0)}</div>
-        <div class="card-media galeria-principal" data-media-de="${prod.id}" data-imagenes='${jsonEnAtributo(fotos)}' data-alts='${jsonEnAtributo(alts)}' data-activa="0">
+        <div class="card-media galeria-principal" data-media-de="${prod.id}" data-imagenes='${jsonEnAtributo(fotos)}' data-alts='${jsonEnAtributo(alts)}' data-activa="0"${atributoFotosAutomaticas(prod)}>
           <img data-imagen-de="${prod.id}" src="${fotos[0]}" data-respaldo="${imagenRespaldo(prod)}" alt="${alts[0]}" ${cargaFoto} decoding="async">
           <span class="zoom-lente" hidden></span>
           <button type="button" class="galeria-ampliar" aria-label="Ver la foto a pantalla completa">${iconoAmpliar()}</button>
@@ -574,7 +574,7 @@ function renderCardGrande(prod) {
       <div class="card-body">
         <h3>${prod.nombre}</h3>
         ${precioHtml}
-        ${opcionesHtmlDe(prod, seleccionInicial, `data-prod="${prod.id}"`)}
+        ${opcionesHtmlDe(prod, seleccionInicial, `data-prod="${prod.id}"`)}${prod.cotizador ? cotizadorHtml(prod) : ""}
         ${notaHtml}
         ${prod.requiere ? `<p class="aviso-requisito" data-aviso-de="${prod.id}" role="status" hidden></p>` : ""}
         <div class="card-foot${prod.sinPrecio ? " sin-precio" : ""}">${botonHtml}</div>
@@ -869,7 +869,7 @@ function renderCard(prod) {
       ).join("")}</div>`
     : "";
   const media = `
-    <div class="card-media" data-media-de="${prod.id}" data-imagenes='${JSON.stringify(imagenesIniciales)}'>
+    <div class="card-media" data-media-de="${prod.id}" data-imagenes='${JSON.stringify(imagenesIniciales)}'${atributoFotosAutomaticas(prod)}>
       <img data-imagen-de="${prod.id}" src="${imagenesIniciales[0]}" data-respaldo="${imagenRespaldo(prod)}" alt="${prod.alt || prod.nombre}" ${cargaFoto} decoding="async">
       ${enlazarFicha ? `<a class="card-media-link" href="${fichaDelProducto}" tabindex="-1" aria-hidden="true"></a>` : ""}
       ${dotsHtml}
@@ -1471,6 +1471,195 @@ document.addEventListener("click", e => {
   contenedor.querySelectorAll(".media-dot").forEach((d, i) => d.classList.toggle("active", i === indice));
 });
 
+// -- Formulario de cotización (producto con "cotizador" en catalogo.js, por ahora el cuadro de graduación) --
+// El cliente responde unas preguntas y el botón «Cotizar por WhatsApp» arma el mensaje con todas sus respuestas.
+// Tipos de campo: numero, texto, textarea, checks (varias casillas), sino (Sí/No con campos que aparecen según la respuesta: si / no),
+// aviso (texto fijo) y confirmar (casilla obligatoria). Cada campo lleva "resumen", el nombre con que sale en el mensaje.
+// No hay precio ni se toca el carrito: solo se abre WhatsApp con el mensaje, y si falta una respuesta se marca lo que falta.
+function cotId(prod, c) { return `cot-${prod.id}-${c.id}`; }
+function escaparHtml(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+function cotCampoHtml(prod, c) {
+  if (c.tipo === "aviso") return `<p class="cot-aviso" role="note">${c.texto}</p>`;
+  const id = cotId(prod, c);
+  const ayuda = c.ayuda ? `<p class="cot-ayuda" id="${id}-ayuda">${c.ayuda}</p>` : "";
+  const error = `<p class="cot-error" id="${id}-error" role="alert" hidden></p>`;
+  const describe = `aria-describedby="${c.ayuda ? `${id}-ayuda ` : ""}${id}-error"`;
+  if (c.tipo === "numero") {
+    return `<div class="cot-campo" data-cot="${c.id}"><label for="${id}">${c.etiqueta}</label>${ayuda}<input type="number" id="${id}" name="${c.id}" class="cot-input cot-numero" inputmode="numeric" min="${c.min || 1}" max="${c.max || 999}" step="1" placeholder="${c.placeholder || ""}" ${describe}>${error}</div>`;
+  }
+  if (c.tipo === "texto") {
+    return `<div class="cot-campo" data-cot="${c.id}"><label for="${id}">${c.etiqueta}</label>${ayuda}<input type="text" id="${id}" name="${c.id}" class="cot-input" maxlength="${c.max || 80}" placeholder="${c.placeholder || ""}" autocomplete="off" ${describe}>${error}</div>`;
+  }
+  if (c.tipo === "textarea") {
+    return `<div class="cot-campo" data-cot="${c.id}"><label for="${id}">${c.etiqueta}</label>${ayuda}<textarea id="${id}" name="${c.id}" class="cot-input" rows="3" maxlength="${c.max || 300}" placeholder="${c.placeholder || ""}" ${describe}></textarea>${error}</div>`;
+  }
+  if (c.tipo === "checks") {
+    return `<fieldset class="cot-campo" data-cot="${c.id}"><legend>${c.etiqueta}</legend>${ayuda}<div class="cot-checks">${c.opciones.map((o, i) =>
+      `<label class="cot-check"><input type="checkbox" name="${c.id}" value="${escaparHtml(o)}" id="${id}-${i}"><span>${o}</span></label>`).join("")}</div>${error}</fieldset>`;
+  }
+  if (c.tipo === "confirmar") {
+    return `<div class="cot-campo cot-confirmar" data-cot="${c.id}"><label class="cot-check"><input type="checkbox" name="${c.id}" id="${id}" ${describe}><span>${c.etiqueta}</span></label>${error}</div>`;
+  }
+  if (c.tipo === "sino") {
+    const rama = (cual, lista) => lista && lista.length ? `<div class="cot-hijos" data-cuando="${cual}" hidden>${lista.map(h => cotCampoHtml(prod, h)).join("")}</div>` : "";
+    return `<div class="cot-grupo" data-cot-grupo="${c.id}"><fieldset class="cot-campo" data-cot="${c.id}" data-tipo="sino"><legend>${c.etiqueta}</legend>${ayuda}<div class="cot-sino">
+      <label class="cot-radio"><input type="radio" name="${id}" value="si" id="${id}-si"><span>Sí</span></label>
+      <label class="cot-radio"><input type="radio" name="${id}" value="no" id="${id}-no"><span>No</span></label></div>${error}</fieldset>${rama("si", c.si)}${rama("no", c.no)}</div>`;
+  }
+  return "";
+}
+
+function cotizadorHtml(prod) {
+  const q = prod.cotizador;
+  return `<div class="cotizador" role="group" aria-labelledby="cot-titulo-${prod.id}">
+    <h4 class="cot-titulo" id="cot-titulo-${prod.id}">${q.titulo || "Arma tu cotización"}</h4>
+    ${q.intro ? `<p class="cot-intro">${q.intro}</p>` : ""}
+    ${q.campos.map(c => cotCampoHtml(prod, c)).join("")}
+  </div>`;
+}
+
+// Muestra u oculta los campos que dependen de un Sí/No, y ajusta la cantidad de fotos al marcar tipos de foto.
+document.addEventListener("change", e => {
+  const raiz = e.target.closest && e.target.closest(".cotizador");
+  if (!raiz) return;
+  const grupo = e.target.closest(".cot-grupo");
+  if (grupo && e.target.type === "radio") {
+    grupo.querySelectorAll(":scope > .cot-hijos").forEach(h => { h.hidden = h.dataset.cuando !== e.target.value; });
+  }
+  const campo = e.target.closest("[data-cot]");
+  if (campo) ocultarErrorCotizador(campo);
+  if (e.target.type === "checkbox" && e.target.name === "fotosTipos") {
+    const n = raiz.querySelectorAll('input[name="fotosTipos"]:checked').length, cant = raiz.querySelector('input[name="fotosPorCuadro"]');
+    if (cant && n > (parseInt(cant.value, 10) || 0)) { cant.value = String(n); ocultarErrorCotizador(cant.closest("[data-cot]")); }
+  }
+});
+document.addEventListener("input", e => {
+  const campo = e.target.closest && e.target.closest(".cotizador [data-cot]");
+  if (campo) ocultarErrorCotizador(campo);
+});
+function ocultarErrorCotizador(campo) {
+  const error = campo.querySelector(":scope > .cot-error");
+  if (error) { error.hidden = true; error.textContent = ""; }
+  campo.querySelectorAll(":scope input, :scope textarea").forEach(i => i.removeAttribute("aria-invalid"));
+}
+function mostrarErrorCotizador(campo, texto) {
+  const error = campo.querySelector(":scope > .cot-error");
+  if (error) { error.textContent = texto; error.hidden = false; }
+  campo.querySelectorAll(":scope input, :scope textarea").forEach(i => i.setAttribute("aria-invalid", "true"));
+}
+
+// Revisa las respuestas del formulario de la tarjeta. Devuelve { ok, lineas }: "lineas" son las respuestas ya escritas para el mensaje.
+// Si algo falta o está mal, lo marca (sin abrir WhatsApp) y lleva el cursor al primer campo con problema.
+function leerCotizador(prod, card) {
+  const raiz = card.querySelector(".cotizador");
+  const lineas = [], fallas = [];
+  const linea = (nivel, texto) => lineas.push(`${nivel ? "   – " : "• "}${texto}`);
+  const falla = (campo, texto) => { mostrarErrorCotizador(campo, texto); fallas.push(campo); };
+  raiz.querySelectorAll(".cot-error").forEach(e => { e.hidden = true; e.textContent = ""; });
+  raiz.querySelectorAll("[aria-invalid]").forEach(i => i.removeAttribute("aria-invalid"));
+
+  const procesar = (campos, nivel) => campos.forEach(c => {
+    if (c.tipo === "aviso") return;
+    const campo = raiz.querySelector(`[data-cot="${c.id}"]`);
+    if (!campo) return;
+    const nombre = c.resumen || c.etiqueta;
+    if (c.tipo === "numero") {
+      const texto = campo.querySelector("input").value.trim(), n = /^\d+$/.test(texto) ? parseInt(texto, 10) : NaN, min = c.min || 1, max = c.max || 999;
+      if (!(n >= min && n <= max)) { falla(campo, c.error || `Escribe un número entre ${min} y ${max}.`); return; }
+      linea(nivel, `${nombre}: ${n}`);
+    } else if (c.tipo === "texto" || c.tipo === "textarea") {
+      const v = campo.querySelector("input, textarea").value.replace(/\s+/g, " ").trim();
+      if (!v && c.requerido) { falla(campo, c.error || "Completa este dato."); return; }
+      if (v) linea(nivel, `${nombre}: ${v}`);
+    } else if (c.tipo === "checks") {
+      const v = [...campo.querySelectorAll("input:checked")].map(i => i.value);
+      if (!v.length && c.requerido) { falla(campo, c.error || "Marca al menos una opción."); return; }
+      if (v.length) linea(nivel, `${nombre}: ${v.join(", ")}`); else if (c.ninguno) linea(nivel, `${nombre}: ${c.ninguno}`);
+    } else if (c.tipo === "confirmar") {
+      if (!campo.querySelector("input").checked) { falla(campo, c.error || "Marca esta casilla para continuar."); return; }
+      linea(nivel, c.resumen || c.etiqueta);
+    } else if (c.tipo === "sino") {
+      const marcado = campo.querySelector("input:checked");
+      if (!marcado) { falla(campo, c.error || "Elige Sí o No."); return; }
+      linea(nivel, `${nombre}: ${marcado.value === "si" ? "Sí" : "No"}`);
+      procesar((marcado.value === "si" ? c.si : c.no) || [], nivel + 1);
+    }
+  });
+  procesar(prod.cotizador.campos, 0);
+
+  if (fallas.length) {
+    const primero = fallas[0];
+    const destino = primero.querySelector("input, textarea") || primero;
+    try { primero.scrollIntoView({ behavior: movimientoReducido.matches ? "auto" : "smooth", block: "center" }); } catch (e) { /* sin desplazamiento suave */ }
+    destino.focus({ preventScroll: true });
+    return { ok: false, lineas: [] };
+  }
+  return { ok: true, lineas };
+}
+
+// -- Fotos que se alternan solas (producto con "fotosAutomaticas: { cadaMs }") --
+// Sirve para mostrar la variedad sin que la persona tenga que elegir nada. Se mueven solo cuando la foto se ve en pantalla,
+// y se detienen mientras se pasa el mouse por la galería, se escribe en el formulario, está abierto el visor, o la persona acaba
+// de elegir una foto (10 segundos). Con «reducir movimiento» activado en el equipo no se mueven nunca.
+const movimientoReducido = window.matchMedia("(prefers-reduced-motion: reduce)");
+const FOTOS_AUTO_PAUSA_MS = 10000;
+const pausasFotos = new WeakMap(), ultimoCambioFotos = new WeakMap();
+function atributoFotosAutomaticas(prod) { return prod.fotosAutomaticas ? ` data-auto-ms="${prod.fotosAutomaticas.cadaMs || 3500}"` : ""; }
+function pausarFotosAutomaticas(card) {
+  const el = card && card.querySelector("[data-auto-ms]");
+  if (el) pausasFotos.set(el, Date.now() + FOTOS_AUTO_PAUSA_MS);
+}
+function fotosAutomaticasEnPausa(el) {
+  if (document.hidden || movimientoReducido.matches) return true;
+  if (visor.el && !visor.el.hidden) return true;
+  if ((pausasFotos.get(el) || 0) > Date.now()) return true;
+  const r = el.getBoundingClientRect();
+  if (!(r.width > 0 && r.bottom > 0 && r.top < window.innerHeight)) return true;
+  const card = el.closest(".card"), zona = el.closest(".galeria") || el;
+  if (window.matchMedia("(hover: hover)").matches && zona.matches(":hover")) return true;
+  const activo = document.activeElement;
+  return !!(card && activo && card.contains(activo) && activo.matches("input, textarea, select"));
+}
+function avanzarFotoAutomatica(el) {
+  const fotos = JSON.parse(el.dataset.imagenes || "[]"), img = el.querySelector("img");
+  if (fotos.length < 2 || !img || el.dataset.cambiando) return;
+  const siguiente = (Math.max(0, fotos.indexOf(img.getAttribute("src"))) + 1) % fotos.length;
+  el.dataset.cambiando = "1";
+  const cambiar = () => {
+    img.classList.add("foto-sale");
+    setTimeout(() => {
+      const card = el.closest(".card");
+      if (card && card.classList.contains("card-grande")) mostrarFotoGaleria(card, siguiente);
+      else {
+        img.src = fotos[siguiente];
+        el.querySelectorAll(".media-dot").forEach((d, i) => d.classList.toggle("active", i === siguiente));
+      }
+      requestAnimationFrame(() => img.classList.remove("foto-sale"));
+      delete el.dataset.cambiando;
+    }, 180);
+  };
+  const precarga = new Image();
+  let listo = false;
+  const seguir = () => { if (!listo) { listo = true; cambiar(); } };
+  precarga.onload = precarga.onerror = seguir;
+  precarga.src = fotos[siguiente];
+  setTimeout(seguir, 2500); // si la foto tarda en llegar, se cambia igual
+}
+setInterval(() => {
+  const ahora = Date.now();
+  document.querySelectorAll("[data-auto-ms]").forEach(el => {
+    const cada = Number(el.dataset.autoMs) || 3500;
+    if (!ultimoCambioFotos.has(el)) { ultimoCambioFotos.set(el, ahora); return; }
+    if (fotosAutomaticasEnPausa(el)) { ultimoCambioFotos.set(el, ahora); return; } // al reanudar, la foto actual se ve el tiempo completo
+    if (ahora - ultimoCambioFotos.get(el) < cada) return;
+    ultimoCambioFotos.set(el, ahora);
+    avanzarFotoAutomatica(el);
+  });
+}, 400);
+document.addEventListener("click", e => { if (e.target.closest && e.target.closest(".miniatura, .media-dot, .galeria-ampliar")) pausarFotosAutomaticas(e.target.closest(".card")); });
+document.addEventListener("touchstart", e => { if (e.target.closest && e.target.closest(".galeria, .card-media")) pausarFotosAutomaticas(e.target.closest(".card")); }, { passive: true });
+
 function cotizarPorWhatsapp(id) {
   const prod = productos.find(p => p.id === id);
   const card = document.querySelector(`.card[data-card-id="${id}"]`);
@@ -1479,6 +1668,13 @@ function cotizarPorWhatsapp(id) {
 
   let mensaje = prod.accionPersonalizada.mensaje;
   if (detalle) mensaje += `\n\nDetalle: ${detalle}`;
+  // Con formulario de cotización (producto con "cotizador"): se revisan las respuestas y van todas en el mensaje.
+  // Si falta algo, no se abre WhatsApp: se marca lo que falta.
+  if (prod.cotizador && card.querySelector(".cotizador")) {
+    const r = leerCotizador(prod, card);
+    if (!r.ok) return;
+    mensaje += `\n\n*Mi cotización*\n${r.lineas.join("\n")}`;
+  }
 
   window.open(`https://wa.me/56920635715?text=${encodeURIComponent(mensaje)}`, "_blank");
   if (window.medirEvento) medirEvento("cotizar_whatsapp", { item_id: id });
