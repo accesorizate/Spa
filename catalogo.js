@@ -300,11 +300,17 @@ const TODOS_LOS_PRODUCTOS = [
     disenos:12,
     imagenPlantilla:"imagenes/cuadro-dia-de-la-madre-diseno-{Número de diseño}.webp" }),
 
-  crearCuadroPersonalizado({ id:"cuadro-diapadre", nombre:"Cuadro personalizado Día del Padre",
-    descripcion:"Cuadro grande con tu diseño personalizado para el Día del Padre.",
-    imagen:["imagenes/cuadro-dia-del-padre-portada.webp","imagenes/cuadro-dia-del-padre-disenos-1-12.webp","imagenes/cuadro-dia-del-padre-disenos-13-17.webp"],
+  crearCuadroPersonalizadoPorMarco({ id:"cuadro-diapadre", nombre:"Cuadro personalizado Día del Padre",
+    descripcion:"Cuadro grande para regalar a papá, a un abuelo o a un futuro papá en el Día del Padre, con tu diseño y tus fotos. Elige entre 17 diseños, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café. Los diseños 6, 7, 9, 10, 12 y 13 son horizontales.",
+    imagen:["imagenes/cuadro-dia-del-padre-portada.webp","imagenes/cuadro-dia-del-padre-papa-disenos-1-6.webp","imagenes/cuadro-dia-del-padre-papa-disenos-7-12.webp","imagenes/cuadro-dia-del-padre-papa-disenos-13-17.webp"],
+    alt:"Cuadro personalizado para el Día del Padre con marco de madera y varias fotos de un papá con sus hijos en un diseño de pizarra",
+    fotosGrandes:{ sufijo:"-grande", salvo:["imagenes/cuadro-dia-del-padre-portada.webp"] },
     disenos:17,
-    imagenPlantilla:"imagenes/cuadro-dia-del-padre-diseno-{Número de diseño}.webp" }),
+    mockups:{
+      "4-colores":"imagenes/cuadro-dia-del-padre-papa-diseno-{n}-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
+      "gris-beige":"imagenes/cuadro-dia-del-padre-papa-diseno-{n}-20x30-marco-gris-y-beige.webp",
+      "cafe-33x48":"imagenes/cuadro-dia-del-padre-papa-diseno-{n}-33x48-marco-cafe.webp"
+    } }),
 
   crearCuadroPersonalizadoPorMarco({ id:"cuadro-spotify", nombre:"Cuadro personalizado Spotify",
     descripcion:"Cuadro grande con tu canción favorita en formato placa Spotify, con tu foto y los datos de tu canción. Elige entre 14 diseños, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café.",

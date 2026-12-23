@@ -1,39 +1,41 @@
-CUADRO PERSONALIZADO SPOTIFY: TAMAÑO, MARCO Y DISEÑO (1 AL 14), CON LA FOTO SEGÚN LO QUE ELIGE EL CLIENTE
+CUADRO PERSONALIZADO DÍA DEL PADRE: TAMAÑO, MARCO Y DISEÑO (1 AL 17), CON LA FOTO SEGÚN LO QUE ELIGE EL CLIENTE
 
 QUÉ SUBIR (repositorio accesorizate/Spa, cada archivo en la misma ubicación que aquí)
 
   catalogo.js                                                  (raíz)
-  cuadros-personalizados/spotify/index.html
   cuadros-personalizados/por-ocasion/index.html
-  imagenes/  las 90 fotos «cuadro-spotify-diseno...» (45 normales y 45 «-grande» para el zoom). Sube la carpeta completa;
+  imagenes/  las 54 fotos «cuadro-dia-del-padre-papa-...» (51 maquetas y 3 collages de diseños). Sube la carpeta completa;
              no reemplazan a ninguna foto que ya tengas.
 
-Son 93 archivos en total: caben en una sola subida de GitHub (el límite es de unos 100 por vez).
+Son 56 archivos: caben en una sola subida de GitHub (el límite es de unos 100 por vez).
 NO subas precios.json ni ocultos.js. precios.json lo genera solo la automatización de GitHub cuando cambia catalogo.js:
 entra a la pestaña "Actions" y espera a que termine en verde; hasta entonces las combinaciones nuevas no se pueden pagar con tarjeta.
 ocultos.js es tuyo y no se toca. tienda.js, tienda.css y sitemap.xml no cambian en esta entrega.
 
-Este catalogo.js incluye todo lo anterior (cuadro navideño, vista grande, enamorados, San Valentín y nacimiento). Si todavía no subiste los zips anteriores
-(«8-cuadros-vista-grande.zip», «9-cuadro-enamorados.zip», «9b-cuadro-enamorados-fotos-grandes.zip», «10-cuadro-san-valentin.zip» y «11-cuadro-nacimiento.zip»),
-súbelos primero: esta entrega parte de ellos, y la página «Cuadros por ocasión» muestra las tarjetas de todos.
+Este catalogo.js incluye todo lo anterior (cuadro navideño, vista grande, enamorados, San Valentín, nacimiento y Spotify). Si todavía no subiste los zips anteriores
+(«8-cuadros-vista-grande.zip», «9-cuadro-enamorados.zip», «9b-cuadro-enamorados-fotos-grandes.zip», «10-cuadro-san-valentin.zip», «11-cuadro-nacimiento.zip» y «12-cuadro-spotify.zip»),
+súbelos primero: esta entrega parte de ellos y la página «Cuadros por ocasión» muestra las tarjetas de todos.
+
+«13b-cuadro-dia-del-padre-fotos-grandes.zip» (las 54 versiones de 2000 px para el zoom) es OPCIONAL: hoy el cuadro del Día del Padre no tiene página propia
+(solo vive en «Cuadros por ocasión», que usa la tarjeta normal), así que esas fotos todavía no se usan. Quedan listas para cuando tenga su página.
 
 En GitHub: "Add file" > "Upload files". Para las carpetas, entra primero a la carpeta y sube ahí el archivo (reemplaza al que existe).
-Mensaje sugerido: "Cuadro Spotify: foto según marco y diseño". Después de unos minutos revisa en una ventana de incógnito.
+Mensaje sugerido: "Cuadro Día del Padre: foto según marco y diseño". Después de unos minutos revisa en una ventana de incógnito.
 Si no ves los cambios, en Cloudflare ve a Caching > Configuration > Purge Cache > "Custom purge" y purga
-https://accesorizate.cl/cuadros-personalizados/spotify/ y https://accesorizate.cl/cuadros-personalizados/por-ocasion/
+https://accesorizate.cl/cuadros-personalizados/por-ocasion/
 
-CÓMO QUEDÓ (un solo producto: «Cuadro personalizado Spotify», mismo código «cuadro-spotify», misma tarjeta en su página y en Cuadros por ocasión)
+CÓMO QUEDÓ (un solo producto: «Cuadro personalizado Día del Padre», mismo código «cuadro-diapadre», misma tarjeta en Cuadros por ocasión)
 
-  1) Fotos de la tarjeta al abrir la página, en este orden: la portada de siempre (imagenes/cuadro-spotify-personalizado-portada.webp, no se toca),
-     los diseños del 1 al 6, los del 7 al 12 y los del 13 y 14.
-  2) El cliente elige 3 cosas: Tamaño, Color del marco (cambia según el tamaño) y Número de diseño (1 a 14; antes eran 12).
+  1) Fotos de la tarjeta al abrir la página, en este orden: la portada de siempre (imagenes/cuadro-dia-del-padre-portada.webp, no se toca),
+     los diseños del 1 al 6, los del 7 al 12 y los del 13 al 17.
+  2) El cliente elige 3 cosas: Tamaño, Color del marco (cambia según el tamaño) y Número de diseño (1 a 17).
   3) Apenas elige cualquiera de las 3, la foto pasa a ser la de ese diseño en ese marco:
        Gris o Beige                                -> foto con los marcos gris y beige
        Blanco, Negro, Madera clara, Madera naranjo -> foto con los 4 marcos (30x40, 21x29 y 20x30)
        Café (33x48)                                -> foto del marco café
-     Ejemplo: diseño 1 + marco gris o beige = «cuadro-spotify-diseno-1-20x30-marco-gris-y-beige.webp».
-  4) En la página de Spotify se ve con la vista grande (foto grande, miniaturas, zoom con el mouse y pantalla completa), igual que Navidad, enamorados y San Valentín.
-  5) Los 14 diseños son verticales.
+     Ejemplo: diseño 1 + marco gris o beige = «cuadro-dia-del-padre-papa-diseno-1-20x30-marco-gris-y-beige.webp».
+  4) Los diseños 6, 7, 9, 10, 12 y 13 son horizontales (las maquetas ya vienen horizontales en los 3 modelos de marco); la descripción lo dice.
+     Los otros 11 son verticales.
 
   TAMAÑO   MARCOS QUE TIENE                                       PRECIO
   20x30    Blanco, Negro, Madera clara, Madera naranjo            $9.990
@@ -42,42 +44,42 @@ CÓMO QUEDÓ (un solo producto: «Cuadro personalizado Spotify», mismo código 
   30x40    Blanco, Negro, Madera clara, Madera naranjo            $12.990
   33x48    Café                                                   $16.990
 
-  Son los mismos precios y marcos de los cuadros navideño, de enamorados, de San Valentín y de nacimiento (lista MARCOS_CUADRO_PERSONALIZADO en catalogo.js: se cambian ahí y valen para los cinco).
-  7 colores x 14 diseños = 98 combinaciones, cada una con su foto.
+  Son los mismos precios y marcos de los cuadros navideño, de enamorados, de San Valentín, de nacimiento y Spotify (lista MARCOS_CUADRO_PERSONALIZADO en catalogo.js: se cambian ahí y valen para los seis).
+  7 colores x 17 diseños = 119 combinaciones, cada una con su foto.
 
 CARRITOS DE ANTES
-  Quien dejó en el carrito el cuadro Spotify de antes (21x29 en café, o 33x48 en blanco o negro) lo ve sin errores y puede editarlo o quitarlo,
+  Quien dejó en el carrito el cuadro del Día del Padre de antes (21x29 en café, o 33x48 en blanco o negro) lo ve sin errores y puede editarlo o quitarlo,
   pero esas combinaciones ya no existen: con pago con tarjeta se rechazan hasta que las cambie por una nueva. Con transferencia (WhatsApp) no hay problema.
 
 LAS FOTOS
-  Pasé los 45 PNG del .rar (de 2508 y 3000 px, unos 5 MB cada uno) a WebP de 1000x1000 px: las maquetas pesan entre 47 y 86 KB y los 3 collages entre 44 y 97 KB.
+  Pasé los 54 PNG del .rar (de 2508 y 3000 px, unos 6 MB cada uno) a WebP de 1000x1000 px: las maquetas pesan entre 70 y 129 KB y los 3 collages entre 141 y 147 KB
+  (llevan mucho texto y necesitan más peso para que se lea).
   Nombres con el diseño, la medida y el color, sin tildes ni espacios:
-    cuadro-spotify-diseno-N-20x30-marco-gris-y-beige.webp                     (N = 1 a 14)
-    cuadro-spotify-diseno-N-20x30-21x29-30x40-marco-blanco-negro-madera.webp
-    cuadro-spotify-diseno-N-33x48-marco-cafe.webp
-    cuadro-spotify-disenos-1-6.webp, cuadro-spotify-disenos-7-12.webp y cuadro-spotify-disenos-13-14.webp
-  Cada una tiene su versión «-grande» de 2000x2000 px (100 a 230 KB), que solo se descarga cuando alguien hace zoom o abre la pantalla completa.
-  Verifiqué una por una que cada maqueta sea la del diseño que dice su número (comparándola con los originales del .rar, también los diseños casi iguales)
-  y a ojo que la numeración es la misma en los 3 modelos de marco.
-  Las fotos antiguas ya no se usan y puedes borrarlas del repositorio si existen (no es urgente): imagenes/spotify1.png a imagenes/spotify12.png.
-  La portada (cuadro-spotify-personalizado-portada.webp) sigue igual y es la primera foto.
+    cuadro-dia-del-padre-papa-diseno-N-20x30-marco-gris-y-beige.webp                     (N = 1 a 17)
+    cuadro-dia-del-padre-papa-diseno-N-20x30-21x29-30x40-marco-blanco-negro-madera.webp
+    cuadro-dia-del-padre-papa-diseno-N-33x48-marco-cafe.webp
+    cuadro-dia-del-padre-papa-disenos-1-6.webp, cuadro-dia-del-padre-papa-disenos-7-12.webp y cuadro-dia-del-padre-papa-disenos-13-17.webp
+  Verifiqué una por una que cada maqueta sea la del diseño que dice su número (comparándola con los originales del .rar) y a ojo que la numeración y la orientación
+  (vertical u horizontal) son las mismas en los 3 modelos de marco.
+  Elegí «dia-del-padre-papa» para el nombre de los archivos porque las fotos antiguas se llamaban «dia-del-padre» y el collage 13-17 habría quedado con el mismo nombre
+  que el viejo (con distinto contenido): así no hay que purgar el caché de las fotos.
+  Las fotos antiguas ya no se usan y puedes borrarlas del repositorio si existen (no es urgente):
+    imagenes/cuadro-dia-del-padre-disenos-1-12.webp, imagenes/cuadro-dia-del-padre-disenos-13-17.webp e imagenes/cuadro-dia-del-padre-diseno-1.webp a -17.webp.
+  La portada (cuadro-dia-del-padre-portada.webp) sigue igual y es la primera foto.
+
+UN DETALLE DE LOS COLLAGES
+  En los collages 1-6, 7-12 y 13-17 los diseños horizontales (6, 7, 9, 10, 12 y 13) aparecen girados de lado para caber en el cuadrado. Las maquetas por marco, que son las que
+  se ven al elegir el diseño, sí los muestran derechos. No toqué tus collages. Si quieres, envíame los collages con esos 6 diseños derechos y los cambio.
 
 BUSCADOR
-  La descripción nombra Spotify, canción favorita y placa, los 4 tamaños, los 7 colores y los 14 diseños.
-  Así «cuadro spotify», «cuadro spotify marco gris», «cuadro spotify 30x40» o «cuadro spotify 33x48 café» encuentran el producto.
+  La descripción nombra Día del Padre, papá, abuelo y futuro papá, los 4 tamaños, los 7 colores, los 17 diseños y cuáles son horizontales.
+  Así «cuadro dia del padre», «cuadro para papá», «cuadro dia del padre marco gris», «cuadro dia del padre 33x48 café» o «cuadro abuelo personalizado» encuentran el producto.
 
 OTRAS PÁGINAS QUE CAMBIAN
-  Spotify: la tarjeta, el texto «Tamaños, marcos y diseños» (ahora con los 4 tamaños y sus marcos, los 14 diseños y los precios por tamaño) y las preguntas frecuentes
-  (tamaños y marcos nuevos, y una sobre cómo ver cada diseño en cada marco). Título, metadatos, pasos para pedir y la pregunta «¿Es un producto de Spotify?» no cambian.
-  Cuadros por ocasión: la tarjeta de Spotify y los textos de tamaños y marcos (ahora incluyen al cuadro Spotify, con enlace a su página).
-  El sitemap no cambia: las dos páginas ya tenían la fecha de hoy.
-
-AVISO SOBRE LOS DISEÑOS (para Google Merchant, anuncios y marketplaces; en tu propia web no cambia nada)
-  - Todos los diseños llevan el logo y el código de Spotify, y los diseños 11 y 12 («Lovetify») imitan el logo de Spotify con otro nombre.
-  - Los diseños 1 al 10 dicen «Ricado Montaner» (nombre parecido al de un cantante real) y el 13 usa la foto y los nombres de dos personas conocidas (Camilo y Evaluna).
-  Para publicidad conviene mostrar maquetas sin logos de marcas ni personas famosas. Si me envías las maquetas con una foto y nombres genéricos las cambio.
+  Cuadros por ocasión: la tarjeta del Día del Padre (con la descripción nueva) y los textos de tamaños y marcos (ahora incluyen al cuadro del Día del Padre), con una frase
+  que cuenta que tiene 17 diseños, algunos pensados para un abuelo o para un futuro papá. El sitemap no cambia: la página ya tenía la fecha de hoy.
 
 PRUEBAS QUE HICE
-  133 comprobaciones del cuadro Spotify (catálogo, las 98 combinaciones de precio y foto en computador y celular, las 45 fotos y sus 45 versiones grandes contra los
-  originales, precios que cobra el Worker de pagos para 210 pedidos y los que rechaza, zoom con el mouse, carrito, edición en el carrito, buscador, carritos antiguos),
-  las 80 de la vista grande y la revisión de las 37 páginas del sitio: sin errores de JavaScript, mismos productos y mismos precios que antes (cambia solo el cuadro Spotify).
+  125 comprobaciones del cuadro del Día del Padre (catálogo, las 119 combinaciones de precio y foto en computador y celular, las 54 fotos y sus 54 versiones grandes contra los
+  originales, precios que cobra el Worker de pagos para 255 pedidos y los que rechaza, carrito, edición en el carrito, buscador, carritos antiguos), las 80 de la vista grande
+  y la revisión de las 37 páginas del sitio: sin errores de JavaScript, mismos productos y mismos precios que antes (cambia solo el cuadro del Día del Padre).
