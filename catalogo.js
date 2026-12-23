@@ -306,11 +306,17 @@ const TODOS_LOS_PRODUCTOS = [
     disenos:17,
     imagenPlantilla:"imagenes/cuadro-dia-del-padre-diseno-{Número de diseño}.webp" }),
 
-  crearCuadroPersonalizado({ id:"cuadro-spotify", nombre:"Cuadro personalizado Spotify",
-    descripcion:"Cuadro grande con tu canción favorita en formato placa Spotify.",
-    imagen:"imagenes/cuadro-spotify-personalizado-portada.webp",
-    disenos:12,
-    imagenPlantilla:"imagenes/spotify{Número de diseño}.png" }),
+  crearCuadroPersonalizadoPorMarco({ id:"cuadro-spotify", nombre:"Cuadro personalizado Spotify",
+    descripcion:"Cuadro grande con tu canción favorita en formato placa Spotify, con tu foto y los datos de tu canción. Elige entre 14 diseños, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café.",
+    imagen:["imagenes/cuadro-spotify-personalizado-portada.webp","imagenes/cuadro-spotify-disenos-1-6.webp","imagenes/cuadro-spotify-disenos-7-12.webp","imagenes/cuadro-spotify-disenos-13-14.webp"],
+    alt:"Cuadro personalizado Spotify con marco de madera y una placa de canción con la foto de una pareja",
+    fotosGrandes:{ sufijo:"-grande", salvo:["imagenes/cuadro-spotify-personalizado-portada.webp"] },
+    disenos:14,
+    mockups:{
+      "4-colores":"imagenes/cuadro-spotify-diseno-{n}-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
+      "gris-beige":"imagenes/cuadro-spotify-diseno-{n}-20x30-marco-gris-y-beige.webp",
+      "cafe-33x48":"imagenes/cuadro-spotify-diseno-{n}-33x48-marco-cafe.webp"
+    } }),
 
   crearCuadroPersonalizadoPorMarco({ id:"cuadro-nacimiento", nombre:"Cuadro personalizado nacimiento",
     descripcion:"Cuadro grande para anunciar o recordar el nacimiento de tu bebé, con su nombre, fecha, talla, peso, hora y las fotos del recién nacido. Elige entre 15 diseños con animalitos del bosque, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café.",
