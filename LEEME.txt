@@ -1,109 +1,30 @@
-PORTADAS NUEVAS DE LOS CUADROS PERSONALIZADOS (10 afiches) + PORTADA «ELIGE TU CUADRO» DE CUADRO + FOTO
+PORTADA NUEVA DEL CUADRO FÚNEBRE: «Siempre en Nuestro Corazón»
 
 QUÉ CAMBIA
-  1) Cada cuadro personalizado abre ahora con su afiche nuevo como primera foto (en su página, en «Cuadros por ocasión» y donde se use su portada):
-       Cumpleaños        «Feliz Cumpleaños»      cuadro-cumpleanos-personalizado-afiche.webp      (NUEVA primera foto: antes abría con el collage 1-6, que sigue en la galería como foto 2)
-       Nacimiento        «Hola, Mundo»           cuadro-recien-nacido-personalizado-afiche.webp
-       Spotify           «Tu Canción Favorita»   cuadro-spotify-personalizado-afiche.webp
-       Día del Niño      «Feliz Día del Niño»    cuadro-dia-del-nino-personalizado-afiche.webp
-       Navidad           «Feliz Navidad»         cuadro-navidad-personalizado-afiche.webp
-       San Valentín      «Feliz San Valentín»    cuadro-san-valentin-personalizado-afiche.webp
-       Día de la Madre   «Feliz Día, Mamá»       cuadro-dia-de-la-madre-personalizado-afiche.webp
-       Día del Padre     «Feliz Día, Papá»       cuadro-dia-del-padre-personalizado-afiche.webp
-       Enamorados        «Nuestra Historia»      cuadro-enamorados-personalizado-afiche.webp
-       Graduación        «Feliz Graduación»      cuadro-graduacion-personalizado-afiche.webp
-     Fúnebre NO cambia: no mandaste afiche, sigue con imagenes/publicuadrofunebre.png.
-  2) Cuadro + foto: la portada principal (la tarjeta de «Cuadro + foto» en la página de Cuadros y la tarjeta de «Cuadros» del inicio) es ahora tu afiche «Elige tu cuadro»:
-       cuadro-con-foto-elige-tu-cuadro-afiche.webp   (reemplaza a la foto de la pareja frente al lago). La imagen para compartir de la página de Cuadros y de la guía también es esta.
-  3) Los afiches ahora SÍ tienen zoom: cada uno trae su versión de 2000x2000 px, y al hacer clic se abre en pantalla completa con la foto grande (antes las portadas se mostraban tal cual, sin versión grande).
-  4) Textos alternativos nuevos (los que leen los lectores de pantalla y Google Imágenes) para describir cada afiche, y el de «Elige tu cuadro»:
-     «Elige tu cuadro: marcos vacíos de madera en tres estilos, plano grande café, gris y beige, y con profundidad en cuatro colores».
-  Precios, cobro con tarjeta o transferencia, carrito, WhatsApp y costos de envío NO se tocaron (comprobé que precios.json sale idéntico: 87 productos, mismos valores).
+  El cuadro fúnebre abre ahora con tu afiche nuevo como primera foto (en su página y en «Cuadros por ocasión»), con zoom de 2000x2000 px, imagen para compartir y datos de Google actualizados.
+  Texto alternativo nuevo: «Cuadros personalizados fúnebres con la foto de un ser querido y el texto «En memoria de», entre velas y flores blancas, bajo el título «Siempre en Nuestro Corazón»».
+  Precios, carrito, cobro y WhatsApp no se tocaron.
 
 ORDEN PARA SUBIR
-  PRIMERO las fotos grandes: «18b-portadas-cuadros-fotos-grandes.zip» (10 fotos de zoom).
-  DESPUÉS este zip (16 archivos + 11 imágenes + este LEEME).
-  Los zips anteriores (7 al 17, incluidos 11b, 13b, 14b, 15b, 16b y 17b) tienen que estar subidos antes: este catalogo.js y estas páginas parten del estado del zip 17.
+  PRIMERO la foto grande: «19b-portada-funebre-foto-grande.zip» (1 imagen).
+  DESPUÉS este zip (3 archivos + 1 imagen + este LEEME).
+  El zip 18 (portadas de los otros 10 cuadros) tiene que estar subido antes: este catalogo.js parte de él.
 
 QUÉ SUBIR DE ESTE ZIP (repositorio accesorizate/Spa, cada archivo en la misma ubicación que aquí)
-  catalogo.js                                                           (raíz)  <- portada y texto de las 10 fotos de cuadros + la tarjeta «Cuadros» del inicio
-  index.html                                                            (inicio)  <- ver «PÁGINAS FUERA DE CUADROS» más abajo
-  navidad/index.html                                                    (página de Navidad)  <- ver «PÁGINAS FUERA DE CUADROS»
-  cuadros-personalizados/index.html                                     (página de Cuadros: tarjeta, vista previa y datos de «Cuadro + foto»)
-  cuadros-personalizados/por-ocasion/index.html                         (las 11 tarjetas de «Cuadros por ocasión»)
-  cuadros-personalizados/cumpleanos/index.html
-  cuadros-personalizados/dia-de-la-madre/index.html
-  cuadros-personalizados/dia-del-nino/index.html
-  cuadros-personalizados/dia-del-padre/index.html
-  cuadros-personalizados/graduacion/index.html
-  cuadros-personalizados/nacimiento/index.html
-  cuadros-personalizados/navidad/index.html
-  cuadros-personalizados/san-valentin/index.html                        (lleva dos cuadros: enamorados y San Valentín)
-  cuadros-personalizados/spotify/index.html
-  ideas/como-crear-un-cuadro-personalizado-con-tus-fotos/index.html     (guía: imagen para compartir y datos de Google)
-  ideas/regalos-personalizados-con-fotos-para-navidad/index.html        (guía de Navidad: imagen para compartir y datos de Google)
-  imagenes/  11 imágenes «...-afiche.webp»  (todas nuevas: no reemplazan ninguna foto que ya tengas)
-NO subas precios.json ni ocultos.js (ocultos.js es tuyo y no se toca). precios.json lo genera la automatización de GitHub cuando cambia catalogo.js: en «Actions» espera a que termine en verde.
-tienda.js y tienda.css NO cambian en esta entrega.
-
-PÁGINAS FUERA DE CUADROS (inicio, Navidad y las dos guías)
-  En esas 4 páginas solo cambié el nombre de la imagen (y, en Navidad, el texto de la imagen para compartir y la tarjeta del cuadro). Mi copia de esas páginas es la de la última vez que me pasaste el sitio.
-  Si desde entonces las editaste a mano, NO las subas: avísame y te las mando con tus cambios, o aplica tú el cambio mínimo en cada una (buscar y reemplazar):
-    index.html
-      imagenes/cuadro-navidad-personalizado-portada.webp   ->   imagenes/cuadro-navidad-personalizado-afiche.webp        (1 vez: la primera imagen del carrusel de arriba)
-      imagenes/cuadro-con-foto-portada.webp                ->   imagenes/cuadro-con-foto-elige-tu-cuadro-afiche.webp   (1 vez: la tarjeta «Cuadros»)
-      «Cuadro de madera con la foto de una pareja sentada frente a un lago al atardecer»  ->  «Elige tu cuadro: marcos vacíos de madera en tres estilos, plano grande café, gris y beige, y con profundidad en cuatro colores»
-    ideas/regalos-personalizados-con-fotos-para-navidad/index.html
-      imagenes/cuadro-navidad-personalizado-portada.webp   ->   imagenes/cuadro-navidad-personalizado-afiche.webp        (2 veces)
-    ideas/como-crear-un-cuadro-personalizado-con-tus-fotos/index.html
-      imagenes/cuadro-con-foto-portada.webp                ->   imagenes/cuadro-con-foto-elige-tu-cuadro-afiche.webp   (2 veces)
-      «Cuadro de madera con la foto de una pareja frente a un lago»  ->  el mismo texto nuevo de arriba
-    navidad/index.html: además de la imagen (5 veces), la tarjeta del cuadro navideño se vuelve a escribir completa (lo hace solo el archivo que va en el zip); conviene subir el archivo entero.
-  Las páginas dentro de cuadros-personalizados/ son todas mías, esas súbelas sin miedo.
+  catalogo.js                                                    (raíz)  <- portada y texto de la foto del cuadro fúnebre
+  cuadros-personalizados/funebre/index.html                      (página del cuadro fúnebre)
+  cuadros-personalizados/por-ocasion/index.html                  (la tarjeta del cuadro fúnebre)
+  imagenes/cuadro-funebre-personalizado-afiche.webp              (imagen nueva, 67 KB)
+NO subas precios.json ni ocultos.js. precios.json lo genera la automatización de GitHub: en «Actions» espera a que termine en verde.
+La portada anterior (imagenes/publicuadrofunebre.png) ya no la usa ninguna página: no la borres todavía (por si Merchant Center o una publicación antigua apunta a ella).
 
 DESPUÉS DE SUBIR
-  Mensaje sugerido: "Portadas nuevas de los cuadros personalizados y de Cuadro + foto".
-  Revisa en una ventana de incógnito. Si no ves los cambios, en Cloudflare ve a Caching > Configuration > Purge Cache > "Custom purge" y purga:
-    https://accesorizate.cl/
-    https://accesorizate.cl/navidad/
-    https://accesorizate.cl/cuadros-personalizados/
+  Mensaje sugerido: "Portada nueva del cuadro fúnebre".
+  Si en una ventana de incógnito no ves el cambio, en Cloudflare: Caching > Configuration > Purge Cache > "Custom purge":
+    https://accesorizate.cl/cuadros-personalizados/funebre/
     https://accesorizate.cl/cuadros-personalizados/por-ocasion/
-    https://accesorizate.cl/cuadros-personalizados/cumpleanos/
-    https://accesorizate.cl/cuadros-personalizados/dia-de-la-madre/
-    https://accesorizate.cl/cuadros-personalizados/dia-del-nino/
-    https://accesorizate.cl/cuadros-personalizados/dia-del-padre/
-    https://accesorizate.cl/cuadros-personalizados/graduacion/
-    https://accesorizate.cl/cuadros-personalizados/nacimiento/
-    https://accesorizate.cl/cuadros-personalizados/navidad/
-    https://accesorizate.cl/cuadros-personalizados/san-valentin/
-    https://accesorizate.cl/cuadros-personalizados/spotify/
-    https://accesorizate.cl/ideas/como-crear-un-cuadro-personalizado-con-tus-fotos/
-    https://accesorizate.cl/ideas/regalos-personalizados-con-fotos-para-navidad/
-  Las imágenes tienen nombres nuevos, así que no hace falta purgarlas: ningún navegador ni red social las tiene guardadas.
-  Facebook, Instagram y WhatsApp guardan la vista previa de los enlaces; si quieres que ya muestren los afiches, pega el enlace en https://developers.facebook.com/tools/debug/ y pulsa «Scrape Again».
-
-ARCHIVOS VIEJOS
-  Las portadas anteriores (cuadro-navidad-personalizado-portada.webp, publicuadrovalentin1.png, publicuadrodianino.png, cuadro-con-foto-portada.webp, etc.) ya no las usa ninguna página ni el catálogo.
-  NO las borres todavía: si Google Merchant Center o alguna publicación antigua apunta a ellas, seguirán viéndose. Se pueden borrar más adelante.
-  Las dejé fuera del zip a propósito (no subas ni reemplaces nada con esos nombres).
-
-LAS IMÁGENES
-  Pasé tus 11 PNG de 3000x3000 px a WebP: la normal de 1000x1000 px (entre 33 y 131 KB) y la «-grande» de 2000x2000 px (entre 175 y 335 KB) para el zoom y la pantalla completa. «Elige tu cuadro» no lleva versión grande
-  porque se usa solo como portada de la tarjeta de Cuadros (33 KB). Comparé cada WebP con su PNG original (sin diferencias visibles) y verifiqué a ojo que cada afiche está en el producto que corresponde:
-  «Nuestra Historia» va en Enamorados (diseños de aniversario) y «Feliz San Valentín» en San Valentín.
-  Nombres con el tema y la palabra «afiche», sin tildes ni espacios.
-
-COSAS QUE QUIERO QUE SEPAS
-  - Cumpleaños es el único que cambia de largo: antes tenía 4 fotos de portada y ahora 5 (el afiche va primero), y su imagen para compartir y la que ve Google pasan a ser el afiche.
-  - En la página de Cuadros, la tarjeta «Cuadro personalizado» (la que lleva a «por ocasión») y la primera imagen del carrusel del inicio siguen usando la portada de Navidad, como antes, ahora con el afiche «Feliz Navidad».
-    Pasada la temporada puede convenir cambiarlas por otro afiche; avísame cuál y lo hago.
-  - Los afiches traen texto dentro de la imagen («Feliz Navidad», «Hola, Mundo», etc.). Los textos alternativos lo mencionan, pero si algún día cambias el texto de un afiche, avísame para actualizarlo.
-  - Revisión que te pido: los diseños del afiche del Día del Niño traen personajes de dibujos animados y los del afiche de graduación fotos de personas y nombres de instituciones reales. Confirma que tienes permiso para usarlos en la web y en redes.
-    (Es la misma advertencia que te hice en las entregas 16 y 17: los afiches los armaste con esos mismos diseños.)
+  La imagen tiene nombre nuevo, así que no hace falta purgarla.
 
 PRUEBAS QUE HICE
-  116 comprobaciones de las portadas, en computador y celular: los 11 archivos (tamaño, peso y que existan las versiones grandes); que la tarjeta de cada uno de los 10 cuadros abra con su afiche, con la miniatura marcada y el contador correcto;
-  que al hacer clic se abra la pantalla completa con la foto de 2000 px; que «Cuadros por ocasión» muestre el afiche de cada cuadro (y la portada de siempre en fúnebre); la tarjeta de «Cuadro + foto» en la página de Cuadros y en el inicio
-  (imagen, texto alternativo y enlace); la página de Navidad; la imagen para compartir y los datos de Google de cada página; que no quede ninguna portada vieja nombrada en el catálogo ni en las páginas; sin errores de JavaScript ni archivos que no cargan.
-  Además las 80 de la vista grande (la tarjeta escrita en el HTML es idéntica a la que dibuja la tienda en todas las páginas de cuadros, y el zoom de Navidad) y la revisión de las 44 páginas del sitio:
-  sin enlaces ni imágenes rotas y sin cambios en precios (precios.json idéntico al de antes).
+  125 comprobaciones de portadas (ahora con fúnebre incluido, en computador y celular): archivos, tarjeta, zoom a 2000 px, «Cuadros por ocasión», imagen para compartir y datos de Google, sin portadas viejas y sin errores;
+  las 80 de la vista grande (tarjeta escrita en el HTML igual a la que dibuja la tienda) y la revisión de las 44 páginas del sitio. Precios sin cambios.

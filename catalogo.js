@@ -368,9 +368,9 @@ const TODOS_LOS_PRODUCTOS = [
 
   crearCuadroPersonalizadoPorMarco({ id:"cuadro-funebre", nombre:"Cuadro personalizado fúnebre",
     descripcion:"Cuadro grande como homenaje o recuerdo de un ser querido, con su foto, su nombre y las fechas. Elige entre 10 diseños fúnebres, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café.",
-    imagen:["imagenes/publicuadrofunebre.png","imagenes/cuadro-funebre-recuerdo-disenos-1-6.webp","imagenes/cuadro-funebre-recuerdo-disenos-7-10.webp"],
-    alt:"Cuadro personalizado fúnebre con marco de madera, la foto de una persona y el texto «En memoria de»",
-    fotosGrandes:{ sufijo:"-grande", salvo:["imagenes/publicuadrofunebre.png"] },
+    imagen:["imagenes/cuadro-funebre-personalizado-afiche.webp","imagenes/cuadro-funebre-recuerdo-disenos-1-6.webp","imagenes/cuadro-funebre-recuerdo-disenos-7-10.webp"],
+    alt:"Cuadros personalizados fúnebres con la foto de un ser querido y el texto «En memoria de», entre velas y flores blancas, bajo el título «Siempre en Nuestro Corazón»",
+    fotosGrandes:{ sufijo:"-grande", salvo:[] },
     disenos:10,
     mockups:{
       "4-colores":"imagenes/cuadro-funebre-recuerdo-diseno-{n}-20x30-21x29-30x40-marco-blanco-negro-madera.webp",

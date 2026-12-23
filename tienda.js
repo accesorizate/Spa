@@ -925,7 +925,7 @@ function valoresPorDefecto(prod) {
 // -- Destacados --
 const destacadosGrid = document.getElementById("destacadosGrid");
 if (destacadosGrid) {
-  const idsDestacados = ["stickers-anime", "libretas", "llavero", "cuadro-foto-10x15", "photocards"];
+  const idsDestacados = ["stickers-anime", "libretas", "llavero", "cuadro-foto-marco-cafe-con-blanco", "photocards"];
   const listaDestacados = idsDestacados
     .map(id => productos.find(p => p.id === id))
     .filter(Boolean);

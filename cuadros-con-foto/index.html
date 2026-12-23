@@ -24,7 +24,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261129b"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261223b"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261129b">
+<link rel="stylesheet" href="tienda.css?v=20261223a">
 </head>
 <body>
 
@@ -71,148 +71,119 @@
   </div>
 </section>
 
-<main id="catalogo" class="wrap"><div data-catalogo-base><section class="categoria" id="cuadros"><div class="wrap"><h2>Elige el tamaño y el marco</h2><div class="grid">
-    <article class="card" data-card-id="cuadro-foto-10x15">
-      
-    <div class="card-media" data-media-de="cuadro-foto-10x15" data-imagenes="[&quot;imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp&quot;]">
-      <img data-imagen-de="cuadro-foto-10x15" src="imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp" data-respaldo="imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp" alt="Cuatro cuadros con marco café con blanco, de 18x24, 15x20, 13x18 y 10x15 cm, con la foto de un gato" loading="eager" fetchpriority="high" decoding="async">
-      
-      
-    </div>
-  
+<main id="catalogo" class="wrap"><div data-catalogo-base><section class="categoria" id="productos"><div class="wrap"><h2>Elige tu cuadro</h2><div class="grid">
+    <article class="card card-grande" data-card-id="cuadro-foto-marco-cafe-con-blanco">
+      <div class="galeria">
+        <div class="galeria-miniaturas" role="group" aria-label="Fotos del producto" hidden=""><button type="button" class="miniatura active" data-indice="0" aria-label="Ver foto 1" aria-current="true"><img src="imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp"></button></div>
+        <div class="card-media galeria-principal" data-media-de="cuadro-foto-marco-cafe-con-blanco" data-imagenes="[&quot;imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp&quot;]" data-alts="[&quot;Cuatro cuadros con marco café con blanco, de 18x24, 15x20, 13x18 y 10x15 cm, con la foto de un gato&quot;]" data-activa="0">
+          <img data-imagen-de="cuadro-foto-marco-cafe-con-blanco" src="imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp" data-respaldo="imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp" alt="Cuatro cuadros con marco café con blanco, de 18x24, 15x20, 13x18 y 10x15 cm, con la foto de un gato" loading="eager" fetchpriority="high" decoding="async">
+          <span class="zoom-lente" hidden=""></span>
+          <button type="button" class="galeria-ampliar" aria-label="Ver la foto a pantalla completa"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></button>
+          <span class="galeria-contador" aria-hidden="true" hidden="">1 / 1</span>
+        </div>
+      </div>
       <div class="card-body">
-        
-        <h3>Cuadro + foto 10x15 cm</h3>
-        <p class="desc">Cuadro con foto de 10x15 cm: imprimimos tu fotografía y la ponemos en un marco de madera café con blanco.</p>
-        
+        <h3>Cuadro + foto marco café con blanco</h3>
+        <p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="cuadro-foto-marco-cafe-con-blanco">$3.500</span><span class="precio-unidad" data-unidad-de="cuadro-foto-marco-cafe-con-blanco" hidden=""></span></span></p>
         
       <div class="opcion">
-        <label>Color del marco</label>
+        <label>Tamaño</label>
         
-    <select data-prod="cuadro-foto-10x15" data-opcion="Color del marco" aria-label="Color del marco de Cuadro + foto 10x15 cm">
-      <option value="Café con blanco" selected="">Café con blanco</option>
+    <select data-prod="cuadro-foto-marco-cafe-con-blanco" data-opcion="Tamaño" aria-label="Tamaño de Cuadro + foto marco café con blanco">
+      <option value="10x15" selected="">10x15</option><option value="13x18">13x18</option><option value="15x20">15x20</option><option value="18x24">18x24</option>
     </select>
   
       </div>
     
         <p class="nota-personalizada">Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
         
-        <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="cuadro-foto-10x15">$3.500</span><span class="precio-unidad" data-unidad-de="cuadro-foto-10x15" hidden=""></span></span>
-          <button type="button" class="add-btn" onclick="agregarAlCarrito('cuadro-foto-10x15')">Agregar</button>
-        </div>
+        <div class="card-foot"><button type="button" class="add-btn" onclick="agregarAlCarrito('cuadro-foto-marco-cafe-con-blanco')">Agregar</button></div>
       </div>
+      <div class="zoom-panel" hidden="" aria-hidden="true"></div>
     </article>
   
-    <article class="card" data-card-id="cuadro-foto-13x18">
-      
-    <div class="card-media" data-media-de="cuadro-foto-13x18" data-imagenes="[&quot;imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp&quot;,&quot;imagenes/cuadro-con-foto-13x18-18x24-marco-cafe.webp&quot;]">
-      <img data-imagen-de="cuadro-foto-13x18" src="imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp" data-respaldo="imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp" alt="Cuatro cuadros con marco café con blanco, de 18x24, 15x20, 13x18 y 10x15 cm, con la foto de un gato" loading="lazy" fetchpriority="low" decoding="async">
-      
-      <div class="card-media-dots"><button type="button" class="media-dot active" data-indice="0" aria-label="Ver foto 1"></button><button type="button" class="media-dot" data-indice="1" aria-label="Ver foto 2"></button></div>
-    </div>
-  
+    <article class="card card-grande" data-card-id="cuadro-foto-marco-cafe">
+      <div class="galeria">
+        <div class="galeria-miniaturas" role="group" aria-label="Fotos del producto" hidden=""><button type="button" class="miniatura active" data-indice="0" aria-label="Ver foto 1" aria-current="true"><img src="imagenes/cuadro-con-foto-13x18-18x24-marco-cafe.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/cuadro-con-foto-13x18-18x24-marco-cafe.webp"></button></div>
+        <div class="card-media galeria-principal" data-media-de="cuadro-foto-marco-cafe" data-imagenes="[&quot;imagenes/cuadro-con-foto-13x18-18x24-marco-cafe.webp&quot;]" data-alts="[&quot;Dos cuadros con marco de madera color café, de 18x24 y 13x18 cm, con la foto de un gato&quot;]" data-activa="0">
+          <img data-imagen-de="cuadro-foto-marco-cafe" src="imagenes/cuadro-con-foto-13x18-18x24-marco-cafe.webp" data-respaldo="imagenes/cuadro-con-foto-13x18-18x24-marco-cafe.webp" alt="Dos cuadros con marco de madera color café, de 18x24 y 13x18 cm, con la foto de un gato" loading="lazy" fetchpriority="low" decoding="async">
+          <span class="zoom-lente" hidden=""></span>
+          <button type="button" class="galeria-ampliar" aria-label="Ver la foto a pantalla completa"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></button>
+          <span class="galeria-contador" aria-hidden="true" hidden="">1 / 1</span>
+        </div>
+      </div>
       <div class="card-body">
-        
-        <h3>Cuadro + foto 13x18 cm</h3>
-        <p class="desc">Cuadro con foto de 13x18 cm: imprimimos tu fotografía en un marco de madera. Elige el marco: café con blanco o café.</p>
-        
+        <h3>Cuadro + foto marco café</h3>
+        <p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="cuadro-foto-marco-cafe">$4.500</span><span class="precio-unidad" data-unidad-de="cuadro-foto-marco-cafe" hidden=""></span></span></p>
         
       <div class="opcion">
-        <label>Color del marco</label>
+        <label>Tamaño</label>
         
-    <select data-prod="cuadro-foto-13x18" data-opcion="Color del marco" aria-label="Color del marco de Cuadro + foto 13x18 cm">
-      <option value="Café con blanco" selected="">Café con blanco</option><option value="Café">Café</option>
+    <select data-prod="cuadro-foto-marco-cafe" data-opcion="Tamaño" aria-label="Tamaño de Cuadro + foto marco café">
+      <option value="13x18" selected="">13x18</option><option value="18x24">18x24</option>
     </select>
   
       </div>
     
         <p class="nota-personalizada">Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
         
-        <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="cuadro-foto-13x18">$4.500</span><span class="precio-unidad" data-unidad-de="cuadro-foto-13x18" hidden=""></span></span>
-          <button type="button" class="add-btn" onclick="agregarAlCarrito('cuadro-foto-13x18')">Agregar</button>
-        </div>
+        <div class="card-foot"><button type="button" class="add-btn" onclick="agregarAlCarrito('cuadro-foto-marco-cafe')">Agregar</button></div>
       </div>
+      <div class="zoom-panel" hidden="" aria-hidden="true"></div>
     </article>
   
-    <article class="card" data-card-id="cuadro-foto-15x20">
-      
-    <div class="card-media" data-media-de="cuadro-foto-15x20" data-imagenes="[&quot;imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp&quot;]">
-      <img data-imagen-de="cuadro-foto-15x20" src="imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp" data-respaldo="imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp" alt="Cuatro cuadros con marco café con blanco, de 18x24, 15x20, 13x18 y 10x15 cm, con la foto de un gato" loading="lazy" fetchpriority="low" decoding="async">
-      
-      
-    </div>
-  
+    <article class="card card-grande" data-card-id="cuadro-foto-marco-blanco-negro-madera">
+      <div class="galeria">
+        <div class="galeria-miniaturas" role="group" aria-label="Fotos del producto" hidden=""><button type="button" class="miniatura active" data-indice="0" aria-label="Ver foto 1" aria-current="true"><img src="imagenes/cuadro-con-foto-20x30-21x29-30x40-marco-blanco-negro-madera.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/cuadro-con-foto-20x30-21x29-30x40-marco-blanco-negro-madera.webp"></button></div>
+        <div class="card-media galeria-principal" data-media-de="cuadro-foto-marco-blanco-negro-madera" data-imagenes="[&quot;imagenes/cuadro-con-foto-20x30-21x29-30x40-marco-blanco-negro-madera.webp&quot;]" data-alts="[&quot;Cuatro cuadros con la foto de una pareja: 30x40 blanco, 21x29 negro, 20x30 madera clara y 20x30 madera naranjo&quot;]" data-activa="0">
+          <img data-imagen-de="cuadro-foto-marco-blanco-negro-madera" src="imagenes/cuadro-con-foto-20x30-21x29-30x40-marco-blanco-negro-madera.webp" data-respaldo="imagenes/cuadro-con-foto-20x30-21x29-30x40-marco-blanco-negro-madera.webp" alt="Cuatro cuadros con la foto de una pareja: 30x40 blanco, 21x29 negro, 20x30 madera clara y 20x30 madera naranjo" loading="lazy" fetchpriority="low" decoding="async">
+          <span class="zoom-lente" hidden=""></span>
+          <button type="button" class="galeria-ampliar" aria-label="Ver la foto a pantalla completa"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></button>
+          <span class="galeria-contador" aria-hidden="true" hidden="">1 / 1</span>
+        </div>
+      </div>
       <div class="card-body">
+        <h3>Cuadro + foto marco blanco, negro o madera</h3>
+        <p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="cuadro-foto-marco-blanco-negro-madera">$9.990</span><span class="precio-unidad" data-unidad-de="cuadro-foto-marco-blanco-negro-madera" hidden=""></span></span></p>
         
-        <h3>Cuadro + foto 15x20 cm</h3>
-        <p class="desc">Cuadro con foto de 15x20 cm: imprimimos tu fotografía y la ponemos en un marco de madera café con blanco.</p>
+      <div class="opcion">
+        <label>Tamaño</label>
         
-        
+    <select data-prod="cuadro-foto-marco-blanco-negro-madera" data-opcion="Tamaño" aria-label="Tamaño de Cuadro + foto marco blanco, negro o madera">
+      <option value="20x30" selected="">20x30</option><option value="21x29">21x29</option><option value="30x40">30x40</option>
+    </select>
+  
+      </div>
+    
       <div class="opcion">
         <label>Color del marco</label>
         
-    <select data-prod="cuadro-foto-15x20" data-opcion="Color del marco" aria-label="Color del marco de Cuadro + foto 15x20 cm">
-      <option value="Café con blanco" selected="">Café con blanco</option>
+    <select data-prod="cuadro-foto-marco-blanco-negro-madera" data-opcion="Color del marco" aria-label="Color del marco de Cuadro + foto marco blanco, negro o madera">
+      <option value="Blanco" selected="">Blanco</option><option value="Negro">Negro</option><option value="Madera clara">Madera clara</option><option value="Madera naranjo">Madera naranjo</option>
     </select>
   
       </div>
     
         <p class="nota-personalizada">Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
         
-        <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="cuadro-foto-15x20">$5.500</span><span class="precio-unidad" data-unidad-de="cuadro-foto-15x20" hidden=""></span></span>
-          <button type="button" class="add-btn" onclick="agregarAlCarrito('cuadro-foto-15x20')">Agregar</button>
-        </div>
+        <div class="card-foot"><button type="button" class="add-btn" onclick="agregarAlCarrito('cuadro-foto-marco-blanco-negro-madera')">Agregar</button></div>
       </div>
+      <div class="zoom-panel" hidden="" aria-hidden="true"></div>
     </article>
   
-    <article class="card" data-card-id="cuadro-foto-18x24">
-      
-    <div class="card-media" data-media-de="cuadro-foto-18x24" data-imagenes="[&quot;imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp&quot;,&quot;imagenes/cuadro-con-foto-13x18-18x24-marco-cafe.webp&quot;]">
-      <img data-imagen-de="cuadro-foto-18x24" src="imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp" data-respaldo="imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp" alt="Cuatro cuadros con marco café con blanco, de 18x24, 15x20, 13x18 y 10x15 cm, con la foto de un gato" loading="lazy" fetchpriority="low" decoding="async">
-      
-      <div class="card-media-dots"><button type="button" class="media-dot active" data-indice="0" aria-label="Ver foto 1"></button><button type="button" class="media-dot" data-indice="1" aria-label="Ver foto 2"></button></div>
-    </div>
-  
-      <div class="card-body">
-        
-        <h3>Cuadro + foto 18x24 cm</h3>
-        <p class="desc">Cuadro con foto de 18x24 cm: imprimimos tu fotografía en un marco de madera. Elige el marco: café con blanco o café.</p>
-        
-        
-      <div class="opcion">
-        <label>Color del marco</label>
-        
-    <select data-prod="cuadro-foto-18x24" data-opcion="Color del marco" aria-label="Color del marco de Cuadro + foto 18x24 cm">
-      <option value="Café con blanco" selected="">Café con blanco</option><option value="Café">Café</option>
-    </select>
-  
-      </div>
-    
-        <p class="nota-personalizada">Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
-        
-        <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="cuadro-foto-18x24">$6.000</span><span class="precio-unidad" data-unidad-de="cuadro-foto-18x24" hidden=""></span></span>
-          <button type="button" class="add-btn" onclick="agregarAlCarrito('cuadro-foto-18x24')">Agregar</button>
+    <article class="card card-grande" data-card-id="cuadro-foto-20x30-gris-beige">
+      <div class="galeria">
+        <div class="galeria-miniaturas" role="group" aria-label="Fotos del producto" hidden=""><button type="button" class="miniatura active" data-indice="0" aria-label="Ver foto 1" aria-current="true"><img src="imagenes/cuadro-con-foto-20x30-marco-gris-y-beige.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/cuadro-con-foto-20x30-marco-gris-y-beige.webp"></button></div>
+        <div class="card-media galeria-principal" data-media-de="cuadro-foto-20x30-gris-beige" data-imagenes="[&quot;imagenes/cuadro-con-foto-20x30-marco-gris-y-beige.webp&quot;]" data-alts="[&quot;Dos marcos de 20x30 cm, uno gris y otro beige, con una foto de tulipanes rosados&quot;]" data-activa="0">
+          <img data-imagen-de="cuadro-foto-20x30-gris-beige" src="imagenes/cuadro-con-foto-20x30-marco-gris-y-beige.webp" data-respaldo="imagenes/cuadro-con-foto-20x30-marco-gris-y-beige.webp" alt="Dos marcos de 20x30 cm, uno gris y otro beige, con una foto de tulipanes rosados" loading="lazy" fetchpriority="low" decoding="async">
+          <span class="zoom-lente" hidden=""></span>
+          <button type="button" class="galeria-ampliar" aria-label="Ver la foto a pantalla completa"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></button>
+          <span class="galeria-contador" aria-hidden="true" hidden="">1 / 1</span>
         </div>
       </div>
-    </article>
-  
-    <article class="card" data-card-id="cuadro-foto-20x30-gris-beige">
-      
-    <div class="card-media" data-media-de="cuadro-foto-20x30-gris-beige" data-imagenes="[&quot;imagenes/cuadro-con-foto-20x30-marco-gris-y-beige.webp&quot;]">
-      <img data-imagen-de="cuadro-foto-20x30-gris-beige" src="imagenes/cuadro-con-foto-20x30-marco-gris-y-beige.webp" data-respaldo="imagenes/cuadro-con-foto-20x30-marco-gris-y-beige.webp" alt="Dos marcos de 20x30 cm, uno gris y otro beige, con una foto de tulipanes rosados" loading="lazy" fetchpriority="low" decoding="async">
-      
-      
-    </div>
-  
       <div class="card-body">
-        
         <h3>Cuadro + foto 20x30 cm gris o beige</h3>
-        <p class="desc">Cuadro con foto de 20x30 cm: imprimimos tu fotografía en un marco gris o beige. Elige el color del marco.</p>
-        
+        <p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="cuadro-foto-20x30-gris-beige">$10.990</span><span class="precio-unidad" data-unidad-de="cuadro-foto-20x30-gris-beige" hidden=""></span></span></p>
         
       <div class="opcion">
         <label>Color del marco</label>
@@ -225,122 +196,24 @@
     
         <p class="nota-personalizada">Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
         
-        <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="cuadro-foto-20x30-gris-beige">$10.990</span><span class="precio-unidad" data-unidad-de="cuadro-foto-20x30-gris-beige" hidden=""></span></span>
-          <button type="button" class="add-btn" onclick="agregarAlCarrito('cuadro-foto-20x30-gris-beige')">Agregar</button>
-        </div>
+        <div class="card-foot"><button type="button" class="add-btn" onclick="agregarAlCarrito('cuadro-foto-20x30-gris-beige')">Agregar</button></div>
       </div>
+      <div class="zoom-panel" hidden="" aria-hidden="true"></div>
     </article>
   
-    <article class="card" data-card-id="cuadro-foto-20x30">
-      
-    <div class="card-media" data-media-de="cuadro-foto-20x30" data-imagenes="[&quot;imagenes/cuadro-con-foto-20x30-21x29-30x40-marco-blanco-negro-madera.webp&quot;]">
-      <img data-imagen-de="cuadro-foto-20x30" src="imagenes/cuadro-con-foto-20x30-21x29-30x40-marco-blanco-negro-madera.webp" data-respaldo="imagenes/cuadro-con-foto-20x30-21x29-30x40-marco-blanco-negro-madera.webp" alt="Cuatro cuadros con la foto de una pareja: 30x40 blanco, 21x29 negro, 20x30 madera clara y 20x30 madera naranjo" loading="lazy" fetchpriority="low" decoding="async">
-      
-      
-    </div>
-  
-      <div class="card-body">
-        
-        <h3>Cuadro + foto 20x30 cm</h3>
-        <p class="desc">Cuadro con foto de 20x30 cm: imprimimos tu fotografía en un marco blanco, negro, madera clara o madera naranjo. Elige el color del marco.</p>
-        
-        
-      <div class="opcion">
-        <label>Color del marco</label>
-        
-    <select data-prod="cuadro-foto-20x30" data-opcion="Color del marco" aria-label="Color del marco de Cuadro + foto 20x30 cm">
-      <option value="Blanco" selected="">Blanco</option><option value="Negro">Negro</option><option value="Madera clara">Madera clara</option><option value="Madera naranjo">Madera naranjo</option>
-    </select>
-  
-      </div>
-    
-        <p class="nota-personalizada">Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
-        
-        <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="cuadro-foto-20x30">$9.990</span><span class="precio-unidad" data-unidad-de="cuadro-foto-20x30" hidden=""></span></span>
-          <button type="button" class="add-btn" onclick="agregarAlCarrito('cuadro-foto-20x30')">Agregar</button>
+    <article class="card card-grande" data-card-id="cuadro-foto-33x48">
+      <div class="galeria">
+        <div class="galeria-miniaturas" role="group" aria-label="Fotos del producto" hidden=""><button type="button" class="miniatura active" data-indice="0" aria-label="Ver foto 1" aria-current="true"><img src="imagenes/cuadro-con-foto-33x48-marco-cafe.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/cuadro-con-foto-33x48-marco-cafe.webp"></button></div>
+        <div class="card-media galeria-principal" data-media-de="cuadro-foto-33x48" data-imagenes="[&quot;imagenes/cuadro-con-foto-33x48-marco-cafe.webp&quot;]" data-alts="[&quot;Cuadro de 33x48 cm con marco café y un collage navideño con fotos de una familia&quot;]" data-activa="0">
+          <img data-imagen-de="cuadro-foto-33x48" src="imagenes/cuadro-con-foto-33x48-marco-cafe.webp" data-respaldo="imagenes/cuadro-con-foto-33x48-marco-cafe.webp" alt="Cuadro de 33x48 cm con marco café y un collage navideño con fotos de una familia" loading="lazy" fetchpriority="low" decoding="async">
+          <span class="zoom-lente" hidden=""></span>
+          <button type="button" class="galeria-ampliar" aria-label="Ver la foto a pantalla completa"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></button>
+          <span class="galeria-contador" aria-hidden="true" hidden="">1 / 1</span>
         </div>
       </div>
-    </article>
-  
-    <article class="card" data-card-id="cuadro-foto-21x29">
-      
-    <div class="card-media" data-media-de="cuadro-foto-21x29" data-imagenes="[&quot;imagenes/cuadro-con-foto-20x30-21x29-30x40-marco-blanco-negro-madera.webp&quot;]">
-      <img data-imagen-de="cuadro-foto-21x29" src="imagenes/cuadro-con-foto-20x30-21x29-30x40-marco-blanco-negro-madera.webp" data-respaldo="imagenes/cuadro-con-foto-20x30-21x29-30x40-marco-blanco-negro-madera.webp" alt="Cuatro cuadros con la foto de una pareja: 30x40 blanco, 21x29 negro, 20x30 madera clara y 20x30 madera naranjo" loading="lazy" fetchpriority="low" decoding="async">
-      
-      
-    </div>
-  
       <div class="card-body">
-        
-        <h3>Cuadro + foto 21x29 cm</h3>
-        <p class="desc">Cuadro con foto de 21x29 cm: imprimimos tu fotografía en un marco blanco, negro, madera clara o madera naranjo. Elige el color del marco.</p>
-        
-        
-      <div class="opcion">
-        <label>Color del marco</label>
-        
-    <select data-prod="cuadro-foto-21x29" data-opcion="Color del marco" aria-label="Color del marco de Cuadro + foto 21x29 cm">
-      <option value="Blanco" selected="">Blanco</option><option value="Negro">Negro</option><option value="Madera clara">Madera clara</option><option value="Madera naranjo">Madera naranjo</option>
-    </select>
-  
-      </div>
-    
-        <p class="nota-personalizada">Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
-        
-        <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="cuadro-foto-21x29">$9.990</span><span class="precio-unidad" data-unidad-de="cuadro-foto-21x29" hidden=""></span></span>
-          <button type="button" class="add-btn" onclick="agregarAlCarrito('cuadro-foto-21x29')">Agregar</button>
-        </div>
-      </div>
-    </article>
-  
-    <article class="card" data-card-id="cuadro-foto-30x40">
-      
-    <div class="card-media" data-media-de="cuadro-foto-30x40" data-imagenes="[&quot;imagenes/cuadro-con-foto-20x30-21x29-30x40-marco-blanco-negro-madera.webp&quot;]">
-      <img data-imagen-de="cuadro-foto-30x40" src="imagenes/cuadro-con-foto-20x30-21x29-30x40-marco-blanco-negro-madera.webp" data-respaldo="imagenes/cuadro-con-foto-20x30-21x29-30x40-marco-blanco-negro-madera.webp" alt="Cuatro cuadros con la foto de una pareja: 30x40 blanco, 21x29 negro, 20x30 madera clara y 20x30 madera naranjo" loading="lazy" fetchpriority="low" decoding="async">
-      
-      
-    </div>
-  
-      <div class="card-body">
-        
-        <h3>Cuadro + foto 30x40 cm</h3>
-        <p class="desc">Cuadro con foto de 30x40 cm: imprimimos tu fotografía en un marco blanco, negro, madera clara o madera naranjo. Elige el color del marco.</p>
-        
-        
-      <div class="opcion">
-        <label>Color del marco</label>
-        
-    <select data-prod="cuadro-foto-30x40" data-opcion="Color del marco" aria-label="Color del marco de Cuadro + foto 30x40 cm">
-      <option value="Blanco" selected="">Blanco</option><option value="Negro">Negro</option><option value="Madera clara">Madera clara</option><option value="Madera naranjo">Madera naranjo</option>
-    </select>
-  
-      </div>
-    
-        <p class="nota-personalizada">Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
-        
-        <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="cuadro-foto-30x40">$12.990</span><span class="precio-unidad" data-unidad-de="cuadro-foto-30x40" hidden=""></span></span>
-          <button type="button" class="add-btn" onclick="agregarAlCarrito('cuadro-foto-30x40')">Agregar</button>
-        </div>
-      </div>
-    </article>
-  
-    <article class="card" data-card-id="cuadro-foto-33x48">
-      
-    <div class="card-media" data-media-de="cuadro-foto-33x48" data-imagenes="[&quot;imagenes/cuadro-con-foto-33x48-marco-cafe.webp&quot;]">
-      <img data-imagen-de="cuadro-foto-33x48" src="imagenes/cuadro-con-foto-33x48-marco-cafe.webp" data-respaldo="imagenes/cuadro-con-foto-33x48-marco-cafe.webp" alt="Cuadro de 33x48 cm con marco café y un collage navideño con fotos de una familia" loading="lazy" fetchpriority="low" decoding="async">
-      
-      
-    </div>
-  
-      <div class="card-body">
-        
         <h3>Cuadro + foto 33x48 cm</h3>
-        <p class="desc">Cuadro grande con foto de 33x48 cm: imprimimos tu fotografía en un marco color café.</p>
-        
+        <p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="cuadro-foto-33x48">$16.990</span><span class="precio-unidad" data-unidad-de="cuadro-foto-33x48" hidden=""></span></span></p>
         
       <div class="opcion">
         <label>Color del marco</label>
@@ -353,11 +226,9 @@
     
         <p class="nota-personalizada">Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
         
-        <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="cuadro-foto-33x48">$16.990</span><span class="precio-unidad" data-unidad-de="cuadro-foto-33x48" hidden=""></span></span>
-          <button type="button" class="add-btn" onclick="agregarAlCarrito('cuadro-foto-33x48')">Agregar</button>
-        </div>
+        <div class="card-foot"><button type="button" class="add-btn" onclick="agregarAlCarrito('cuadro-foto-33x48')">Agregar</button></div>
       </div>
+      <div class="zoom-panel" hidden="" aria-hidden="true"></div>
     </article>
   </div></div></section></div></main>
 
@@ -372,16 +243,15 @@
 <p>Un cuadro con fotografía también sirve para decorar dormitorios, un living o un rincón de la casa. Si buscas algo más grande para la pared, mira nuestros <a href="/posters-personalizados/">posters personalizados</a>.</p>
 
 <h2>Tamaños y marcos</h2>
-<p>Cada tamaño es un producto con su propio precio: los ves en las tarjetas de arriba, <span data-precios-pagina>desde $3.500</span>. En cada uno eliges el color del marco:</p>
+<p>Hay 5 tipos de cuadro, según el marco: los ves arriba, <span data-precios-pagina>desde $3.500</span>. En cada uno eliges el tamaño y, cuando el marco viene en varios colores, también el color:</p>
 <ul>
-  <li><strong>10x15 y 15x20 cm:</strong> marco café con blanco.</li>
-  <li><strong>13x18 y 18x24 cm:</strong> marco café con blanco o café.</li>
-  <li><strong>20x30 cm gris o beige:</strong> marco gris o beige.</li>
-  <li><strong>20x30, 21x29 y 30x40 cm:</strong> marco blanco, negro, madera clara o madera naranjo.</li>
-  <li><strong>33x48 cm:</strong> marco café.</li>
+  <li><strong>Marco café con blanco:</strong> 10x15, 13x18, 15x20 y 18x24 cm.</li>
+  <li><strong>Marco café:</strong> 13x18 y 18x24 cm.</li>
+  <li><strong>Marco blanco, negro, madera clara o madera naranjo:</strong> 20x30, 21x29 y 30x40 cm.</li>
+  <li><strong>Marco gris o beige:</strong> 20x30 cm.</li>
+  <li><strong>Marco café grande:</strong> 33x48 cm.</li>
 </ul>
 <p>En 20x30 cm hay dos modelos: el de marco gris o beige y el de marco blanco, negro o madera. Las medidas son las de la imagen interior: según el diseño, el cuadro completo puede medir unos centímetros más.</p>
-
 <h2>¿Buscas un diseño pensado para una ocasión?</h2>
 <p>Si prefieres un diseño ya armado para una fecha (Navidad, San Valentín, Día de la Madre, nacimiento y más), mira los <a href="/cuadros-personalizados/por-ocasion/">cuadros personalizados por ocasión</a>.</p>
 
@@ -400,7 +270,7 @@
 <div class="faq">
 <h2>Preguntas frecuentes</h2>
 <h3>¿Qué tamaños y marcos hay?</h3>
-<p>El cuadro viene en 10x15, 13x18, 15x20, 18x24, 20x30 (dos modelos), 21x29, 30x40 y 33x48 cm. Los marcos son café con blanco, café, gris, beige, blanco, negro, madera clara y madera naranjo, según el tamaño: los ves al elegir cada modelo. Las medidas son las de la imagen interior: según el diseño, el cuadro completo puede medir unos centímetros más.</p>
+<p>El cuadro viene en 10x15, 13x18, 15x20, 18x24, 20x30 (dos modelos), 21x29, 30x40 y 33x48 cm. Los marcos son café con blanco, café, gris, beige, blanco, negro, madera clara y madera naranjo, según el tamaño: los ves al elegir cada tipo de cuadro. Las medidas son las de la imagen interior: según el diseño, el cuadro completo puede medir unos centímetros más.</p>
 <h3>¿Cómo envío mi foto?</h3>
 <p>Después de pagar, escríbenos a <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=Venta.accesorizate@gmail.com" target="_blank" rel="noopener">venta.accesorizate@gmail.com</a> con tu foto e indica tu número de pedido. También puedes enviarla por <a href="https://wa.me/56920635715" target="_blank" rel="noopener">WhatsApp</a>.</p>
 <h3>¿Puedo hacer un cuadro con varias fotos?</h3>
@@ -563,7 +433,7 @@
   </div>
 </aside>
 
-<script>window.CONFIG_PAGINA = {"categorias":["Cuadros"],"tituloSeccion":"Elige el tamaño y el marco","seccionActiva":"cuadros"};</script>
+<script>window.CONFIG_PAGINA = {"productos":["cuadro-foto-marco-cafe-con-blanco","cuadro-foto-marco-cafe","cuadro-foto-marco-blanco-negro-madera","cuadro-foto-20x30-gris-beige","cuadro-foto-33x48"],"tituloSeccion":"Elige tu cuadro","categoriaActiva":"Cuadros","seccionActiva":"cuadros"};</script>
 <script>
 // Carga los archivos de la tienda en orden (ya se pidieron desde la cabecera, ver más arriba).
 // Si algo falla, a los 6 segundos se muestra igual el resto de la página.
@@ -571,7 +441,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261129b"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261223b"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");
