@@ -260,9 +260,9 @@ const TODOS_LOS_PRODUCTOS = [
   // Navidad: 12 diseños, 4 tamaños y 7 colores de marco; la foto cambia según el diseño y el marco que se elige.
   crearCuadroPersonalizadoPorMarco({ id:"cuadro-navideno", nombre:"Cuadro personalizado navideño",
     descripcion:"Cuadro grande de Navidad con tu diseño navideño personalizado. Elige entre 12 diseños, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café. El diseño 12 es horizontal.",
-    imagen:["imagenes/cuadro-navidad-personalizado-portada.webp","imagenes/cuadro-navidad-disenos-1-6.webp","imagenes/cuadro-navidad-disenos-7-12.webp"],
-    alt:"Cuadro personalizado navideño con marco de madera y un diseño de copo de nieve con las fotos de una familia",
-    fotosGrandes:{ sufijo:"-grande", salvo:["imagenes/cuadro-navidad-personalizado-portada.webp"] },
+    imagen:["imagenes/cuadro-navidad-personalizado-afiche.webp","imagenes/cuadro-navidad-disenos-1-6.webp","imagenes/cuadro-navidad-disenos-7-12.webp"],
+    alt:"Cuadros personalizados de Navidad con fotos de familia en distintos diseños y marcos, bajo el título «Feliz Navidad»",
+    fotosGrandes:{ sufijo:"-grande", salvo:[] },
     disenos:12,
     mockups:{
       "4-colores":"imagenes/cuadro-navidad-diseno-{n}-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
@@ -272,9 +272,9 @@ const TODOS_LOS_PRODUCTOS = [
 
   crearCuadroPersonalizadoPorMarco({ id:"cuadro-enamorados", nombre:"Cuadro personalizado enamorados",
     descripcion:"Cuadro grande para enamorados con tu diseño y las fotos de tu pareja, ideal para un aniversario o San Valentín. Elige entre 19 diseños, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café.",
-    imagen:["imagenes/cuadro-enamorados-personalizado-portada.webp","imagenes/cuadro-enamorados-disenos-1-6.webp","imagenes/cuadro-enamorados-disenos-7-12.webp","imagenes/cuadro-enamorados-disenos-13-18.webp","imagenes/cuadro-enamorados-disenos-19.webp"],
-    alt:"Cuadro personalizado de enamorados con marco de madera y la foto de una pareja en un diseño de aniversario",
-    fotosGrandes:{ sufijo:"-grande", salvo:["imagenes/cuadro-enamorados-personalizado-portada.webp"] },
+    imagen:["imagenes/cuadro-enamorados-personalizado-afiche.webp","imagenes/cuadro-enamorados-disenos-1-6.webp","imagenes/cuadro-enamorados-disenos-7-12.webp","imagenes/cuadro-enamorados-disenos-13-18.webp","imagenes/cuadro-enamorados-disenos-19.webp"],
+    alt:"Cuadros personalizados de enamorados y aniversario con fotos de pareja en distintos diseños y marcos, bajo el título «Nuestra Historia»",
+    fotosGrandes:{ sufijo:"-grande", salvo:[] },
     disenos:19,
     mockups:{
       "4-colores":"imagenes/cuadro-enamorados-diseno-{n}-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
@@ -284,9 +284,9 @@ const TODOS_LOS_PRODUCTOS = [
 
   crearCuadroPersonalizadoPorMarco({ id:"cuadro-sanvalentin", nombre:"Cuadro personalizado San Valentín",
     descripcion:"Cuadro grande para San Valentín con tu diseño y las fotos de tu pareja, ideal para regalar el 14 de febrero. Elige entre 12 diseños, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café. Los diseños 5 y 6 son horizontales.",
-    imagen:["imagenes/publicuadrovalentin1.png","imagenes/cuadro-san-valentin-disenos-1-6.webp","imagenes/cuadro-san-valentin-disenos-7-12.webp"],
-    alt:"Cuadro personalizado de San Valentín con marco de madera y la foto de una pareja en un diseño para el 14 de febrero",
-    fotosGrandes:{ sufijo:"-grande", salvo:["imagenes/publicuadrovalentin1.png"] },
+    imagen:["imagenes/cuadro-san-valentin-personalizado-afiche.webp","imagenes/cuadro-san-valentin-disenos-1-6.webp","imagenes/cuadro-san-valentin-disenos-7-12.webp"],
+    alt:"Cuadros personalizados de San Valentín con fotos de pareja en distintos diseños y marcos, bajo el título «Feliz San Valentín»",
+    fotosGrandes:{ sufijo:"-grande", salvo:[] },
     disenos:12,
     mockups:{
       "4-colores":"imagenes/cuadro-san-valentin-diseno-{n}-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
@@ -296,9 +296,9 @@ const TODOS_LOS_PRODUCTOS = [
 
   crearCuadroPersonalizadoPorMarco({ id:"cuadro-diamadre", nombre:"Cuadro personalizado Día de la Madre",
     descripcion:"Cuadro grande para regalar a mamá en el Día de la Madre, con tu diseño y tus fotos. Elige entre 12 diseños, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café. Los diseños 1 y 2 son verticales y del 3 al 12 son horizontales.",
-    imagen:["imagenes/cuadro-dia-de-la-madre-portada.webp","imagenes/cuadro-dia-de-la-madre-mama-disenos-1-6.webp","imagenes/cuadro-dia-de-la-madre-mama-disenos-7-12.webp"],
-    alt:"Cuadro personalizado para el Día de la Madre con marco de madera y fotos de una mamá con sus hijos",
-    fotosGrandes:{ sufijo:"-grande", salvo:["imagenes/cuadro-dia-de-la-madre-portada.webp"] },
+    imagen:["imagenes/cuadro-dia-de-la-madre-personalizado-afiche.webp","imagenes/cuadro-dia-de-la-madre-mama-disenos-1-6.webp","imagenes/cuadro-dia-de-la-madre-mama-disenos-7-12.webp"],
+    alt:"Cuadros personalizados para el Día de la Madre con fotos de mamás con sus hijos en distintos diseños y marcos, bajo el título «Feliz Día, Mamá»",
+    fotosGrandes:{ sufijo:"-grande", salvo:[] },
     disenos:12,
     mockups:{
       "4-colores":"imagenes/cuadro-dia-de-la-madre-mama-diseno-{n}-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
@@ -308,9 +308,9 @@ const TODOS_LOS_PRODUCTOS = [
 
   crearCuadroPersonalizadoPorMarco({ id:"cuadro-diapadre", nombre:"Cuadro personalizado Día del Padre",
     descripcion:"Cuadro grande para regalar a papá, a un abuelo o a un futuro papá en el Día del Padre, con tu diseño y tus fotos. Elige entre 17 diseños, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café. Los diseños 6, 7, 9, 10, 12 y 13 son horizontales.",
-    imagen:["imagenes/cuadro-dia-del-padre-portada.webp","imagenes/cuadro-dia-del-padre-papa-disenos-1-6.webp","imagenes/cuadro-dia-del-padre-papa-disenos-7-12.webp","imagenes/cuadro-dia-del-padre-papa-disenos-13-17.webp"],
-    alt:"Cuadro personalizado para el Día del Padre con marco de madera y varias fotos de un papá con sus hijos en un diseño de pizarra",
-    fotosGrandes:{ sufijo:"-grande", salvo:["imagenes/cuadro-dia-del-padre-portada.webp"] },
+    imagen:["imagenes/cuadro-dia-del-padre-personalizado-afiche.webp","imagenes/cuadro-dia-del-padre-papa-disenos-1-6.webp","imagenes/cuadro-dia-del-padre-papa-disenos-7-12.webp","imagenes/cuadro-dia-del-padre-papa-disenos-13-17.webp"],
+    alt:"Cuadros personalizados para el Día del Padre con fotos de papás con sus hijos en distintos diseños y marcos, bajo el título «Feliz Día, Papá»",
+    fotosGrandes:{ sufijo:"-grande", salvo:[] },
     disenos:17,
     mockups:{
       "4-colores":"imagenes/cuadro-dia-del-padre-papa-diseno-{n}-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
@@ -320,9 +320,9 @@ const TODOS_LOS_PRODUCTOS = [
 
   crearCuadroPersonalizadoPorMarco({ id:"cuadro-spotify", nombre:"Cuadro personalizado Spotify",
     descripcion:"Cuadro grande con tu canción favorita en formato placa Spotify, con tu foto y los datos de tu canción. Elige entre 14 diseños, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café.",
-    imagen:["imagenes/cuadro-spotify-personalizado-portada.webp","imagenes/cuadro-spotify-disenos-1-6.webp","imagenes/cuadro-spotify-disenos-7-12.webp","imagenes/cuadro-spotify-disenos-13-14.webp"],
-    alt:"Cuadro personalizado Spotify con marco de madera y una placa de canción con la foto de una pareja",
-    fotosGrandes:{ sufijo:"-grande", salvo:["imagenes/cuadro-spotify-personalizado-portada.webp"] },
+    imagen:["imagenes/cuadro-spotify-personalizado-afiche.webp","imagenes/cuadro-spotify-disenos-1-6.webp","imagenes/cuadro-spotify-disenos-7-12.webp","imagenes/cuadro-spotify-disenos-13-14.webp"],
+    alt:"Cuadros personalizados Spotify con la foto de una pareja y una placa de canción en distintos marcos, bajo el título «Tu Canción Favorita»",
+    fotosGrandes:{ sufijo:"-grande", salvo:[] },
     disenos:14,
     mockups:{
       "4-colores":"imagenes/cuadro-spotify-diseno-{n}-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
@@ -332,9 +332,9 @@ const TODOS_LOS_PRODUCTOS = [
 
   crearCuadroPersonalizadoPorMarco({ id:"cuadro-nacimiento", nombre:"Cuadro personalizado nacimiento",
     descripcion:"Cuadro grande para anunciar o recordar el nacimiento de tu bebé, con su nombre, fecha, talla, peso, hora y las fotos del recién nacido. Elige entre 15 diseños con animalitos del bosque, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café.",
-    imagen:["imagenes/cuadro-recien-nacido-portada.webp","imagenes/cuadro-nacimiento-bebe-disenos-1-6.webp","imagenes/cuadro-nacimiento-bebe-disenos-7-12.webp","imagenes/cuadro-nacimiento-bebe-disenos-13-15.webp"],
-    alt:"Cuadro personalizado de nacimiento con marco de madera y las fotos de un recién nacido en un diseño con animalito del bosque",
-    fotosGrandes:{ sufijo:"-grande", salvo:["imagenes/cuadro-recien-nacido-portada.webp"] },
+    imagen:["imagenes/cuadro-recien-nacido-personalizado-afiche.webp","imagenes/cuadro-nacimiento-bebe-disenos-1-6.webp","imagenes/cuadro-nacimiento-bebe-disenos-7-12.webp","imagenes/cuadro-nacimiento-bebe-disenos-13-15.webp"],
+    alt:"Cuadros personalizados de nacimiento con fotos de un recién nacido en distintos diseños y marcos, bajo el título «Hola, Mundo»",
+    fotosGrandes:{ sufijo:"-grande", salvo:[] },
     disenos:15,
     mockups:{
       "4-colores":"imagenes/cuadro-nacimiento-bebe-diseno-{n}-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
@@ -344,8 +344,8 @@ const TODOS_LOS_PRODUCTOS = [
 
   crearCuadroPersonalizadoPorMarco({ id:"cuadro-cumpleanos", nombre:"Cuadro personalizado cumpleaños",
     descripcion:"Cuadro grande de cumpleaños con tu diseño y las fotos de quien cumple años, ideal para regalar a una amiga, a tu pareja, a un familiar o para unos 15 años. Elige entre 20 diseños de feliz cumpleaños, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café.",
-    imagen:["imagenes/cuadro-cumpleanos-disenos-1-6.webp","imagenes/cuadro-cumpleanos-disenos-7-12.webp","imagenes/cuadro-cumpleanos-disenos-13-18.webp","imagenes/cuadro-cumpleanos-disenos-19-20.webp"],
-    alt:"Seis diseños de cuadro personalizado de cumpleaños con fotos de amigas, pareja y familia",
+    imagen:["imagenes/cuadro-cumpleanos-personalizado-afiche.webp","imagenes/cuadro-cumpleanos-disenos-1-6.webp","imagenes/cuadro-cumpleanos-disenos-7-12.webp","imagenes/cuadro-cumpleanos-disenos-13-18.webp","imagenes/cuadro-cumpleanos-disenos-19-20.webp"],
+    alt:"Cuadros personalizados de cumpleaños con fotos de amigas, pareja y familia en distintos diseños y marcos, bajo el título «Feliz Cumpleaños»",
     fotosGrandes:{ sufijo:"-grande", salvo:[] },
     disenos:20,
     mockups:{
@@ -356,9 +356,9 @@ const TODOS_LOS_PRODUCTOS = [
 
   crearCuadroPersonalizadoPorMarco({ id:"cuadro-dianino", nombre:"Cuadro personalizado Día del Niño",
     descripcion:"Cuadro grande para regalar en el Día del Niño y el Día de la Niña, con tu diseño y las fotos de tu hijo o hija. Elige entre 14 diseños con personajes de dibujos animados, para niño y para niña, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café.",
-    imagen:["imagenes/publicuadrodianino.png","imagenes/cuadro-dia-del-nino-ninos-disenos-1-6.webp","imagenes/cuadro-dia-del-nino-ninos-disenos-7-12.webp","imagenes/cuadro-dia-del-nino-ninos-disenos-13-14.webp"],
-    alt:"Cuadro personalizado para el Día del Niño con marco de madera, cuatro fotos de un niño y personajes de dibujos animados",
-    fotosGrandes:{ sufijo:"-grande", salvo:["imagenes/publicuadrodianino.png"] },
+    imagen:["imagenes/cuadro-dia-del-nino-personalizado-afiche.webp","imagenes/cuadro-dia-del-nino-ninos-disenos-1-6.webp","imagenes/cuadro-dia-del-nino-ninos-disenos-7-12.webp","imagenes/cuadro-dia-del-nino-ninos-disenos-13-14.webp"],
+    alt:"Cuadros personalizados para el Día del Niño con fotos de niños y personajes de dibujos animados en distintos marcos, bajo el título «Feliz Día del Niño»",
+    fotosGrandes:{ sufijo:"-grande", salvo:[] },
     disenos:14,
     mockups:{
       "4-colores":"imagenes/cuadro-dia-del-nino-ninos-diseno-{n}-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
@@ -384,7 +384,7 @@ const TODOS_LOS_PRODUCTOS = [
   { id:"cuadro-graduacion", categoria:"Cuadros personalizados", nombre:"Cuadro personalizado graduación",
     descripcion:"Cuadros de graduación personalizados, de un niño o de todo el curso, con 12 diseños. Arma tu cotización (cantidad de niños, servicio fotográfico, diseño, cuadro de familia y accesorios) y la recibes por WhatsApp.",
     imagen:[
-      "imagenes/cuadro-graduacion-personalizado-portada.webp",
+      "imagenes/cuadro-graduacion-personalizado-afiche.webp",
       "imagenes/cuadro-graduacion-disenos-1-6.webp",
       "imagenes/cuadro-graduacion-disenos-7-12.webp",
       "imagenes/cuadro-graduacion-diseno-1-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
@@ -400,9 +400,9 @@ const TODOS_LOS_PRODUCTOS = [
       "imagenes/cuadro-graduacion-diseno-6-20x30-marco-gris-y-beige.webp",
       "imagenes/cuadro-graduacion-diseno-12-33x48-marco-cafe.webp"
     ],
-    alt:"Cuadro personalizado de graduación con foto, nombre y carrera",
+    alt:"Cuadros personalizados de graduación con fotos de graduados en distintos diseños y marcos, bajo el título «Feliz Graduación»",
     vistaGrande:true,
-    fotosGrandes:{ sufijo:"-grande", salvo:["imagenes/cuadro-graduacion-personalizado-portada.webp"] },
+    fotosGrandes:{ sufijo:"-grande", salvo:[] },
     fotosAutomaticas:{ cadaMs:3500 },
     galeriaLarga:true,   // 15 fotos: en computador la tira de miniaturas mide lo mismo que la foto y se desliza
     opciones:[],
@@ -929,7 +929,7 @@ const PAGINAS_DE_CATEGORIA = {
 const SECCIONES_PRINCIPALES = [
   { id:"cuadros", nombre:"Cuadros", href:"cuadros-personalizados/",
     categorias:["Cuadros","Cuadros personalizados"],
-    imagen:"imagenes/cuadro-con-foto-portada.webp", alt:"Cuadro de madera con la foto de una pareja sentada frente a un lago al atardecer" },
+    imagen:"imagenes/cuadro-con-foto-elige-tu-cuadro-afiche.webp", alt:"Elige tu cuadro: marcos vacíos de madera en tres estilos, plano grande café, gris y beige, y con profundidad en cuatro colores" },
   { id:"stickers", nombre:"Stickers", href:"stickers/",
     categorias:["Stickers","Stickers personalizados"],
     imagen:"imagenes/stickers-anime-portada.webp", alt:"Dos sets de stickers de anime y varios stickers troquelados sueltos" },

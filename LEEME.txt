@@ -1,115 +1,109 @@
-CUADRO DE GRADUACIÓN: COTIZACIÓN CON FORMULARIO, FOTOS QUE SE ALTERNAN SOLAS Y PÁGINA PROPIA
+PORTADAS NUEVAS DE LOS CUADROS PERSONALIZADOS (10 afiches) + PORTADA «ELIGE TU CUADRO» DE CUADRO + FOTO
 
-QUÉ HAY EN ESTA ENTREGA
-  1) Página propia: https://accesorizate.cl/cuadros-personalizados/graduacion/
-     El producto se muestra como los demás cuadros (fotos grandes, miniaturas, zoom con el mouse y pantalla completa), pero SIN selector de tamaño ni de marco y SIN precio.
-     Las 15 fotos se van alternando solas cada 3,5 segundos para que se vea la variedad: la portada de siempre, los 12 diseños juntos (1-6 y 7-12) y los 12 diseños ya enmarcados.
-  2) Formulario «Arma tu cotización» (debajo del nombre del producto), con tus preguntas:
-       - ¿Cuántos niños son?                                  (número, de 1 a 999)
-       - ¿Necesita servicio fotográfico?  Sí / No
-            Sí: aparece «¿Cuántas fotos van por cuadro?» (número) y, opcional, qué fotos: Niño solo, Curso, Familia, Otra.
-                Si marca 3 tipos de foto, la cantidad sube sola a 3. Ejemplo que se muestra: niño solo + curso + familia son 3 fotos.
-            No: aparece el aviso «Debes enviarnos tus fotografías a venta.accesorizate@gmail.com en un archivo .rar. Si una foto está borrosa, es de mala calidad
-                o tiene algún defecto, no nos hacemos responsables.» y una casilla obligatoria «Entiendo y enviaré mis fotografías...».
-       - ¿Desea incluir diseño?  Sí / No, con la explicación: «El diseño es la elaboración de tu cuadro a medida. Para hacerlo se toma en cuenta la cantidad de niños,
-            si lo quieres con la temática del colegio o de la universidad y la cantidad de fotos.»  Con Sí aparece un campo opcional para escribir el colegio o la universidad.
-       - ¿Desea añadir un cuadro adicional exclusivamente de familia?  Sí / No
-       - ¿Desea añadir un accesorio adicional?  (opcional, se pueden marcar varios): Peluche, Rosas eternas, Ramo de flores eternas, Llaveros, Sets de fotografías.
-       - ¿Algo más que debamos saber? (opcional, texto libre)
-  3) Botón «Cotizar por WhatsApp» (el mismo botón y el mismo número de siempre): revisa que estén las respuestas obligatorias (cantidad de niños, servicio fotográfico, diseño,
-     cuadro de familia y, si el servicio fotográfico es Sí, las fotos por cuadro; si es No, la casilla «Entiendo»). Si falta algo NO abre WhatsApp: marca en rojo lo que falta y lleva el cursor ahí.
-     Si está todo, abre WhatsApp con el mensaje armado. No toca el carrito ni cobra nada. Ejemplo de mensaje:
-         Hola! Estoy interesad@ en cotizar un cuadro para la graduación de mi hij@.
-
-         *Mi cotización*
-         • Cantidad de niños: 25
-         • Servicio fotográfico: Sí
-            – Fotos por cuadro: 3
-            – Tipos de foto: Niño solo, Curso, Familia
-         • Incluir diseño: Sí
-            – Colegio o universidad: Colegio San Pedro
-         • Cuadro adicional solo de familia: No
-         • Accesorio adicional: Peluche, Llaveros
-         • Comentarios: Ceremonia el 12 de diciembre
-  4) En «Cuadros por ocasión» la tarjeta de graduación sigue con su botón «Cotizar por WhatsApp» (mismo mensaje de siempre, sin formulario), y ahora la foto y el nombre llevan a la página nueva.
-     Las fotos de esa tarjeta también se alternan solas. El buscador de la tienda lleva a la página nueva.
-  Lo que agregué yo y no pediste (se quita fácil si no te gusta): la casilla obligatoria «Entiendo», la lista de tipos de foto (Niño solo, Curso, Familia, Otra), el campo opcional del colegio o universidad
-  y el cuadro de comentarios.
+QUÉ CAMBIA
+  1) Cada cuadro personalizado abre ahora con su afiche nuevo como primera foto (en su página, en «Cuadros por ocasión» y donde se use su portada):
+       Cumpleaños        «Feliz Cumpleaños»      cuadro-cumpleanos-personalizado-afiche.webp      (NUEVA primera foto: antes abría con el collage 1-6, que sigue en la galería como foto 2)
+       Nacimiento        «Hola, Mundo»           cuadro-recien-nacido-personalizado-afiche.webp
+       Spotify           «Tu Canción Favorita»   cuadro-spotify-personalizado-afiche.webp
+       Día del Niño      «Feliz Día del Niño»    cuadro-dia-del-nino-personalizado-afiche.webp
+       Navidad           «Feliz Navidad»         cuadro-navidad-personalizado-afiche.webp
+       San Valentín      «Feliz San Valentín»    cuadro-san-valentin-personalizado-afiche.webp
+       Día de la Madre   «Feliz Día, Mamá»       cuadro-dia-de-la-madre-personalizado-afiche.webp
+       Día del Padre     «Feliz Día, Papá»       cuadro-dia-del-padre-personalizado-afiche.webp
+       Enamorados        «Nuestra Historia»      cuadro-enamorados-personalizado-afiche.webp
+       Graduación        «Feliz Graduación»      cuadro-graduacion-personalizado-afiche.webp
+     Fúnebre NO cambia: no mandaste afiche, sigue con imagenes/publicuadrofunebre.png.
+  2) Cuadro + foto: la portada principal (la tarjeta de «Cuadro + foto» en la página de Cuadros y la tarjeta de «Cuadros» del inicio) es ahora tu afiche «Elige tu cuadro»:
+       cuadro-con-foto-elige-tu-cuadro-afiche.webp   (reemplaza a la foto de la pareja frente al lago). La imagen para compartir de la página de Cuadros y de la guía también es esta.
+  3) Los afiches ahora SÍ tienen zoom: cada uno trae su versión de 2000x2000 px, y al hacer clic se abre en pantalla completa con la foto grande (antes las portadas se mostraban tal cual, sin versión grande).
+  4) Textos alternativos nuevos (los que leen los lectores de pantalla y Google Imágenes) para describir cada afiche, y el de «Elige tu cuadro»:
+     «Elige tu cuadro: marcos vacíos de madera en tres estilos, plano grande café, gris y beige, y con profundidad en cuatro colores».
+  Precios, cobro con tarjeta o transferencia, carrito, WhatsApp y costos de envío NO se tocaron (comprobé que precios.json sale idéntico: 87 productos, mismos valores).
 
 ORDEN PARA SUBIR
-  PRIMERO las fotos grandes: «17b-cuadro-graduacion-fotos-grandes.zip» (14 fotos).
-  DESPUÉS este zip (22 archivos más el LEEME).
-  Los zips anteriores (7 al 16, incluidos 11b, 13b, 14b, 15b y 16b) tienen que estar subidos antes: este catalogo.js parte de ellos (sobre todo el 16: Día del Niño y fúnebre).
+  PRIMERO las fotos grandes: «18b-portadas-cuadros-fotos-grandes.zip» (10 fotos de zoom).
+  DESPUÉS este zip (16 archivos + 11 imágenes + este LEEME).
+  Los zips anteriores (7 al 17, incluidos 11b, 13b, 14b, 15b, 16b y 17b) tienen que estar subidos antes: este catalogo.js y estas páginas parten del estado del zip 17.
 
 QUÉ SUBIR DE ESTE ZIP (repositorio accesorizate/Spa, cada archivo en la misma ubicación que aquí)
-  catalogo.js                                                    (raíz)  <- cambia el producto de graduación y el mapa de páginas
-  tienda.js                                                      (raíz)  <- NUEVO: formulario de cotización y fotos que se alternan (no cambia nada de lo demás)
-  tienda.css                                                     (raíz)  <- NUEVO: estilos del formulario y de la tira de miniaturas
-  sitemap.xml                                                    (raíz)  <- agrega la página nueva
-  cuadros-personalizados/graduacion/index.html                   (página nueva: carpeta nueva, puedes arrastrarla completa)
-  cuadros-personalizados/por-ocasion/index.html                  (tarjeta de graduación, textos y versión nueva de tienda.js/tienda.css)
-  cuadros-personalizados/index.html                              (solo una pregunta frecuente: graduación)
-  ideas/como-crear-un-cuadro-personalizado-con-tus-fotos/index.html   (guía: tamaños de los cuadros por ocasión corregidos, enlaces a todas las páginas de cuadros y a graduación)
-  imagenes/  14 fotos «cuadro-graduacion-...» (2 collages y 12 maquetas). Sube la carpeta completa; no reemplazan ninguna foto que ya tengas.
+  catalogo.js                                                           (raíz)  <- portada y texto de las 10 fotos de cuadros + la tarjeta «Cuadros» del inicio
+  index.html                                                            (inicio)  <- ver «PÁGINAS FUERA DE CUADROS» más abajo
+  navidad/index.html                                                    (página de Navidad)  <- ver «PÁGINAS FUERA DE CUADROS»
+  cuadros-personalizados/index.html                                     (página de Cuadros: tarjeta, vista previa y datos de «Cuadro + foto»)
+  cuadros-personalizados/por-ocasion/index.html                         (las 11 tarjetas de «Cuadros por ocasión»)
+  cuadros-personalizados/cumpleanos/index.html
+  cuadros-personalizados/dia-de-la-madre/index.html
+  cuadros-personalizados/dia-del-nino/index.html
+  cuadros-personalizados/dia-del-padre/index.html
+  cuadros-personalizados/graduacion/index.html
+  cuadros-personalizados/nacimiento/index.html
+  cuadros-personalizados/navidad/index.html
+  cuadros-personalizados/san-valentin/index.html                        (lleva dos cuadros: enamorados y San Valentín)
+  cuadros-personalizados/spotify/index.html
+  ideas/como-crear-un-cuadro-personalizado-con-tus-fotos/index.html     (guía: imagen para compartir y datos de Google)
+  ideas/regalos-personalizados-con-fotos-para-navidad/index.html        (guía de Navidad: imagen para compartir y datos de Google)
+  imagenes/  11 imágenes «...-afiche.webp»  (todas nuevas: no reemplazan ninguna foto que ya tengas)
 NO subas precios.json ni ocultos.js (ocultos.js es tuyo y no se toca). precios.json lo genera la automatización de GitHub cuando cambia catalogo.js: en «Actions» espera a que termine en verde.
-Graduación no tiene precio, así que no hay nada que cobrar con tarjeta en este producto.
+tienda.js y tienda.css NO cambian en esta entrega.
 
-IMPORTANTE SOBRE tienda.js Y tienda.css
-  Los dos son archivos compartidos de todo el sitio. Los cambios son solo agregados (formulario y fotos automáticas): lo demás funciona igual y lo probé (ver al final).
-  Solo las páginas de esta entrega (graduación y cuadros por ocasión) llaman a la versión nueva (?v=20261223a); las demás siguen con la que tenían y no se rompen.
-  Si en la guía de cuadros hiciste cambios a mano desde la última vez que me pasaste el sitio, avísame: esa página va en el zip con los cambios de texto que describo abajo.
+PÁGINAS FUERA DE CUADROS (inicio, Navidad y las dos guías)
+  En esas 4 páginas solo cambié el nombre de la imagen (y, en Navidad, el texto de la imagen para compartir y la tarjeta del cuadro). Mi copia de esas páginas es la de la última vez que me pasaste el sitio.
+  Si desde entonces las editaste a mano, NO las subas: avísame y te las mando con tus cambios, o aplica tú el cambio mínimo en cada una (buscar y reemplazar):
+    index.html
+      imagenes/cuadro-navidad-personalizado-portada.webp   ->   imagenes/cuadro-navidad-personalizado-afiche.webp        (1 vez: la primera imagen del carrusel de arriba)
+      imagenes/cuadro-con-foto-portada.webp                ->   imagenes/cuadro-con-foto-elige-tu-cuadro-afiche.webp   (1 vez: la tarjeta «Cuadros»)
+      «Cuadro de madera con la foto de una pareja sentada frente a un lago al atardecer»  ->  «Elige tu cuadro: marcos vacíos de madera en tres estilos, plano grande café, gris y beige, y con profundidad en cuatro colores»
+    ideas/regalos-personalizados-con-fotos-para-navidad/index.html
+      imagenes/cuadro-navidad-personalizado-portada.webp   ->   imagenes/cuadro-navidad-personalizado-afiche.webp        (2 veces)
+    ideas/como-crear-un-cuadro-personalizado-con-tus-fotos/index.html
+      imagenes/cuadro-con-foto-portada.webp                ->   imagenes/cuadro-con-foto-elige-tu-cuadro-afiche.webp   (2 veces)
+      «Cuadro de madera con la foto de una pareja frente a un lago»  ->  el mismo texto nuevo de arriba
+    navidad/index.html: además de la imagen (5 veces), la tarjeta del cuadro navideño se vuelve a escribir completa (lo hace solo el archivo que va en el zip); conviene subir el archivo entero.
+  Las páginas dentro de cuadros-personalizados/ son todas mías, esas súbelas sin miedo.
 
-En GitHub: "Add file" > "Upload files". Para las carpetas, entra primero a la carpeta y sube ahí los archivos (reemplazan a los que existen).
-Mensaje sugerido: "Graduación: cotizador con formulario, fotos alternadas y página propia".
-Después de unos minutos revisa en una ventana de incógnito. Si no ves los cambios, en Cloudflare ve a Caching > Configuration > Purge Cache > "Custom purge" y purga:
-  https://accesorizate.cl/cuadros-personalizados/graduacion/
-  https://accesorizate.cl/cuadros-personalizados/por-ocasion/
-  https://accesorizate.cl/cuadros-personalizados/
-  https://accesorizate.cl/ideas/como-crear-un-cuadro-personalizado-con-tus-fotos/
-  https://accesorizate.cl/sitemap.xml
-Y en Google Search Console puedes pedir la indexación de la página nueva (Inspección de URL > Solicitar indexación).
+DESPUÉS DE SUBIR
+  Mensaje sugerido: "Portadas nuevas de los cuadros personalizados y de Cuadro + foto".
+  Revisa en una ventana de incógnito. Si no ves los cambios, en Cloudflare ve a Caching > Configuration > Purge Cache > "Custom purge" y purga:
+    https://accesorizate.cl/
+    https://accesorizate.cl/navidad/
+    https://accesorizate.cl/cuadros-personalizados/
+    https://accesorizate.cl/cuadros-personalizados/por-ocasion/
+    https://accesorizate.cl/cuadros-personalizados/cumpleanos/
+    https://accesorizate.cl/cuadros-personalizados/dia-de-la-madre/
+    https://accesorizate.cl/cuadros-personalizados/dia-del-nino/
+    https://accesorizate.cl/cuadros-personalizados/dia-del-padre/
+    https://accesorizate.cl/cuadros-personalizados/graduacion/
+    https://accesorizate.cl/cuadros-personalizados/nacimiento/
+    https://accesorizate.cl/cuadros-personalizados/navidad/
+    https://accesorizate.cl/cuadros-personalizados/san-valentin/
+    https://accesorizate.cl/cuadros-personalizados/spotify/
+    https://accesorizate.cl/ideas/como-crear-un-cuadro-personalizado-con-tus-fotos/
+    https://accesorizate.cl/ideas/regalos-personalizados-con-fotos-para-navidad/
+  Las imágenes tienen nombres nuevos, así que no hace falta purgarlas: ningún navegador ni red social las tiene guardadas.
+  Facebook, Instagram y WhatsApp guardan la vista previa de los enlaces; si quieres que ya muestren los afiches, pega el enlace en https://developers.facebook.com/tools/debug/ y pulsa «Scrape Again».
 
-CÓMO SE COMPORTAN LAS FOTOS QUE SE ALTERNAN
-  - Cambian solas cada 3,5 segundos mientras la foto se ve en pantalla, con un cambio suave.
-  - Se detienen mientras pasas el mouse por la galería, mientras escribes en el formulario y mientras está abierto el visor a pantalla completa.
-  - Si la persona elige una miniatura (o toca un punto en la tarjeta de «por ocasión»), se queda en esa foto 10 segundos y luego sigue.
-  - Si en su equipo tiene activado «reducir movimiento», no se alternan nunca (puede pasar por las miniaturas igual).
-  - El tiempo se cambia en catalogo.js: fotosAutomaticas:{ cadaMs:3500 } (en milésimas de segundo).
+ARCHIVOS VIEJOS
+  Las portadas anteriores (cuadro-navidad-personalizado-portada.webp, publicuadrovalentin1.png, publicuadrodianino.png, cuadro-con-foto-portada.webp, etc.) ya no las usa ninguna página ni el catálogo.
+  NO las borres todavía: si Google Merchant Center o alguna publicación antigua apunta a ellas, seguirán viéndose. Se pueden borrar más adelante.
+  Las dejé fuera del zip a propósito (no subas ni reemplaces nada con esos nombres).
 
-LAS FOTOS
-  Del .rar vinieron 38 imágenes: los 12 diseños en 3 modelos de marco cada uno (36) y 2 collages. Como ahora no se elige marco ni diseño, usé los 2 collages y UNA maqueta de cada diseño,
-  rotando los 3 modelos (blanco/negro/madera clara/madera naranjo, gris/beige y café) para que se vean todos. Las otras 24 maquetas no las subo para no llenar el repositorio con fotos que no se muestran;
-  siguen en tu .rar y, si más adelante las quieres, las agrego. Orden de las 15 fotos: portada, collage 1-6, collage 7-12 y las maquetas de los diseños 1, 7, 2, 8, 3, 9, 4, 10, 5, 11, 6 y 12.
-  Pasé los PNG a WebP de 1000x1000 px (entre 67 y 149 KB) y las versiones «-grande» de 2000x2000 px (hasta 414 KB) van en «17b-cuadro-graduacion-fotos-grandes.zip» y son las del zoom.
-  La portada (cuadro-graduacion-personalizado-portada.webp) sigue igual, es la primera foto y no tiene versión grande (el zoom la muestra tal cual).
-  Nombres con el diseño, la medida y el color, sin tildes ni espacios: cuadro-graduacion-diseno-N-33x48-marco-cafe.webp, cuadro-graduacion-diseno-N-20x30-marco-gris-y-beige.webp,
-  cuadro-graduacion-diseno-N-20x30-21x29-30x40-marco-blanco-negro-madera.webp y cuadro-graduacion-disenos-1-6.webp / -7-12.webp.
-  Verifiqué a ojo que cada maqueta es la del diseño que dice su número. Los diseños 1 al 6 son de un solo graduado y los 7 al 12 son de curso completo (varias fotos de alumnos); todos son verticales.
+LAS IMÁGENES
+  Pasé tus 11 PNG de 3000x3000 px a WebP: la normal de 1000x1000 px (entre 33 y 131 KB) y la «-grande» de 2000x2000 px (entre 175 y 335 KB) para el zoom y la pantalla completa. «Elige tu cuadro» no lleva versión grande
+  porque se usa solo como portada de la tarjeta de Cuadros (33 KB). Comparé cada WebP con su PNG original (sin diferencias visibles) y verifiqué a ojo que cada afiche está en el producto que corresponde:
+  «Nuestra Historia» va en Enamorados (diseños de aniversario) y «Feliz San Valentín» en San Valentín.
+  Nombres con el tema y la palabra «afiche», sin tildes ni espacios.
 
-UNA REVISIÓN QUE TE PIDO
-  Los diseños de ejemplo traen fotos de personas, nombres y nombres de instituciones reales (por ejemplo UNITEC, Le Cordon Bleu, Universidad Anáhuac, Instituto Tecnológico de Monterrey).
-  Confirma que tienes permiso para usar esas fotos y esos nombres en el sitio y en las redes; si no, avísame y los reemplazamos por textos genéricos (como el diseño 7, que dice «Nombre de la escuela o universidad»).
-  La página no nombra ninguna institución.
-
-LA PÁGINA PROPIA
-  Armada igual que las de los otros cuadros (título y descripción para Google, ruta de navegación Inicio > Cuadros > Cuadros por ocasión > Cuadro de graduación, tarjeta escrita también en el HTML, texto
-  sobre el producto, qué se puede elegir, cómo cotizar y 8 preguntas frecuentes). Como no tiene precio, NO lleva datos de producto con oferta (Google los exige con precio) ni texto de precios.
-  El texto describe lo que se ve en tus diseños y lo que me contaste del formulario; no inventé plazos ni precios. Léelo y dime si quieres cambiar algo (por ejemplo, qué incluye el servicio fotográfico,
-  que hoy dice solo que «nos encargamos de las fotografías» y que los detalles se conversan por WhatsApp).
-  El mensaje de WhatsApp conserva tu frase de siempre («...la graduación de mi hij@»). Si lo cotizan para un curso completo suena raro: se cambia en catalogo.js, en accionPersonalizada > mensaje.
-
-OTRAS PÁGINAS QUE CAMBIAN (solo texto)
-  Cuadros por ocasión: la sección «Para graduaciones» y la pregunta «¿Hacen cuadros para graduación?» (antes decían «usa el botón de la tarjeta») ahora explican el formulario y enlazan a la página.
-  Cuadros (página principal de la categoría): la misma pregunta frecuente.
-  Guía «Cómo crear un cuadro personalizado con tus fotos»: corregí que los cuadros por ocasión vienen solo en 21x29 y 33x48 (hoy son 20x30, 21x29, 30x40 y 33x48, con sus marcos), agregué los enlaces a las páginas
-  de Día de la Madre, Día del Padre, Día del Niño, cumpleaños, nacimiento, fúnebre y graduación, y quité la frase que decía que graduación se cotiza por WhatsApp sin enlace.
-  sitemap.xml: la página nueva, con fecha 2026-12-23.
+COSAS QUE QUIERO QUE SEPAS
+  - Cumpleaños es el único que cambia de largo: antes tenía 4 fotos de portada y ahora 5 (el afiche va primero), y su imagen para compartir y la que ve Google pasan a ser el afiche.
+  - En la página de Cuadros, la tarjeta «Cuadro personalizado» (la que lleva a «por ocasión») y la primera imagen del carrusel del inicio siguen usando la portada de Navidad, como antes, ahora con el afiche «Feliz Navidad».
+    Pasada la temporada puede convenir cambiarlas por otro afiche; avísame cuál y lo hago.
+  - Los afiches traen texto dentro de la imagen («Feliz Navidad», «Hola, Mundo», etc.). Los textos alternativos lo mencionan, pero si algún día cambias el texto de un afiche, avísame para actualizarlo.
+  - Revisión que te pido: los diseños del afiche del Día del Niño traen personajes de dibujos animados y los del afiche de graduación fotos de personas y nombres de instituciones reales. Confirma que tienes permiso para usarlos en la web y en redes.
+    (Es la misma advertencia que te hice en las entregas 16 y 17: los afiches los armaste con esos mismos diseños.)
 
 PRUEBAS QUE HICE
-  99 comprobaciones del cuadro de graduación y su página, en computador y celular: catálogo; las 15 fotos y sus versiones grandes; el formulario (las preguntas obligatorias, cantidades no válidas como 0, negativos,
-  decimales o más de 999, fotos por cuadro, la casilla «Entiendo», el mensaje de WhatsApp exacto con servicio fotográfico Sí y con No, el evento de medición sin datos personales y que el carrito no se toque);
-  las fotos que se alternan solas y que se detienen con el mouse encima, al escribir en el formulario, con el visor abierto y tras elegir una miniatura, y que no se muevan con «reducir movimiento»;
-  zoom con la foto grande; la tira de 15 miniaturas; que la tarjeta escrita en el HTML sea idéntica a la que dibuja la tienda; «Cuadros por ocasión» (botón y mensaje de siempre, enlaces a la página y fotos que se alternan);
-  buscador; título, ruta de navegación, enlaces y datos de la página; y los textos de por ocasión, cuadros y la guía.
-  Además, con el tienda.js nuevo: las 80 de la vista grande (todas las páginas de cuadros con su tarjeta escrita igual a la dibujada), las 228 de navegador de los cuadros del Día del Niño y fúnebre
-  (tamaño, marco, diseño, carrito, zoom, buscador) y la revisión de las 44 páginas del sitio: sin errores de JavaScript, mismos productos y mismos precios que antes (cambia solo el producto de graduación)..
+  116 comprobaciones de las portadas, en computador y celular: los 11 archivos (tamaño, peso y que existan las versiones grandes); que la tarjeta de cada uno de los 10 cuadros abra con su afiche, con la miniatura marcada y el contador correcto;
+  que al hacer clic se abra la pantalla completa con la foto de 2000 px; que «Cuadros por ocasión» muestre el afiche de cada cuadro (y la portada de siempre en fúnebre); la tarjeta de «Cuadro + foto» en la página de Cuadros y en el inicio
+  (imagen, texto alternativo y enlace); la página de Navidad; la imagen para compartir y los datos de Google de cada página; que no quede ninguna portada vieja nombrada en el catálogo ni en las páginas; sin errores de JavaScript ni archivos que no cargan.
+  Además las 80 de la vista grande (la tarjeta escrita en el HTML es idéntica a la que dibuja la tienda en todas las páginas de cuadros, y el zoom de Navidad) y la revisión de las 44 páginas del sitio:
+  sin enlaces ni imágenes rotas y sin cambios en precios (precios.json idéntico al de antes).
