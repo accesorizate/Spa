@@ -270,17 +270,29 @@ const TODOS_LOS_PRODUCTOS = [
       "cafe-33x48":"imagenes/cuadro-navidad-diseno-{n}-33x48-marco-cafe.webp"
     } }),
 
-  crearCuadroPersonalizado({ id:"cuadro-enamorados", nombre:"Cuadro personalizado enamorados",
-    descripcion:"Cuadro grande con tu diseño personalizado para tu pareja.",
-    imagen:"imagenes/cuadro-enamorados-personalizado-portada.webp",
-    disenos:12,
-    imagenPlantilla:"imagenes/enamorado{Número de diseño}.png" }),
+  crearCuadroPersonalizadoPorMarco({ id:"cuadro-enamorados", nombre:"Cuadro personalizado enamorados",
+    descripcion:"Cuadro grande para enamorados con tu diseño y las fotos de tu pareja, ideal para un aniversario o San Valentín. Elige entre 19 diseños, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café.",
+    imagen:["imagenes/cuadro-enamorados-personalizado-portada.webp","imagenes/cuadro-enamorados-disenos-1-6.webp","imagenes/cuadro-enamorados-disenos-7-12.webp","imagenes/cuadro-enamorados-disenos-13-18.webp","imagenes/cuadro-enamorados-disenos-19.webp"],
+    alt:"Cuadro personalizado de enamorados con marco de madera y la foto de una pareja en un diseño de aniversario",
+    fotosGrandes:{ sufijo:"-grande", salvo:["imagenes/cuadro-enamorados-personalizado-portada.webp"] },
+    disenos:19,
+    mockups:{
+      "4-colores":"imagenes/cuadro-enamorados-diseno-{n}-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
+      "gris-beige":"imagenes/cuadro-enamorados-diseno-{n}-20x30-marco-gris-y-beige.webp",
+      "cafe-33x48":"imagenes/cuadro-enamorados-diseno-{n}-33x48-marco-cafe.webp"
+    } }),
 
-  crearCuadroPersonalizado({ id:"cuadro-sanvalentin", nombre:"Cuadro personalizado San Valentín",
-    descripcion:"Cuadro grande con tu diseño personalizado para San Valentín.",
-    imagen:"imagenes/publicuadrovalentin1.png",
+  crearCuadroPersonalizadoPorMarco({ id:"cuadro-sanvalentin", nombre:"Cuadro personalizado San Valentín",
+    descripcion:"Cuadro grande para San Valentín con tu diseño y las fotos de tu pareja, ideal para regalar el 14 de febrero. Elige entre 12 diseños, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café. Los diseños 5 y 6 son horizontales.",
+    imagen:["imagenes/publicuadrovalentin1.png","imagenes/cuadro-san-valentin-disenos-1-6.webp","imagenes/cuadro-san-valentin-disenos-7-12.webp"],
+    alt:"Cuadro personalizado de San Valentín con marco de madera y la foto de una pareja en un diseño para el 14 de febrero",
+    fotosGrandes:{ sufijo:"-grande", salvo:["imagenes/publicuadrovalentin1.png"] },
     disenos:12,
-    imagenPlantilla:"imagenes/valentin{Número de diseño}.png" }),
+    mockups:{
+      "4-colores":"imagenes/cuadro-san-valentin-diseno-{n}-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
+      "gris-beige":"imagenes/cuadro-san-valentin-diseno-{n}-20x30-marco-gris-y-beige.webp",
+      "cafe-33x48":"imagenes/cuadro-san-valentin-diseno-{n}-33x48-marco-cafe.webp"
+    } }),
 
   crearCuadroPersonalizado({ id:"cuadro-diamadre", nombre:"Cuadro personalizado Día de la Madre",
     descripcion:"Cuadro grande con tu diseño personalizado para el Día de la Madre.",

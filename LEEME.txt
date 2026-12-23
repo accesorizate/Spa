@@ -1,72 +1,78 @@
-CUADROS PERSONALIZADOS: VISTA GRANDE ESTILO MERCADO LIBRE (FOTO GRANDE, MINIATURAS Y ZOOM)
+CUADRO PERSONALIZADO SAN VALENTÍN: TAMAÑO, MARCO Y DISEÑO (1 AL 12), CON LA FOTO SEGÚN LO QUE ELIGE EL CLIENTE
 
 QUÉ SUBIR (repositorio accesorizate/Spa, cada archivo en la misma ubicación que aquí)
 
-  tienda.js                                                       (raíz)
-  tienda.css                                                      (raíz)
-  catalogo.js                                                     (raíz)
-  sitemap.xml                                                     (raíz)
-  cuadros-personalizados/navidad/index.html
+  catalogo.js                                                              (raíz)
   cuadros-personalizados/san-valentin/index.html
-  cuadros-personalizados/spotify/index.html
-  imagenes/  las 38 fotos nuevas «...-grande.webp» (sube la carpeta completa; no reemplazan a ninguna foto que ya tengas)
+  cuadros-personalizados/por-ocasion/index.html
+  imagenes/  las 76 fotos «cuadro-san-valentin-...» (38 normales y 38 «-grande» para el zoom). Sube la carpeta completa;
+             no reemplazan a ninguna foto que ya tengas.
 
-NO subas precios.json ni ocultos.js. precios.json lo genera solo la automatización de GitHub; ocultos.js es tuyo y no se toca.
-Los precios, las opciones y el carrito no cambian: no hay que esperar a que la automatización termine para pagar con tarjeta.
+Son 79 archivos en total: caben en una sola subida de GitHub (el límite es de unos 100 por vez).
+NO subas precios.json ni ocultos.js. precios.json lo genera solo la automatización de GitHub cuando cambia catalogo.js:
+entra a la pestaña "Actions" y espera a que termine en verde; hasta entonces las combinaciones nuevas no se pueden pagar con tarjeta.
+ocultos.js es tuyo y no se toca. tienda.js, tienda.css y sitemap.xml no cambian en esta entrega.
 
-Este paquete se apoya en el anterior (cuadro navideño por marco y diseño, zip 7). Si todavía no lo subiste, súbelo primero:
-este catalogo.js y este tienda.js ya incluyen todo lo anterior.
+Este catalogo.js incluye todo lo anterior (cuadro navideño, vista grande y cuadro de enamorados). Si todavía no subiste los zips de enamorados
+(«9-cuadro-enamorados.zip» y «9b-cuadro-enamorados-fotos-grandes.zip») o el de la vista grande («8-cuadros-vista-grande.zip»), súbelos primero:
+esta entrega parte de ellos, y la página de San Valentín muestra las dos tarjetas.
 
 En GitHub: "Add file" > "Upload files". Para las carpetas, entra primero a la carpeta y sube ahí el archivo (reemplaza al que existe).
-Son 45 archivos: si GitHub no los acepta de una vez, sube las fotos de imagenes/ en dos tandas.
-Mensaje sugerido: "Cuadros personalizados: vista grande con zoom". Después de unos minutos revisa en una ventana de incógnito.
+Mensaje sugerido: "Cuadro San Valentín: foto según marco y diseño". Después de unos minutos revisa en una ventana de incógnito.
 Si no ves los cambios, en Cloudflare ve a Caching > Configuration > Purge Cache > "Custom purge" y purga
-https://accesorizate.cl/cuadros-personalizados/navidad/ , https://accesorizate.cl/cuadros-personalizados/san-valentin/ y https://accesorizate.cl/cuadros-personalizados/spotify/
-(tienda.js y tienda.css no necesitan purga: estas 3 páginas los piden con un número de versión nuevo, 20261222a).
+https://accesorizate.cl/cuadros-personalizados/san-valentin/ y https://accesorizate.cl/cuadros-personalizados/por-ocasion/
 
-CÓMO QUEDÓ (solo la página propia de cada cuadro personalizado: Navidad, San Valentín y Spotify)
+CÓMO QUEDÓ (un solo producto: «Cuadro personalizado San Valentín», mismo código, misma tarjeta en la página de San Valentín y en Cuadros por ocasión)
 
-  - Dos columnas, como en Mercado Libre: a la izquierda las miniaturas en columna y la foto grande (de unos 550 px, antes eran 290);
-    a la derecha el nombre, el precio, las opciones, el aviso de que envíen su foto y el botón Agregar a todo el ancho.
-  - La descripción ya no aparece en la tarjeta. Sigue en el producto y el buscador la usa: «cuadro navideño marco beige 30x40» lo sigue encontrando.
-    Los textos de la página (tamaños, marcos, preguntas frecuentes) no cambian.
-  - Miniaturas del cuadro navideño: la portada, los diseños 1 al 6, los diseños 7 al 12 y la foto del marco y diseño que está eligiendo el cliente
-    (esa cambia sola al elegir tamaño, marco o diseño, y se muestra de inmediato).
-  - Computador, con mouse:
-      * Pasar el mouse por una miniatura cambia la foto grande.
-      * Pasar el mouse por la foto grande muestra una lupa gris sobre la foto y, a la derecha (sobre los datos), un recuadro con ese detalle ampliado hasta 3 veces.
-      * Hacer clic en la foto (o en el botón con la lupa) la abre a pantalla completa: flechas ‹ › o del teclado para cambiar de foto,
-        clic en la foto para acercarla y arrastrar para recorrerla, otro clic para volver, Esc o la × para cerrar.
-  - Celular (sin mouse):
-      * La foto ocupa todo el ancho de la pantalla, con las miniaturas deslizables debajo y el contador «1 / 4».
-      * Deslizar la foto con el dedo cambia a la siguiente o la anterior; tocarla la abre a pantalla completa
-        (deslizar cambia de foto, tocar acerca, la × cierra).
-  - El carrito guarda siempre la foto del marco y diseño elegidos, aunque el cliente esté mirando la portada u otra miniatura cuando toca Agregar.
-  - Las listas (Cuadros por ocasión, Navidad, guías, inicio) siguen con la tarjeta de siempre. Ahí no cambia nada.
+  1) Fotos de la tarjeta al abrir la página, en este orden: la portada de siempre (imagenes/publicuadrovalentin1.png, no se toca),
+     los diseños del 1 al 6 y los diseños del 7 al 12.
+  2) El cliente elige 3 cosas: Tamaño, Color del marco (cambia según el tamaño) y Número de diseño (1 a 12).
+  3) Apenas elige cualquiera de las 3, la foto pasa a ser la de ese diseño en ese marco:
+       Gris o Beige                                -> foto con los marcos gris y beige
+       Blanco, Negro, Madera clara, Madera naranjo -> foto con los 4 marcos (30x40, 21x29 y 20x30)
+       Café (33x48)                                -> foto del marco café
+     Ejemplo: diseño 1 + marco gris o beige = «cuadro-san-valentin-diseno-1-20x30-marco-gris-y-beige.webp».
+  4) En la página de San Valentín se ve con la vista grande (foto grande, miniaturas, zoom y pantalla completa), igual que Navidad y enamorados.
+  5) Los diseños 5 y 6 son horizontales (las maquetas ya vienen horizontales); la descripción y la página lo dicen.
 
-LAS FOTOS GRANDES (para que el zoom se vea nítido)
-  Cada foto del cuadro navideño (las 36 con marcos y los 2 collages) tiene una versión «-grande» de 2000x2000 px (200 a 410 KB). Solo se
-  descargan cuando alguien hace zoom o abre la pantalla completa; la página normal sigue cargando las de 1000 px. Ejemplo:
-    cuadro-navidad-diseno-1-20x30-marco-gris-y-beige.webp          (la que se ve en la tarjeta, 1000 px)
-    cuadro-navidad-diseno-1-20x30-marco-gris-y-beige-grande.webp   (la del zoom, 2000 px)
-  Verifiqué que cada versión grande es la misma foto que su versión normal.
-  Si una foto no tiene versión grande, el zoom usa la normal y, si ni así hay resolución suficiente, no se acerca (para que no se vea borrosa).
-  IMPORTANTE: la portada (cuadro-navidad-personalizado-portada.webp) mide solo 600 px, así que su zoom no se activa. Si me pasas la
-  original en tamaño grande, le agrego su versión «-grande» y queda con zoom como las demás.
-  San Valentín y Spotify usan sus fotos actuales (1000 px o menos): el zoom funciona con lo que tengan.
+  TAMAÑO   MARCOS QUE TIENE                                       PRECIO
+  20x30    Blanco, Negro, Madera clara, Madera naranjo            $9.990
+  20x30    Gris, Beige                                            $10.990
+  21x29    Blanco, Negro, Madera clara, Madera naranjo            $9.990
+  30x40    Blanco, Negro, Madera clara, Madera naranjo            $12.990
+  33x48    Café                                                   $16.990
 
-CÓMO SE PRENDE Y SE APAGA (en catalogo.js)
-  La vista grande se activa con la línea «vistaGrande:true». Hoy está en las dos funciones que crean los cuadros personalizados
-  (crearCuadroPersonalizado y crearCuadroPersonalizadoPorMarco), así que la tienen los 9 cuadros por ocasión. Para quitarla de todos,
-  borra esas dos líneas; para probarla en otro producto, escribe vistaGrande:true dentro de ese producto (solo se ve en la página propia del producto).
-  Las fotos de zoom de un producto se declaran con «fotosGrandes:{ sufijo:"-grande", salvo:[...] }», como en el cuadro navideño.
+  Son los mismos precios y marcos de los cuadros navideño y de enamorados (lista MARCOS_CUADRO_PERSONALIZADO en catalogo.js: se cambian ahí, y valen para los tres).
+  7 colores x 12 diseños = 84 combinaciones, cada una con su foto.
 
-PÁGINAS QUE CAMBIAN
-  Las 3 páginas de cuadros llevan escrita en su HTML la tarjeta grande (para Google y para quien no tenga JavaScript) y piden tienda.js y tienda.css
-  con versión nueva. El sitemap sube su fecha a 2026-12-22. Los precios de la página («desde $9.990», etc.) no cambian.
+CARRITOS DE ANTES
+  Quien dejó en el carrito el cuadro de San Valentín de antes (21x29 en café, o 33x48 en blanco o negro) lo ve sin errores y puede editarlo o quitarlo,
+  pero esas combinaciones ya no existen: con pago con tarjeta se rechazan hasta que las cambie por una nueva. Con transferencia (WhatsApp) no hay problema.
+
+LAS FOTOS
+  Pasé los 38 PNG del .rar (de 2508 y 3000 px, unos 5 MB cada uno) a WebP de 1000x1000 px: las maquetas pesan entre 60 y 110 KB y los 2 collages unos 125 KB.
+  Nombres con el diseño, la medida y el color, sin tildes ni espacios:
+    cuadro-san-valentin-diseno-N-20x30-marco-gris-y-beige.webp                     (N = 1 a 12)
+    cuadro-san-valentin-diseno-N-20x30-21x29-30x40-marco-blanco-negro-madera.webp
+    cuadro-san-valentin-diseno-N-33x48-marco-cafe.webp
+    cuadro-san-valentin-disenos-1-6.webp  y  cuadro-san-valentin-disenos-7-12.webp
+  Cada una tiene su versión «-grande» de 2000x2000 px (125 a 330 KB), que solo se descarga cuando alguien hace zoom o abre la pantalla completa.
+  Verifiqué una por una que cada maqueta sea la del diseño que dice su número (comparándola con la maqueta 33x48 y, en los horizontales 5 y 6, a ojo en los 3 modelos).
+  La portada de San Valentín sigue siendo un PNG (publicuadrovalentin1.png): funciona, pero pesa más que un WebP y su zoom no se activa. Si me envías la original,
+  la paso a WebP con un nombre descriptivo (y con versión grande) y actualizo la página.
+
+BUSCADOR
+  La descripción nombra San Valentín, pareja y 14 de febrero, los 4 tamaños, los 7 colores, los 12 diseños y que el 5 y el 6 son horizontales.
+  Así «cuadro san valentin», «cuadro san valentín marco gris», «cuadro 14 de febrero 30x40» o «san valentin 33x48 café» encuentran el producto.
+
+OTRAS PÁGINAS QUE CAMBIAN
+  San Valentín: las dos tarjetas, y los textos «Tamaños, marcos y diseños» y «¿Qué tamaños y marcos hay?» (ahora explican que los dos cuadros tienen 4 tamaños y 7 marcos,
+  con 19 diseños en enamorados y 12 en San Valentín), una pregunta sobre cómo ver cada diseño en cada marco y otra sobre los diseños horizontales.
+  Cuadros por ocasión: la tarjeta de San Valentín y los textos de tamaños y marcos.
+  El sitemap no cambia: las dos páginas ya tenían la fecha de hoy.
 
 PRUEBAS QUE HICE
-  Computador (1280, 1024, 900 y 800 px) y celular (390 px, con toque y deslizar): 80 comprobaciones de la vista grande (tamaños, miniaturas, mouse sobre
-  miniaturas, lupa y recuadro de zoom, pantalla completa con flechas, teclado, acercar y arrastrar, carrito, buscador de la página, sin scroll horizontal)
-  y las 123 de precios, fotos por marco y diseño, carrito, buscador y carritos antiguos del cuadro navideño. Revisé las 37 páginas del sitio:
-  sin errores de JavaScript, mismos productos y mismos precios que antes, sin enlaces rotos.
+  126 comprobaciones del cuadro de San Valentín (catálogo, las 84 combinaciones de precio y foto en computador y celular, las 38 fotos contra los originales,
+  precios que cobra el Worker de pagos para 180 pedidos y los que rechaza, carrito, edición en el carrito, buscador, carritos antiguos), las 80 de la vista grande
+  (zoom, pantalla completa, celular) y la revisión de las 37 páginas del sitio: sin errores de JavaScript, mismos productos y mismos precios que antes
+  (cambia solo el cuadro de San Valentín).
