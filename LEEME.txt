@@ -1,50 +1,59 @@
-CUADRO PERSONALIZADO DÍA DE LA MADRE: TAMAÑO, MARCO Y DISEÑO (1 AL 12), CON LA FOTO SEGÚN LO QUE ELIGE EL CLIENTE, Y PÁGINA PROPIA
+CUADROS PERSONALIZADOS DÍA DEL NIÑO (14 DISEÑOS) Y FÚNEBRE (10 DISEÑOS): TAMAÑO, MARCO Y DISEÑO, CON LA FOTO SEGÚN LO QUE ELIGE EL CLIENTE, Y PÁGINA PROPIA CADA UNO
 
 QUÉ HAY EN ESTA ENTREGA
-  1) El cuadro del Día de la Madre pasa a ser un solo producto con Tamaño, Color del marco y Número de diseño, igual que Navidad, San Valentín, Spotify, nacimiento, Día del Padre y cumpleaños.
-  2) Página propia con su dirección: https://accesorizate.cl/cuadros-personalizados/dia-de-la-madre/  (tarjeta grande con zoom y miniaturas, texto para buscadores y preguntas frecuentes).
-     En «Cuadros por ocasión» la tarjeta sigue igual, pero ahora la foto y el nombre llevan a esa página; el buscador de la tienda también.
+  1) El cuadro del Día del Niño y el cuadro fúnebre pasan a ser un solo producto cada uno, con Tamaño, Color del marco y Número de diseño, igual que Navidad, San Valentín, Spotify, nacimiento, Día del Padre, cumpleaños y Día de la Madre.
+  2) Páginas propias (tarjeta grande con zoom y miniaturas, texto para buscadores y preguntas frecuentes):
+       https://accesorizate.cl/cuadros-personalizados/dia-del-nino/
+       https://accesorizate.cl/cuadros-personalizados/funebre/
+     En «Cuadros por ocasión» las tarjetas siguen igual, pero ahora la foto y el nombre llevan a esas páginas; el buscador de la tienda también.
+  Con esto ya no queda ningún cuadro por ocasión sin convertir, salvo graduación (zip 17, que va aparte porque es por cotización).
 
 ORDEN PARA SUBIR (las páginas usan fotos grandes para el zoom; si las subes después, el zoom se ve roto unos minutos)
-  PRIMERO las fotos grandes: «15b-cuadro-dia-de-la-madre-fotos-grandes.zip» (38 fotos).
-  DESPUÉS este zip (46 archivos más el LEEME: caben en una sola subida de GitHub, el límite es de unos 100 por vez).
-  Los zips anteriores (7 al 14, incluidos 11b, 13b y 14b) tienen que estar subidos antes: este catalogo.js parte de ellos.
+  PRIMERO las fotos grandes: «16b-cuadro-dia-del-nino-y-funebre-fotos-grandes.zip» (77 fotos).
+  DESPUÉS este zip (87 archivos más el LEEME: caben en una sola subida de GitHub, el límite es de unos 100 por vez).
+  Los zips anteriores (7 al 15, incluidos 11b, 13b, 14b y 15b) tienen que estar subidos antes: este catalogo.js parte de ellos.
+  El zip 17 (graduación) se sube DESPUÉS de este.
 
 QUÉ SUBIR DE ESTE ZIP (repositorio accesorizate/Spa, cada archivo en la misma ubicación que aquí)
   catalogo.js                                                    (raíz)
-  sitemap.xml                                                    (raíz)  <- cambia: agrega la página nueva
-  cuadros-personalizados/index.html                              (texto: enlace al cuadro del Día de la Madre)
-  cuadros-personalizados/por-ocasion/index.html                  (tarjeta nueva que enlaza a su página y textos)
-  cuadros-personalizados/cumpleanos/index.html                   (solo suma un enlace «Cuadro para el Día de la Madre» abajo)
+  sitemap.xml                                                    (raíz)  <- cambia: agrega las 2 páginas nuevas
+  cuadros-personalizados/index.html                              (texto: enlaces a las páginas nuevas)
+  cuadros-personalizados/por-ocasion/index.html                  (tarjetas que enlazan a sus páginas y textos de tamaños y marcos)
+  cuadros-personalizados/cumpleanos/index.html                   (solo suma un enlace «Cuadro para el Día del Niño» abajo)
   cuadros-personalizados/nacimiento/index.html                   (ídem)
   cuadros-personalizados/dia-del-padre/index.html                (ídem)
-  cuadros-personalizados/dia-de-la-madre/index.html              (página nueva: carpeta nueva, puedes arrastrarla completa)
-  imagenes/  las 38 fotos «cuadro-dia-de-la-madre-mama-...» (36 maquetas y 2 collages de diseños). Sube la carpeta completa; no reemplazan ninguna foto que ya tengas.
+  cuadros-personalizados/dia-de-la-madre/index.html              (ídem)
+  cuadros-personalizados/dia-del-nino/index.html                 (página nueva: carpeta nueva, puedes arrastrarla completa)
+  cuadros-personalizados/funebre/index.html                      (página nueva: carpeta nueva)
+  imagenes/  las 77 fotos «cuadro-dia-del-nino-ninos-...» (45) y «cuadro-funebre-recuerdo-...» (32): maquetas y collages de diseños. Sube la carpeta completa; no reemplazan ninguna foto que ya tengas.
 NO subas precios.json ni ocultos.js. precios.json lo genera solo la automatización de GitHub cuando cambia catalogo.js:
 entra a la pestaña "Actions" y espera a que termine en verde; hasta entonces las combinaciones nuevas no se pueden pagar con tarjeta (con transferencia por WhatsApp no hay problema).
-ocultos.js es tuyo y no se toca. tienda.js y tienda.css no cambian.
+ocultos.js es tuyo y no se toca. tienda.js y tienda.css no cambian en este zip.
 
 En GitHub: "Add file" > "Upload files". Para las carpetas, entra primero a la carpeta y sube ahí los archivos (reemplazan a los que existen).
-Mensaje sugerido: "Cuadro Día de la Madre: foto según marco y diseño, con página propia".
+Mensaje sugerido: "Cuadros Día del Niño y fúnebre: foto según marco y diseño, con página propia".
 Después de unos minutos revisa en una ventana de incógnito. Si no ves los cambios, en Cloudflare ve a Caching > Configuration > Purge Cache > "Custom purge" y purga:
   https://accesorizate.cl/cuadros-personalizados/
   https://accesorizate.cl/cuadros-personalizados/por-ocasion/
-  https://accesorizate.cl/cuadros-personalizados/dia-de-la-madre/
+  https://accesorizate.cl/cuadros-personalizados/dia-del-nino/
+  https://accesorizate.cl/cuadros-personalizados/funebre/
   https://accesorizate.cl/cuadros-personalizados/cumpleanos/
   https://accesorizate.cl/cuadros-personalizados/nacimiento/
   https://accesorizate.cl/cuadros-personalizados/dia-del-padre/
+  https://accesorizate.cl/cuadros-personalizados/dia-de-la-madre/
   https://accesorizate.cl/sitemap.xml
-Y en Google Search Console puedes pedir la indexación de la página nueva (Inspección de URL > Solicitar indexación).
+Y en Google Search Console puedes pedir la indexación de las 2 páginas nuevas (Inspección de URL > Solicitar indexación).
 
-CÓMO QUEDÓ (un solo producto: «Cuadro personalizado Día de la Madre», mismo código «cuadro-diamadre», misma tarjeta en Cuadros por ocasión)
-  1) Fotos de la tarjeta al abrir la página, en este orden: la portada de siempre (imagenes/cuadro-dia-de-la-madre-portada.webp, no se toca), los diseños del 1 al 6 y los del 7 al 12.
-  2) El cliente elige 3 cosas: Tamaño, Color del marco (cambia según el tamaño) y Número de diseño (1 a 12).
+CÓMO QUEDÓ (dos productos con los mismos códigos de antes: «cuadro-dianino» y «cuadro-funebre», mismas tarjetas en Cuadros por ocasión)
+  1) Fotos de la tarjeta al abrir la página, en este orden: la portada de siempre (imagenes/publicuadrodianino.png y imagenes/publicuadrofunebre.png, no se tocan) y los collages de diseños
+     (Día del Niño: 1-6, 7-12 y 13-14; fúnebre: 1-6 y 7-10).
+  2) El cliente elige 3 cosas: Tamaño, Color del marco (cambia según el tamaño) y Número de diseño (Día del Niño 1 a 14; fúnebre 1 a 10).
   3) Apenas elige cualquiera de las 3, la foto pasa a ser la de ese diseño en ese marco:
        Gris o Beige                                -> foto con los marcos gris y beige
        Blanco, Negro, Madera clara, Madera naranjo -> foto con los 4 marcos (30x40, 21x29 y 20x30)
        Café (33x48)                                -> foto del marco café
-     Ejemplo: diseño 1 + marco gris o beige = «cuadro-dia-de-la-madre-mama-diseno-1-20x30-marco-gris-y-beige.webp».
-  4) Los diseños 1 y 2 son verticales; del 3 al 12 son horizontales (las maquetas ya vienen horizontales en los 3 modelos de marco). La descripción y la página lo dicen.
+     Ejemplo: Día del Niño, diseño 1 + marco gris o beige = «cuadro-dia-del-nino-ninos-diseno-1-20x30-marco-gris-y-beige.webp».
+  4) Todos los diseños de los dos cuadros son verticales.
 
   TAMAÑO   MARCOS QUE TIENE                                       PRECIO
   20x30    Blanco, Negro, Madera clara, Madera naranjo            $9.990
@@ -54,52 +63,55 @@ CÓMO QUEDÓ (un solo producto: «Cuadro personalizado Día de la Madre», mismo
   33x48    Café                                                   $16.990
 
   Son los mismos precios y marcos de los otros cuadros (lista MARCOS_CUADRO_PERSONALIZADO en catalogo.js: se cambian ahí y valen para todos).
-  7 colores x 12 diseños = 84 combinaciones, cada una con su foto.
+  Día del Niño: 7 colores x 14 diseños = 98 combinaciones. Fúnebre: 7 colores x 10 diseños = 70 combinaciones. Cada una con su foto.
 
 CARRITOS DE ANTES
-  Quien dejó en el carrito el cuadro del Día de la Madre de antes (21x29 en café, o 33x48 en blanco o negro) lo ve sin errores y puede editarlo o quitarlo,
+  Quien dejó en el carrito el cuadro del Día del Niño o el fúnebre de antes (21x29 en café, o 33x48 en blanco o negro) lo ve sin errores y puede editarlo o quitarlo,
   pero esas combinaciones ya no existen: con pago con tarjeta se rechazan hasta que las cambie por una nueva. Con transferencia (WhatsApp) no hay problema.
 
-LA PÁGINA PROPIA
-  Armada igual que las de Navidad, San Valentín, Spotify, cumpleaños, nacimiento y Día del Padre: título y descripción para Google, ruta de navegación (Inicio > Cuadros > Cuadros por ocasión > el cuadro),
+LAS PÁGINAS PROPIAS
+  Armadas igual que las de Navidad, San Valentín, Spotify, cumpleaños, nacimiento, Día del Padre y Día de la Madre: título y descripción para Google, ruta de navegación (Inicio > Cuadros > Cuadros por ocasión > el cuadro),
   datos de producto (JSON-LD, desde $9.990), tarjeta grande escrita también en el HTML (se ve sin JavaScript), texto sobre el producto, tamaños y marcos, cómo pedir y preguntas frecuentes.
-  El texto describe lo que se ve en tus diseños (flores, corazón, rollo de película, pizarra negra, mensajes como «Gracias mamá» y «Te amo hasta el infinito, mamá»). Léelo y dime si quieres cambiar algo.
-  En las otras páginas de cuadros por ocasión (cumpleaños, nacimiento y Día del Padre) se agrega un enlace abajo a esta.
+  Los textos describen lo que se ve en tus diseños. Léelos y dime si quieres cambiar algo:
+    Día del Niño: 14 diseños en pares (los impares dicen «Día del Niño», los pares «Día de la Niña»), cuatro fotos, acuarela, y la frase «Más fuerte de lo que pareces, más valiente de lo que crees y más inteligente de lo que piensas».
+    Fúnebre: «En memoria de», nombre, fechas y frase de la familia; foto en marco redondo, corazón o sello; fondos claros con flores, cielo azul o pizarra negra; lazo negro o cruz en algunos y, en algunos, imágenes religiosas.
+    El tono de la página fúnebre es sobrio y no se enlaza desde las páginas de celebración (solo desde «Cuadros por ocasión» y «Cuadros»).
+  En las otras páginas de cuadros por ocasión (cumpleaños, nacimiento, Día del Padre y Día de la Madre) se agrega un enlace abajo al cuadro del Día del Niño.
+
+DOS AVISOS IMPORTANTES
+  1) PERSONAJES CON LICENCIA EN EL DÍA DEL NIÑO. Los diseños del cuadro del Día del Niño traen grupos de personajes de dibujos animados (superhéroes, princesas, videojuegos y otros) que parecen ser de marcas con derechos de autor.
+     Los textos de la página y del catálogo NO nombran ningún personaje ni marca, pero las fotos sí los muestran. Vender o promocionar productos con esos personajes puede traer reclamos de las marcas,
+     bajas de publicaciones (Mercado Libre, Instagram, anuncios) o algo peor. Es una decisión tuya: si prefieres, quitamos esos diseños o los reemplazamos por otros sin personajes.
+  2) FOTOS Y NOMBRES DE EJEMPLO. Las maquetas traen fotos de personas y nombres de ejemplo (en el Día del Niño, por ejemplo, los diseños 1 y 2 muestran nombres; en el fúnebre hay nombres y fechas).
+     Confirma que tienes permiso para usar esas fotos en el sitio y en lo que se comparte en redes; si no, avísame y las cambiamos. En el fúnebre, además, conviene que las fotos y los nombres de ejemplo no sean de una persona real.
 
 LAS FOTOS
-  Pasé los 38 PNG del .rar (de 2508 y 3000 px, unos 6 MB cada uno) a WebP de 1000x1000 px: las maquetas pesan entre 67 y 124 KB y los 2 collages 145 y 148 KB
-  (llevan mucho texto y necesitan más peso para que se lea). Las 38 versiones «-grande» (2000x2000 px, hasta 404 KB) van en «15b-cuadro-dia-de-la-madre-fotos-grandes.zip» y son las del zoom.
+  Pasé los PNG de los .rar a WebP de 1000x1000 px: 45 del Día del Niño (42 maquetas y 3 collages) y 32 del fúnebre (30 maquetas y 2 collages). Pesan entre 61 y 153 KB.
+  Las 77 versiones «-grande» (2000x2000 px, entre 136 y 428 KB) van en «16b-cuadro-dia-del-nino-y-funebre-fotos-grandes.zip» y son las del zoom.
   Nombres con el diseño, la medida y el color, sin tildes ni espacios:
-    cuadro-dia-de-la-madre-mama-diseno-N-20x30-marco-gris-y-beige.webp                     (N = 1 a 12)
-    cuadro-dia-de-la-madre-mama-diseno-N-20x30-21x29-30x40-marco-blanco-negro-madera.webp
-    cuadro-dia-de-la-madre-mama-diseno-N-33x48-marco-cafe.webp
-    cuadro-dia-de-la-madre-mama-disenos-1-6.webp y cuadro-dia-de-la-madre-mama-disenos-7-12.webp
-  Verifiqué una por una que cada maqueta (y cada foto grande) sea la del diseño que dice su número, comparándola con los originales del .rar, y a ojo que la numeración
-  y la orientación (vertical u horizontal) son las mismas en los 3 modelos de marco.
-  Elegí «dia-de-la-madre-mama» para el nombre de los archivos para que no choque con las fotos antiguas («cuadro-dia-de-la-madre-diseno-N.webp» y «...-disenos-1-12.webp»): así no hay que purgar el caché de las fotos.
-  Las fotos antiguas ya no se usan y puedes borrarlas del repositorio si existen (no es urgente):
-    imagenes/cuadro-dia-de-la-madre-diseno-1.webp a -12.webp e imagenes/cuadro-dia-de-la-madre-disenos-1-12.webp.
-  La portada (cuadro-dia-de-la-madre-portada.webp) sigue igual y es la primera foto.
+    cuadro-dia-del-nino-ninos-diseno-N-20x30-marco-gris-y-beige.webp                         (N = 1 a 14)
+    cuadro-dia-del-nino-ninos-diseno-N-20x30-21x29-30x40-marco-blanco-negro-madera.webp
+    cuadro-dia-del-nino-ninos-diseno-N-33x48-marco-cafe.webp
+    cuadro-dia-del-nino-ninos-disenos-1-6.webp, -7-12.webp y -13-14.webp
+    (fúnebre igual, con «cuadro-funebre-recuerdo-» y N = 1 a 10; collages 1-6 y 7-10)
+  Verifiqué una por una que cada maqueta (y cada foto grande) sea la del diseño que dice su número, comparándola con los originales del .rar.
+  Las fotos antiguas ya no se usan y puedes borrarlas del repositorio si existen (no es urgente): imagenes/nino1.png a nino12.png e imagenes/funebre1.png a funebre12.png.
+  Las portadas (publicuadrodianino.png y publicuadrofunebre.png) siguen igual y son la primera foto.
 
 UN DETALLE DE LOS COLLAGES
-  En los collages 1-6 y 7-12 los diseños horizontales (3 al 12) aparecen girados de lado para caber en el cuadrado. Las maquetas por marco, que son las que se ven al elegir el diseño,
-  sí los muestran derechos. No toqué tus collages. Si quieres, envíame los collages con esos diseños derechos y los cambio.
-
-UNA REVISIÓN QUE TE PIDO
-  Las maquetas traen fotos de ejemplo de personas y nombres de ejemplo (María, Antofagasta 2020, Rocío...). Confirma que tienes permiso para usar esas fotos en el sitio y en lo que se comparte
-  en redes; si no, avísame y las cambiamos por otras. Ningún diseño trae logos de marcas.
+  Los collages muestran los diseños tal como vienen en tus archivos. Si quieres cambiar el orden o la composición, envíame el collage nuevo y lo cambio.
 
 BUSCADOR
-  La descripción nombra Día de la Madre, mamá, los 4 tamaños, los 7 colores, los 12 diseños y cuáles son horizontales. Así «cuadro dia de la madre», «cuadro para mamá»,
-  «cuadro dia de la madre marco gris» o «cuadro dia de la madre 33x48 café» encuentran el producto y llevan a su página.
+  Las descripciones nombran la ocasión, los 4 tamaños, los 7 colores y la cantidad de diseños. Así «cuadro dia del niño», «cuadro dia de la niña», «cuadro para mi hijo», «cuadro funebre»,
+  «cuadro homenaje ser querido» o «cuadro funebre 33x48 café» encuentran el producto y llevan a su página.
 
 OTRAS PÁGINAS QUE CAMBIAN
-  Cuadros por ocasión: la tarjeta del Día de la Madre (con la descripción nueva y enlace a su página), una frase que cuenta que tiene 12 diseños casi todos horizontales y los textos
-  de tamaños y marcos (ahora incluyen al cuadro de la Madre). Cuadros (página principal de la categoría): enlace a la página nueva. sitemap.xml: la página nueva, con la fecha de hoy (2026-12-22).
-  Quedan sin convertir Día del Niño y fúnebre (cuando los convirtamos tendrán también su página propia). Graduación sigue por cotización (WhatsApp).
+  Cuadros por ocasión: las tarjetas del Día del Niño y fúnebre (con enlace a su página), una frase del Día del Niño en la sección de familia, un título nuevo «Para recordar a un ser querido» (fúnebre),
+  los textos de tamaños y marcos (ahora todos los cuadros por ocasión vienen en los 4 tamaños) y el precio por tamaño que se muestra en el texto.
+  Cuadros (página principal de la categoría): enlaces a las páginas nuevas. sitemap.xml: las 2 páginas nuevas, con la fecha de hoy (2026-12-22).
 
 PRUEBAS QUE HICE
-  130 comprobaciones del cuadro (catálogo; las 15 combinaciones de tamaño y marco x 12 diseños, con su foto y su precio, en computador y celular; las 38 fotos y sus versiones grandes
-  contra los originales; precios que cobra y que rechaza el Worker de pagos; carrito, edición de una línea y carritos antiguos; zoom; que «Cuadros por ocasión» lleve a la página;
-  buscador; título, datos de producto y enlaces de la página), las 80 de la vista grande y la revisión de las 41 páginas del sitio: sin errores de JavaScript, mismos productos
-  y mismos precios que antes (cambia solo el cuadro del Día de la Madre).
+  234 comprobaciones de los dos cuadros (catálogo; las 15 combinaciones de tamaño y marco x todos los diseños, con su foto y su precio, en computador y celular; las 77 fotos y sus versiones grandes
+  contra los originales; precios que cobra y que rechaza el Worker de pagos; carrito, edición de una línea y carritos antiguos; zoom; que «Cuadros por ocasión» lleve a las páginas;
+  buscador; título, datos de producto y enlaces de las páginas), las 80 de la vista grande y la revisión de las 43 páginas del sitio: sin errores de JavaScript, mismos productos
+  y mismos precios que antes (cambian solo el cuadro del Día del Niño y el fúnebre).

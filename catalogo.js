@@ -354,17 +354,29 @@ const TODOS_LOS_PRODUCTOS = [
       "cafe-33x48":"imagenes/cuadro-cumpleanos-diseno-{n}-33x48-marco-cafe.webp"
     } }),
 
-  crearCuadroPersonalizado({ id:"cuadro-dianino", nombre:"Cuadro personalizado Día del Niño",
-    descripcion:"Cuadro grande con tu diseño personalizado para el Día del Niño.",
-    imagen:"imagenes/publicuadrodianino.png",
-    disenos:12,
-    imagenPlantilla:"imagenes/nino{Número de diseño}.png" }),
+  crearCuadroPersonalizadoPorMarco({ id:"cuadro-dianino", nombre:"Cuadro personalizado Día del Niño",
+    descripcion:"Cuadro grande para regalar en el Día del Niño y el Día de la Niña, con tu diseño y las fotos de tu hijo o hija. Elige entre 14 diseños con personajes de dibujos animados, para niño y para niña, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café.",
+    imagen:["imagenes/publicuadrodianino.png","imagenes/cuadro-dia-del-nino-ninos-disenos-1-6.webp","imagenes/cuadro-dia-del-nino-ninos-disenos-7-12.webp","imagenes/cuadro-dia-del-nino-ninos-disenos-13-14.webp"],
+    alt:"Cuadro personalizado para el Día del Niño con marco de madera, cuatro fotos de un niño y personajes de dibujos animados",
+    fotosGrandes:{ sufijo:"-grande", salvo:["imagenes/publicuadrodianino.png"] },
+    disenos:14,
+    mockups:{
+      "4-colores":"imagenes/cuadro-dia-del-nino-ninos-diseno-{n}-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
+      "gris-beige":"imagenes/cuadro-dia-del-nino-ninos-diseno-{n}-20x30-marco-gris-y-beige.webp",
+      "cafe-33x48":"imagenes/cuadro-dia-del-nino-ninos-diseno-{n}-33x48-marco-cafe.webp"
+    } }),
 
-  crearCuadroPersonalizado({ id:"cuadro-funebre", nombre:"Cuadro personalizado fúnebre",
-    descripcion:"Cuadro grande como homenaje o recuerdo para un ser querido.",
-    imagen:"imagenes/publicuadrofunebre.png",
-    disenos:12,
-    imagenPlantilla:"imagenes/funebre{Número de diseño}.png" }),
+  crearCuadroPersonalizadoPorMarco({ id:"cuadro-funebre", nombre:"Cuadro personalizado fúnebre",
+    descripcion:"Cuadro grande como homenaje o recuerdo de un ser querido, con su foto, su nombre y las fechas. Elige entre 10 diseños fúnebres, en tamaños 20x30, 21x29, 30x40 y 33x48 cm, con marco blanco, negro, madera clara, madera naranjo, gris, beige o café.",
+    imagen:["imagenes/publicuadrofunebre.png","imagenes/cuadro-funebre-recuerdo-disenos-1-6.webp","imagenes/cuadro-funebre-recuerdo-disenos-7-10.webp"],
+    alt:"Cuadro personalizado fúnebre con marco de madera, la foto de una persona y el texto «En memoria de»",
+    fotosGrandes:{ sufijo:"-grande", salvo:["imagenes/publicuadrofunebre.png"] },
+    disenos:10,
+    mockups:{
+      "4-colores":"imagenes/cuadro-funebre-recuerdo-diseno-{n}-20x30-21x29-30x40-marco-blanco-negro-madera.webp",
+      "gris-beige":"imagenes/cuadro-funebre-recuerdo-diseno-{n}-20x30-marco-gris-y-beige.webp",
+      "cafe-33x48":"imagenes/cuadro-funebre-recuerdo-diseno-{n}-33x48-marco-cafe.webp"
+    } }),
 
   // Solo cotiza por WhatsApp: no pasa por el carrito ni muestra precio.
   { id:"cuadro-graduacion", categoria:"Cuadros personalizados", nombre:"Cuadro personalizado graduación",
@@ -893,6 +905,8 @@ const PAGINAS_DE_PRODUCTO = {
   "cuadro-sanvalentin": "cuadros-personalizados/san-valentin/",
   "cuadro-spotify": "cuadros-personalizados/spotify/",
   "cuadro-diamadre": "cuadros-personalizados/dia-de-la-madre/",
+  "cuadro-dianino": "cuadros-personalizados/dia-del-nino/",
+  "cuadro-funebre": "cuadros-personalizados/funebre/",
   "cuadro-nacimiento": "cuadros-personalizados/nacimiento/",
   "cuadro-diapadre": "cuadros-personalizados/dia-del-padre/",
   "cuadro-cumpleanos": "cuadros-personalizados/cumpleanos/",
