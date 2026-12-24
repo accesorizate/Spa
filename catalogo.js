@@ -114,6 +114,42 @@ function crearCuadroConFotoPorMarco({ id, nombre, descripcion, imagen, alt, prec
   };
 }
 
+// Fotografías impresas: dos productos (impresión full sin bordes y con borde blanco) con la misma tabla de precios.
+// Cada tamaño tiene sus packs de cantidad y el precio TOTAL de cada pack: { cantidad:precio }. Para cambiar un precio se cambia aquí.
+const FOTO_PRECIOS = {
+  "10x15":       { 1:400,  25:8000,  50:14000, 100:25000, 200:44000, 300:60000 },
+  "13x18":       { 1:550,  25:11250, 50:20000, 100:35000, 200:64000, 300:90000 },
+  "15x21":       { 1:700,  25:14500, 50:26000, 100:45000, 200:84000, 300:120000 },
+  "21x29":       { 1:1000, 10:9000,  25:21250, 50:40000 },
+  "A3 (30x42)":  { 1:1500, 10:14000, 25:32500, 50:60000 },
+  "A3+ (33x48)": { 1:2000, 10:18500, 25:43750, 50:80000 }
+};
+// Envío estándar (dentro de Santiago) gratis: desde cuántas fotos, según el tamaño. Las pequeñas desde 100 y desde la 21x29 desde 50.
+const FOTO_ENVIO_GRATIS_DESDE = { "10x15":100, "13x18":100, "15x21":100, "21x29":50, "A3 (30x42)":50, "A3+ (33x48)":50 };
+
+function crearFotografia({ id, nombre, descripcion, imagen, alt, tamanos }) {
+  const textoPack = n => `${n} ${n === 1 ? "unidad" : "unidades"}`;
+  const packsPorTamano = {}, preciosPorCombinacion = {}, desde = {};
+  tamanos.forEach(t => {
+    packsPorTamano[t] = Object.keys(FOTO_PRECIOS[t]).map(n => textoPack(+n));
+    Object.entries(FOTO_PRECIOS[t]).forEach(([n, precio]) => { preciosPorCombinacion[`${t}|${textoPack(+n)}`] = precio; });
+    desde[t] = FOTO_ENVIO_GRATIS_DESDE[t];
+  });
+  return {
+    id, categoria:"Fotografías", nombre, descripcion, imagen, alt,
+    vistaGrande:true,
+    fotosGrandes:{ sufijo:"-grande", salvo:[] },
+    opciones:[
+      { nombre:"Tamaño", valores:tamanos },
+      { nombre:"Cantidad", dependeDe:"Tamaño", valoresPorPadre:packsPorTamano }
+    ],
+    combinacionPrecio:["Tamaño","Cantidad"],
+    preciosPorCombinacion,
+    envioGratis:{ opcion:"Tamaño", desde },
+    personalizable:true
+  };
+}
+
 // Libretas con diseño listo: portada y vista previa de cada diseño salen del nombre del tema (imagenes/libreta-<tema>-portada.webp y
 // imagenes/libreta-<tema>-diseno-N.webp). Misma medida y mismo precio que la libreta personalizada.
 function crearLibretaConDiseno({ id, nombre, tema, disenos, tapa, alt }) {
@@ -547,28 +583,17 @@ const TODOS_LOS_PRODUCTOS = [
     },
     personalizable:true },
 
-  // Precio por foto: 10x15 = $500 y 21x29 = $1.000. Descuento por cantidad: 5 → 5%, 10 → 10%, 20 → 20%, 50 → 25%.
-  // (Cambia aquí cualquier precio: cada combinación de Tamaño y Cantidad tiene el suyo.)
-  { id:"fotografias", categoria:"Fotografías", nombre:"Impresión de fotografías",
-    descripcion:"Elige tamaño y cantidad de copias. Mientras más fotos, más descuento.",
-    imagen:"imagenes/impresion-de-fotografias.webp",
-    alt:"Fotografía impresa de un gato atigrado sentado, sostenida con las dos manos",
-    opciones:[
-      { nombre:"Tamaño", valores:["10x15","21x29"] },
-      { nombre:"Cantidad", valores:["5 unidades","10 unidades","20 unidades","50 unidades"] }
-    ],
-    combinacionPrecio:["Tamaño","Cantidad"],
-    preciosPorCombinacion:{
-      "10x15|5 unidades":2375,
-      "10x15|10 unidades":4500,
-      "10x15|20 unidades":8000,
-      "10x15|50 unidades":18750,
-      "21x29|5 unidades":4750,
-      "21x29|10 unidades":9000,
-      "21x29|20 unidades":16000,
-      "21x29|50 unidades":37500
-    },
-    personalizable:true },
+  // Fotografías impresas: dos productos con los precios de FOTO_PRECIOS (arriba). La impresión full llega hasta el A3; la de borde blanco, hasta el A3+.
+  crearFotografia({ id:"fotografia-impresion-full", nombre:"Fotografía impresión full, sin bordes",
+    descripcion:"Fotos impresas a pantalla completa, sin bordes, en 10x15, 13x18, 15x21, 21x29 y A3. Elige el tamaño y la cantidad: mientras más fotos, menos pagas por cada una. Envío gratis dentro de Santiago desde 100 fotos en los tamaños pequeños y desde 50 en 21x29 y A3.",
+    imagen:"imagenes/fotografia-impresion-full-sin-bordes-afiche.webp",
+    alt:"Fotos impresas a pantalla completa, sin bordes, en cinco tamaños: 10x15, 13x18, 15x21, 21x29 y A3, con fotos de familia y de un recién nacido",
+    tamanos:["10x15","13x18","15x21","21x29","A3 (30x42)"] }),
+  crearFotografia({ id:"fotografia-borde-blanco", nombre:"Fotografía con borde blanco",
+    descripcion:"Fotos impresas con un fino borde blanco, en 10x15, 13x18, 15x21, 21x29, A3 y A3+. Elige el tamaño y la cantidad: mientras más fotos, menos pagas por cada una. Envío gratis dentro de Santiago desde 100 fotos en los tamaños pequeños y desde 50 en 21x29, A3 y A3+.",
+    imagen:"imagenes/fotografia-impresa-borde-blanco-afiche.webp",
+    alt:"Fotos impresas con un fino borde blanco colgadas de un cordel con pinzas de madera, en seis tamaños de 10x15 a 33x48 cm",
+    tamanos:["10x15","13x18","15x21","21x29","A3 (30x42)","A3+ (33x48)"] }),
 
   { id:"polaroid", categoria:"Fotografías Polaroid", nombre:"Foto estilo Polaroid",
     descripcion:"Formato 5x8. Elige el acabado y la cantidad.",

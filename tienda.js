@@ -183,6 +183,34 @@ function precioPorUnidadHtml(prod, seleccion) {
   return `${formatoCLP(Math.round(precio / u.max))} a ${formatoCLP(Math.round(precio / u.min))} ${cu}`;
 }
 
+// -- Envío gratis por cantidad (producto con "envioGratis": { opcion, desde: { valor de esa opción: desde cuántas unidades } }) --
+// Cuenta las unidades del pack elegido por las veces que está en el carrito. Si alguna línea llega a su mínimo, el envío
+// «Estándar» (dentro de Santiago) es gratis. Misma regla que el Worker de pagos (el Worker es quien manda al cobrar).
+function envioGratisDesde(prod, seleccion) {
+  const r = prod && prod.envioGratis;
+  return r && r.desde ? (Number(r.desde[seleccion[r.opcion]]) || 0) : 0;
+}
+function lineaTieneEnvioGratis(prod, seleccion, cantidad = 1) {
+  const desde = envioGratisDesde(prod, seleccion);
+  return desde > 0 && cantidadNumerica(seleccion["Cantidad"]) * cantidad >= desde;
+}
+function carritoTieneEnvioGratis() {
+  return carrito.some(l => { const prod = productos.find(p => p.id === l.id); return !!prod && lineaTieneEnvioGratis(prod, l.seleccion, l.cantidad); });
+}
+// Línea de la tarjeta del producto: cuánto falta para el envío gratis o que ya lo tiene con esa cantidad.
+function textoEnvioGratis(prod, seleccion) {
+  const desde = envioGratisDesde(prod, seleccion);
+  if (!desde) return "";
+  return lineaTieneEnvioGratis(prod, seleccion) ? "Con esta cantidad, el envío dentro de Santiago es gratis."
+    : `Envío gratis dentro de Santiago desde ${desde} fotos.`;
+}
+function notaEnvioGratisHtml(prod, seleccion) {
+  if (!prod.envioGratis) return "";
+  const logrado = lineaTieneEnvioGratis(prod, seleccion);
+  return `
+        <p class="envio-gratis-nota${logrado ? " logrado" : ""}" data-envio-gratis-de="${prod.id}">${textoEnvioGratis(prod, seleccion)}</p>`;
+}
+
 function precioDesde(prod) {
   // Con escalas, el "Desde" es el precio más bajo de 1 sola unidad (los precios por volumen se explican en la tarjeta).
   if (prod.escalasPrecio) return Math.min(...Object.values(prod.escalasPrecio.listas).map(l => l[0][1]));
@@ -574,7 +602,7 @@ function renderCardGrande(prod) {
       <div class="card-body">
         <h3>${prod.nombre}</h3>
         ${precioHtml}
-        ${opcionesHtmlDe(prod, seleccionInicial, `data-prod="${prod.id}"`)}${prod.cotizador ? cotizadorHtml(prod) : ""}
+        ${opcionesHtmlDe(prod, seleccionInicial, `data-prod="${prod.id}"`)}${prod.cotizador ? cotizadorHtml(prod) : ""}${notaEnvioGratisHtml(prod, seleccionInicial)}
         ${notaHtml}
         ${prod.requiere ? `<p class="aviso-requisito" data-aviso-de="${prod.id}" role="status" hidden></p>` : ""}
         <div class="card-foot${prod.sinPrecio ? " sin-precio" : ""}">${botonHtml}</div>
@@ -894,7 +922,7 @@ function renderCard(prod) {
         <h3>${enlazarFicha ? `<a class="card-titulo-link" href="${fichaDelProducto}">${prod.nombre}</a>` : prod.nombre}</h3>
         <p class="desc">${prod.descripcion}</p>
         ${enlazarFicha ? `<a class="ver-detalles" href="${fichaDelProducto}" aria-label="Ver detalles de ${prod.nombre}">Ver detalles</a>` : ""}
-        ${opcionesHtml}${cantidadHtml}
+        ${opcionesHtml}${cantidadHtml}${notaEnvioGratisHtml(prod, seleccionInicial)}
         ${notaHtml}
         ${prod.requiere ? `<p class="aviso-requisito" data-aviso-de="${prod.id}" role="status" hidden></p>` : ""}
         <div class="card-foot${prod.sinPrecio ? " sin-precio" : ""}">
@@ -1384,6 +1412,11 @@ function actualizarPrecioDeCard(prod, card) {
   if (totalUnidadesEl) {
     const unidades = cantidadNumerica(seleccion["Cantidad"]) * cantidad;
     totalUnidadesEl.textContent = textoTotalUnidades(unidades);
+  }
+  const envioGratisEl = card.querySelector(`[data-envio-gratis-de="${id}"]`);
+  if (envioGratisEl) {
+    envioGratisEl.textContent = textoEnvioGratis(prod, seleccion);
+    envioGratisEl.classList.toggle("logrado", lineaTieneEnvioGratis(prod, seleccion));
   }
   const unidadEl = card.querySelector(`[data-unidad-de="${id}"]`);
   if (unidadEl) {
@@ -1889,7 +1922,21 @@ function guardarYRenderizarCarrito() {
 // Costo del método de envío elegido. "Periferia" y "Retiro" son $0 en el sitio.
 function costoEnvioActual() {
   const radio = document.querySelector('input[name="metodoEnvio"]:checked');
-  return radio ? Number(radio.dataset.costo) : 0;
+  if (!radio) return 0;
+  if (radio.value === "estandar" && carritoTieneEnvioGratis()) return 0;   // envío gratis por cantidad de fotos (producto con "envioGratis")
+  return Number(radio.dataset.costo);
+}
+
+// Con envío gratis por cantidad, la opción «Estándar» del carrito lo dice (y avisa por qué); si no, vuelve a su texto de siempre.
+function actualizarEtiquetaEnvio() {
+  const radio = document.querySelector('input[name="metodoEnvio"][value="estandar"]');
+  const etiqueta = radio && radio.closest("label");
+  if (!etiqueta) return;
+  const texto = [...etiqueta.childNodes].reverse().find(n => n.nodeType === 3);
+  if (!texto) return;
+  if (!etiqueta.dataset.textoBase) etiqueta.dataset.textoBase = texto.textContent;
+  const gratis = carrito.length > 0 && carritoTieneEnvioGratis();
+  texto.textContent = gratis ? " Estándar (1 a 3 días hábiles) — Gratis por cantidad de fotos" : etiqueta.dataset.textoBase;
 }
 
 // Describe el método de envío elegido para el mensaje de WhatsApp.
@@ -1903,7 +1950,7 @@ function envioDescripcionActual() {
     const transportista = document.getElementById("selectTransportista").value;
     return `Periferia / regiones — ${transportista} (envío por pagar al recibir)`;
   }
-  return "Estándar (Santiago)";
+  return carritoTieneEnvioGratis() ? "Estándar (Santiago), gratis por cantidad de fotos" : "Estándar (Santiago)";
 }
 
 // Si el método elegido es "Retiro en domicilio".
@@ -2029,6 +2076,7 @@ function renderizarCarrito() {
   }
 
   const subtotal = carrito.reduce((s, l) => s + l.precio * l.cantidad, 0);
+  actualizarEtiquetaEnvio();
   const envio = carrito.length ? costoEnvioActual() : 0;
   document.getElementById("cartSubtotal").textContent = formatoCLP(subtotal);
   document.getElementById("cartEnvio").textContent = formatoCLP(envio);

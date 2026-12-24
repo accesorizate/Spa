@@ -1,0 +1,50 @@
+CAMBIOS EXACTOS AL WORKER (por si prefieres editar el tuyo en vez de pegar el archivo completo)
+
+Son 5 cambios pequeños en worker-flow.js. Todo lo demás queda igual.
+
+1) ANTES de la línea que dice:
+       // Revisa que las opciones elegidas existan de verdad para ese producto
+   AGREGA este bloque:
+
+// Envío gratis por cantidad: un producto con "envioGratis" ({ opcion, desde:{ valor de la opción: unidades mínimas } }) la tiene cuando
+// las unidades de su pack (opción «Cantidad») por las veces que está en el pedido llegan a ese mínimo. Solo aplica al envío «estandar».
+function cumpleEnvioGratis(prod, seleccion, cantidad) {
+  const r = prod && prod.envioGratis;
+  if (!r || typeof r !== "object" || !r.desde) return false;
+  const desde = propio(r.desde, seleccion[r.opcion]);
+  return Number.isInteger(desde) && desde > 0 && cantidadNumerica(seleccion["Cantidad"]) * cantidad >= desde;
+}
+
+2) En la función calcularPedido, ANTES de la línea:
+       const lineas = items.map((it, i) => {
+   AGREGA:
+       let hayEnvioGratis = false;
+
+3) En la misma función, ANTES de la línea que empieza con:
+       return { id: String(it.id), nombre: prod.nombre, seleccion, cantidad, unitario,
+   AGREGA:
+       if (cumpleEnvioGratis(prod, seleccion, cantidad)) hayEnvioGratis = true;
+
+4) REEMPLAZA esta línea:
+       const costoEnvio = propio(precios.envio, metodo);
+   POR estas dos:
+       const envioGratis = metodo === "estandar" && hayEnvioGratis;
+       const costoEnvio = envioGratis ? 0 : propio(precios.envio, metodo);
+
+   Y REEMPLAZA la línea:
+       return { lineas, metodo, transportista, subtotal, costoEnvio, total };
+   POR:
+       return { lineas, metodo, transportista, subtotal, costoEnvio, envioGratis, total };
+
+5) Texto del envío (sale en el registro del pedido y en los avisos):
+   a) REEMPLAZA:   function descripcionEnvio(metodo, transportista) {
+      POR:         function descripcionEnvio(metodo, transportista, envioGratis = false) {
+   b) En esa misma función, REEMPLAZA la última línea:   return "Estándar (Santiago)";
+      POR:         return envioGratis ? "Estándar (Santiago), gratis por cantidad de fotos" : "Estándar (Santiago)";
+   c) Hay 2 lugares que dicen (busca el texto, aparece 2 veces; cámbialo en las dos):
+         envioTexto: descripcionEnvio(pedido.metodo, pedido.transportista),
+      POR:
+         envioTexto: descripcionEnvio(pedido.metodo, pedido.transportista, pedido.envioGratis),
+
+Para el generador de precios (.github/scripts/generar-precios.js) el cambio es UNA línea: en la lista que termina en  "requiere", "cantidadLibre"]
+agrega  "envioGratis"  antes del corchete final:   "requiere", "cantidadLibre", "envioGratis"]

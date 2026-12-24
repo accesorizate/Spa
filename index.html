@@ -23,7 +23,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261223b"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261224a"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -127,8 +127,8 @@
     <div class="tarjeta-portada-media"><img src="imagenes/stickers-anime-portada.webp" data-respaldo="imagenes/sticker-anime-portada.webp" alt="Dos sets de stickers de anime y varios stickers troquelados sueltos" loading="lazy" decoding="async"></div>
     <div class="tarjeta-portada-body"><h3>Stickers</h3><span class="desde">Desde $1.000</span></div>
   </a><a class="tarjeta-portada" href="fotografias/">
-    <div class="tarjeta-portada-media"><img src="imagenes/fotos-polaroid-portada.webp" data-respaldo="imagenes/impresion-de-fotografias.webp" alt="Fotos estilo Polaroid colgadas de un cordel con un gancho de madera, sobre una pila de fotos" loading="lazy" decoding="async"></div>
-    <div class="tarjeta-portada-body"><h3>Fotografías</h3><span class="desde">Desde $1.990</span></div>
+    <div class="tarjeta-portada-media"><img src="imagenes/fotos-polaroid-portada.webp" data-respaldo="imagenes/fotografia-impresion-full-sin-bordes-afiche.webp" alt="Fotos estilo Polaroid colgadas de un cordel con un gancho de madera, sobre una pila de fotos" loading="lazy" decoding="async"></div>
+    <div class="tarjeta-portada-body"><h3>Fotografías</h3><span class="desde">Desde $400</span></div>
   </a><a class="tarjeta-portada" href="regalos-personalizados/">
     <div class="tarjeta-portada-media"><img src="imagenes/llaveros-personalizados-portada.webp" data-respaldo="imagenes/posters-anime-kpop-futbol-portada.webp" alt="Tres llaveros acrílicos con fotos y diseños personalizados" loading="lazy" decoding="async"></div>
     <div class="tarjeta-portada-body"><h3>Regalos</h3><span class="desde">Desde $300</span></div>
@@ -359,7 +359,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261223b"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261224a"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");

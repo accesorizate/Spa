@@ -890,6 +890,9 @@
   #productos { scroll-margin-top: 84px; }
   .total-unidades { margin: 0 0 8px; min-height: 1.2em; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
   .total-unidades:empty { display: none; }
+  .envio-gratis-nota { margin: 0 0 10px; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
+  .envio-gratis-nota:empty { display: none; }
+  .envio-gratis-nota.logrado { color: #2E6B3F; }
   @media (min-width: 720px) {
     .regalo-curso-caja { padding: 32px 36px 30px; }
     .regalo-curso-calculo { grid-template-columns: repeat(3, 1fr); }
