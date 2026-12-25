@@ -1,31 +1,84 @@
-FOTOGRAFÍAS · PASO 1 DE 3: WORKER DE PAGOS Y GENERADOR DE PRECIOS (súbelo PRIMERO)
+FOTOS ESTILO POLAROID: 6 PRODUCTOS (FOTO Y TIRA; NORMAL, LAMINADA E IMANTADA) CON VISTA GRANDE
 
-POR QUÉ VA PRIMERO
-  Las fotos nuevas tienen envío gratis dentro de Santiago por cantidad. Quien manda en el cobro es el Worker (nunca el navegador). Si subes la web antes que el Worker nuevo, un cliente vería «Envío $0»
-  en el carrito y, al pagar con tarjeta, el Worker le cobraría los $3.000. Con el Worker nuevo ya puesto, no pasa nada raro aunque la web todavía no esté subida:
-  el Worker nuevo cobra EXACTAMENTE lo mismo que el anterior en todo lo que no sean las fotos nuevas.
+ORDEN PARA SUBIR (2 zips, en este orden)
+  1) «22b-polaroid-imagenes.zip»  →  las 58 imágenes nuevas (carpeta «imagenes»).
+  2) ESTE zip (9 archivos + este LEEME).
+  Los zips anteriores (7 al 21, incluidos los «a» y «b») tienen que estar subidos antes o junto con este: el catalogo.js y el tienda.js de este zip incluyen todo lo anterior (cuadros, Cuadro + foto en 5 tipos y Fotografías),
+  pero las páginas de cada zip (por ejemplo /cuadros-con-foto/ del zip 20 o /impresion-de-fotos/ del zip 21) solo se actualizan si subiste sus zips.
+  El Worker de pagos NO necesita cambios para Polaroid (lo probé con el Worker y el generador de siempre y con los del zip 21a: los 24 precios salen exactos). Los del zip 21a sirven para las fotografías con envío gratis.
 
 QUÉ CAMBIA
-  Regla nueva: si un pedido con «Envío estándar (Santiago)» trae una línea de fotos que llega al mínimo, el envío cuesta $0:
-     tamaños pequeños (10x15, 13x18, 15x21): desde 100 fotos · 21x29, A3 y A3+: desde 50 fotos.
-  Cuenta las fotos del pack elegido por las veces que está en el carrito (2 packs de 50 en 10x15 = 100 fotos). «Periferia / regiones» y «Retiro» no cambian. El envío sigue costando $3.000 para todo lo demás.
-  En el registro y los avisos del pedido el envío dice «Estándar (Santiago), gratis por cantidad de fotos».
+  La página https://accesorizate.cl/fotos-polaroid/ pasa de 1 producto («Fotos Polaroid personalizadas», con Acabado y Cantidad) a 6, uno debajo del otro, con la misma vista de los cuadros personalizados
+  (foto grande con zoom a la izquierda, miniaturas, y a la derecha el nombre, el precio, la Cantidad y «Agregar»; en celular la foto arriba y los datos abajo).
+  Cada producto abre con su afiche y sigue con las fotos del .rar. Cada uno tiene una sola opción, «Cantidad», y el precio se actualiza solo (con el precio por unidad al lado: «$199 c/u»).
+  Precios (el TOTAL de cada pack, tal como los enviaste):
+    1) Foto Polaroid normal 5,5x8,5 cm                    10 $1.990 · 35 $5.990 · 50 $7.990 · 100 $11.990                 (7 fotos en la galería)
+    2) Foto Polaroid laminada 5,5x8,5 cm                  10 $2.990 · 35 $8.990 · 50 $11.990 · 100 $19.990                (4 fotos)
+    3) Foto Polaroid imantada 5,5x8,5 cm                  10 $3.990 · 20 $6.990 · 35 $10.990 · 50 $14.990                 (5 fotos)
+    4) Tira Polaroid normal de 3 fotos 5,5x21 cm          1 $990 · 3 $2.490 · 10 $6.490 · 25 $13.990                      (5 fotos)
+    5) Tira Polaroid laminada de 3 fotos 5,5x21 cm        1 $1.490 · 3 $3.990 · 10 $9.990 · 25 $21.990                    (4 fotos)
+    6) Tira Polaroid imantada de 3 fotos 5,5x21 cm        1 $1.990 · 3 $4.990 · 10 $12.990 · 25 $27.990                   (4 fotos)
+  Los precios están en catalogo.js, dentro de cada «crearPolaroid({ … precios: { … } })» (están junto a las fotografías): si algún día cambian, se cambian ahí.
 
-A) CLOUDFLARE (Worker de pagos)
-   1. Entra a https://dash.cloudflare.com  →  Workers y Pages  →  abre el Worker de pagos (el que tiene el código de worker-flow.js).
-   2. Botón «Editar código» (Edit code). Selecciona TODO el código (Ctrl+A), bórralo y pega el contenido de «worker-flow.js» de este zip. Botón «Implementar» (Deploy).
-   Tus claves y variables NO se tocan: están en la pestaña Configuración / Variables y no forman parte del código. No las pegues aquí ni me las envíes.
-   Si desde el 22 de diciembre cambiaste el código del Worker a mano, NO pegues el archivo completo: haz los 5 cambios pequeños de «CAMBIOS-del-worker.txt».
+  Otras cosas que cambian:
+  - Textos de la página /fotos-polaroid/: título, descripción, introducción, explicación de foto y tira, de los 3 acabados, cómo pedir y preguntas frecuentes, con las medidas y datos nuevos (5,5x8,5 y 5,5x21). Saqué los plazos de Navidad del título/descripción (decían «envío hasta el 17 de diciembre»). El aviso de Navidad de arriba se sigue escondiendo solo según la fecha.
+  - Portada de Fotografías (/fotografias/): la tarjeta de Polaroid dice «Desde $990» (antes $1.990), con el afiche de la foto normal y el texto «Fotos de 5,5x8,5 cm y tiras de 3 fotos: normales, laminadas o imantadas». También el párrafo y la descripción de esa página.
+  - Navidad (/navidad/): en «Regalos con tus fotos» la tarjeta de Polaroid pasa a ser la «Foto Polaroid normal 5,5x8,5 cm» (10 unidades $1.990 al abrir).
+  - El producto antiguo «Fotos Polaroid personalizadas» deja de existir. Si alguien lo tenía en el carrito, esa línea se quita con el aviso «ya no está disponible por ahora» (pasa solo la primera vez que abre el carrito). Los pedidos ya pagados no se tocan.
+  - El buscador encuentra los 6 («polaroid», «tira polaroid», «imantada», «5,5x21») y lleva a /fotos-polaroid/.
+  - Los nombres en el carrito y en los pedidos cambian: «Tira Polaroid imantada de 3 fotos 5,5x21 cm, Cantidad: 25 unidades».
+  - Ajuste en tienda.js (unas pocas líneas): en las páginas de vista grande, si miras una foto y después cambias la Cantidad, la galería ya NO vuelve al afiche; se queda en la foto que estabas mirando (en los cuadros, donde cada opción cambia la foto, funciona como siempre).
+  - Tres guías con datos de Polaroid corregidos (la medida era «5x8 cm» y los acabados «laminadas imantadas»): ver «GUÍAS».
 
-B) GITHUB (generador de precios.json)  ·  repositorio accesorizate/Spa
-   Es UNA palabra. Abre el archivo  .github/scripts/generar-precios.js  → lápiz (Edit) → busca  "cantidadLibre"]  → cámbialo por  "cantidadLibre", "envioGratis"]  → Commit changes.
-   (Alternativa: pegar el archivo «generar-precios.js» de este zip completo en esa misma ruta.)
-   Este cambio hace que la automatización vuelva a calcular precios.json sola (1 o 2 minutos). Puedes ver cómo va en la pestaña «Actions».
+QUÉ SUBIR DE ESTE ZIP (repositorio accesorizate/Spa, cada archivo en la misma ubicación que aquí)
+  catalogo.js                                                         (raíz)  <- los 6 productos Polaroid (sale el viejo «polaroid»)
+  tienda.js                                                           (raíz)  <- la foto elegida se queda al cambiar la Cantidad
+  fotos-polaroid/index.html                                           (la página, con las 6 tarjetas escritas en el HTML y los textos nuevos)
+  fotografias/index.html                                              (portada de Fotografías)
+  navidad/index.html                                                  (tarjeta de Polaroid de la sección «Regalos con tus fotos»)
+  ideas/regalos-para-amigo-secreto/index.html                         (3 palabras; ver «GUÍAS»)
+  ideas/regalos-personalizados-con-fotos-para-navidad/index.html      (1 frase)
+  ideas/calendarios-personalizados-para-regalar/index.html            (1 palabra)
+  sitemap.xml                                                         (raíz)  <- fecha 2026-12-24 de estas 6 páginas
+NO subas precios.json ni ocultos.js (ocultos.js es tuyo y no se toca). precios.json lo genera la automatización de GitHub cuando cambia catalogo.js: en «Actions» espera a que termine en verde ANTES de probar un pago.
 
-C) LISTO PARA EL PASO 2
-   Sigue con «21b-fotografias-imagenes.zip» y después con «21-fotografias.zip». En el LEEME de ese último está todo lo demás (qué cambia en la web, pruebas, qué mirar al final).
+GUÍAS (páginas que no son de Polaroid, con cambios mínimos)
+  Si las editaste a mano desde la última vez que me pasaste el sitio, NO subas esas 3 y haz tú estos cambios (buscar y reemplazar):
+  ideas/regalos-para-amigo-secreto/index.html
+    1) fotos estilo Polaroid</a> de 5x8 cm, en acabado normal, cuesta $1.990    ->   fotos estilo Polaroid</a> de 5,5x8,5 cm, en acabado normal, cuesta $1.990
+    2) Un pack de 20 fotos Polaroid laminadas imantadas cuesta $6.990.          ->   Un pack de 20 fotos Polaroid imantadas cuesta $6.990.
+    3) <li>20 fotos Polaroid laminadas imantadas + llavero: $8.280.</li>          ->   <li>20 fotos Polaroid imantadas + llavero: $8.280.</li>
+  ideas/regalos-personalizados-con-fotos-para-navidad/index.html
+    4) son de 5x8 cm y vienen normales, laminadas o laminadas imantadas.        ->   son de 5,5x8,5 cm y vienen normales, laminadas o imantadas; también hay tiras de 3 fotos de 5,5x21 cm.
+  ideas/calendarios-personalizados-para-regalar/index.html
+    5) fotos estilo Polaroid</a> laminadas imantadas:                           ->   fotos estilo Polaroid</a> imantadas:
+  Los precios que citan esas guías ($1.990 por 10 normales y $6.990 por 20 imantadas) siguen siendo correctos con tu tabla nueva, así que no cambié ninguno.
+  Si no subes las guías no pasa nada grave: solo dirían «5x8 cm» y «laminadas imantadas» en vez de los datos nuevos.
 
-PRUEBAS QUE HICE (29)
-  Worker nuevo y generador: las 56 combinaciones de tamaño y cantidad de los 2 productos cobran el precio exacto de tu tabla; el envío estándar es $0 solo desde 100 fotos (pequeñas) o 50 (21x29, A3, A3+), también contando la cantidad del carrito,
-  con otro producto en el pedido, y sigue en $3.000 si no se llega; regiones y retiro no cambian; un navegador que mande «envío gratis» o precios inventados no consigue nada; rechaza tamaños/cantidades que no existen, el producto viejo y cantidades en 0;
-  y 438 pedidos de los demás productos (3 tipos de envío × 2 cantidades) el resultado es idéntico al del Worker anterior.
+DESPUÉS DE SUBIR
+  Mensaje sugerido: "Polaroid: 6 productos (fotos y tiras) con vista grande".
+  1) En GitHub > Actions espera a que «Actualizar precios.json» termine en verde (1 o 2 minutos). Puedes comprobarlo abriendo https://accesorizate.cl/precios.json y buscando «polaroid-tira-imantada».
+  2) tienda.js cambió y lo usan TODAS las páginas: en Cloudflare ve a Caching > Configuration > Purge Cache > «Purge Everything».
+  3) Revisa en una ventana de incógnito https://accesorizate.cl/fotos-polaroid/: los 6 productos en orden (foto normal, laminada, imantada; tira normal, laminada, imantada), cambiar la Cantidad en cada uno y agregar uno al carrito.
+     Antes de abrir al público, prueba un pago con tarjeta de una Polaroid (Flow en modo prueba o con un monto bajo, por ejemplo 1 tira normal de $990 + envío).
+  4) En Google Search Console puedes pedir de nuevo la indexación de /fotos-polaroid/ y /fotografias/ (Inspección de URL > Solicitar indexación).
+
+COSAS QUE QUIERO QUE SEPAS (y que me confirmes)
+  - ENVÍO GRATIS: no me dijiste nada para Polaroid, así que NO tienen envío gratis por cantidad (el envío estándar sigue en $3.000; periferia/regiones y retiro, como siempre). Si quieres uno (por ejemplo «desde 100 fotos» o «desde 10 tiras»), dime el mínimo de cada producto y lo agrego igual que en las fotografías (hay que volver a subir el Worker).
+  - Cambios en tus packs y precios respecto al producto viejo (por si quieres avisarlo): el acabado «Laminada imantada» ahora se llama solo «imantada» (y la foto imantada ya no dice que lleva laminado); los packs de la laminada eran 25/50/100 y ahora son 10/35/50/100;
+    los de la imantada eran 20/60/100 y ahora son 10/20/35/50. Los precios de la foto normal por 10 ($1.990) y de la imantada por 20 ($6.990) no cambiaron.
+  - En las tiras, el pack se llama «1 unidad», «3 unidades», «10 unidades» y «25 unidades»: cada «unidad» es una tira (de 3 fotos). El nombre del producto dice «Tira…» y el precio por unidad queda «$999 c/u» en 10 tiras laminadas. Si prefieres que diga «tiras» en vez de «unidades», es un cambio de texto (avísame).
+  - No sé si en la tira el cliente puede mandar 3 fotos distintas o una repetida 3 veces, ni cuántas fotos distintas puede mandar en cada pack: en la página solo digo «envíanos las fotos que quieras imprimir; cada tira lleva 3 fotos» y que escriban por WhatsApp si tienen dudas. Si hay una regla, dime cuál y la agrego.
+  - Las medidas las escribí como en tu lista: 5,5x8,5 cm (foto) y 5,5x21 cm (tira); en el buscador también aparecen como 5.5x8.5 y 5.5x21. Los afiches no dicen la medida.
+  - Navidad: dejé en esa página solo la foto normal (antes había 1 sola tarjeta de Polaroid). Dime si prefieres otra, o más de una.
+  - En el inicio (index.html) la tarjeta «Fotografías» sigue con la foto de antes (fotos colgadas de un cordel, «fotos-polaroid-portada.webp»), y esa misma imagen sigue en el catálogo para el menú; no la cambié porque no la pediste. Si quieres que use un afiche nuevo, avísame.
+  - La meta descripción de /navidad/ todavía dice «envío hasta el 17 de diciembre o retiro hasta el 21» (viene de antes y no es de Polaroid): no la toqué.
+  - El texto largo de cada producto no se muestra en la tarjeta (como en los cuadros personalizados); sí lo usa el buscador.
+  - Opcional, si quieres: un menú de saltos arriba de la página para ir directo a «Fotos» o a «Tiras» en el celular (6 productos son harto scroll). Lo dejé fuera porque habría que agregar identificadores a las tarjetas y cambiaría las tarjetas de todas las demás páginas; lo hago aparte si lo quieres.
+
+PRUEBAS QUE HICE
+  111 comprobaciones en computador y celular: los 6 productos en el orden pedido y en vista grande; nombres; la cantidad de miniaturas y el contador de cada galería; los 24 precios (6 productos × 4 packs) exactos y el precio por unidad; el zoom con la foto grande de 2000 px (afiches) y 1600 px (fotos),
+  pasar el mouse por las miniaturas, la pantalla completa; que al cambiar la Cantidad se quede la foto que mirabas; la tarjeta escrita en el HTML idéntica a la que dibuja la tienda (en /fotos-polaroid/, /navidad/ y la portada de Fotografías); el carrito (precio, envío $3.000, mensaje de WhatsApp, editar la línea);
+  el carrito viejo con el producto que ya no existe; el celular (sin desplazamiento horizontal); Navidad; la portada de Fotografías; el buscador; y que no haya errores de JavaScript ni archivos que no cargan.
+  Worker y precios (31 comprobaciones): los 24 precios con el Worker (tarjeta, regiones y retiro), que rechace el producto viejo, packs que no existen y precios inventados desde el navegador, y que 444 pedidos de los demás productos den exactamente lo mismo que antes.
+  Además: las 78 de la vista grande de los cuadros, las 125 de las portadas y las 59 de Fotografías (todas siguen bien salvo lo de Polaroid que cambió a propósito), y la revisión de las 44 páginas del sitio: iguales que antes salvo las 6 que cambian a propósito.

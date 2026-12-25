@@ -531,7 +531,7 @@ function opcionesHtmlDe(prod, seleccion, attrId) {
 // producto). En listados, portadas, páginas de temporada y guías el producto sigue con la tarjeta de siempre.
 //   - La descripción no se muestra en esta vista (el texto de la página ya explica tamaños y marcos), pero el buscador sí la usa.
 //   - Fotos: las de portada del producto y, al final, la de la variante elegida (por ejemplo, el diseño en ese marco).
-//     Al cambiar una opción, la galería salta a la foto de esa variante.
+//     Al cambiar una opción, la galería salta a la foto de esa variante (si ninguna opción cambia la foto, se queda la que se estaba mirando).
 //   - Zoom en computador: al pasar el mouse sobre la foto aparece una lupa y, a la derecha, el detalle ampliado.
 //   - Al hacer clic (o tocar, en el celular) se abre la foto a pantalla completa: flechas, deslizar para cambiar de foto y tocar para acercar.
 //   - "fotosGrandes: { sufijo:'-grande', salvo:[...] }": cada foto tiene una versión de más resolución para el zoom
@@ -634,6 +634,9 @@ function actualizarGaleriaGrande(prod, card, seleccion) {
   const media = card.querySelector(".galeria-principal");
   if (!media) return;
   const galeria = fotosDeGaleria(prod, seleccion);
+  // Si ninguna opción cambia la foto (como la cantidad de las fotos Polaroid), se queda la foto que la persona estaba mirando
+  const fotoPorVariante = !!(prod.combinacionImagen && prod.imagenesPorCombinacion) || !!prod.imagenPlantilla || !!prod.imagenesPorOpcion;
+  const indice = fotoPorVariante ? galeria.indiceVariante : Math.min(Number(media.dataset.activa || 0), galeria.fotos.length - 1);
   media.dataset.imagenes = JSON.stringify(galeria.fotos);
   media.dataset.alts = JSON.stringify(altsDeGaleria(prod, galeria, seleccion));
   const tira = card.querySelector(".galeria-miniaturas");
@@ -643,13 +646,13 @@ function actualizarGaleriaGrande(prod, card, seleccion) {
     if (botones.length === galeria.fotos.length) {
       botones.forEach((b, i) => { const im = b.querySelector("img"); if (im && im.getAttribute("src") !== galeria.fotos[i]) im.src = galeria.fotos[i]; });
     } else {
-      tira.innerHTML = miniaturasHtml(prod, galeria.fotos, galeria.indiceVariante);
+      tira.innerHTML = miniaturasHtml(prod, galeria.fotos, indice);
     }
     tira.hidden = galeria.fotos.length <= 1;
   }
   const contador = media.querySelector(".galeria-contador");
   if (contador) contador.hidden = galeria.fotos.length <= 1;
-  mostrarFotoGaleria(card, galeria.indiceVariante);
+  mostrarFotoGaleria(card, indice);
 }
 
 // -- Fotos de más resolución para el zoom --

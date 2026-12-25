@@ -24,7 +24,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261129b"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261224b"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -131,33 +131,24 @@
       </div>
     </article>
   
-    <article class="card" data-card-id="polaroid">
+    <article class="card" data-card-id="polaroid-normal">
       
-    <div class="card-media" data-media-de="polaroid" data-imagenes="[&quot;imagenes/fotos-polaroid-portada.webp&quot;,&quot;imagenes/fotos-polaroid-tipos.webp&quot;]">
-      <img data-imagen-de="polaroid" src="imagenes/fotos-polaroid-portada.webp" data-respaldo="imagenes/fotos-polaroid-portada.webp" alt="Fotos estilo Polaroid colgadas de un cordel con un gancho de madera, sobre una pila de fotos" loading="lazy" fetchpriority="low" decoding="async">
+    <div class="card-media" data-media-de="polaroid-normal" data-imagenes="[&quot;imagenes/foto-polaroid-normal-afiche.webp&quot;,&quot;imagenes/fotos-polaroid-normales-sobre-mesa-de-madera.webp&quot;,&quot;imagenes/fotos-polaroid-normales-junto-a-un-florero.webp&quot;,&quot;imagenes/fotos-polaroid-normales-colgadas-de-un-cordel.webp&quot;,&quot;imagenes/fotos-polaroid-normales-en-marco-de-madera.webp&quot;,&quot;imagenes/fotos-polaroid-normales-mural-corazon-con-luces.webp&quot;,&quot;imagenes/fotos-polaroid-normales-con-corazones-y-luces.webp&quot;]">
+      <img data-imagen-de="polaroid-normal" src="imagenes/foto-polaroid-normal-afiche.webp" data-respaldo="imagenes/foto-polaroid-normal-afiche.webp" alt="Fotos estilo Polaroid normales en formato clásico, con borde blanco, sobre un fondo rosado con corazones" loading="lazy" fetchpriority="low" decoding="async">
       
-      <div class="card-media-dots"><button type="button" class="media-dot active" data-indice="0" aria-label="Ver foto 1"></button><button type="button" class="media-dot" data-indice="1" aria-label="Ver foto 2"></button></div>
+      <div class="card-media-dots"><button type="button" class="media-dot active" data-indice="0" aria-label="Ver foto 1"></button><button type="button" class="media-dot" data-indice="1" aria-label="Ver foto 2"></button><button type="button" class="media-dot" data-indice="2" aria-label="Ver foto 3"></button><button type="button" class="media-dot" data-indice="3" aria-label="Ver foto 4"></button><button type="button" class="media-dot" data-indice="4" aria-label="Ver foto 5"></button><button type="button" class="media-dot" data-indice="5" aria-label="Ver foto 6"></button><button type="button" class="media-dot" data-indice="6" aria-label="Ver foto 7"></button></div>
     </div>
   
       <div class="card-body">
         
-        <h3>Foto estilo Polaroid</h3>
-        <p class="desc">Formato 5x8. Elige el acabado y la cantidad.</p>
+        <h3>Foto Polaroid normal 5,5x8,5 cm</h3>
+        <p class="desc">Fotos estilo Polaroid de 5,5x8,5 cm (5.5x8.5), impresas con tus fotos y sin laminado. Elige la cantidad.</p>
         
         
-      <div class="opcion">
-        <label>Acabado</label>
-        
-    <select data-prod="polaroid" data-opcion="Acabado" aria-label="Acabado de Foto estilo Polaroid">
-      <option value="Normal" selected="">Normal</option><option value="Laminada">Laminada</option><option value="Laminada imantada">Laminada imantada</option>
-    </select>
-  
-      </div>
-    
       <div class="opcion">
         <label>Cantidad</label>
         
-    <select data-prod="polaroid" data-opcion="Cantidad" aria-label="Cantidad de Foto estilo Polaroid" data-depende-de="Acabado">
+    <select data-prod="polaroid-normal" data-opcion="Cantidad" aria-label="Cantidad de Foto Polaroid normal 5,5x8,5 cm">
       <option value="10 unidades" selected="">10 unidades</option><option value="35 unidades">35 unidades</option><option value="50 unidades">50 unidades</option><option value="100 unidades">100 unidades</option>
     </select>
   
@@ -166,8 +157,8 @@
         <p class="nota-personalizada">Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
         
         <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="polaroid">$1.990</span><span class="precio-unidad" data-unidad-de="polaroid">$199 <abbr title="por unidad">c/u</abbr></span></span>
-          <button type="button" class="add-btn" onclick="agregarAlCarrito('polaroid')">Agregar</button>
+          <span class="precio-wrap"><span class="price" data-precio-de="polaroid-normal">$1.990</span><span class="precio-unidad" data-unidad-de="polaroid-normal">$199 <abbr title="por unidad">c/u</abbr></span></span>
+          <button type="button" class="add-btn" onclick="agregarAlCarrito('polaroid-normal')">Agregar</button>
         </div>
       </div>
     </article>
@@ -657,7 +648,7 @@
   </div>
 </aside>
 
-<script>window.CONFIG_PAGINA = {"hub":true,"secciones":[{"id":"regalos","titulo":"Regalos con tus fotos","texto":"Elige el producto y, después de pagar, envíanos tus fotos por correo. Nosotros lo preparamos.","productos":["cuadro-navideno","polaroid","llavero","calendario"]},{"id":"detalles","titulo":"Detalles para regalar","texto":"Regalos pequeños con tu foto o diseño, para acompañar otro regalo o para el amigo secreto.","productos":["marcapaginas","libreta-navidad","libretas"]},{"id":"envolver","titulo":"Para envolver","texto":"Etiquetas listas para usar (eliges el diseño por número, sin enviar fotos), papel de regalo y, si quieres que lo envolvamos, el servicio de envoltorio (se pide junto con el papel).","productos":["etiquetas","etiqueta-cortada","papel-regalo","envoltorio-regalo"]},{"id":"emprendedores","titulo":"Para tu emprendimiento","texto":"Stickers con tu logo o imagen para cerrar tus bolsas, cajas y sobres, y tarjetas de presentación para tu negocio.","productos":["stickers-personalizados","tarjetas-presentacion"]}]};</script>
+<script>window.CONFIG_PAGINA = {"hub":true,"secciones":[{"id":"regalos","titulo":"Regalos con tus fotos","texto":"Elige el producto y, después de pagar, envíanos tus fotos por correo. Nosotros lo preparamos.","productos":["cuadro-navideno","polaroid-normal","llavero","calendario"]},{"id":"detalles","titulo":"Detalles para regalar","texto":"Regalos pequeños con tu foto o diseño, para acompañar otro regalo o para el amigo secreto.","productos":["marcapaginas","libreta-navidad","libretas"]},{"id":"envolver","titulo":"Para envolver","texto":"Etiquetas listas para usar (eliges el diseño por número, sin enviar fotos), papel de regalo y, si quieres que lo envolvamos, el servicio de envoltorio (se pide junto con el papel).","productos":["etiquetas","etiqueta-cortada","papel-regalo","envoltorio-regalo"]},{"id":"emprendedores","titulo":"Para tu emprendimiento","texto":"Stickers con tu logo o imagen para cerrar tus bolsas, cajas y sobres, y tarjetas de presentación para tu negocio.","productos":["stickers-personalizados","tarjetas-presentacion"]}]};</script>
 <script>
 // Carga los archivos de la tienda en orden (ya se pidieron desde la cabecera, ver más arriba).
 // Si algo falla, a los 6 segundos se muestra igual el resto de la página.
@@ -665,7 +656,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261129b"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261224b"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");

@@ -127,6 +127,23 @@ const FOTO_PRECIOS = {
 // Envío estándar (dentro de Santiago) gratis: desde cuántas fotos, según el tamaño. Las pequeñas desde 100 y desde la 21x29 desde 50.
 const FOTO_ENVIO_GRATIS_DESDE = { "10x15":100, "13x18":100, "15x21":100, "21x29":50, "A3 (30x42)":50, "A3+ (33x48)":50 };
 
+// Fotos y tiras estilo Polaroid: 6 productos, cada uno con sus packs de cantidad. "precios" es { cantidad:precio TOTAL del pack }.
+// "imagenes" son las fotos de la galería (la primera es el afiche). Para cambiar un precio se cambia en cada producto, más abajo.
+function crearPolaroid({ id, nombre, descripcion, imagenes, alt, precios }) {
+  const textoPack = n => `${n} ${n === 1 ? "unidad" : "unidades"}`;
+  const tabla = {};
+  Object.entries(precios).forEach(([n, precio]) => { tabla[textoPack(+n)] = precio; });
+  return {
+    id, categoria:"Fotografías Polaroid", nombre, descripcion, imagen:imagenes, alt,
+    vistaGrande:true,
+    fotosGrandes:{ sufijo:"-grande", salvo:[] },
+    opciones:[ { nombre:"Cantidad", valores:Object.keys(tabla) } ],
+    grupoPrecio:"Cantidad",
+    precios:tabla,
+    personalizable:true
+  };
+}
+
 function crearFotografia({ id, nombre, descripcion, imagen, alt, tamanos }) {
   const textoPack = n => `${n} ${n === 1 ? "unidad" : "unidades"}`;
   const packsPorTamano = {}, preciosPorCombinacion = {}, desde = {};
@@ -595,33 +612,37 @@ const TODOS_LOS_PRODUCTOS = [
     alt:"Fotos impresas con un fino borde blanco colgadas de un cordel con pinzas de madera, en seis tamaños de 10x15 a 33x48 cm",
     tamanos:["10x15","13x18","15x21","21x29","A3 (30x42)","A3+ (33x48)"] }),
 
-  { id:"polaroid", categoria:"Fotografías Polaroid", nombre:"Foto estilo Polaroid",
-    descripcion:"Formato 5x8. Elige el acabado y la cantidad.",
-    imagen:["imagenes/fotos-polaroid-portada.webp","imagenes/fotos-polaroid-tipos.webp"],
-    alt:"Fotos estilo Polaroid colgadas de un cordel con un gancho de madera, sobre una pila de fotos",
-    opciones:[
-      { nombre:"Acabado", valores:["Normal","Laminada","Laminada imantada"] },
-      { nombre:"Cantidad", dependeDe:"Acabado", valoresPorPadre:{
-          "Normal":["10 unidades","35 unidades","50 unidades","100 unidades"],
-          "Laminada":["25 unidades","50 unidades","100 unidades"],
-          "Laminada imantada":["20 unidades","60 unidades","100 unidades"]
-        }
-      }
-    ],
-    combinacionPrecio:["Acabado","Cantidad"],
-    preciosPorCombinacion:{
-      "Normal|10 unidades":1990,
-      "Normal|35 unidades":5990,
-      "Normal|50 unidades":7990,
-      "Normal|100 unidades":11990,
-      "Laminada|25 unidades":5990,
-      "Laminada|50 unidades":9990,
-      "Laminada|100 unidades":16950,
-      "Laminada imantada|20 unidades":6990,
-      "Laminada imantada|60 unidades":19800,
-      "Laminada imantada|100 unidades":26990
-    },
-    personalizable:true },
+  // Fotos y tiras estilo Polaroid (6 productos). La foto mide 5,5x8,5 cm y la tira 5,5x21 cm (3 fotos por tira).
+  crearPolaroid({ id:"polaroid-normal", nombre:"Foto Polaroid normal 5,5x8,5 cm",
+    descripcion:"Fotos estilo Polaroid de 5,5x8,5 cm (5.5x8.5), impresas con tus fotos y sin laminado. Elige la cantidad.",
+    imagenes:["imagenes/foto-polaroid-normal-afiche.webp","imagenes/fotos-polaroid-normales-sobre-mesa-de-madera.webp","imagenes/fotos-polaroid-normales-junto-a-un-florero.webp","imagenes/fotos-polaroid-normales-colgadas-de-un-cordel.webp","imagenes/fotos-polaroid-normales-en-marco-de-madera.webp","imagenes/fotos-polaroid-normales-mural-corazon-con-luces.webp","imagenes/fotos-polaroid-normales-con-corazones-y-luces.webp"],
+    alt:"Fotos estilo Polaroid normales en formato clásico, con borde blanco, sobre un fondo rosado con corazones",
+    precios:{ 10:1990, 35:5990, 50:7990, 100:11990 } }),
+  crearPolaroid({ id:"polaroid-laminada", nombre:"Foto Polaroid laminada 5,5x8,5 cm",
+    descripcion:"Fotos estilo Polaroid de 5,5x8,5 cm (5.5x8.5) con laminado protector. Elige la cantidad.",
+    imagenes:["imagenes/foto-polaroid-laminada-afiche.webp","imagenes/fotos-polaroid-laminadas-sobre-superficie-gris.webp","imagenes/fotos-polaroid-laminadas-sobre-mesa-de-madera.webp","imagenes/fotos-polaroid-laminadas-colgadas-de-un-cordel.webp"],
+    alt:"Tres fotos estilo Polaroid con laminado protector sobre un fondo azul con gotas de agua",
+    precios:{ 10:2990, 35:8990, 50:11990, 100:19990 } }),
+  crearPolaroid({ id:"polaroid-imantada", nombre:"Foto Polaroid imantada 5,5x8,5 cm",
+    descripcion:"Fotos estilo Polaroid de 5,5x8,5 cm (5.5x8.5) con imán por detrás, listas para pegar en el refrigerador. Elige la cantidad.",
+    imagenes:["imagenes/foto-polaroid-imantada-afiche.webp","imagenes/fotos-polaroid-imantadas-en-refrigerador-blanco.webp","imagenes/fotos-polaroid-imantadas-con-su-iman-trasero.webp","imagenes/fotos-polaroid-imantadas-en-refrigerador-celeste.webp","imagenes/fotos-polaroid-imantadas-corazon-en-refrigerador.webp"],
+    alt:"Fotos estilo Polaroid con imán pegadas en un refrigerador verde agua, junto al imán negro de la parte trasera",
+    precios:{ 10:3990, 20:6990, 35:10990, 50:14990 } }),
+  crearPolaroid({ id:"polaroid-tira-normal", nombre:"Tira Polaroid normal de 3 fotos 5,5x21 cm",
+    descripcion:"Tiras estilo Polaroid de 5,5x21 cm (5.5x21) con 3 fotos cada una, sin laminado. Elige la cantidad de tiras.",
+    imagenes:["imagenes/foto-polaroid-tira-normal-afiche.webp","imagenes/tiras-polaroid-normales-sobre-superficie-gris.webp","imagenes/tiras-polaroid-normales-junto-a-un-florero.webp","imagenes/tiras-polaroid-normales-colgadas-de-un-cordel.webp","imagenes/tiras-polaroid-normales-en-marco-negro.webp"],
+    alt:"Tres tiras estilo Polaroid con tres fotos cada una frente a una cortina roja",
+    precios:{ 1:990, 3:2490, 10:6490, 25:13990 } }),
+  crearPolaroid({ id:"polaroid-tira-laminada", nombre:"Tira Polaroid laminada de 3 fotos 5,5x21 cm",
+    descripcion:"Tiras estilo Polaroid de 5,5x21 cm (5.5x21) con 3 fotos cada una y laminado protector. Elige la cantidad de tiras.",
+    imagenes:["imagenes/foto-polaroid-tira-laminada-afiche.webp","imagenes/tiras-polaroid-laminadas-sobre-mesa-de-madera.webp","imagenes/tiras-polaroid-laminadas-sobre-superficie-gris.webp","imagenes/tiras-polaroid-laminadas-como-marcapaginas.webp"],
+    alt:"Tres tiras estilo Polaroid laminadas con tres fotos cada una sobre un fondo morado con gotas de agua",
+    precios:{ 1:1490, 3:3990, 10:9990, 25:21990 } }),
+  crearPolaroid({ id:"polaroid-tira-imantada", nombre:"Tira Polaroid imantada de 3 fotos 5,5x21 cm",
+    descripcion:"Tiras estilo Polaroid de 5,5x21 cm (5.5x21) con 3 fotos cada una y imán por detrás, para decorar el refrigerador. Elige la cantidad de tiras.",
+    imagenes:["imagenes/foto-polaroid-tira-imantada-afiche.webp","imagenes/tiras-polaroid-imantadas-en-refrigerador-blanco.webp","imagenes/tiras-polaroid-imantadas-con-su-iman-trasero.webp","imagenes/tiras-polaroid-imantadas-en-refrigerador-oscuro.webp"],
+    alt:"Tres tiras estilo Polaroid con imán sobre un fondo amarillo, junto al imán negro de la parte trasera",
+    precios:{ 1:1990, 3:4990, 10:12990, 25:27990 } }),
 
   { id:"encendedores", categoria:"Encendedores", nombre:"Encendedor personalizado",
     descripcion:"Mándanos tu diseño (imagen cuadrada de 6x6 cm) y lo imprimimos tal cual.",
