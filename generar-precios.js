@@ -34,6 +34,16 @@ function reglasOcultos(texto) {
     return { clave: norm(nombre), esCategoria, vuelve };
   });
 }
+// Igual que leerStockMarcos de tienda.js: líneas «30x40 Negro: 2» de STOCK_MARCOS (ocultos.js) -> { "30x40 negro": 2 }.
+function leerStockMarcos(texto) {
+  const stock = {}, invalidas = [];
+  String(texto || "").split("\n").map(l => l.trim()).filter(l => l && !l.startsWith("#") && !l.startsWith("//")).forEach(linea => {
+    const m = /^(.+?)\s*[:=]\s*(\d+)\s*(?:u|un|unid\.?|unidades?)?\s*$/i.exec(linea) || /^(.+?)\s+(\d+)\s*(?:u|un|unid\.?|unidades?)?\s*$/i.exec(linea);
+    if (!m) { invalidas.push(linea); return; }
+    stock[norm(m[1])] = parseInt(m[2], 10);
+  });
+  return { stock, invalidas };
+}
 const coincide = (r, p) => !!r.clave && (r.esCategoria ? norm(p.categoria) === r.clave : norm(p.id) === r.clave || norm(p.nombre) === r.clave);
 
 module.exports = function generarPrecios(sitio) {
@@ -41,6 +51,10 @@ module.exports = function generarPrecios(sitio) {
   // ocultos.js define PRODUCTOS_OCULTOS (texto); se lee igual que lo hace la tienda.
   let texto = ""; try { texto = new Function(O + "\n;return typeof PRODUCTOS_OCULTOS === 'string' ? PRODUCTOS_OCULTOS : '';")(); } catch (_) {}
   const reglas = reglasOcultos(texto);
+  // ocultos.js también puede definir STOCK_MARCOS (unidades por marco de los cuadros); el Worker lo usa para no cobrar lo que no hay.
+  let textoStock = ""; try { textoStock = new Function(O + "\n;return typeof STOCK_MARCOS === 'string' ? STOCK_MARCOS : '';")(); } catch (_) {}
+  const { stock, invalidas } = leerStockMarcos(textoStock);
+  invalidas.forEach(l => console.warn(`[Stock de marcos] No entiendo la línea "${l}" de ocultos.js. Se escribe así:  30x40 Negro: 2`));
   const html = fs.readFileSync(path.join(sitio, "index.html"), "utf8");
   const envio = {};
   for (const m of html.matchAll(/name="metodoEnvio"\s+value="(\w+)"\s+data-costo="(\d+)"/g)) envio[m[1]] = +m[2];
@@ -58,7 +72,7 @@ module.exports = function generarPrecios(sitio) {
       nombre: p.nombre, categoria: p.categoria,
       opciones: p.opciones.map(x => { const c = { nombre: x.nombre }; for (const k of ["valores", "dependeDe", "valoresPorPadre", "multiplePorCantidad"]) if (x[k] !== undefined) c[k] = x[k]; return c; }),
     };
-    for (const k of ["escalasPrecio", "combinacionPrecio", "preciosPorCombinacion", "grupoPrecio", "precios", "precioBase", "requiere", "cantidadLibre", "envioGratis"]) if (p[k] !== undefined) o[k] = p[k];
+    for (const k of ["escalasPrecio", "combinacionPrecio", "preciosPorCombinacion", "grupoPrecio", "precios", "precioBase", "requiere", "cantidadLibre", "envioGratis", "marco"]) if (p[k] !== undefined) o[k] = p[k];
     // Sin precio (se cotiza por WhatsApp) o "próximamente": no se pueden pagar en línea.
     if (p.sinPrecio || p.proximamente || p.accionPersonalizada) o.noComprable = true;
     if (ocultoHasta) o.ocultoHasta = ocultoHasta;
@@ -66,7 +80,7 @@ module.exports = function generarPrecios(sitio) {
   }
   const huella = crypto.createHash("sha256").update(src + "\u0001" + O + "\u0001" + JSON.stringify(envio)).digest("hex").slice(0, 12);
   const generado = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-  return { version: 1, generado, huella, envio, productos };
+  return { version: 1, generado, huella, envio, stock, productos };
 };
 if (require.main === module) {
   const sitio = path.resolve(process.argv[2] || "/home/claude/sitio");

@@ -1,0 +1,46 @@
+// ===========================================================
+// STOCK DE CUADROS (por marco)
+// Una línea por marco, así:   tamaño y color: unidades          (0 = agotado)
+//     Ejemplo:   30x40 Negro: 2
+//   - El stock es por MARCO, no por producto: lo comparten «Cuadro + foto» y todos los cuadros personalizados que usan ese marco.
+//   - Un marco que NO está en esta lista no tiene límite (se puede pedir sin tope).
+//   - Cuando vendas, baja la cifra aquí; cuando repongas, súbela. El sitio se actualiza solo en 1 o 2 minutos.
+//   - Las líneas que empiezan con # son comentarios (no se leen).
+//   - Los nombres se escriben como en la tienda: Blanco, Negro, Madera clara, Madera naranjo, Gris, Beige, Café, Café con blanco.
+// ===========================================================
+const STOCK_MARCOS = `
+# Marcos pequeños (Cuadro + foto)
+10x15 Café con blanco: 0
+13x18 Café con blanco: 1
+15x20 Café con blanco: 1
+18x24 Café con blanco: 1
+13x18 Café: 3
+18x24 Café: 3
+
+# 20x30
+20x30 Blanco: 5
+20x30 Negro: 1
+20x30 Madera clara: 7
+20x30 Madera naranjo: 0
+20x30 Gris: 2
+20x30 Beige: 2
+
+# 21x29
+21x29 Blanco: 0
+21x29 Negro: 0
+21x29 Madera clara: 0
+21x29 Madera naranjo: 3
+
+# 30x40
+30x40 Blanco: 0
+30x40 Negro: 2
+30x40 Madera clara: 0
+30x40 Madera naranjo: 0
+
+# 33x48
+33x48 Café: 10
+
+# Tienes estos marcos pero todavía NO están en la web (cuando los subas, quita el # de adelante):
+# 30x30 Fondo: 2
+# 10x15 Otro modelo: 3
+`;

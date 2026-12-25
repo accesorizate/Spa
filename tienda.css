@@ -367,6 +367,13 @@
     text-decoration: none; display: inline-block;
   }
   .add-btn:hover { background: var(--accent); border-color: var(--accent); }
+  .add-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .add-btn:disabled:hover { background: var(--ink); border-color: var(--ink); }
+  /* Stock de marcos: «¡Solo quedan 2 con este marco!» bajo las opciones y botones + sin más unidades */
+  .stock-nota { margin: 10px 0 0; font-size: 0.86rem; font-weight: 600; line-height: 1.35; color: #8A4B12; }
+  .stock-nota[hidden] { display: none; }
+  .stock-nota.agotado { color: #9B2C2C; }
+  .qty button:disabled { opacity: 0.35; cursor: not-allowed; }
 
   /* --- Cómo lo hacemos --- */
   .proceso { padding: 56px 0; border-bottom: 1px solid var(--line); }

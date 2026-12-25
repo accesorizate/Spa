@@ -6,6 +6,14 @@
 const rango = (desde, hasta) =>
   Array.from({ length: hasta - desde + 1 }, (_, i) => String(desde + i));
 
+// STOCK DE MARCOS. Los cuadros se venden con un marco físico y el stock es por marco (tamaño + color o modelo): lo comparten «Cuadro + foto» y
+// todos los cuadros personalizados. Las unidades NO se escriben aquí sino en ocultos.js (STOCK_MARCOS), que es tuyo y no se pisa al actualizar el sitio.
+// "marco" dice de dónde sale el marco de cada producto:
+//   tamano / modelo           → nombre de la opción del producto que trae el tamaño / el color o modelo del marco
+//   tamanoFijo / modeloFijo   → valor fijo (por ejemplo, un producto que solo viene en 20x30, o solo en «Café con blanco»)
+// Un producto sin "marco" no tiene stock que controlar.
+const MARCO_TAMANO_Y_COLOR = { tamano:"Tamaño", modelo:"Color del marco" };
+
 // Todos los cuadros personalizados comparten precios, tamaños y colores de marco.
 //   - "disenos": cuántos números de diseño tiene (por defecto 4).
 //   - "imagen": su foto de portada (una ruta, o un arreglo de rutas).
@@ -69,6 +77,7 @@ function crearCuadroPersonalizadoPorMarco({ id, nombre, descripcion, imagen = ""
     ],
     combinacionPrecio:["Tamaño","Color del marco"], preciosPorCombinacion,
     combinacionImagen:["Color del marco","Número de diseño"], imagenesPorCombinacion,
+    marco:MARCO_TAMANO_Y_COLOR,
     personalizable:true,
     ...extra
   };
@@ -93,6 +102,7 @@ function crearCuadroConFoto({ medida, nombreExtra = "", idExtra = "", precio, de
     descripcion, imagen, alt,
     precioBase:precio,
     opciones:[ { nombre:"Color del marco", valores:colores } ],
+    marco:{ tamanoFijo:medida, modelo:"Color del marco" },
     ...(imagenesPorColor ? { imagenesPorOpcion:{ "Color del marco":imagenesPorColor } } : {}),
     personalizable:true,
     ...extra
@@ -103,13 +113,14 @@ function crearCuadroConFoto({ medida, nombreExtra = "", idExtra = "", precio, de
 //   - "precios": { tamaño: precio }. Para cambiar un precio, cambia el número; para agregar un tamaño, agrégalo aquí.
 //   - "colores": si el marco viene en varios colores, aparece la opción «Color del marco» (en los que traen un solo marco no se muestra).
 // Se ven con la vista grande (foto grande, zoom y los datos a la derecha), igual que los cuadros personalizados.
-function crearCuadroConFotoPorMarco({ id, nombre, descripcion, imagen, alt, precios, colores }) {
+function crearCuadroConFotoPorMarco({ id, nombre, descripcion, imagen, alt, precios, colores, marcoFijo }) {
   return {
     id, categoria:"Cuadros", nombre, descripcion, imagen, alt,
     vistaGrande:true,
     fotosGrandes:{ sufijo:"-grande", salvo:[] },
     grupoPrecio:"Tamaño", precios,
     opciones:[ { nombre:"Tamaño", valores:Object.keys(precios) }, ...(colores ? [ { nombre:"Color del marco", valores:colores } ] : []) ],
+    marco: colores ? MARCO_TAMANO_Y_COLOR : { tamano:"Tamaño", modeloFijo:marcoFijo },
     personalizable:true
   };
 }
@@ -290,12 +301,12 @@ const TODOS_LOS_PRODUCTOS = [
   crearCuadroConFotoPorMarco({ id:"cuadro-foto-marco-cafe-con-blanco", nombre:"Cuadro + foto marco café con blanco",
     descripcion:"Cuadro con foto en marco de madera café con blanco, en 4 tamaños: 10x15, 13x18, 15x20 y 18x24 cm. Imprimimos tu fotografía y la ponemos en el marco. Elige el tamaño.",
     precios:{ "10x15":3500, "13x18":4500, "15x20":5500, "18x24":6000 },
-    imagen:FOTO_CAFE_CON_BLANCO, alt:ALT_CAFE_CON_BLANCO }),
+    imagen:FOTO_CAFE_CON_BLANCO, alt:ALT_CAFE_CON_BLANCO, marcoFijo:"Café con blanco" }),
 
   crearCuadroConFotoPorMarco({ id:"cuadro-foto-marco-cafe", nombre:"Cuadro + foto marco café",
     descripcion:"Cuadro con foto en marco de madera color café, en 2 tamaños: 13x18 y 18x24 cm. Imprimimos tu fotografía y la ponemos en el marco. Elige el tamaño.",
     precios:{ "13x18":4500, "18x24":6000 },
-    imagen:FOTO_CAFE, alt:ALT_CAFE }),
+    imagen:FOTO_CAFE, alt:ALT_CAFE, marcoFijo:"Café" }),
 
   crearCuadroConFotoPorMarco({ id:"cuadro-foto-marco-blanco-negro-madera", nombre:"Cuadro + foto marco blanco, negro o madera",
     descripcion:"Cuadro con foto en marco blanco, negro, madera clara o madera naranjo, en 3 tamaños: 20x30, 21x29 y 30x40 cm. Imprimimos tu fotografía y la ponemos en el marco. Elige el tamaño y el color del marco.",

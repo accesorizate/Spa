@@ -221,6 +221,38 @@ function estaOculto(precios, id, hoy) {
   return false;
 }
 
+// Stock por marco (cuadros): las unidades se escriben en ocultos.js (STOCK_MARCOS) y llegan aquí en precios.stock, con cada producto marcado con su "marco".
+// claveMarco() es copia de la de tienda.js. Un marco que no está en la lista no tiene límite.
+const normalizarClave = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+function marcoDeLinea(prod, sel) {
+  const m = prod && prod.marco;
+  if (!m || !sel) return null;
+  const tamano = m.tamanoFijo ?? sel[m.tamano], modelo = m.modeloFijo ?? sel[m.modelo];
+  return typeof tamano === "string" && typeof modelo === "string" ? { clave: normalizarClave(`${tamano} ${modelo}`), etiqueta: `${tamano} ${modelo}` } : null;
+}
+// Suma lo que el pedido lleva de cada marco (entre todas sus líneas) y devuelve los que superan lo que hay.
+function revisarStock(precios, lineas) {
+  const stock = precios.stock;
+  if (!stock || typeof stock !== "object") return [];
+  const pedido = new Map();
+  for (const l of lineas) {
+    const marco = marcoDeLinea(propio(precios.productos, l.id), l.seleccion);
+    if (!marco) continue;
+    const p = pedido.get(marco.clave) || { ...marco, cantidad: 0, productos: [] };
+    p.cantidad += l.cantidad; if (!p.productos.includes(l.nombre)) p.productos.push(l.nombre);
+    pedido.set(marco.clave, p);
+  }
+  const falta = [];
+  for (const p of pedido.values()) {
+    const disponibles = propio(stock, p.clave);
+    if (typeof disponibles === "number" && p.cantidad > disponibles) falta.push({ marco: p.etiqueta, pedidas: p.cantidad, disponibles, productos: p.productos });
+  }
+  return falta;
+}
+const textoFaltaStock = f => f.disponibles === 0
+  ? `El marco ${f.marco} se agotó. Quítalo de tu pedido o elige otro marco.`
+  : `Del marco ${f.marco} ${f.disponibles === 1 ? "queda 1 unidad" : `quedan ${f.disponibles} unidades`} y tu pedido lleva ${f.pedidas}. Ajusta la cantidad.`;
+
 // Calcula todo el pedido a partir de ids + opciones + cantidades. NADA de esto viene con precio desde el navegador.
 // opciones.tarjeta = false (pedidos por transferencia/WhatsApp): sin monto mínimo ni máximo de Flow; el resto de las reglas es idéntico.
 function calcularPedido(precios, entrada, hoy = hoyEnChile(), opciones = {}) {
@@ -245,6 +277,10 @@ function calcularPedido(precios, entrada, hoy = hoyEnChile(), opciones = {}) {
   // Un producto que necesita otro (envoltorio → papel de regalo) solo vale si el otro también está en el pedido.
   for (const l of lineas) if (l.requiere && !lineas.some(x => x.id === l.requiere)) throw new ErrorPedido("falta_requisito", "Falta un producto que este necesita.", 400, { id: l.id });
 
+  // Sin stock de un marco no se cobra con tarjeta. En los pedidos por transferencia (opciones.tarjeta = false) no se rechaza: queda registrado con una advertencia.
+  const faltaStock = revisarStock(precios, lineas);
+  if (faltaStock.length && opciones.tarjeta !== false) throw new ErrorPedido("sin_stock", textoFaltaStock(faltaStock[0]), 409, { marco: faltaStock[0].marco, disponibles: faltaStock[0].disponibles });
+
   const metodo = String(entrada.envio && entrada.envio.metodo || "");
   if (propio(precios.envio, metodo) === undefined) throw new ErrorPedido("envio_invalido", "Método de envío inválido.");
   const transportista = metodo === "regiones" ? (TRANSPORTISTAS.includes(entrada.envio.transportista) ? entrada.envio.transportista : TRANSPORTISTAS[0]) : null;
@@ -256,7 +292,7 @@ function calcularPedido(precios, entrada, hoy = hoyEnChile(), opciones = {}) {
     if (total < MONTO_MINIMO) throw new ErrorPedido("monto_minimo", `El monto mínimo para pagar con tarjeta es ${clp(MONTO_MINIMO)}.`);
     if (total > MONTO_MAXIMO) throw new ErrorPedido("monto_maximo", "El monto supera el máximo permitido en línea. Escríbenos por WhatsApp.");
   }
-  return { lineas, metodo, transportista, subtotal, costoEnvio, envioGratis, total };
+  return { lineas, metodo, transportista, subtotal, costoEnvio, envioGratis, total, faltaStock };
 }
 
 function descripcionEnvio(metodo, transportista, envioGratis = false) {
@@ -500,7 +536,7 @@ async function salud(env) {
   const hay = { flow_api_key: !!env.FLOW_API_KEY, flow_secret_key: !!env.FLOW_SECRET_KEY, flow_api_url_valida: FLOW_URLS.includes(String(env.FLOW_API_URL || "").trim().replace(/\/+$/, "")) };
   const entorno = /sandbox/.test(String(env.FLOW_API_URL || "")) ? "SANDBOX (pruebas)" : /www\.flow\.cl/.test(String(env.FLOW_API_URL || "")) ? "PRODUCCIÓN" : "sin definir";
   let precios = null;
-  try { const p = await cargarPrecios(env); precios = { productos: Object.keys(p.productos).length, generado: p.generado || null, huella: p.huella || null }; } catch (e) { precios = { error: e.codigo || "error" }; }
+  try { const p = await cargarPrecios(env); precios = { productos: Object.keys(p.productos).length, marcos_con_stock: Object.keys(p.stock || {}).length, generado: p.generado || null, huella: p.huella || null }; } catch (e) { precios = { error: e.codigo || "error" }; }
   return json({ ok: hay.flow_api_key && hay.flow_secret_key && hay.flow_api_url_valida && !!precios.productos, entorno, ...hay, precios, kv_pedidos: !!env.PEDIDOS, telegram: !!(env.TELEGRAM_TOKEN && env.TELEGRAM_CHAT_ID), admin: !!env.ADMIN_CLAVE, sitio: String(env.SITIO_URL || SITIO_POR_DEFECTO) });
 }
 
@@ -553,9 +589,12 @@ async function pedidoTransferencia(request, env) {
     items: pedido.lineas.map(l => ({ id: l.id, nombre: l.nombre, seleccion: l.seleccion, cantidad: l.cantidad, unitario: l.unitario, total: l.total })),
     cliente, nota: limpiar(entrada.nota, 500),
   };
+  const advertencias = [];
   if (entrada.totalMostrado !== undefined && Number.isFinite(totalMensaje) && totalMensaje !== pedido.total) {
-    registro.advertencia = `El total del mensaje de WhatsApp (${clp(totalMensaje)}) no coincide con el que calcula la tienda (${clp(pedido.total)}). Revísalo antes de despachar.`;
+    advertencias.push(`El total del mensaje de WhatsApp (${clp(totalMensaje)}) no coincide con el que calcula la tienda (${clp(pedido.total)}). Revísalo antes de despachar.`);
   }
+  if (pedido.faltaStock.length) advertencias.push(`SIN STOCK: ${pedido.faltaStock.map(f => `del marco ${f.marco} hay ${f.disponibles} y el pedido lleva ${f.pedidas}`).join("; ")}. Avisa a la persona antes de despachar.`);
+  if (advertencias.length) registro.advertencia = advertencias.join(" ");
   const guardado = await guardarPedido(env, registro);
   registrar("transferencia_registrada", { orden, total: pedido.total, lineas: pedido.lineas.length, guardado });
   return json({ ok: true, registrado: guardado, pedido: orden, total: pedido.total });

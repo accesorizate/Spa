@@ -1,50 +1,78 @@
-CAMBIOS EXACTOS AL WORKER (por si prefieres editar el tuyo en vez de pegar el archivo completo)
+CAMBIOS EXACTOS AL WORKER Y AL GENERADOR (por si prefieres editarlos a mano en vez de pegar los archivos completos)
 
-Son 5 cambios pequeños en worker-flow.js. Todo lo demás queda igual.
+Hazlo así SOLO si desde el 24 de diciembre cambiaste el código del Worker a mano. Si no, pega el archivo completo (lo explica el LEEME).
+
+=====================================================================================================================
+A) WORKER (worker-flow.js) · 5 cambios pequeños. Todo lo demás queda igual.
+=====================================================================================================================
 
 1) ANTES de la línea que dice:
-       // Revisa que las opciones elegidas existan de verdad para ese producto
-   AGREGA este bloque:
+       // Calcula todo el pedido a partir de ids + opciones + cantidades. NADA de esto viene con precio desde el navegador.
+   AGREGA este bloque completo:
 
-// Envío gratis por cantidad: un producto con "envioGratis" ({ opcion, desde:{ valor de la opción: unidades mínimas } }) la tiene cuando
-// las unidades de su pack (opción «Cantidad») por las veces que está en el pedido llegan a ese mínimo. Solo aplica al envío «estandar».
-function cumpleEnvioGratis(prod, seleccion, cantidad) {
-  const r = prod && prod.envioGratis;
-  if (!r || typeof r !== "object" || !r.desde) return false;
-  const desde = propio(r.desde, seleccion[r.opcion]);
-  return Number.isInteger(desde) && desde > 0 && cantidadNumerica(seleccion["Cantidad"]) * cantidad >= desde;
+// Stock por marco (cuadros): las unidades se escriben en ocultos.js (STOCK_MARCOS) y llegan aquí en precios.stock, con cada producto marcado con su "marco".
+// claveMarco() es copia de la de tienda.js. Un marco que no está en la lista no tiene límite.
+const normalizarClave = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+function marcoDeLinea(prod, sel) {
+  const m = prod && prod.marco;
+  if (!m || !sel) return null;
+  const tamano = m.tamanoFijo ?? sel[m.tamano], modelo = m.modeloFijo ?? sel[m.modelo];
+  return typeof tamano === "string" && typeof modelo === "string" ? { clave: normalizarClave(`${tamano} ${modelo}`), etiqueta: `${tamano} ${modelo}` } : null;
 }
+// Suma lo que el pedido lleva de cada marco (entre todas sus líneas) y devuelve los que superan lo que hay.
+function revisarStock(precios, lineas) {
+  const stock = precios.stock;
+  if (!stock || typeof stock !== "object") return [];
+  const pedido = new Map();
+  for (const l of lineas) {
+    const marco = marcoDeLinea(propio(precios.productos, l.id), l.seleccion);
+    if (!marco) continue;
+    const p = pedido.get(marco.clave) || { ...marco, cantidad: 0, productos: [] };
+    p.cantidad += l.cantidad; if (!p.productos.includes(l.nombre)) p.productos.push(l.nombre);
+    pedido.set(marco.clave, p);
+  }
+  const falta = [];
+  for (const p of pedido.values()) {
+    const disponibles = propio(stock, p.clave);
+    if (typeof disponibles === "number" && p.cantidad > disponibles) falta.push({ marco: p.etiqueta, pedidas: p.cantidad, disponibles, productos: p.productos });
+  }
+  return falta;
+}
+const textoFaltaStock = f => f.disponibles === 0
+  ? `El marco ${f.marco} se agotó. Quítalo de tu pedido o elige otro marco.`
+  : `Del marco ${f.marco} ${f.disponibles === 1 ? "queda 1 unidad" : `quedan ${f.disponibles} unidades`} y tu pedido lleva ${f.pedidas}. Ajusta la cantidad.`;
 
 2) En la función calcularPedido, ANTES de la línea:
-       const lineas = items.map((it, i) => {
-   AGREGA:
-       let hayEnvioGratis = false;
+       const metodo = String(entrada.envio && entrada.envio.metodo || "");
+   AGREGA estas 3 líneas:
 
-3) En la misma función, ANTES de la línea que empieza con:
-       return { id: String(it.id), nombre: prod.nombre, seleccion, cantidad, unitario,
-   AGREGA:
-       if (cumpleEnvioGratis(prod, seleccion, cantidad)) hayEnvioGratis = true;
+  // Sin stock de un marco no se cobra con tarjeta. En los pedidos por transferencia (opciones.tarjeta = false) no se rechaza: queda registrado con una advertencia.
+  const faltaStock = revisarStock(precios, lineas);
+  if (faltaStock.length && opciones.tarjeta !== false) throw new ErrorPedido("sin_stock", textoFaltaStock(faltaStock[0]), 409, { marco: faltaStock[0].marco, disponibles: faltaStock[0].disponibles });
 
-4) REEMPLAZA esta línea:
-       const costoEnvio = propio(precios.envio, metodo);
-   POR estas dos:
-       const envioGratis = metodo === "estandar" && hayEnvioGratis;
-       const costoEnvio = envioGratis ? 0 : propio(precios.envio, metodo);
-
-   Y REEMPLAZA la línea:
-       return { lineas, metodo, transportista, subtotal, costoEnvio, total };
-   POR:
+3) En la misma función, REEMPLAZA la línea:
        return { lineas, metodo, transportista, subtotal, costoEnvio, envioGratis, total };
+   POR:
+       return { lineas, metodo, transportista, subtotal, costoEnvio, envioGratis, total, faltaStock };
 
-5) Texto del envío (sale en el registro del pedido y en los avisos):
-   a) REEMPLAZA:   function descripcionEnvio(metodo, transportista) {
-      POR:         function descripcionEnvio(metodo, transportista, envioGratis = false) {
-   b) En esa misma función, REEMPLAZA la última línea:   return "Estándar (Santiago)";
-      POR:         return envioGratis ? "Estándar (Santiago), gratis por cantidad de fotos" : "Estándar (Santiago)";
-   c) Hay 2 lugares que dicen (busca el texto, aparece 2 veces; cámbialo en las dos):
-         envioTexto: descripcionEnvio(pedido.metodo, pedido.transportista),
-      POR:
-         envioTexto: descripcionEnvio(pedido.metodo, pedido.transportista, pedido.envioGratis),
+4) En la función salud (la de /api/salud), en la línea que empieza con  try { const p = await cargarPrecios(env); precios = { productos: Object.keys(p.productos).length,
+   AGREGA, justo después de  productos: Object.keys(p.productos).length,  esto:
+       marcos_con_stock: Object.keys(p.stock || {}).length,
 
-Para el generador de precios (.github/scripts/generar-precios.js) el cambio es UNA línea: en la lista que termina en  "requiere", "cantidadLibre"]
-agrega  "envioGratis"  antes del corchete final:   "requiere", "cantidadLibre", "envioGratis"]
+5) En la función pedidoTransferencia, REEMPLAZA este bloque:
+  if (entrada.totalMostrado !== undefined && Number.isFinite(totalMensaje) && totalMensaje !== pedido.total) {
+    registro.advertencia = `El total del mensaje de WhatsApp (${clp(totalMensaje)}) no coincide con el que calcula la tienda (${clp(pedido.total)}). Revísalo antes de despachar.`;
+  }
+   POR este:
+  const advertencias = [];
+  if (entrada.totalMostrado !== undefined && Number.isFinite(totalMensaje) && totalMensaje !== pedido.total) {
+    advertencias.push(`El total del mensaje de WhatsApp (${clp(totalMensaje)}) no coincide con el que calcula la tienda (${clp(pedido.total)}). Revísalo antes de despachar.`);
+  }
+  if (pedido.faltaStock.length) advertencias.push(`SIN STOCK: ${pedido.faltaStock.map(f => `del marco ${f.marco} hay ${f.disponibles} y el pedido lleva ${f.pedidas}`).join("; ")}. Avisa a la persona antes de despachar.`);
+  if (advertencias.length) registro.advertencia = advertencias.join(" ");
+
+=====================================================================================================================
+B) GENERADOR (.github/scripts/generar-precios.js) · el archivo es chico, lo más fácil es pegarlo completo (generar-precios.js de este zip).
+   Si prefieres editarlo: son 3 cambios (mira el archivo de este zip: la función leerStockMarcos, las 3 líneas que leen STOCK_MARCOS de ocultos.js,
+   la palabra "marco" al final de la lista de campos que se copian, y «stock» en la línea del return final).
+=====================================================================================================================

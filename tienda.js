@@ -64,6 +64,79 @@ REGLAS_OCULTOS.forEach(r => {
 });
 
 // ===========================================================
+// STOCK DE MARCOS (cuadros)
+// Las unidades se escriben en ocultos.js (STOCK_MARCOS), una línea por marco: «30x40 Negro: 2». Aquí solo se leen y se usan para
+// no ofrecer ni vender lo que no hay. El stock es por marco (tamaño + color o modelo) y lo comparten todos los cuadros que usan ese marco
+// (ver "marco" en catalogo.js). Un marco que no aparece en la lista no tiene límite. Si la lista tuviera un error, esa línea se ignora
+// y la tienda sigue funcionando.
+// ===========================================================
+const POCO_STOCK = 5;   // desde cuántas unidades o menos se avisa «Quedan N»
+function leerStockMarcos(texto) {
+  const stock = new Map(), invalidas = [];
+  String(texto || "").split("\n").map(l => l.trim()).filter(l => l && !l.startsWith("#") && !l.startsWith("//")).forEach(linea => {
+    const m = /^(.+?)\s*[:=]\s*(\d+)\s*(?:u|un|unid\.?|unidades?)?\s*$/i.exec(linea) || /^(.+?)\s+(\d+)\s*(?:u|un|unid\.?|unidades?)?\s*$/i.exec(linea);
+    if (!m) { invalidas.push(linea); return; }
+    stock.set(normalizarTexto(m[1]), parseInt(m[2], 10));
+  });
+  return { stock, invalidas };
+}
+const { stock: STOCK, invalidas: STOCK_INVALIDAS } = leerStockMarcos(typeof STOCK_MARCOS === "string" ? STOCK_MARCOS : "");
+const hayStock = STOCK.size > 0;
+
+// "30x40 negro": el marco de un producto con las opciones elegidas (null si el producto no lleva marco).
+function claveMarco(prod, sel) {
+  const m = prod && prod.marco;
+  if (!m || !sel) return null;
+  const tamano = m.tamanoFijo ?? sel[m.tamano], modelo = m.modeloFijo ?? sel[m.modelo];
+  return tamano && modelo ? normalizarTexto(`${tamano} ${modelo}`) : null;
+}
+// «30x40 Negro» tal como se lee (para los mensajes).
+function etiquetaMarco(prod, sel) {
+  const m = prod.marco;
+  return `${m.tamanoFijo ?? sel[m.tamano]} ${m.modeloFijo ?? sel[m.modelo]}`;
+}
+// Unidades de ese marco que hay hoy según la lista (Infinity: sin límite).
+function stockDeMarco(clave) { return clave !== null && STOCK.has(clave) ? STOCK.get(clave) : Infinity; }
+function valoresValidosDeOpcion(op, sel) { return op.dependeDe ? (op.valoresPorPadre?.[sel[op.dependeDe]] || []) : (op.valores || []); }
+// Todas las combinaciones de tamaño y color/modelo de un producto con marco (el resto de las opciones se deja como viene en "base").
+function combinacionesDeMarco(prod, base) {
+  const m = prod.marco;
+  const opT = m.tamano ? prod.opciones.find(o => o.nombre === m.tamano) : null;
+  const opM = m.modelo ? prod.opciones.find(o => o.nombre === m.modelo) : null;
+  const lista = [];
+  (opT ? valoresValidosDeOpcion(opT, base) : [null]).forEach(t => {
+    const conT = opT ? { ...base, [opT.nombre]: t } : { ...base };
+    (opM ? valoresValidosDeOpcion(opM, conT) : [null]).forEach(c => lista.push(opM ? { ...conT, [opM.nombre]: c } : conT));
+  });
+  return lista;
+}
+// ¿Esta combinación de marco no se puede pedir hoy? (según la lista, sin contar lo que ya hay en el carrito)
+const marcoAgotado = (prod, sel) => stockDeMarco(claveMarco(prod, sel)) === 0;
+function productoAgotado(prod) {
+  return !!prod.marco && hayStock && combinacionesDeMarco(prod, valoresBase(prod)).every(sel => marcoAgotado(prod, sel));
+}
+// ¿Ese valor de la opción de tamaño o de color/modelo está agotado con lo que hay elegido en las demás opciones?
+function valorAgotado(prod, op, valor, sel) {
+  const m = prod.marco;
+  if (!m || !hayStock) return false;
+  if (op.nombre === m.modelo) return marcoAgotado(prod, { ...sel, [op.nombre]: valor });
+  if (op.nombre === m.tamano) {
+    const conT = { ...sel, [op.nombre]: valor };
+    const opM = m.modelo ? prod.opciones.find(o => o.nombre === m.modelo) : null;
+    return (opM ? valoresValidosDeOpcion(opM, conT) : [null]).every(c => marcoAgotado(prod, opM ? { ...conT, [opM.nombre]: c } : conT));
+  }
+  return false;
+}
+
+// Avisos en la consola (solo para quien administra): líneas que no se entienden o marcos que ningún producto usa.
+if (hayStock || STOCK_INVALIDAS.length) {
+  STOCK_INVALIDAS.forEach(l => console.warn(`[Stock de marcos] No entiendo la línea "${l}". Se escribe así:  30x40 Negro: 2`));
+  const conocidos = new Set();
+  TODOS_LOS_PRODUCTOS.filter(p => p.marco).forEach(p => combinacionesDeMarco(p, valoresBase(p)).forEach(sel => conocidos.add(claveMarco(p, sel))));
+  STOCK.forEach((n, clave) => { if (!conocidos.has(clave)) console.warn(`[Stock de marcos] «${clave}» no es el marco de ningún producto de la tienda. Revisa cómo está escrito.`); });
+}
+
+// ===========================================================
 // 2) A partir de aquí es el motor de la tienda. No hace falta tocarlo.
 // ===========================================================
 const formatoCLP = n => n.toLocaleString("es-CL", { style: "currency", currency: "CLP", maximumFractionDigits: 0 });
@@ -212,6 +285,11 @@ function notaEnvioGratisHtml(prod, seleccion) {
 }
 
 function precioDesde(prod) {
+  // Con stock: el "Desde" cuenta solo los marcos que hoy se pueden pedir.
+  if (prod.marco && hayStock) {
+    const libres = combinacionesDeMarco(prod, valoresBase(prod)).filter(sel => !marcoAgotado(prod, sel));
+    if (libres.length) return Math.min(...libres.map(sel => precioProducto(prod, sel)));
+  }
   // Con escalas, el "Desde" es el precio más bajo de 1 sola unidad (los precios por volumen se explican en la tarjeta).
   if (prod.escalasPrecio) return Math.min(...Object.values(prod.escalasPrecio.listas).map(l => l[0][1]));
   if (prod.preciosPorCombinacion) return Math.min(...Object.values(prod.preciosPorCombinacion));
@@ -937,7 +1015,13 @@ function renderCard(prod) {
   `;
 }
 
+// La tarjeta abre con el primer marco que hay en stock (si el primero está agotado, el siguiente).
 function valoresPorDefecto(prod) {
+  const sel = valoresBase(prod);
+  if (!prod.marco || !hayStock) return sel;
+  return combinacionesDeMarco(prod, sel).find(c => !marcoAgotado(prod, c)) || sel;
+}
+function valoresBase(prod) {
   const sel = {};
   prod.opciones.forEach(op => {
     if (op.multiplePorCantidad) {
@@ -1014,7 +1098,7 @@ function datosEstructuradosDeProducto() {
       "url": canonica,
       "price": precio,
       "priceCurrency": "CLP",
-      "availability": "https://schema.org/InStock",
+      "availability": productoAgotado(prod) ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
       "itemCondition": "https://schema.org/NewCondition",
       "seller": { "@type": "Organization", "name": "Accesorizate" }
     }
@@ -1421,6 +1505,7 @@ function actualizarPrecioDeCard(prod, card) {
     envioGratisEl.textContent = textoEnvioGratis(prod, seleccion);
     envioGratisEl.classList.toggle("logrado", lineaTieneEnvioGratis(prod, seleccion));
   }
+  actualizarNotaStock(prod, card);
   const unidadEl = card.querySelector(`[data-unidad-de="${id}"]`);
   if (unidadEl) {
     const html = prod.cantidadLibre
@@ -1472,6 +1557,7 @@ document.addEventListener("change", e => {
   const card = e.target.closest(".card");
 
   actualizarOpcionesDependientes(prod, card, e.target.dataset.opcion, e.target.value, `data-prod="${id}"`);
+  aplicarDisponibilidad(prod, card);
 
   const seleccion = leerSeleccionDeCard(card);
   actualizarPrecioDeCard(prod, card);
@@ -1747,6 +1833,120 @@ function guardarAvisosCarrito(lista) {
   }
 }
 
+
+// ---- Stock de marcos en las tarjetas y el carrito ----
+// Marca como «(agotado)» y desactiva los tamaños y colores sin stock; si lo elegido quedó agotado, pasa al primero que hay.
+// Devuelve los selects cuyo valor cambió. "cont" es la tarjeta o el editor del carrito.
+function aplicarDisponibilidad(prod, cont) {
+  const m = prod.marco, cambiados = [];
+  if (!m || !hayStock) return cambiados;
+  [m.tamano, m.modelo].filter(Boolean).forEach(nombre => {
+    const op = prod.opciones.find(o => o.nombre === nombre), sel = cont.querySelector(`select[data-opcion="${nombre}"]`);
+    if (!op || !sel) return;
+    const actual = leerSeleccionDeCard(cont);
+    [...sel.options].forEach(o => {
+      const agotado = valorAgotado(prod, op, o.value, actual);
+      o.disabled = agotado;
+      o.textContent = agotado ? `${o.value} (agotado)` : o.value;
+    });
+    if (sel.selectedOptions[0] && sel.selectedOptions[0].disabled) {
+      const libre = [...sel.options].find(o => !o.disabled);
+      if (libre) {
+        sel.value = libre.value; cambiados.push(sel);
+        if (nombre === m.tamano) {   // el color/modelo depende del tamaño: se arma de nuevo y se marca
+          actualizarOpcionesDependientes(prod, cont, nombre, libre.value, sel.hasAttribute("data-edit") ? `data-edit="${sel.getAttribute("data-edit")}"` : `data-prod="${prod.id}"`);
+        }
+      }
+    }
+  });
+  return cambiados;
+}
+
+const claveDeLinea = l => claveMarco(productos.find(p => p.id === l.id), l.seleccion);
+// Unidades de ese marco que ya están en el carrito (sin contar una línea, si se indica).
+function unidadesEnCarritoDeMarco(clave, exceptoLinea) {
+  return carrito.reduce((s, l) => s + (l !== exceptoLinea && claveDeLinea(l) === clave ? l.cantidad : 0), 0);
+}
+// Cuántas unidades puede tener esta línea según el stock (Infinity: sin límite).
+function topeDeLinea(l) {
+  const clave = claveDeLinea(l), total = stockDeMarco(clave);
+  return total === Infinity ? Infinity : Math.max(0, total - unidadesEnCarritoDeMarco(clave, l));
+}
+const textoQuedan = n => n === 1 ? "queda 1" : `quedan ${n}`;
+
+// Texto bajo las opciones de la tarjeta («Quedan 2 con este marco»), y el botón Agregar desactivado cuando no se puede pedir más.
+function actualizarNotaStock(prod, card) {
+  if (!prod.marco || !hayStock) return;
+  const boton = card.querySelector(".add-btn");
+  let nota = card.querySelector(".stock-nota");
+  const sel = leerSeleccionDeCard(card), clave = claveMarco(prod, sel), total = stockDeMarco(clave);
+  const libres = total === Infinity ? Infinity : Math.max(0, total - unidadesEnCarritoDeMarco(clave));
+  let texto = "", agotado = false, bloquear = false;
+  if (productoAgotado(prod)) { texto = "Agotado por ahora."; agotado = true; bloquear = true; }
+  else if (libres === 0) { texto = "Ya tienes en tu pedido todas las unidades que quedan de este marco."; bloquear = true; }
+  else if (libres <= POCO_STOCK) texto = `¡Solo ${textoQuedan(libres)} con este marco!`;
+  if (texto && !nota) {
+    nota = document.createElement("p");
+    nota.className = "stock-nota"; nota.setAttribute("role", "status");
+    (card.querySelector(".nota-personalizada") || card.querySelector(".card-foot")).insertAdjacentElement("beforebegin", nota);
+  }
+  if (nota) { nota.textContent = texto; nota.hidden = !texto; nota.classList.toggle("agotado", agotado); }
+  if (boton) {
+    if (boton.dataset.textoOriginal === undefined) boton.dataset.textoOriginal = boton.textContent;
+    boton.disabled = bloquear;
+    boton.textContent = agotado ? "Agotado" : boton.dataset.textoOriginal;
+  }
+}
+
+// Pone al día todas las tarjetas de la página (opciones agotadas, avisos de «Quedan N» y botón) y se repite cada vez que cambia el carrito.
+function actualizarStockDeTarjetas() {
+  if (!hayStock) return;
+  document.querySelectorAll(".card[data-card-id]").forEach(card => {
+    const prod = productos.find(p => p.id === card.dataset.cardId);
+    if (!prod || !prod.marco) return;
+    const cambiados = aplicarDisponibilidad(prod, card);
+    if (cambiados.length) cambiados[0].dispatchEvent(new Event("change", { bubbles: true }));   // actualiza precio, fotos y avisos de lo que cambió
+    actualizarNotaStock(prod, card);
+  });
+}
+
+// Avisos de stock en el carrito: quedan guardados hasta que la persona abre el carrito y lo cierra (como el aviso de productos quitados).
+function leerAvisosStock() {
+  try { return JSON.parse(localStorage.getItem("avisoStock") || "[]"); } catch (e) { return []; }
+}
+function agregarAvisoStock(texto) {
+  const lista = leerAvisosStock();
+  if (!lista.includes(texto)) lista.push(texto);
+  try { localStorage.setItem("avisoStock", JSON.stringify(lista)); } catch (e) { /* sin almacenamiento: no pasa nada */ }
+}
+function borrarAvisosStock() {
+  try { localStorage.removeItem("avisoStock"); } catch (e) { /* sin almacenamiento */ }
+}
+
+// Si el carrito pide más de lo que hay de un marco (porque se agotó, o porque otra persona compró), se ajusta y se explica.
+// Se respeta el orden en que se agregaron las líneas: lo último agregado es lo primero que se ajusta. Devuelve true si cambió algo.
+function aplicarStockAlCarrito() {
+  if (!hayStock) return false;
+  let cambio = false;
+  const usado = new Map();
+  [...carrito].forEach(l => {
+    const prod = productos.find(p => p.id === l.id), clave = prod && claveMarco(prod, l.seleccion), total = stockDeMarco(clave);
+    if (total === Infinity) return;
+    const ya = usado.get(clave) || 0, caben = Math.max(0, total - ya), marco = etiquetaMarco(prod, l.seleccion);
+    if (l.cantidad > caben) {
+      cambio = true;
+      if (caben === 0) {
+        carrito = carrito.filter(x => x !== l);
+        agregarAvisoStock(`Quitamos «${l.nombre}» (marco ${marco}) de tu pedido porque ese marco se agotó.`);
+      } else {
+        l.cantidad = caben; usado.set(clave, ya + caben);
+        agregarAvisoStock(`De «${l.nombre}» (marco ${marco}) solo ${textoQuedan(caben)}: ajustamos la cantidad de tu pedido.`);
+      }
+    } else usado.set(clave, ya + l.cantidad);
+  });
+  return cambio;
+}
+
 function agregarAlCarrito(id) {
   const prod = productos.find(p => p.id === id);
   const card = document.querySelector(`.card[data-card-id="${id}"]`);
@@ -1760,6 +1960,10 @@ function agregarAlCarrito(id) {
   }
   const seleccion = leerSeleccionDeCard(card);
   const cantidad = prod.cantidadLibre ? leerCantidadDeCard(card) : 1;
+  if (prod.marco && hayStock) {   // sin stock de este marco no se agrega (el botón ya viene desactivado; esto cubre cualquier otro camino)
+    const clave = claveMarco(prod, seleccion), total = stockDeMarco(clave);
+    if (total !== Infinity && total - unidadesEnCarritoDeMarco(clave) < cantidad) { actualizarNotaStock(prod, card); return; }
+  }
   const precio = precioProducto(prod, seleccion, cantidad);
   // Foto que el cliente está viendo en la tarjeta (la de la variante elegida).
   const imgCard = card.querySelector(".card-media img");
@@ -1836,7 +2040,14 @@ function guardarEdicion() {
   if (l && prod) {
     const editor = document.querySelector(`.cart-line-editor[data-editor="${lineaId}"]`);
     const nueva = editor ? leerSeleccionDeCard(editor) : edicion.seleccion;
-    if (!mismaSeleccion(nueva, l.seleccion)) {
+    let nuevaValida = true;
+    if (prod.marco && hayStock && !mismaSeleccion(nueva, l.seleccion)) {   // el marco nuevo tiene que tener stock para las unidades de esta línea
+      const claveNueva = claveMarco(prod, nueva), totalNuevo = stockDeMarco(claveNueva);
+      const quedan = totalNuevo === Infinity ? Infinity : Math.max(0, totalNuevo - unidadesEnCarritoDeMarco(claveNueva, l));
+      if (quedan === 0) { nuevaValida = false; agregarAvisoStock(`No pudimos cambiar «${l.nombre}» a ${etiquetaMarco(prod, nueva)}: ya no quedan de ese marco. Dejamos el que tenías.`); }
+      else if (quedan < l.cantidad) { l.cantidad = quedan; agregarAvisoStock(`Del marco ${etiquetaMarco(prod, nueva)} ${textoQuedan(quedan)}: ajustamos la cantidad de «${l.nombre}».`); }
+    }
+    if (nuevaValida && !mismaSeleccion(nueva, l.seleccion)) {
       l.imagen = fotoDeLinea(prod, l, nueva);
       l.seleccion = nueva;
       l.precio = precioProducto(prod, nueva, l.cantidad);
@@ -1856,6 +2067,7 @@ function alCambiarOpcionEnEditor(select) {
   if (!prod || !editor) return;
 
   actualizarOpcionesDependientes(prod, editor, select.dataset.opcion, select.value, `data-edit="${edicion.lineaId}"`);
+  aplicarDisponibilidad(prod, editor);
 
   const seleccion = leerSeleccionDeCard(editor);
   edicion.seleccion = seleccion;
@@ -1867,7 +2079,12 @@ function alCambiarOpcionEnEditor(select) {
 function cambiarCantidad(lineaId, delta) {
   const linea = carrito.find(l => l.lineaId === lineaId);
   if (!linea) return;
-  linea.cantidad = Math.min(linea.cantidad + delta, CANTIDAD_MAXIMA);
+  const tope = Math.min(CANTIDAD_MAXIMA, topeDeLinea(linea));
+  if (delta > 0 && linea.cantidad + delta > tope) {
+    const prod = productos.find(p => p.id === linea.id);
+    agregarAvisoStock(`De «${linea.nombre}» (marco ${etiquetaMarco(prod, linea.seleccion)}) ${tope <= linea.cantidad ? `no ${tope === 1 ? "queda" : "quedan"} más` : `solo ${textoQuedan(tope)}`}.`);
+  }
+  linea.cantidad = Math.min(linea.cantidad + delta, tope);
   if (linea.cantidad <= 0) carrito = carrito.filter(l => l.lineaId !== lineaId);
   guardarYRenderizarCarrito();
 }
@@ -1916,6 +2133,7 @@ function aplicarRequisitosDelCarrito() {
 }
 
 function guardarYRenderizarCarrito() {
+  aplicarStockAlCarrito();
   aplicarRequisitosDelCarrito();
   repreciarCarrito();
   guardarCarrito();
@@ -2031,7 +2249,7 @@ function htmlLineaCarrito(l) {
               ${prod && prod.cantidadLibre
                 ? `<input type="number" class="qty-input" data-cart-cantidad="${l.lineaId}" value="${l.cantidad}" min="1" max="${CANTIDAD_MAXIMA}" step="1" inputmode="numeric" aria-label="Cantidad de ${l.nombre}">`
                 : `<span>${l.cantidad}</span>`}
-              <button onclick="cambiarCantidad(${l.lineaId}, 1)" aria-label="Agregar una unidad">+</button>
+              <button onclick="cambiarCantidad(${l.lineaId}, 1)" aria-label="Agregar una unidad"${l.cantidad >= topeDeLinea(l) ? ' disabled title="No quedan más unidades de este marco"' : ""}>+</button>
             </div>
             <div class="cart-line-precio">
               <span>${formatoCLP(l.precio * l.cantidad)}</span>
@@ -2063,7 +2281,7 @@ function renderizarCarrito() {
   const textosAviso = [];
   if (avisos.length === 1) textosAviso.push(`«${avisos[0]}» ya no está disponible por ahora, así que lo quitamos de tu pedido.`);
   else if (avisos.length > 1) textosAviso.push(`Estos productos ya no están disponibles por ahora y los quitamos de tu pedido: ${avisos.map(n => `«${n}»`).join(", ")}.`);
-  textosAviso.push(...avisosRequisito);
+  textosAviso.push(...avisosRequisito, ...leerAvisosStock());
   avisoEl.hidden = textosAviso.length === 0;
   avisoEl.textContent = textosAviso.join(" ");
 
@@ -2076,6 +2294,10 @@ function renderizarCarrito() {
     cont.innerHTML = `<p class="cart-empty">Tu carrito está vacío.</p>`;
   } else {
     cont.innerHTML = carrito.map(htmlLineaCarrito).join("");
+    if (edicion && hayStock) {   // el editor también marca los tamaños y colores agotados
+      const editor = cont.querySelector(".cart-line-editor"), l = carrito.find(x => x.lineaId === edicion.lineaId), prodEd = l && productos.find(p => p.id === l.id);
+      if (editor && prodEd) aplicarDisponibilidad(prodEd, editor);
+    }
   }
 
   const subtotal = carrito.reduce((s, l) => s + l.precio * l.cantidad, 0);
@@ -2087,6 +2309,7 @@ function renderizarCarrito() {
   document.getElementById("checkoutBtn").disabled = carrito.length === 0;
   const btnFlow = document.getElementById("checkoutFlowBtn");
   if (btnFlow && btnFlow.getAttribute("aria-busy") !== "true") btnFlow.disabled = carrito.length === 0;
+  actualizarStockDeTarjetas();
 }
 
 function abrirCarrito() {
@@ -2098,8 +2321,9 @@ function cerrarCarrito() {
   document.getElementById("overlay").classList.remove("open");
   // Un cambio sin guardar no queda "a medias" al volver a abrir el carrito, y el
   // aviso de productos quitados se muestra una sola vez.
-  const habiaAviso = leerAvisosCarrito().length > 0 || avisosRequisito.length > 0;
+  const habiaAviso = leerAvisosCarrito().length > 0 || avisosRequisito.length > 0 || leerAvisosStock().length > 0;
   if (leerAvisosCarrito().length > 0) guardarAvisosCarrito([]);
+  borrarAvisosStock();
   avisosRequisito = [];
   if (edicion || habiaAviso) { edicion = null; renderizarCarrito(); }
 }
@@ -2277,6 +2501,7 @@ const CAMPO_DE_ERROR_FLOW = { cliente_nombre: "envioNombre", cliente_email: "env
 function errorDePago(datos) {
   const c = datos && datos.error;
   if (c && CAMPO_DE_ERROR_FLOW[c]) return [datos.mensaje || "Revisa tus datos.", CAMPO_DE_ERROR_FLOW[c]];
+  if (c === "sin_stock") return [datos.mensaje || "Uno de los marcos de tu pedido se agotó mientras comprabas. Recarga la página para ver el stock actualizado."];
   if (c === "precios_cambiaron") return ["Estamos actualizando los precios de la tienda. Intenta de nuevo en unos minutos o paga por transferencia (WhatsApp)."];
   if (["producto_no_disponible", "producto_invalido", "seleccion", "cantidad_invalida", "precio_invalido", "falta_requisito"].includes(c)) return ["Algo de tu pedido cambió: un producto ya no está disponible o sus opciones se modificaron. Revisa tu carrito (puedes editar o quitar productos) y vuelve a intentar."];
   if (["monto_minimo", "monto_maximo", "demasiadas_lineas", "carrito_vacio"].includes(c)) return [datos.mensaje];
@@ -2291,6 +2516,11 @@ async function pagarConTarjeta() {
     mostrarErrorPago("Estás editando un producto del carrito. Presiona «Guardar cambios» (o «Cancelar») antes de pagar.");
     const enEdicion = document.querySelector(".cart-line.editando");
     if (enEdicion) traerALaVista(enEdicion);
+    return;
+  }
+  if (aplicarStockAlCarrito()) {
+    guardarYRenderizarCarrito();
+    mostrarErrorPago("Ajustamos tu pedido al stock que queda (el aviso está arriba de tus productos). Revisa el total y vuelve a presionar «Pagar con tarjeta».");
     return;
   }
   if (sincronizarPreciosConCatalogo()) {
@@ -2504,6 +2734,7 @@ if (new URLSearchParams(location.search).has("ocultos")) {
 }
 
 actualizarSeccionEnvio();
+aplicarStockAlCarrito();
 aplicarRequisitosDelCarrito();
 guardarCarrito();
 repreciarCarrito();
