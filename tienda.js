@@ -81,6 +81,8 @@ function leerStockMarcos(texto) {
   return { stock, invalidas };
 }
 const { stock: STOCK, invalidas: STOCK_INVALIDAS } = leerStockMarcos(typeof STOCK_MARCOS === "string" ? STOCK_MARCOS : "");
+// STOCK arranca con la lista de ocultos.js y, cuando el Worker responde (/api/stock), pasa a ser lo que queda después de las ventas.
+const STOCK_LISTA = new Map(STOCK);
 const hayStock = STOCK.size > 0;
 
 // "30x40 negro": el marco de un producto con las opciones elegidas (null si el producto no lleva marco).
@@ -1947,6 +1949,58 @@ function aplicarStockAlCarrito() {
   return cambio;
 }
 
+// -- Stock en vivo: el Worker descuenta solo cada pedido (tarjeta pagada o en curso, transferencia esperando) y la tienda lo lee --
+// La lista de ocultos.js dice cuánto hay al escribirla; /api/stock dice cuánto queda después de las ventas. Si el Worker no responde
+// (o es una versión sin /api/stock), la tienda sigue con la lista. Si la lista cambió y el Worker aún no la recoge, manda la lista.
+const FLOW_RUTA_STOCK = "/api/stock";
+let stockVivoUltima = 0, stockVivoEnCurso = null;
+// Números de pedido que esta misma persona tiene en curso: lo que ella ya apartó no le cuenta en contra (su carrito no se achica por su propio pedido).
+function pedidosPropiosRecientes() {
+  const ids = [];
+  try { const g = JSON.parse(localStorage.getItem("ultimoPedidoTransferencia") || "null"); if (g && /^W\d{6}-[A-Z0-9]{5}$/.test(g.numero)) ids.push(g.numero); } catch (e) { /* sin almacenamiento */ }
+  try { const g = JSON.parse(localStorage.getItem("ultimoPedidoFlow") || "null"); if (g && /^A\d{6}-[A-Z0-9]{5}$/.test(g.pedido)) ids.push(g.pedido); } catch (e) { /* sin almacenamiento */ }
+  return ids;
+}
+function usaStockEnEstaPagina() {
+  const conMarco = id => { const p = productos.find(x => x.id === id); return !!(p && p.marco); };
+  return carrito.some(l => conMarco(l.id)) || [...document.querySelectorAll(".card[data-card-id]")].some(c => conMarco(c.dataset.cardId));
+}
+// Aplica lo que respondió el Worker. Devuelve true si tuvo que ajustar el carrito (y ya lo explicó en el aviso).
+function aplicarStockVivo(marcos) {
+  let cambio = false;
+  for (const [clave, lista] of STOCK_LISTA) {
+    const m = Object.prototype.hasOwnProperty.call(marcos, clave) ? marcos[clave] : null;
+    const valor = m && m.base === lista && Number.isInteger(m.disponibles) && m.disponibles >= 0 ? m.disponibles : lista;
+    if (STOCK.get(clave) !== valor) { STOCK.set(clave, valor); cambio = true; }
+  }
+  if (!cambio) return false;
+  if (edicion) { actualizarStockDeTarjetas(); return false; }   // con un producto a medio editar no se mueve el carrito
+  const ajustado = aplicarStockAlCarrito();
+  if (ajustado) guardarYRenderizarCarrito(); else renderizarCarrito();   // renderizarCarrito también actualiza las tarjetas
+  return ajustado;
+}
+// «minimoMs»: no vuelve a preguntar si ya preguntó hace menos que eso (0 = preguntar siempre).
+function refrescarStockVivo(minimoMs = 15000) {
+  if (!hayStock || typeof fetch !== "function") return Promise.resolve(false);
+  if (stockVivoEnCurso) return stockVivoEnCurso;
+  if (minimoMs && Date.now() - stockVivoUltima < minimoMs) return Promise.resolve(false);
+  stockVivoUltima = Date.now();
+  stockVivoEnCurso = (async () => {
+    await null;   // el resto corre después de asignar la promesa
+    const control = new AbortController(), reloj = setTimeout(() => control.abort(), 4000);
+    try {
+      const ids = pedidosPropiosRecientes();
+      const r = await fetch(FLOW_RUTA_STOCK + (ids.length ? "?excluir=" + ids.join(",") : ""), { cache: "no-store", credentials: "omit", signal: control.signal });
+      if (!r.ok) return false;
+      const d = await r.json();
+      if (!d || d.ok !== true || d.contando !== true || !d.marcos || typeof d.marcos !== "object") return false;
+      return aplicarStockVivo(d.marcos);
+    } catch (e) { return false; }   // sin respuesta: se queda con la lista
+    finally { clearTimeout(reloj); stockVivoEnCurso = null; }
+  })();
+  return stockVivoEnCurso;
+}
+
 function agregarAlCarrito(id) {
   const prod = productos.find(p => p.id === id);
   const card = document.querySelector(`.card[data-card-id="${id}"]`);
@@ -2315,6 +2369,7 @@ function renderizarCarrito() {
 function abrirCarrito() {
   document.getElementById("cartPanel").classList.add("open");
   document.getElementById("overlay").classList.add("open");
+  if (carrito.some(l => { const p = productos.find(x => x.id === l.id); return p && p.marco; })) refrescarStockVivo();   // el stock pudo cambiar mientras tenía la página abierta
 }
 function cerrarCarrito() {
   document.getElementById("cartPanel").classList.remove("open");
@@ -2518,7 +2573,11 @@ async function pagarConTarjeta() {
     if (enEdicion) traerALaVista(enEdicion);
     return;
   }
-  if (aplicarStockAlCarrito()) {
+  // Antes de cobrar se pregunta al Worker cuánto queda de verdad (otra persona pudo comprar mientras tanto).
+  botonFlow.setAttribute("aria-busy", "true");
+  let ajustadoEnVivo = false;
+  try { ajustadoEnVivo = await refrescarStockVivo(0); } finally { botonFlow.removeAttribute("aria-busy"); }
+  if (ajustadoEnVivo || aplicarStockAlCarrito()) {
     guardarYRenderizarCarrito();
     mostrarErrorPago("Ajustamos tu pedido al stock que queda (el aviso está arriba de tus productos). Revisa el total y vuelve a presionar «Pagar con tarjeta».");
     return;
@@ -2545,7 +2604,8 @@ async function pagarConTarjeta() {
     envio: { metodo: radio ? radio.value : "estandar", transportista: document.getElementById("selectTransportista").value },
     cliente: { nombre: valor("envioNombre"), email: valor("envioCorreo"), telefono: valor("envioTelefono"), rut: valor("envioRut"), ciudad: valor("envioCiudad"), comuna: valor("envioComuna"), direccion: valor("envioDireccion"), codigoPostal: valor("envioCodigoPostal") },
     nota: valor("notaPedido"),
-    totalMostrado: total
+    totalMostrado: total,
+    ordenesPrevias: pedidosPropiosRecientes()   // el Worker no cuenta en contra lo que esta misma persona ya apartó con un intento anterior
   };
 
   botonFlow.setAttribute("aria-busy", "true");
@@ -2570,6 +2630,7 @@ async function pagarConTarjeta() {
     }
     const [texto, campo] = errorDePago(datos);
     mostrarErrorPago(texto, campo);
+    if (datos && datos.error === "sin_stock") refrescarStockVivo(0);   // ajusta el carrito a lo que queda y lo explica en el aviso
   } catch (e) {
     mostrarErrorPago(e && e.name === "AbortError" ? "Flow tardó demasiado en responder. Intenta de nuevo en unos segundos." : "No pudimos conectar con el pago. Revisa tu conexión e intenta de nuevo, o paga por transferencia (WhatsApp).");
   } finally { clearTimeout(reloj); }
@@ -2615,7 +2676,8 @@ function registrarPedidoTransferencia() {
       pedido: numero, items,
       envio: { metodo, transportista: document.getElementById("selectTransportista").value },
       cliente: { nombre: valor("envioNombre"), telefono: valor("envioTelefono"), email: valor("envioCorreo"), ciudad: valor("envioCiudad"), comuna: valor("envioComuna"), direccion: valor("envioDireccion"), codigoPostal: valor("envioCodigoPostal") },
-      nota: valor("notaPedido"), totalMostrado: total
+      nota: valor("notaPedido"), totalMostrado: total,
+      ordenesPrevias: pedidosPropiosRecientes().filter(o => o !== numero)
     };
     fetch(FLOW_RUTA_TRANSFERENCIA, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo), keepalive: true, credentials: "omit", cache: "no-store" }).catch(() => {});
     return numero;
@@ -2739,6 +2801,9 @@ aplicarRequisitosDelCarrito();
 guardarCarrito();
 repreciarCarrito();
 renderizarCarrito();
+// Stock en vivo: solo en las páginas con cuadros (o con cuadros en el carrito). Mientras llega la respuesta se usa la lista de ocultos.js.
+if (hayStock && usaStockEnEstaPagina()) refrescarStockVivo(0);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && hayStock && usaStockEnEstaPagina()) refrescarStockVivo(); });
 
 // "Volver a mi carrito" (pago-fallido.html) llega con ?carrito=1: se abre el carrito tal como lo dejó el cliente.
 if (new URLSearchParams(location.search).get("carrito") === "1") {
