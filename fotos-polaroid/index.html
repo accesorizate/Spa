@@ -24,7 +24,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226a"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226c"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261226a">
+<link rel="stylesheet" href="tienda.css?v=20261226c">
 </head>
 <body>
 
@@ -95,6 +95,36 @@
   
       </div>
     
+        <div class="descuentos-cantidad" data-descuentos-de="polaroid-normal">
+          <p class="descuentos-titulo">Mientras más llevas, menos pagas por unidad</p>
+          <p class="descuentos-resumen" aria-live="polite">Llevando <b>35 unidades</b> pagas $171 c/u (<b>14% de descuento</b>).</p>
+          <ul class="descuentos-lista">
+      <li class="actual"><button type="button" data-elegir-pack="10 unidades" aria-pressed="true">
+        <span class="d-cant">10 unidades</span>
+        <span class="d-unit">$199 c/u</span>
+        <span class="d-pct">precio base</span>
+        
+      </button></li>
+      <li><button type="button" data-elegir-pack="35 unidades" aria-pressed="false">
+        <span class="d-cant">35 unidades</span>
+        <span class="d-unit">aprox. $171 c/u</span>
+        <span class="d-pct">−14%</span>
+        
+      </button></li>
+      <li><button type="button" data-elegir-pack="50 unidades" aria-pressed="false">
+        <span class="d-cant">50 unidades</span>
+        <span class="d-unit">aprox. $160 c/u</span>
+        <span class="d-pct">−19,7%</span>
+        
+      </button></li>
+      <li><button type="button" data-elegir-pack="100 unidades" aria-pressed="false">
+        <span class="d-cant">100 unidades</span>
+        <span class="d-unit">aprox. $120 c/u</span>
+        <span class="d-pct">−39,7%</span>
+        
+      </button></li>
+          </ul>
+        </div>
         <p class="nota-personalizada">Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
         
         <div class="card-foot"><button type="button" class="add-btn" onclick="agregarAlCarrito('polaroid-normal')">Agregar</button></div>
@@ -124,6 +154,36 @@
   
       </div>
     
+        <div class="descuentos-cantidad" data-descuentos-de="polaroid-laminada">
+          <p class="descuentos-titulo">Mientras más llevas, menos pagas por unidad</p>
+          <p class="descuentos-resumen" aria-live="polite">Llevando <b>35 unidades</b> pagas $257 c/u (<b>14,1% de descuento</b>).</p>
+          <ul class="descuentos-lista">
+      <li class="actual"><button type="button" data-elegir-pack="10 unidades" aria-pressed="true">
+        <span class="d-cant">10 unidades</span>
+        <span class="d-unit">$299 c/u</span>
+        <span class="d-pct">precio base</span>
+        
+      </button></li>
+      <li><button type="button" data-elegir-pack="35 unidades" aria-pressed="false">
+        <span class="d-cant">35 unidades</span>
+        <span class="d-unit">aprox. $257 c/u</span>
+        <span class="d-pct">−14,1%</span>
+        
+      </button></li>
+      <li><button type="button" data-elegir-pack="50 unidades" aria-pressed="false">
+        <span class="d-cant">50 unidades</span>
+        <span class="d-unit">aprox. $240 c/u</span>
+        <span class="d-pct">−19,8%</span>
+        
+      </button></li>
+      <li><button type="button" data-elegir-pack="100 unidades" aria-pressed="false">
+        <span class="d-cant">100 unidades</span>
+        <span class="d-unit">aprox. $200 c/u</span>
+        <span class="d-pct">−33,1%</span>
+        
+      </button></li>
+          </ul>
+        </div>
         <p class="nota-personalizada">Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
         
         <div class="card-foot"><button type="button" class="add-btn" onclick="agregarAlCarrito('polaroid-laminada')">Agregar</button></div>
@@ -153,6 +213,36 @@
   
       </div>
     
+        <div class="descuentos-cantidad" data-descuentos-de="polaroid-imantada">
+          <p class="descuentos-titulo">Mientras más llevas, menos pagas por unidad</p>
+          <p class="descuentos-resumen" aria-live="polite">Llevando <b>20 unidades</b> pagas $350 c/u (<b>12,4% de descuento</b>).</p>
+          <ul class="descuentos-lista">
+      <li class="actual"><button type="button" data-elegir-pack="10 unidades" aria-pressed="true">
+        <span class="d-cant">10 unidades</span>
+        <span class="d-unit">$399 c/u</span>
+        <span class="d-pct">precio base</span>
+        
+      </button></li>
+      <li><button type="button" data-elegir-pack="20 unidades" aria-pressed="false">
+        <span class="d-cant">20 unidades</span>
+        <span class="d-unit">aprox. $350 c/u</span>
+        <span class="d-pct">−12,4%</span>
+        
+      </button></li>
+      <li><button type="button" data-elegir-pack="35 unidades" aria-pressed="false">
+        <span class="d-cant">35 unidades</span>
+        <span class="d-unit">$314 c/u</span>
+        <span class="d-pct">−21,3%</span>
+        
+      </button></li>
+      <li><button type="button" data-elegir-pack="50 unidades" aria-pressed="false">
+        <span class="d-cant">50 unidades</span>
+        <span class="d-unit">aprox. $300 c/u</span>
+        <span class="d-pct">−24,9%</span>
+        
+      </button></li>
+          </ul>
+        </div>
         <p class="nota-personalizada">Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
         
         <div class="card-foot"><button type="button" class="add-btn" onclick="agregarAlCarrito('polaroid-imantada')">Agregar</button></div>
@@ -182,6 +272,36 @@
   
       </div>
     
+        <div class="descuentos-cantidad" data-descuentos-de="polaroid-tira-normal">
+          <p class="descuentos-titulo">Mientras más llevas, menos pagas por unidad</p>
+          <p class="descuentos-resumen" aria-live="polite">Llevando <b>3 unidades</b> pagas $830 c/u (<b>16,2% de descuento</b>).</p>
+          <ul class="descuentos-lista">
+      <li class="actual"><button type="button" data-elegir-pack="1 unidad" aria-pressed="true">
+        <span class="d-cant">1 unidad</span>
+        <span class="d-unit">$990 c/u</span>
+        <span class="d-pct">precio base</span>
+        
+      </button></li>
+      <li><button type="button" data-elegir-pack="3 unidades" aria-pressed="false">
+        <span class="d-cant">3 unidades</span>
+        <span class="d-unit">$830 c/u</span>
+        <span class="d-pct">−16,2%</span>
+        
+      </button></li>
+      <li><button type="button" data-elegir-pack="10 unidades" aria-pressed="false">
+        <span class="d-cant">10 unidades</span>
+        <span class="d-unit">$649 c/u</span>
+        <span class="d-pct">−34,4%</span>
+        
+      </button></li>
+      <li><button type="button" data-elegir-pack="25 unidades" aria-pressed="false">
+        <span class="d-cant">25 unidades</span>
+        <span class="d-unit">aprox. $560 c/u</span>
+        <span class="d-pct">−43,5%</span>
+        
+      </button></li>
+          </ul>
+        </div>
         <p class="nota-personalizada">Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
         
         <div class="card-foot"><button type="button" class="add-btn" onclick="agregarAlCarrito('polaroid-tira-normal')">Agregar</button></div>
@@ -211,6 +331,36 @@
   
       </div>
     
+        <div class="descuentos-cantidad" data-descuentos-de="polaroid-tira-laminada">
+          <p class="descuentos-titulo">Mientras más llevas, menos pagas por unidad</p>
+          <p class="descuentos-resumen" aria-live="polite">Llevando <b>3 unidades</b> pagas $1.330 c/u (<b>10,7% de descuento</b>).</p>
+          <ul class="descuentos-lista">
+      <li class="actual"><button type="button" data-elegir-pack="1 unidad" aria-pressed="true">
+        <span class="d-cant">1 unidad</span>
+        <span class="d-unit">$1.490 c/u</span>
+        <span class="d-pct">precio base</span>
+        
+      </button></li>
+      <li><button type="button" data-elegir-pack="3 unidades" aria-pressed="false">
+        <span class="d-cant">3 unidades</span>
+        <span class="d-unit">$1.330 c/u</span>
+        <span class="d-pct">−10,7%</span>
+        
+      </button></li>
+      <li><button type="button" data-elegir-pack="10 unidades" aria-pressed="false">
+        <span class="d-cant">10 unidades</span>
+        <span class="d-unit">$999 c/u</span>
+        <span class="d-pct">−33%</span>
+        
+      </button></li>
+      <li><button type="button" data-elegir-pack="25 unidades" aria-pressed="false">
+        <span class="d-cant">25 unidades</span>
+        <span class="d-unit">aprox. $880 c/u</span>
+        <span class="d-pct">−41%</span>
+        
+      </button></li>
+          </ul>
+        </div>
         <p class="nota-personalizada">Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
         
         <div class="card-foot"><button type="button" class="add-btn" onclick="agregarAlCarrito('polaroid-tira-laminada')">Agregar</button></div>
@@ -240,6 +390,36 @@
   
       </div>
     
+        <div class="descuentos-cantidad" data-descuentos-de="polaroid-tira-imantada">
+          <p class="descuentos-titulo">Mientras más llevas, menos pagas por unidad</p>
+          <p class="descuentos-resumen" aria-live="polite">Llevando <b>3 unidades</b> pagas $1.663 c/u (<b>16,4% de descuento</b>).</p>
+          <ul class="descuentos-lista">
+      <li class="actual"><button type="button" data-elegir-pack="1 unidad" aria-pressed="true">
+        <span class="d-cant">1 unidad</span>
+        <span class="d-unit">$1.990 c/u</span>
+        <span class="d-pct">precio base</span>
+        
+      </button></li>
+      <li><button type="button" data-elegir-pack="3 unidades" aria-pressed="false">
+        <span class="d-cant">3 unidades</span>
+        <span class="d-unit">aprox. $1.663 c/u</span>
+        <span class="d-pct">−16,4%</span>
+        
+      </button></li>
+      <li><button type="button" data-elegir-pack="10 unidades" aria-pressed="false">
+        <span class="d-cant">10 unidades</span>
+        <span class="d-unit">$1.299 c/u</span>
+        <span class="d-pct">−34,7%</span>
+        
+      </button></li>
+      <li><button type="button" data-elegir-pack="25 unidades" aria-pressed="false">
+        <span class="d-cant">25 unidades</span>
+        <span class="d-unit">aprox. $1.120 c/u</span>
+        <span class="d-pct">−43,7%</span>
+        
+      </button></li>
+          </ul>
+        </div>
         <p class="nota-personalizada">Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
         
         <div class="card-foot"><button type="button" class="add-btn" onclick="agregarAlCarrito('polaroid-tira-imantada')">Agregar</button></div>
@@ -455,7 +635,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226a"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226c"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");
