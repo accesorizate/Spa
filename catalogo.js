@@ -883,13 +883,29 @@ const TODOS_LOS_PRODUCTOS = [
     ],
     personalizable:false },
 
-  { id:"llavero", categoria:"Llaveros", nombre:"Llavero personalizado",
-    descripcion:"Envía tu foto y te lo hacemos a medida.",
-    imagen:"imagenes/llaveros-personalizados-portada.webp",
-    alt:"Tres llaveros acrílicos con fotos y diseños personalizados",
+  // Llavero de acrílico con foto: 5 modelos al mismo precio ($1.290), con la misma foto por ambos lados, dos fotos distintas o sin foto.
+  // Las fotos están en imagenes/llaveros-personalizados-<nombre>.webp (+ "-grande"). La portada y las 3 fotos comunes van primero;
+  // al elegir un modelo, la galería pasa a la foto de ese modelo. Con «Sin foto» no hay nada que enviar, así que se esconde la nota.
+  { id:"llavero", categoria:"Llaveros", nombre:"Llavero de acrílico con foto",
+    descripcion:"Llavero de acrílico con argolla de metal y tu foto por ambos lados: la misma o dos distintas. Elige entre 5 modelos y envíanos tu imagen después de pagar. También lo puedes pedir sin foto, por el mismo precio.",
+    imagen:["imagenes/llaveros-personalizados-modelos.webp","imagenes/llaveros-personalizados-misma-foto-o-distinta.webp","imagenes/llaveros-personalizados-medidas.webp","imagenes/llaveros-personalizados-tu-foto-aqui.webp"],
+    alt:"Llaveros de acrílico con foto en 5 modelos: rectangular facetado, redondo, corazón, cuadrado y rectangular curvo",
+    vistaGrande:true,
+    fotosGrandes:{ sufijo:"-grande", salvo:[] },
     precioBase:1290,
-    opciones:[],
-    personalizable:true },
+    opciones:[
+      { nombre:"Modelo", valores:["Rectangular facetado","Redondo","Corazón","Cuadrado","Rectangular curvo"] },
+      { nombre:"Foto", valores:["La misma por ambos lados","Dos fotos distintas","Sin foto"] }
+    ],
+    imagenesPorOpcion:{ "Modelo":{
+      "Rectangular facetado":"imagenes/llaveros-personalizados-rectangular-facetado.webp",
+      "Redondo":"imagenes/llaveros-personalizados-redondo.webp",
+      "Corazón":"imagenes/llaveros-personalizados-corazon.webp",
+      "Cuadrado":"imagenes/llaveros-personalizados-cuadrado.webp",
+      "Rectangular curvo":"imagenes/llaveros-personalizados-rectangular-curvo.webp"
+    } },
+    personalizable:true,
+    sinNotaCuando:{ opcion:"Foto", valor:"Sin foto" } },
 
   { id:"tarjetas-presentacion", categoria:"Tarjetas de presentación", nombre:"Tarjetas de presentación personalizadas",
     descripcion:"Pack de 100 tarjetas de presentación de 9 x 5,5 cm, impresas por una cara en papel fotográfico glossy de 230 gr, con tu diseño para tu negocio o tu marca personal.",

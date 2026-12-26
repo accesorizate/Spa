@@ -298,6 +298,19 @@ function notaEnvioGratisHtml(prod, seleccion) {
         <p class="envio-gratis-nota${logrado ? " logrado" : ""}" data-envio-gratis-de="${prod.id}">${textoEnvioGratis(prod, seleccion)}</p>`;
 }
 
+// «Después de comprar, envíanos tu foto…»: lo llevan los productos "personalizable". Con "sinNotaCuando": { opcion, valor } se esconde
+// si el cliente elige esa opción (por ejemplo, el llavero «Sin foto»: no hay nada que enviar).
+function notaSeEscondeCon(prod, seleccion) {
+  const r = prod.sinNotaCuando;
+  return !!r && seleccion[r.opcion] === r.valor;
+}
+function notaPersonalizadaHtml(prod, seleccion) {
+  if (!prod.personalizable) return "";
+  // Solo los productos con "sinNotaCuando" llevan la marca para encontrarla; en los demás el HTML queda exactamente como antes.
+  const marca = prod.sinNotaCuando ? ` data-nota-de="${prod.id}"${notaSeEscondeCon(prod, seleccion) ? " hidden" : ""}` : "";
+  return `<p class="nota-personalizada"${marca}>Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>`;
+}
+
 // -- Descuento por cantidad en productos que se venden en packs ("Cantidad": "1 unidad", "25 unidades"...) --
 // Muestra, por cada pack, el precio por unidad, cuánto se ahorra frente al pack más chico y cuáles tienen envío gratis.
 // No cambia ningún precio: solo calcula con los precios que ya tiene el producto (el Worker sigue siendo quien cobra).
@@ -743,9 +756,7 @@ function renderCardGrande(prod) {
   let cargaFoto = 'loading="lazy" fetchpriority="low"';
   if (fotosConPrioridad > 0) { fotosConPrioridad--; cargaFoto = 'loading="eager" fetchpriority="high"'; }
 
-  const notaHtml = prod.personalizable
-    ? `<p class="nota-personalizada">Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>`
-    : "";
+  const notaHtml = notaPersonalizadaHtml(prod, seleccionInicial);
   const botonHtml = prod.accionPersonalizada?.tipo === "whatsapp"
     ? `<button type="button" class="add-btn" onclick="cotizarPorWhatsapp('${prod.id}')">${prod.accionPersonalizada.boton || "Cotizar por WhatsApp"}</button>`
     : `<button type="button" class="add-btn" onclick="agregarAlCarrito('${prod.id}')">Agregar</button>`;
@@ -1056,9 +1067,7 @@ function renderCard(prod) {
         ${prod.escalasPrecio ? `<p class="escalas-precio" data-escalas-de="${prod.id}">${textoEscalas(prod, seleccionInicial)}</p>` : ""}${esPack ? `
         <p class="total-unidades" data-total-unidades-de="${prod.id}" aria-live="polite">${textoTotalUnidades(cantidadNumerica(seleccionInicial["Cantidad"]))}</p>` : ""}` : "";
 
-  const notaHtml = prod.personalizable
-    ? `<p class="nota-personalizada">Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>`
-    : "";
+  const notaHtml = notaPersonalizadaHtml(prod, seleccionInicial);
 
   const imagenesIniciales = listaImagenesProducto(prod, seleccionInicial, { priorizarPortada: true });
   const dotsHtml = imagenesIniciales.length > 1
@@ -1645,6 +1654,8 @@ function actualizarPrecioDeCard(prod, card) {
     const unidades = cantidadNumerica(seleccion["Cantidad"]) * cantidad;
     totalUnidadesEl.textContent = textoTotalUnidades(unidades);
   }
+  const notaEl = card.querySelector(`[data-nota-de="${id}"]`);
+  if (notaEl) notaEl.hidden = notaSeEscondeCon(prod, seleccion);
   const descuentosEl = card.querySelector(`[data-descuentos-de="${id}"]`);
   if (descuentosEl) descuentosEl.outerHTML = descuentosCantidadHtml(prod, seleccion, card.classList.contains("card-grande")).trim();
   const envioGratisEl = card.querySelector(`[data-envio-gratis-de="${id}"]`);
@@ -1980,6 +1991,22 @@ function guardarAvisosCarrito(lista) {
   }
 }
 
+
+// Un producto que ganó opciones nuevas (por ejemplo el llavero: Modelo y Foto) puede estar en un carrito guardado antes del cambio, sin esas opciones.
+// Se completan con la primera de cada una, para que la línea siga siendo válida al pagar. Lo que ya está elegido no se toca.
+{
+  let reparado = false;
+  carrito.forEach(l => {
+    const prod = productos.find(p => p.id === l.id);
+    if (!prod || !l.seleccion || typeof l.seleccion !== "object") return;
+    prod.opciones.forEach(op => {
+      if (op.multiplePorCantidad) return;
+      const validos = valoresValidosDeOpcion(op, l.seleccion);
+      if (validos.length && l.seleccion[op.nombre] === undefined) { l.seleccion[op.nombre] = validos[0]; reparado = true; }   // solo si falta; lo que el cliente eligió no se cambia
+    });
+  });
+  if (reparado) guardarCarrito();
+}
 
 // ---- Stock de marcos en las tarjetas y el carrito ----
 // Marca como «(agotado)» y desactiva los tamaños y colores sin stock; si lo elegido quedó agotado, pasa al primero que hay.

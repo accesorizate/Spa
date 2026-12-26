@@ -635,6 +635,15 @@
   .contenido-cat ol, .contenido-cat ul { color: var(--ink-soft); padding-left: 1.3em; margin: 0 0 1em; }
   .contenido-cat li { margin-bottom: 0.4em; }
   .contenido-cat a { color: var(--accent); }
+  /* Tabla de medidas (llaveros): en celular se desliza hacia el lado si no cabe */
+  .contenido-cat .tabla-scroll { overflow-x: auto; margin: 0 0 .8em; -webkit-overflow-scrolling: touch; }
+  .tabla-medidas { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 300px; }
+  .tabla-medidas caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tabla-medidas th, .tabla-medidas td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+  .tabla-medidas thead th { background: var(--bg-alt); color: var(--ink); font-weight: 600; }
+  .tabla-medidas tbody th { font-weight: 600; color: var(--ink); }
+  .tabla-medidas td { color: var(--ink-soft); white-space: nowrap; }
+  .contenido-cat .nota-tabla { font-size: .9rem; }
   .contenido-cat .faq h3 { font-family: 'Work Sans', sans-serif; font-size: 1rem; font-weight: 600; }
   .mas-categorias { padding: 40px 0 48px; border-top: 1px solid var(--line); background: var(--bg-alt); }
   .mas-categorias h2 { font-size: 1.3rem; }

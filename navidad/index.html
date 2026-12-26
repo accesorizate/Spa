@@ -24,7 +24,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226d"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226e"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261226d">
+<link rel="stylesheet" href="tienda.css?v=20261226e">
 </head>
 <body class="hub-navidad">
 
@@ -166,19 +166,37 @@
   
     <article class="card" data-card-id="llavero">
       
-    <div class="card-media" data-media-de="llavero" data-imagenes="[&quot;imagenes/llaveros-personalizados-portada.webp&quot;]">
-      <img data-imagen-de="llavero" src="imagenes/llaveros-personalizados-portada.webp" data-respaldo="imagenes/llaveros-personalizados-portada.webp" alt="Tres llaveros acrílicos con fotos y diseños personalizados" loading="lazy" fetchpriority="low" decoding="async">
+    <div class="card-media" data-media-de="llavero" data-imagenes="[&quot;imagenes/llaveros-personalizados-modelos.webp&quot;,&quot;imagenes/llaveros-personalizados-misma-foto-o-distinta.webp&quot;,&quot;imagenes/llaveros-personalizados-medidas.webp&quot;,&quot;imagenes/llaveros-personalizados-tu-foto-aqui.webp&quot;]">
+      <img data-imagen-de="llavero" src="imagenes/llaveros-personalizados-modelos.webp" data-respaldo="imagenes/llaveros-personalizados-modelos.webp" alt="Llaveros de acrílico con foto en 5 modelos: rectangular facetado, redondo, corazón, cuadrado y rectangular curvo" loading="lazy" fetchpriority="low" decoding="async">
       
-      
+      <div class="card-media-dots"><button type="button" class="media-dot active" data-indice="0" aria-label="Ver foto 1"></button><button type="button" class="media-dot" data-indice="1" aria-label="Ver foto 2"></button><button type="button" class="media-dot" data-indice="2" aria-label="Ver foto 3"></button><button type="button" class="media-dot" data-indice="3" aria-label="Ver foto 4"></button></div>
     </div>
   
       <div class="card-body">
         
-        <h3>Llavero personalizado</h3>
-        <p class="desc">Envía tu foto y te lo hacemos a medida.</p>
+        <h3>Llavero de acrílico con foto</h3>
+        <p class="desc">Llavero de acrílico con argolla de metal y tu foto por ambos lados: la misma o dos distintas. Elige entre 5 modelos y envíanos tu imagen después de pagar. También lo puedes pedir sin foto, por el mismo precio.</p>
         
         
-        <p class="nota-personalizada">Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
+      <div class="opcion">
+        <label>Modelo</label>
+        
+    <select data-prod="llavero" data-opcion="Modelo" aria-label="Modelo de Llavero de acrílico con foto">
+      <option value="Rectangular facetado" selected="">Rectangular facetado</option><option value="Redondo">Redondo</option><option value="Corazón">Corazón</option><option value="Cuadrado">Cuadrado</option><option value="Rectangular curvo">Rectangular curvo</option>
+    </select>
+  
+      </div>
+    
+      <div class="opcion">
+        <label>Foto</label>
+        
+    <select data-prod="llavero" data-opcion="Foto" aria-label="Foto de Llavero de acrílico con foto">
+      <option value="La misma por ambos lados" selected="">La misma por ambos lados</option><option value="Dos fotos distintas">Dos fotos distintas</option><option value="Sin foto">Sin foto</option>
+    </select>
+  
+      </div>
+    
+        <p class="nota-personalizada" data-nota-de="llavero">Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
         
         <div class="card-foot">
           <span class="precio-wrap"><span class="price" data-precio-de="llavero">$1.290</span><span class="precio-unidad" data-unidad-de="llavero" hidden=""></span></span>
@@ -657,7 +675,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226d"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226e"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");

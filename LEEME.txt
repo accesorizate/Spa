@@ -1,113 +1,62 @@
-ENTREGA 27 — TODO JUNTO (entregas 25, 26 y 26b, con plazos corregidos)
-======================================================================
-Esta carpeta reúne TODOS los archivos que cambiaron desde la entrega 24 (la última que ya tenías funcionando con el stock en vivo).
-Si subes esta entrega completa, no necesitas las zips 25, 26 ni 26b: esta ya las incluye (con las correcciones nuevas).
-Es seguro subirla aunque ya hayas subido parte de lo anterior: los archivos iguales no cambian nada.
+ENTREGA 3 — LLAVEROS  (Fase 2 de imágenes + Fase 3 de /llaveros-personalizados/)
+================================================================================
 
-QUÉ CONTIENE (76 archivos)
-- tienda.js, tienda.css, catalogo.js, sitemap.xml
-- 24 imágenes del calendario en la carpeta imagenes/ (todas empiezan con calendario-imantado-2027-)
-- 48 páginas .html (menú de San Valentín, barra de Año Nuevo, plazos, calendario imantado, descuentos, etc.)
-- WORKER-pegar-en-Cloudflare/worker-flow.js (ya lo pegaste; no hace falta repetirlo)
-NO incluye ocultos.js, pago-config.js, opiniones.js ni precios.json.
+QUÉ SUBIR (24 archivos, todos a la vez, en un solo "commit"):
+  - llaveros-personalizados/index.html
+  - navidad/index.html
+  - catalogo.js
+  - tienda.js
+  - tienda.css
+  - sitemap.xml
+  - imagenes/  →  18 fotos de llaveros (9 normales + 9 "-grande"), todas .webp
 
-CAMBIOS NUEVOS DE ESTA ENTREGA
-- Plazos: ya no queda ninguna página que diga «4 días hábiles para envíos y 2 para retiros» (eran /envios/, /navidad/ y 5 guías).
-  Ahora dicen «El plazo de fabricación es de 1 a 3 días hábiles, tanto para envíos como para retiros en Maipú…».
-- Número de versión de tienda.js y tienda.css: 20261226d. Es nuevo a propósito: si el navegador o Cloudflare guardó el tienda.js viejo bajo la
-  versión anterior, con este número vuelve a pedir el archivo y se ve el nuevo.
+  Descomprime el zip y sube su CONTENIDO a GitHub respetando las subcarpetas (las carpetas ya vienen
+  con el mismo orden que tu sitio). LEEME.txt y LISTA-DE-ARCHIVOS.txt no hace falta subirlos.
 
-CÓMO SUBIRLO SIN QUE SE PASE NADA (en 2 tandas)
-Tanda 1 — lo importante, no son páginas:
-  a) Los 4 archivos de la raíz: tienda.js, tienda.css, catalogo.js, sitemap.xml
-  b) Los 24 archivos de la carpeta imagenes/
-Tanda 2 — las 48 páginas (todas las carpetas con su index.html, más index.html, 404.html, gracias.html y pago-fallido.html).
-(GitHub no deja subir más de 100 archivos de una vez; por eso en dos tandas. La lista completa está en LISTA-DE-ARCHIVOS.txt.)
-Después espera la marca verde de la Action que genera precios.json.
+NO tienes que tocar Cloudflare: el Worker no cambia. Tampoco se tocan ocultos.js ni pago-config.js.
+Esta entrega NO borra ni cambia ninguna URL, ninguna foto existente (la portada
+"llaveros-personalizados-portada.webp" sigue igual) ni ningún otro producto.
 
-CÓMO COMPROBAR QUE QUEDÓ TODO (1 minuto)
-1. Abre  accesorizate.cl/imagenes/calendario-imantado-2027-portada.webp  → debe verse la imagen de los 6 diseños (si da error 404, faltan las imágenes).
-2. Abre  accesorizate.cl/tienda.js  y busca con Ctrl+F la palabra  descuentosCantidad  → debe encontrarla (si no, subió el tienda.js viejo).
-3. Abre  accesorizate.cl/tienda.css  y busca  descuentos-cantidad  → debe encontrarla.
-4. Abre  accesorizate.cl/calendarios-personalizados/calendario-imantado-2027/  con Ctrl+F5: 7 fotos en la galería, recuadro verde
-   «el envío a todo Chile es gratis».
-5. En /impresion-de-fotos/ elige 10x15 y toca «100 unidades»: aparece la lista con «−37,5%».
-(Si algo sigue viejo tras subirlo todo, en Cloudflare: Caching > Configuration > Purge Everything, una vez.)
+DESPUÉS DE SUBIR:
+  1) Espera a que termine la Action que actualiza precios.json (check verde en GitHub → Actions,
+     1 o 2 minutos). Hasta que termine, no pruebes comprar un llavero: el cobro todavía no conocería
+     las opciones nuevas (Modelo y Foto).
+  2) Abre la página con Ctrl + F5 (o en una ventana privada).
 
-LISTA DE ARCHIVOS
-  404.html
-  calendarios-personalizados/calendario-imantado-2027/index.html
-  calendarios-personalizados/index.html
-  cambios-y-devoluciones/index.html
-  catalogo.js
-  cuadros-con-foto/index.html
-  cuadros-personalizados/cumpleanos/index.html
-  cuadros-personalizados/dia-de-la-madre/index.html
-  cuadros-personalizados/dia-del-nino/index.html
-  cuadros-personalizados/dia-del-padre/index.html
-  cuadros-personalizados/funebre/index.html
-  cuadros-personalizados/graduacion/index.html
-  cuadros-personalizados/index.html
-  cuadros-personalizados/nacimiento/index.html
-  cuadros-personalizados/navidad/index.html
-  cuadros-personalizados/por-ocasion/index.html
-  cuadros-personalizados/san-valentin/index.html
-  cuadros-personalizados/spotify/index.html
-  despedida-de-soltera/index.html
-  envios/index.html
-  etiquetas-navidenas/index.html
-  fiestas/index.html
-  fotografias/index.html
-  fotos-polaroid/index.html
-  gracias.html
-  ideas/calendarios-personalizados-para-regalar/index.html
-  ideas/como-crear-un-cuadro-personalizado-con-tus-fotos/index.html
-  ideas/index.html
-  ideas/regalos-para-amigo-secreto/index.html
-  ideas/regalos-para-profesores-fin-de-ano/index.html
-  ideas/regalos-personalizados-con-fotos-para-navidad/index.html
-  imagenes/calendario-imantado-2027-bebe-celeste-grande.webp
-  imagenes/calendario-imantado-2027-bebe-celeste.webp
-  imagenes/calendario-imantado-2027-bebe-rosado-grande.webp
-  imagenes/calendario-imantado-2027-bebe-rosado.webp
-  imagenes/calendario-imantado-2027-boda-grande.webp
-  imagenes/calendario-imantado-2027-boda.webp
-  imagenes/calendario-imantado-2027-en-cordel-grande.webp
-  imagenes/calendario-imantado-2027-en-cordel.webp
-  imagenes/calendario-imantado-2027-en-escritorio-grande.webp
-  imagenes/calendario-imantado-2027-en-escritorio.webp
-  imagenes/calendario-imantado-2027-en-refrigerador-grande.webp
-  imagenes/calendario-imantado-2027-en-refrigerador.webp
-  imagenes/calendario-imantado-2027-familiar-grande.webp
-  imagenes/calendario-imantado-2027-familiar.webp
-  imagenes/calendario-imantado-2027-medidas-grande.webp
-  imagenes/calendario-imantado-2027-medidas.webp
-  imagenes/calendario-imantado-2027-personalizacion-grande.webp
-  imagenes/calendario-imantado-2027-personalizacion.webp
-  imagenes/calendario-imantado-2027-portada-grande.webp
-  imagenes/calendario-imantado-2027-portada.webp
-  imagenes/calendario-imantado-2027-romantico-grande.webp
-  imagenes/calendario-imantado-2027-romantico.webp
-  imagenes/calendario-imantado-2027-viajes-grande.webp
-  imagenes/calendario-imantado-2027-viajes.webp
-  imanes-personalizados/index.html
-  impresion-de-fotos/index.html
-  index.html
-  libretas/index.html
-  llaveros-personalizados/index.html
-  marcapaginas-personalizados/index.html
-  navidad/index.html
-  pago-fallido.html
-  pedidos-reales/index.html
-  photocards-personalizadas/index.html
-  politica-de-privacidad/index.html
-  posters-personalizados/index.html
-  pymes/index.html
-  regalos-personalizados/index.html
-  sitemap.xml
-  stickers-personalizados/index.html
-  stickers-troquelados/index.html
-  stickers/index.html
-  tarjetas-de-presentacion/index.html
-  tienda.css
-  tienda.js
+QUÉ DEBES VER  (para darme el visto bueno)
+  1. https://accesorizate.cl/llaveros-personalizados/
+     - Pestaña del navegador: "Llaveros para poner fotos, con tu foto o sin ella, $1.290 | Accesorizate".
+     - Título grande: "Llaveros personalizados con foto" y bajo él el texto de presentación a $1.290.
+     - Sección "Elige tu modelo de llavero": ficha grande con la foto "Llaveros con tu foto", 5 miniaturas
+       al costado (modelos, misma foto o distinta, medidas, tu foto aquí, y el modelo elegido).
+     - Dos selectores: "Modelo" (5) y "Foto" (3). Al cambiar el modelo cambia la foto. El precio siempre es $1.290.
+     - Si eliges "Sin foto" desaparece el cuadro "Después de comprar, envíanos tu foto…". Con las otras dos opciones vuelve.
+     - Más abajo: tabla "Medidas de los llaveros y de la foto", "Llaveros para poner fotos: también sin foto",
+       ideas para regalar (pareja, cumpleaños, familia, mascota), "Cómo pedir tu llavero" y preguntas frecuentes
+       (las 4 de antes + 5 nuevas).
+  2. https://accesorizate.cl/navidad/  → la tarjeta del llavero ahora trae Modelo y Foto.
+  3. Portada (https://accesorizate.cl/) → en "destacados", el llavero dice "Llavero de acrílico con foto — Desde $1.290".
+  4. Carrito: agrega un llavero (cualquier modelo/foto) → aparece a $1.290 con su modelo y tipo de foto; con retiro
+     el total es $1.290; con envío estándar suma $3.000 (el llavero no tiene envío gratis).
+
+LO QUE ESTA ENTREGA INCLUYE
+  - Fase 2 (solo las imágenes de llaveros): .jpg → .webp con el mismo nombre; normal de 1000 x 1000 (todas bajo 120 KB, textos legibles)
+    y versión "-grande" de 1600 x 1600 (el tamaño original) para el zoom.
+  - Fase 3 completa: título, descripción, encabezados en el orden del plan, tabla de medidas en HTML, preguntas nuevas,
+    producto "Llavero de acrílico con foto" ($1.290 fijo, 5 modelos × 3 tipos de foto).
+  - Datos para Google: Product con el precio real ($1.290) y migas de pan.
+  - tienda.js: la indicación "envíanos tu foto" se esconde con "Sin foto"; y si alguien tenía en el carrito un llavero
+    de antes (sin Modelo/Foto), se completa solo con el primer modelo y "La misma por ambos lados" para que pueda pagar.
+  - tienda.css: estilo de la tabla de medidas (en celular se desliza si no cabe).
+  - sitemap.xml: /llaveros-personalizados/ y /navidad/ con fecha de hoy.
+
+DECISIONES QUE TOMÉ (avísame si prefieres otra cosa)
+  - "Pedidos reales y opiniones": el plan dice que, si no hay opiniones de llaveros, se omite ese título y se enlaza a
+    /pedidos-reales/. Como no tengo ninguna opinión de llaveros, lo omití y dejé el enlace al final de las ideas.
+    Si ya tienes opiniones reales de llaveros, mándamelas y las escribo en la página.
+  - El texto "Hacen envíos a regiones" y el resto de las preguntas de antes quedaron palabra por palabra.
+  - Las imágenes de las photocards y la plantilla PDF las convierto/copio en la Entrega 4, junto con sus páginas,
+    para no subir archivos que todavía no se usan.
+
+QUÉ SIGUE: cuando me des el visto bueno, la Entrega 4 (Fase 4 + 5): photocards personalizadas con cotización por WhatsApp
+y las páginas nuevas /photocards-kpop/ y /photocards-cantantes/.
