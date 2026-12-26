@@ -409,13 +409,17 @@ function tituloDeSeccion(cat) {
 // El menú ya viene escrito en el HTML de cada página; aquí se vuelve a armar con lo que hay disponible
 // hoy, así que si coincide no se mueve nada.
 const direccionesDelMenu = new Set();
-// Temporada de Navidad: "Navidad" va primero en el menú y lleva a la página /navidad/ (ver paginas.js).
-// Cuando termine la temporada, cambia true por false y la entrada desaparece del menú de todas las páginas.
-const MOSTRAR_NAVIDAD = true;
-let menuHtml = MOSTRAR_NAVIDAD
-  ? `<a href="navidad/" class="nav-navidad${PAGINA.hub ? " activa" : ""}"${PAGINA.hub ? ' aria-current="page"' : ""}>Navidad</a>`
+// Temporada destacada: va primero en el menú, con otro color, y lleva a la página de la fecha (hoy, San Valentín).
+// Para cambiar de temporada, cambia el nombre y la dirección de abajo (y la misma entrada en el menú escrito en el HTML de cada página).
+// Para quitar la entrada del menú de todas las páginas, pon  const DESTACADO_DEL_MENU = null;
+// La página /navidad/ sigue publicada, pero ya no se destaca en el menú ni en el inicio.
+const DESTACADO_DEL_MENU = { nombre: "San Valentín", href: "cuadros-personalizados/san-valentin/" };
+const rutaDeLaPagina = location.pathname.replace(/index\.html$/, "");
+const destacadoActivo = !!DESTACADO_DEL_MENU && rutaDeLaPagina.endsWith("/" + DESTACADO_DEL_MENU.href);
+let menuHtml = DESTACADO_DEL_MENU
+  ? `<a href="${DESTACADO_DEL_MENU.href}" class="nav-temporada${destacadoActivo ? " activa" : ""}"${destacadoActivo ? ' aria-current="page"' : ""}>${DESTACADO_DEL_MENU.nombre}</a>`
   : "";
-// Menú: Navidad y las 5 secciones principales (SECCIONES_PRINCIPALES en catalogo.js). Una sección sin productos disponibles no aparece.
+// Menú: la temporada destacada y las 5 secciones principales (SECCIONES_PRINCIPALES en catalogo.js). Una sección sin productos disponibles no aparece.
 // Se marca la sección donde estás: con aria-current si estás en su portada, y solo resaltada si estás en una página dentro de ella.
 function seccionDeCategoria(cat) { const s = SECCIONES.find(x => x.categorias.includes(cat)); return s ? s.id : null; }
 const seccionActivaId = PAGINA.seccionActiva
@@ -1203,6 +1207,62 @@ document.querySelectorAll("[data-plazo]").forEach(el => {
   cuenta.textContent = textoCuentaRegresiva(dias);
   el.classList.toggle("cerrado", dias < 0);
 });
+
+// -- Aviso de temporada (barra de arriba): cuenta regresiva a Año Nuevo, con confeti --
+// La barra y su primer dibujo vienen escritos en el HTML de cada página (así nada salta al cargar); aquí se mantiene el reloj en marcha.
+// A medianoche de Año Nuevo (horario de Chile) pasa sola a «¡Feliz 2027!» con confeti, y tocar el reloj también lanza confeti.
+// Las fechas de cada fase están en la barra (data-ano-nuevo, data-fin-feliz, data-san-valentin); la lógica de las fases, en el script que
+// va debajo de la barra en cada página.
+(function iniciarAvisoDeTemporada() {
+  const aviso = document.getElementById("avisoTemporada");
+  if (!aviso || typeof window.avisoTemporada !== "function") return;
+  const menosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function confeti() {
+    if (menosMovimiento || document.getElementById("confeti-fiesta")) return;
+    const lienzo = document.createElement("canvas");
+    lienzo.id = "confeti-fiesta";
+    lienzo.setAttribute("aria-hidden", "true");
+    lienzo.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999";
+    const ancho = (lienzo.width = window.innerWidth), alto = (lienzo.height = window.innerHeight);
+    const g = lienzo.getContext("2d");
+    if (!g) return;
+    document.body.appendChild(lienzo);
+    const colores = ["#8C2F39", "#C95B6A", "#D8A94B", "#F1D58B", "#1E5B43", "#FBFAF7"];
+    const total = Math.min(160, Math.round(ancho / 6));
+    const piezas = Array.from({ length: total }, () => ({
+      x: ancho / 2 + (Math.random() - 0.5) * ancho * 0.3, y: alto * 0.3,
+      vx: (Math.random() - 0.5) * 14, vy: -Math.random() * 12 - 4, gravedad: 0.28 + Math.random() * 0.12,
+      w: 6 + Math.random() * 6, h: 4 + Math.random() * 5, giro: Math.random() * 6.28, vgiro: (Math.random() - 0.5) * 0.4,
+      color: colores[Math.floor(Math.random() * colores.length)]
+    }));
+    const inicio = performance.now();
+    function cuadro(ahora) {
+      const t = ahora - inicio;
+      g.clearRect(0, 0, ancho, alto);
+      let visibles = 0;
+      piezas.forEach(p => {
+        p.vy += p.gravedad; p.vx *= 0.995; p.x += p.vx; p.y += p.vy; p.giro += p.vgiro;
+        if (p.y > alto + 20) return;
+        visibles++;
+        g.save(); g.translate(p.x, p.y); g.rotate(p.giro);
+        g.globalAlpha = Math.max(0, Math.min(1, 1 - (t - 2500) / 1500));
+        g.fillStyle = p.color; g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); g.restore();
+      });
+      if (visibles && t < 4000) requestAnimationFrame(cuadro); else lienzo.remove();
+    }
+    requestAnimationFrame(cuadro);
+  }
+  aviso.addEventListener("click", e => { if (e.target.closest("[data-reloj]")) confeti(); });
+  let fase = aviso.dataset.faseActiva;
+  if (fase !== "ano-nuevo") return;
+  const reloj = setInterval(() => {
+    const nueva = window.avisoTemporada();
+    if (nueva === fase) return;
+    clearInterval(reloj);
+    fase = nueva;
+    if (nueva === "feliz") confeti();
+  }, 1000);
+})();
 
 // -- Carrusel de temporada del inicio (#heroCarrusel) --
 // Se desliza con el dedo (scroll-snap), tiene puntos y avanza solo cada 4,5 segundos. Se detiene cuando alguien lo toca,

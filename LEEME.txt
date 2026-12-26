@@ -1,72 +1,61 @@
-STOCK DE LOS CUADROS  ·  ZIP 23  (no vender marcos que no tenemos)
+ENTREGA 25 · FASE 1 + AVISO DE AÑO NUEVO
+=========================================
 
 QUÉ HACE
-  • Cada MARCO (tamaño + color) tiene sus unidades. Cuando quedan 5 o menos, la tarjeta avisa «¡Solo quedan 3 con este marco!» (o «¡Solo queda 1…!»).
-  • Un marco agotado sale en la lista como «Madera naranjo (agotado)», no se puede elegir, y la tarjeta se abre sola en el primer marco que sí hay
-    (por ejemplo, «Cuadro + foto café con blanco» ahora se abre en 13x18 $4.500 porque el 10x15 está agotado).
-  • El «Desde $…» de cada tarjeta ya no cuenta los marcos agotados.
-  • El carrito no deja pasar de las unidades que quedan: el «+» se desactiva, y si alguien intenta más, un aviso dice cuántas quedan.
-  • El stock se comparte entre TODOS los cuadros que usan el mismo marco: «Cuadro + foto» y los 10 cuadros personalizados (navidad, enamorados, san valentín,
-    día de la madre, del padre, spotify, nacimiento, cumpleaños, día del niño y fúnebre). Si queda 1 marco 20x30 Negro y alguien lo pone en su carrito en el cuadro de Navidad,
-    ya no se puede agregar en ningún otro cuadro. Es lo correcto: el marco físico es uno solo.
-  • Si un cliente ya tenía cosas guardadas en su carrito de antes, al abrir la tienda se ajusta a lo que hay y se le explica con un aviso («De «Cuadro personalizado navideño»
-    (marco 30x40 Negro) solo quedan 2: ajustamos la cantidad…»). El aviso aparece una vez y se borra al cerrar el carrito.
-  • PAGO CON TARJETA: el Worker también revisa el stock antes de mandar al cliente a Flow. Si no alcanza, no cobra y le explica por qué (no puede saltárselo nadie desde el navegador).
-  • TRANSFERENCIA / WHATSAPP: NO se bloquea (el cliente ya habló con ustedes y el botón de WhatsApp no cambia ni vacía el carrito). Si el pedido se pasa del stock, queda registrado
-    en tu lista de pedidos con la advertencia «SIN STOCK: del marco 30x40 Negro hay 2 y el pedido lleva 3. Avisa a la persona antes de despachar.»
-  • Los precios, los costos de envío, el pago con tarjeta y el resto de la tienda NO cambian. Un marco que NO está en la lista no tiene límite.
+--------
+1. Títulos, descripciones y H1 de la Fase 1 (las 7 páginas de la tabla), con la misma descripción en og:description.
+2. Se sacó "Navidad" del menú y del inicio. En su lugar va "San Valentín" (menú, botones del inicio y carrusel de la portada).
+   La página /navidad/ y todos los productos navideños siguen publicados con la misma dirección; solo dejan de destacarse.
+3. Se quitaron todas las menciones al 17 y al 21 de diciembre (texto visible, preguntas frecuentes, descripciones y datos para Google)
+   en 40 páginas. Se reemplazaron por: "Fabricamos tu pedido en 1 a 3 días hábiles, más el tiempo de envío. En fechas de alta
+   demanda puede tardar más."
+4. H2 de /regalos-personalizados/: Libretas personalizadas, Posters personalizados, Calendarios 2027 con tus fotos,
+   Marcapáginas personalizados, Llaveros con fotos, Photocards personalizadas.
+5. Barra de arriba (33 páginas) con cuenta regresiva a Año Nuevo, en horario de Chile, que corre segundo a segundo:
+     - Hasta las 00:00 del 1-ene-2027: "Año Nuevo: faltan 5 d 05 h 09 min 59 s · Estrena el 2027 con tu calendario".
+       Tocar el reloj lanza confeti. Si alguien tiene la página abierta a medianoche, cambia sola a "¡Feliz 2027!" con confeti.
+     - Del 1 al 7 de enero: "¡Feliz 2027! Empieza el año con tus fotos."
+     - Del 8 de enero al 14 de febrero: "San Valentín: faltan N días." (con enlace al cuadro de San Valentín).
+     - Después: el aviso de siempre ("¿No sabes qué regalar...?").
+   Quien pide "menos movimiento" en su dispositivo no ve el confeti.
 
-TU LISTA, TAL COMO LA CARGUÉ  (archivo «STOCK-para-pegar-en-ocultos.txt»)
-  33x48 Café 10 · 30x40 Negro 2 · 20x30: Madera clara 7, Blanco 5, Negro 1 · 20x30 marco grueso: Gris 2, Beige 2 · 21x29 Madera naranjo 3
-  Café con blanco: 18x24 → 1, 15x20 → 1, 13x18 → 1, 10x15 → 0 (agotado) · Café: 18x24 → 3, 13x18 → 3
-  Lo demás que existe en la web y no estaba en tu lista quedó en 0 (agotado): 20x30 Madera naranjo · 21x29 Blanco, Negro y Madera clara · 30x40 Blanco, Madera clara y Madera naranjo.
+CÓMO SUBIRLO
+------------
+1. Descomprime este zip.
+2. En github.com/accesorizate/Spa: Add file > Upload files. Arrastra TODO el contenido descomprimido (las carpetas y los 2 archivos
+   sueltos: index.html, tienda.js, tienda.css, etc.) a la raíz. GitHub reemplaza los que ya existen. Commit changes.
+   Son 49 archivos: caben en una sola subida.
+3. IMPORTANTE: este tienda.js reemplaza al del zip 24 (incluye todo el stock automático). Si todavía no habías subido el del
+   zip 24, NO lo subas: usa este.
+4. Las páginas ahora piden tienda.js y tienda.css con un número nuevo (?v=20261226a), así que Cloudflare debería traer los nuevos
+   sin purgar. Si algo se ve viejo, haz una vez Caching > Configuration > Purge Everything.
+5. Abre accesorizate.cl: arriba debe verse la barra oscura con el reloj, el menú con "San Valentín" y el carrusel de San Valentín.
 
-  CONFIRMA ESTOS PUNTOS (si me equivoqué, se cambia un número):
-   1) «20x30 café claro» lo cargué como «Madera clara» (7).
-   2) «21x29 Café» lo cargué como «Madera naranjo» (3): en la web el 21x29 tiene Blanco, Negro, Madera clara y Madera naranjo, y la naranjo se ve igual a tus marcos café.
-   3) «18x24 café con blanco 1 u, Café 3u» (y el 13x18 igual) los entendí como: café con blanco 1 y café 3, en cada tamaño.
-   4) El «30x30 fondo» (2) y el «10x15 otro modelo» (3) todavía no existen en la web: están en el archivo con un # adelante (comentados). Cuando los subas, se les quita el #.
-   5) Lo que no nombraste lo dejé en 0. Si en realidad tienes más, solo cambia el número.
+CÓMO CAMBIAR DESPUÉS (cuando quieras otra fecha)
+------------------------------------------------
+- Menú: en tienda.js, la línea  const DESTACADO_DEL_MENU = { nombre: "San Valentín", href: ... };  (y la misma entrada escrita en el menú de cada página).
+- Barra de arriba: las fechas están en la propia barra (data-ano-nuevo, data-fin-feliz, data-san-valentin).
+- Colores del carrusel: --hero-tinte en tienda.css.
+Cuando llegue la próxima fecha (vuelta a clases, etc.) me pides el cambio y lo dejo listo para todas las páginas.
 
-ORDEN PARA SUBIR (importante: primero el Worker, así nadie puede pagar con tarjeta algo que no hay)
-  1) CLOUDFLARE: Workers y Pages → tu Worker de pagos → «Editar código» → Ctrl+A, borra todo y pega el contenido de «worker-flow.js» de este zip → «Implementar».
-     (Tus claves y variables NO se tocan, están en Configuración. No me las envíes.)
-     Si desde el 24 de diciembre cambiaste el código del Worker a mano, NO pegues el archivo completo: haz los 5 cambios pequeños de «CAMBIOS-del-worker.txt».
-  2) GITHUB (repositorio accesorizate/Spa): sube «generar-precios.js» a  .github/scripts/generar-precios.js  (reemplaza el que está; botón «Add file» → «Upload files» dentro de esa carpeta, o lápiz y pegar).
-  3) GITHUB, en la raíz del repositorio: sube «catalogo.js», «tienda.js» y «tienda.css» (reemplazan a los actuales).
-  4) TU ARCHIVO ocultos.js (NO lo reemplazo, es tuyo): ábrelo en GitHub → lápiz (Edit) → baja hasta el FINAL del archivo → pega ahí TODO el contenido de «STOCK-para-pegar-en-ocultos.txt»
-     (empieza con «// STOCK DE CUADROS» y termina con «`;»). No borres nada de lo que ya tiene. → «Commit changes».
-     Ese mismo cambio hace que se regenere precios.json con el stock (1 o 2 minutos).
-  5) Mira la pestaña «Actions» de GitHub: la última ejecución («Actualizar precios») debe quedar en verde.
-  6) Cloudflare → tu dominio → Almacenamiento en caché → «Purgar todo» (Purge Everything).
+QUÉ NO CAMBIÓ
+-------------
+Precios, envíos, pagos, stock, catálogo (catalogo.js), Worker, ocultos.js y pago-config.js. No hace falta tocar Cloudflare.
+El sitemap se actualiza al final de las fases (Fase 6).
 
-CÓMO COMPROBAR QUE QUEDÓ BIEN
-  • https://accesorizate.cl/cuadros-con-foto/ → «Cuadro + foto marco café con blanco» se abre en 13x18, $4.500, con «¡Solo queda 1 con este marco!» y el 10x15 sale «(agotado)».
-  • https://accesorizate.cl/api/salud → en «precios» debe verse  "marcos_con_stock":21.
-  • https://accesorizate.cl/precios.json → debe tener un bloque «stock» con tus cifras.
+QUÉ DECIDÍ POR MI CUENTA (dime si prefieres otra cosa)
+------------------------------------------------------
+- En la guía de profesores había un plazo de "4 días hábiles para envíos y 2 para retiros". Contradecía el "1 a 3 días hábiles" del
+  plan, así que lo reemplacé por la frase del plan.
+- Las guías de amigo secreto y de Navidad decían "para recibirlo antes del 24 de diciembre...". Quedaron con la frase del plan y
+  "paga y envíanos tus fotos cuanto antes".
+- Las "Etiquetas navideñas" siguen en la sección Regalos (no eliminé ningún producto navideño).
+- El carrusel del inicio tiene 5 diapositivas: cuadro San Valentín, cuadro enamorados, cuadro Spotify, fotos Polaroid ("desde $990",
+  que es la tira Polaroid normal de 1 unidad) y llaveros. La de llaveros usa imagenes/llaveros-personalizados-portada.webp,
+  que ya está en tu sitio (la usa la tarjeta "Regalos" del inicio).
 
-CÓMO ACTUALIZAR EL STOCK (cada vez que vendes o repones)
-  Abre ocultos.js en GitHub → lápiz → cambia el número de la línea del marco (por ejemplo  30x40 Negro: 2  →  30x40 Negro: 1) → «Commit changes».
-  La tienda lo toma en 1 o 2 minutos (igual que los productos ocultos). 0 = agotado. Si borras una línea, ese marco queda SIN límite.
-  Las líneas con # al comienzo son comentarios. Si escribes mal una línea, la tienda sigue funcionando y avisa en la consola del navegador (F12) cuál no entendió.
-  Los nombres de los colores se escriben como en la tienda: Blanco, Negro, Madera clara, Madera naranjo, Gris, Beige, Café, Café con blanco.
-
-IMPORTANTE: HOY EL STOCK SE DESCUENTA A MANO
-  El sitio no resta solo cuando alguien compra: lee la lista que tú actualizas. Si vendes el último 30x40 Negro por WhatsApp y no bajas el número, la web seguirá ofreciéndolo.
-  Una segunda etapa posible (si quieres, me lo pides): que el Worker descuente automáticamente cada pedido pagado con tarjeta (y marque los de transferencia cuando los confirmes como pagados
-  en tu lista de pedidos), con un contador propio en Cloudflare, y que tú solo ajustes cuando repones.
-
-PRUEBAS QUE HICE (todas pasan)
-  • Sitio (71): las 5 tarjetas de Cuadro + foto y las de los cuadros personalizados con tu lista (marcos agotados desactivados, cambio automático al primer marco disponible, avisos de «quedan N»,
-    «Desde» sin los agotados); el tope al agregar y en el «+» del carrito, también entre productos distintos con el mismo marco; carrito viejo que se pasa del stock (se ajusta y se explica una vez);
-    editar una línea del carrito; cuadro con todos los marcos agotados (botón «Agotado» y «sin stock» para Google); líneas mal escritas; celular; pago con tarjeta (mensaje del Worker y ajuste antes de pagar);
-    WhatsApp (abre wa.me, registra el pedido y el carrito queda igual); sin la lista de stock, las tarjetas quedan idénticas a las de antes.
-  • Worker y precios (45): con tu lista rechaza lo agotado y lo que pasa del stock (sumando líneas y productos distintos del mismo marco); la transferencia se registra con advertencia;
-    y más de 1.000 pedidos de comparación (390 de productos sin marco y 684 de cuadros) dan EXACTAMENTE el mismo total que el Worker anterior cuando hay stock suficiente o no hay lista.
-  • Regresión: vista grande de cuadros (78), portadas (125), Polaroid (108 + 3 diferencias esperadas de archivos), fotografías (54 + 5 esperadas), y las 44 páginas del sitio idénticas a las de la entrega 22
-    sin la lista (y 47 páginas sin errores con la lista cargada).
-  • No se tocó ninguna página HTML ni imagen: solo catalogo.js, tienda.js, tienda.css, el Worker y el generador.
-
-PENDIENTES TUYOS DE ENTREGAS ANTERIORES (cuando puedas)
-  Si aún no subiste el catalogo.js de la entrega 20, este catalogo.js ya lo incluye (con todo lo posterior) y /cuadros-con-foto/ mostrará los 5 productos · 15x21 vs 18x21 en los afiches de fotos ·
-  mismos precios para los dos productos de fotos · regla de envío gratis, redacción «unidades/tiras» y foto del inicio de Polaroid.
+PRUEBAS
+-------
+431 comprobaciones en navegador, todas bien: las 47 páginas sin errores; menú con San Valentín en todas; sin 17/21 de diciembre;
+title/descripción/H1 de las 7 páginas; carrusel; las 8 fases del aviso con hora falsa (incluyendo un visitante en Tokio); paso de
+medianoche con confeti; "menos movimiento"; stock de marcos (70/71, la diferencia es que ahora las páginas sí cambian) y stock en vivo (34/34).

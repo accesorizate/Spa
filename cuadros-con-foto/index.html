@@ -24,7 +24,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261223b"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226a"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -37,16 +37,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261223a">
+<link rel="stylesheet" href="tienda.css?v=20261226a">
 </head>
 <body>
 
-<p class="aviso-ideas" id="avisoNavidad" data-envio="2026-12-17" data-retiro="2026-12-21"><span data-fase="envio">Navidad: pide con envío hasta el jueves 17 de diciembre o con retiro en Maipú hasta el lunes 21. <a href="/ideas/">¿No sabes qué regalar? Mira nuestras ideas</a></span><span data-fase="retiro" hidden>Navidad: el envío ya cerró; con retiro en Maipú puedes pedir hasta el lunes 21 de diciembre. <a href="/ideas/">¿No sabes qué regalar? Mira nuestras ideas</a></span><span data-fase="ideas" hidden>¿No sabes qué regalar para estas fechas? <a href="/ideas/">Haz clic aquí y mira nuestras ideas</a></span></p>
-<script data-aviso>(function(){var a=document.getElementById("avisoNavidad");if(!a)return;var h;try{h=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santiago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){}if((h||"").length!==10){var d=new Date();h=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}var f=h<=a.dataset.envio?"envio":h<=a.dataset.retiro?"retiro":"ideas";[].forEach.call(a.querySelectorAll("[data-fase]"),function(s){s.hidden=s.dataset.fase!==f})})();</script>
+<p class="aviso-ideas aviso-temporada" id="avisoTemporada" data-ano-nuevo="2027-01-01T00:00:00-03:00" data-fin-feliz="2027-01-07" data-san-valentin="2027-02-14"><span data-fase="ano-nuevo">Año Nuevo: faltan <button type="button" class="reloj" data-reloj title="Toca para celebrar"></button> <a href="/calendarios-personalizados/">Estrena el 2027 con tu calendario</a></span><span data-fase="feliz" hidden>¡Feliz 2027! Empieza el año con tus fotos. <a href="/calendarios-personalizados/">Mira los calendarios</a></span><span data-fase="san-valentin" hidden><strong data-sv>San Valentín</strong> <a href="/cuadros-personalizados/san-valentin/">Cuadro con la foto de los dos</a></span><span data-fase="ideas" hidden>¿No sabes qué regalar para estas fechas? <a href="/ideas/">Haz clic aquí y mira nuestras ideas</a></span></p>
+<script data-aviso>(function(){var a=document.getElementById("avisoTemporada");if(!a)return;function p(n){return("0"+n).slice(-2)}function hoy(){var h;try{h=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santiago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){}if((h||"").length!==10){var x=new Date();h=x.getFullYear()+"-"+p(x.getMonth()+1)+"-"+p(x.getDate())}return h}function dias(u,v){u=u.split("-");v=v.split("-");return Math.round((Date.UTC(v[0],v[1]-1,v[2])-Date.UTC(u[0],u[1]-1,u[2]))/864e5)}var d=a.dataset;window.avisoTemporada=function(){var h=hoy(),ms=Date.parse(d.anoNuevo)-Date.now(),f=ms>0?"ano-nuevo":h<=d.finFeliz?"feliz":h<=d.sanValentin?"san-valentin":"ideas";[].forEach.call(a.querySelectorAll("[data-fase]"),function(s){s.hidden=s.dataset.fase!==f});a.setAttribute("data-fase-activa",f);var r=a.querySelector("[data-reloj]");if(r&&ms>0){var s=Math.floor(ms/1e3);r.innerHTML="<b>"+Math.floor(s/86400)+"</b> d <b>"+p(Math.floor(s%86400/3600))+"</b> h <b>"+p(Math.floor(s%3600/60))+"</b> min <b>"+p(s%60)+"</b> s"}var v=a.querySelector("[data-sv]");if(v){var n=dias(h,d.sanValentin);v.textContent=n>1?"San Valentín: faltan "+n+" días.":n==1?"Mañana es San Valentín.":"Hoy es San Valentín."}return f};window.avisoTemporada()})();</script>
 <header>
   <div class="wrap">
     <a href="/" class="logo-link" aria-label="Accesorizate, ir al inicio"><img src="imagenes/logo.png" alt="Accesorizate" class="logo"></a>
-    <nav id="catNav"><a href="navidad/" class="nav-navidad">Navidad</a><a href="cuadros-personalizados/" class="activa">Cuadros</a><a href="stickers/">Stickers</a><a href="fotografias/">Fotografías</a><a href="regalos-personalizados/">Regalos</a><a href="pymes/">Pymes</a><a href="fiestas/">Fiestas</a></nav>
+    <nav id="catNav"><a href="cuadros-personalizados/san-valentin/" class="nav-temporada">San Valentín</a><a href="cuadros-personalizados/" class="activa">Cuadros</a><a href="stickers/">Stickers</a><a href="fotografias/">Fotografías</a><a href="regalos-personalizados/">Regalos</a><a href="pymes/">Pymes</a><a href="fiestas/">Fiestas</a></nav>
     <div class="header-actions">
       <a class="contacto-btn" href="/cuadros-con-foto/#contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3,7 12,13 21,7"/></svg><span>Contacto</span></a>
       <button class="icon-btn" type="button" id="btnBuscar" aria-label="Buscar" aria-expanded="false" title="Buscar productos">
@@ -441,7 +441,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261223b"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226a"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");
