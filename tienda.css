@@ -906,9 +906,29 @@
   #productos { scroll-margin-top: 84px; }
   .total-unidades { margin: 0 0 8px; min-height: 1.2em; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
   .total-unidades:empty { display: none; }
-  .envio-gratis-nota { margin: 0 0 10px; font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
+  .pagina-cat .intro a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  .envio-gratis-nota { margin: 0 0 10px; padding: 8px 12px; border: 1px dashed #A9C9B1; border-radius: 10px; font-size: 0.85rem; font-weight: 600; color: #3C6B4B; background: #F4FAF5; }
   .envio-gratis-nota:empty { display: none; }
-  .envio-gratis-nota.logrado { color: #2E6B3F; }
+  .envio-gratis-nota.logrado { border-style: solid; border-color: #2E6B3F; background: #E3F1E6; color: #1F5A33; }
+  .envio-gratis-nota.logrado::before { content: "✓ "; font-weight: 800; }
+  /* Descuento por cantidad: lista de packs con su precio por unidad, el % de descuento y el envío gratis */
+  .descuentos-cantidad { margin: 4px 0 12px; padding: 10px 12px; border: 1px solid #D9D1C4; border-radius: 10px; background: #FBF8F2; }
+  .descuentos-titulo { margin: 0 0 4px; font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); }
+  .descuentos-resumen { margin: 0 0 2px; font-size: 0.88rem; line-height: 1.4; color: #2E6B3F; }
+  .descuentos-resumen b { font-weight: 700; }
+  .descuentos-resumen + .descuentos-lista { margin-top: 8px; }
+  .descuentos-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .descuentos-lista button { width: 100%; display: grid; grid-template-columns: 1.3fr 1fr auto; align-items: center; gap: 4px 10px; padding: 7px 10px; border: 1px solid transparent; border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-size: 0.82rem; text-align: left; cursor: pointer; }
+  .descuentos-lista button:hover { border-color: #BFB5A3; }
+  .descuentos-lista button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .descuentos-lista .actual button { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; font-weight: 600; }
+  .descuentos-lista .d-unit { color: var(--ink-soft); }
+  .descuentos-lista .d-pct { justify-self: end; font-weight: 700; color: #2E6B3F; white-space: nowrap; }
+  .descuentos-lista .d-envio { grid-column: 1 / -1; justify-self: start; padding: 1px 8px; border-radius: 99px; background: #E3F1E6; color: #25573A; font-size: 0.74rem; font-weight: 700; }
+  @media (min-width: 560px) {
+    .descuentos-lista button { grid-template-columns: 1.1fr 0.9fr auto auto; }
+    .descuentos-lista .d-envio { grid-column: auto; justify-self: end; }
+  }
   @media (min-width: 720px) {
     .regalo-curso-caja { padding: 32px 36px 30px; }
     .regalo-curso-calculo { grid-template-columns: repeat(3, 1fr); }

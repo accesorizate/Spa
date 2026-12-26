@@ -1,40 +1,113 @@
-ENTREGA 26b — AJUSTES DEL CALENDARIO IMANTADO (con tus respuestas)
-===================================================================
-Esta entrega se sube ENCIMA de la 26 (mismos archivos y carpetas). Si todavía no subiste la 26, sube primero la 26 y luego esta.
+ENTREGA 27 — TODO JUNTO (entregas 25, 26 y 26b, con plazos corregidos)
+======================================================================
+Esta carpeta reúne TODOS los archivos que cambiaron desde la entrega 24 (la última que ya tenías funcionando con el stock en vivo).
+Si subes esta entrega completa, no necesitas las zips 25, 26 ni 26b: esta ya las incluye (con las correcciones nuevas).
+Es seguro subirla aunque ya hayas subido parte de lo anterior: los archivos iguales no cambian nada.
 
-QUÉ CAMBIA
-1. Cómo es el calendario: en la ficha, en la página nueva y en las preguntas frecuentes ahora dice que cada tarjeta se imprime en una
-   hoja adhesiva que va pegada a un imán.
-2. Plazo: la página nueva dice «Fabricamos tu pedido en 1 a 3 días hábiles, más el tiempo de envío. En fechas de alta demanda puede tardar más.»
-   (la misma frase que ya usamos en el resto del sitio).
-3. Frases de cada mes: nueva pregunta frecuente, «¿Puedo elegir las frases de cada mes?» → sí, y cualquier duda se resuelve por WhatsApp al momento.
-4. ENVÍO GRATIS A TODO CHILE con el calendario imantado:
-   - La ficha dice «Con este producto, el envío a todo Chile es gratis.»
-   - En el carrito, si hay un calendario, «Periferia / regiones» ya no dice «envío por pagar»: dice «Gratis con tu calendario imantado»,
-     y la nota de abajo explica que el envío es gratis a todo Chile. También el resumen de WhatsApp.
-   - Los otros productos NO cambian: las 100 fotos siguen con envío gratis solo en Santiago, y a regiones sigue «por pagar».
-   - Página /envios/: una frase nueva avisa que el calendario tiene envío gratis a todo Chile.
-   - El cobro en el sitio no cambia: a regiones ya era $0 (el transporte se pagaba al recibir); ahora lo pagas tú a Starken/Bluexpress.
-5. Texto de pedidos (Worker): ahora un pedido con calendario dice «gratis con tu calendario imantado» en el panel y en los avisos,
-   en vez de «gratis por cantidad de fotos» (que era un error de texto), y a regiones dice «(gratis ...)» en vez de «por pagar al recibir».
-   Los cobros son idénticos: probé 540 pedidos (todos los productos, 3 envíos, 1 y 3 unidades) con el Worker nuevo y el de antes y cobran lo mismo.
-
-ARCHIVOS (50): 48 páginas .html, tienda.js y catalogo.js. Las páginas cambian además porque subí la versión de tienda.js/tienda.css
-(20261226c), para que nadie vea la versión vieja.
+QUÉ CONTIENE (76 archivos)
+- tienda.js, tienda.css, catalogo.js, sitemap.xml
+- 24 imágenes del calendario en la carpeta imagenes/ (todas empiezan con calendario-imantado-2027-)
+- 48 páginas .html (menú de San Valentín, barra de Año Nuevo, plazos, calendario imantado, descuentos, etc.)
+- WORKER-pegar-en-Cloudflare/worker-flow.js (ya lo pegaste; no hace falta repetirlo)
 NO incluye ocultos.js, pago-config.js, opiniones.js ni precios.json.
 
-CÓMO SUBIRLO
-1. Sube las páginas, tienda.js y catalogo.js al repositorio (mismas rutas) y espera la marca verde de la Action que genera precios.json.
-2. WORKER (recomendado, es solo texto; la web funciona igual si no lo cambias):
-   Carpeta «WORKER-pegar-en-Cloudflare», archivo worker-flow.js.
-   Cloudflare > Workers y Pages > accesorizate-pagos > Editar código > borra todo, pega el contenido de worker-flow.js > Implementar (Deploy).
-   (No hay claves que pegar: las claves ya guardadas en el Worker no se tocan.)
+CAMBIOS NUEVOS DE ESTA ENTREGA
+- Plazos: ya no queda ninguna página que diga «4 días hábiles para envíos y 2 para retiros» (eran /envios/, /navidad/ y 5 guías).
+  Ahora dicen «El plazo de fabricación es de 1 a 3 días hábiles, tanto para envíos como para retiros en Maipú…».
+- Número de versión de tienda.js y tienda.css: 20261226d. Es nuevo a propósito: si el navegador o Cloudflare guardó el tienda.js viejo bajo la
+  versión anterior, con este número vuelve a pedir el archivo y se ve el nuevo.
 
-QUÉ MIRAR
-- Calendario al carrito > elige «Periferia / regiones»: «Gratis con tu calendario imantado», envío $0, total $14.990.
-- Una sola foto 10x15 al carrito > regiones: sigue «envío por pagar».
+CÓMO SUBIRLO SIN QUE SE PASE NADA (en 2 tandas)
+Tanda 1 — lo importante, no son páginas:
+  a) Los 4 archivos de la raíz: tienda.js, tienda.css, catalogo.js, sitemap.xml
+  b) Los 24 archivos de la carpeta imagenes/
+Tanda 2 — las 48 páginas (todas las carpetas con su index.html, más index.html, 404.html, gracias.html y pago-fallido.html).
+(GitHub no deja subir más de 100 archivos de una vez; por eso en dos tandas. La lista completa está en LISTA-DE-ARCHIVOS.txt.)
+Después espera la marca verde de la Action que genera precios.json.
 
-PENDIENTE QUE TE PREGUNTO
-- La página /envios/ dice que el plazo es de «4 días hábiles para envíos y 2 para retiros». Tú me dijiste que todos los plazos son de 1 a 3 días.
-  No lo toqué; dime si quieres que lo cambie.
-- El envío gratis de las fotos por cantidad (100 fotos 10x15, 50 fotos 21x29) sigue solo dentro de Santiago. ¿Lo extiendo a todo Chile también?
+CÓMO COMPROBAR QUE QUEDÓ TODO (1 minuto)
+1. Abre  accesorizate.cl/imagenes/calendario-imantado-2027-portada.webp  → debe verse la imagen de los 6 diseños (si da error 404, faltan las imágenes).
+2. Abre  accesorizate.cl/tienda.js  y busca con Ctrl+F la palabra  descuentosCantidad  → debe encontrarla (si no, subió el tienda.js viejo).
+3. Abre  accesorizate.cl/tienda.css  y busca  descuentos-cantidad  → debe encontrarla.
+4. Abre  accesorizate.cl/calendarios-personalizados/calendario-imantado-2027/  con Ctrl+F5: 7 fotos en la galería, recuadro verde
+   «el envío a todo Chile es gratis».
+5. En /impresion-de-fotos/ elige 10x15 y toca «100 unidades»: aparece la lista con «−37,5%».
+(Si algo sigue viejo tras subirlo todo, en Cloudflare: Caching > Configuration > Purge Everything, una vez.)
+
+LISTA DE ARCHIVOS
+  404.html
+  calendarios-personalizados/calendario-imantado-2027/index.html
+  calendarios-personalizados/index.html
+  cambios-y-devoluciones/index.html
+  catalogo.js
+  cuadros-con-foto/index.html
+  cuadros-personalizados/cumpleanos/index.html
+  cuadros-personalizados/dia-de-la-madre/index.html
+  cuadros-personalizados/dia-del-nino/index.html
+  cuadros-personalizados/dia-del-padre/index.html
+  cuadros-personalizados/funebre/index.html
+  cuadros-personalizados/graduacion/index.html
+  cuadros-personalizados/index.html
+  cuadros-personalizados/nacimiento/index.html
+  cuadros-personalizados/navidad/index.html
+  cuadros-personalizados/por-ocasion/index.html
+  cuadros-personalizados/san-valentin/index.html
+  cuadros-personalizados/spotify/index.html
+  despedida-de-soltera/index.html
+  envios/index.html
+  etiquetas-navidenas/index.html
+  fiestas/index.html
+  fotografias/index.html
+  fotos-polaroid/index.html
+  gracias.html
+  ideas/calendarios-personalizados-para-regalar/index.html
+  ideas/como-crear-un-cuadro-personalizado-con-tus-fotos/index.html
+  ideas/index.html
+  ideas/regalos-para-amigo-secreto/index.html
+  ideas/regalos-para-profesores-fin-de-ano/index.html
+  ideas/regalos-personalizados-con-fotos-para-navidad/index.html
+  imagenes/calendario-imantado-2027-bebe-celeste-grande.webp
+  imagenes/calendario-imantado-2027-bebe-celeste.webp
+  imagenes/calendario-imantado-2027-bebe-rosado-grande.webp
+  imagenes/calendario-imantado-2027-bebe-rosado.webp
+  imagenes/calendario-imantado-2027-boda-grande.webp
+  imagenes/calendario-imantado-2027-boda.webp
+  imagenes/calendario-imantado-2027-en-cordel-grande.webp
+  imagenes/calendario-imantado-2027-en-cordel.webp
+  imagenes/calendario-imantado-2027-en-escritorio-grande.webp
+  imagenes/calendario-imantado-2027-en-escritorio.webp
+  imagenes/calendario-imantado-2027-en-refrigerador-grande.webp
+  imagenes/calendario-imantado-2027-en-refrigerador.webp
+  imagenes/calendario-imantado-2027-familiar-grande.webp
+  imagenes/calendario-imantado-2027-familiar.webp
+  imagenes/calendario-imantado-2027-medidas-grande.webp
+  imagenes/calendario-imantado-2027-medidas.webp
+  imagenes/calendario-imantado-2027-personalizacion-grande.webp
+  imagenes/calendario-imantado-2027-personalizacion.webp
+  imagenes/calendario-imantado-2027-portada-grande.webp
+  imagenes/calendario-imantado-2027-portada.webp
+  imagenes/calendario-imantado-2027-romantico-grande.webp
+  imagenes/calendario-imantado-2027-romantico.webp
+  imagenes/calendario-imantado-2027-viajes-grande.webp
+  imagenes/calendario-imantado-2027-viajes.webp
+  imanes-personalizados/index.html
+  impresion-de-fotos/index.html
+  index.html
+  libretas/index.html
+  llaveros-personalizados/index.html
+  marcapaginas-personalizados/index.html
+  navidad/index.html
+  pago-fallido.html
+  pedidos-reales/index.html
+  photocards-personalizadas/index.html
+  politica-de-privacidad/index.html
+  posters-personalizados/index.html
+  pymes/index.html
+  regalos-personalizados/index.html
+  sitemap.xml
+  stickers-personalizados/index.html
+  stickers-troquelados/index.html
+  stickers/index.html
+  tarjetas-de-presentacion/index.html
+  tienda.css
+  tienda.js

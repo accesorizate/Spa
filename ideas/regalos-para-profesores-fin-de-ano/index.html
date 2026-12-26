@@ -25,7 +25,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226c"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226d"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261226c">
+<link rel="stylesheet" href="tienda.css?v=20261226d">
 </head>
 <body>
 
@@ -135,7 +135,7 @@
   <li>Envíanos tu foto o tu dibujo a <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=Venta.accesorizate@gmail.com" target="_blank" rel="noopener">venta.accesorizate@gmail.com</a>, indicando tu número de pedido. También puedes enviarlos por <a href="https://wa.me/56920635715" target="_blank" rel="noopener">WhatsApp</a>.</li>
   <li>Preparamos tu pedido y coordinamos contigo la entrega, el envío o el retiro.</li>
 </ol>
-<p>El plazo es de 4 días hábiles para envíos y de 2 días hábiles para retiros en Maipú, y cuenta desde que recibimos tu pago y tus fotos. El plazo de envío es un estimado: el courier trabaja solo días hábiles y demora de 1 a 3 días en Santiago y su periferia, y en regiones depende del sistema de envío. Pregunta en el colegio por la fecha de la despedida y cuenta hacia atrás desde ahí. Si necesitas una fecha en particular, escríbenos por <a href="https://wa.me/56920635715" target="_blank" rel="noopener">WhatsApp</a> y te confirmamos si llegamos. Las fechas límite de Navidad están en nuestra guía de <a href="/ideas/regalos-personalizados-con-fotos-para-navidad/">regalos con fotos para Navidad</a>.</p>
+<p>El plazo de fabricación es de 1 a 3 días hábiles, tanto para envíos como para retiros en Maipú, y cuenta desde que recibimos tu pago y tus fotos. El plazo de envío es un estimado: el courier trabaja solo días hábiles y demora de 1 a 3 días en Santiago y su periferia, y en regiones depende del sistema de envío. Pregunta en el colegio por la fecha de la despedida y cuenta hacia atrás desde ahí. Si necesitas una fecha en particular, escríbenos por <a href="https://wa.me/56920635715" target="_blank" rel="noopener">WhatsApp</a> y te confirmamos si llegamos. Las fechas límite de Navidad están en nuestra guía de <a href="/ideas/regalos-personalizados-con-fotos-para-navidad/">regalos con fotos para Navidad</a>.</p>
 
 <div class="faq">
 <h2>Preguntas frecuentes</h2>
@@ -322,7 +322,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226c"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226d"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");
