@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Verificar imágenes | Accesorizate</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; background: #faf8f4; color: #201b18; line-height: 1.45; }
+  main { max-width: 880px; margin: 0 auto; padding: 24px 18px 60px; }
+  h1 { font-size: 1.4rem; margin: 0 0 6px; }
+  p.sub { margin: 0 0 18px; color: #5b524c; }
+  #resumen { border-radius: 10px; padding: 16px 18px; margin: 0 0 18px; font-size: 1.05rem; border: 1px solid #d9d2c9; background: #fff; }
+  #resumen.ok { background: #e6f2e8; border-color: #2e6b3f; color: #1f4a2b; }
+  #resumen.mal { background: #fbe9e7; border-color: #b3261e; color: #7a1711; }
+  #barra { height: 8px; background: #e6dfd6; border-radius: 4px; overflow: hidden; margin: 0 0 18px; }
+  #barra > div { height: 100%; width: 0; background: #8c2f39; transition: width .2s; }
+  h2 { font-size: 1.05rem; margin: 22px 0 6px; }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin: 2px 0; word-break: break-all; font-size: 0.92rem; }
+  code { background: #efe9e1; padding: 1px 5px; border-radius: 4px; }
+  .nota { font-size: 0.9rem; color: #5b524c; margin-top: 26px; }
+  button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid #8c2f39; background: #8c2f39; color: #fff; cursor: pointer; margin-right: 8px; }
+  button.sec { background: #fff; color: #8c2f39; }
+  a { color: #8c2f39; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Verificar imágenes del sitio</h1>
+  <p class="sub">Revisa, en el sitio publicado, si cada foto que usa el catálogo está subida a GitHub. Esta página es solo para ti: no aparece en Google ni en ningún menú.</p>
+  <div id="resumen">Revisando…</div>
+  <div id="barra"><div id="avance"></div></div>
+  <p>
+    <button type="button" id="btnTodo">Revisar de nuevo</button>
+    <button type="button" id="btnCal" class="sec">Solo calendario imantado</button>
+  </p>
+  <div id="faltan"></div>
+  <p class="nota">Cómo leer esto: «falta» significa que esa dirección responde error 404 (el archivo no está en la carpeta <code>imagenes</code> de GitHub, o tiene otro nombre).
+  Después de subir las fotos que faltan, espera 1 o 2 minutos y toca «Revisar de nuevo». Cuando todo esté en verde puedes borrar la carpeta <code>verificar-imagenes</code> de GitHub, si quieres.</p>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var minuto = Math.floor(Date.now() / 60000);
+  var s = document.createElement("script"); s.src = "catalogo.js?t=" + minuto; s.onload = iniciar; s.onerror = function () { $("resumen").className = "mal"; $("resumen").textContent = "No se pudo cargar catalogo.js."; };
+  document.head.appendChild(s);
+
+  function plantillas(prod, ruta) {   // imagenPlantilla con {Opción}: se prueba con todos los valores de esa opción
+    var marcas = ruta.match(/\{[^}]+\}/g) || [], lista = [ruta];
+    marcas.forEach(function (m) {
+      var nombre = m.slice(1, -1), op = (prod.opciones || []).filter(function (o) { return o.nombre === nombre; })[0]; if (!op) return;
+      var valores = op.valores || [].concat.apply([], Object.keys(op.valoresPorPadre || {}).map(function (k) { return op.valoresPorPadre[k]; }));
+      var nueva = []; lista.forEach(function (r) { valores.forEach(function (v) { nueva.push(r.split(m).join(v)); }); }); lista = nueva;
+    });
+    return lista.filter(function (r) { return !/\{[^}]+\}/.test(r); });
+  }
+  function recoger() {
+    var mapa = {};   // ruta -> [nombres de producto]
+    function anota(ruta, quien, grande) {
+      if (!ruta || typeof ruta !== "string" || !/\.(webp|png|jpg|jpeg)$/i.test(ruta)) return;
+      (mapa[ruta] = mapa[ruta] || []).indexOf(quien) < 0 && mapa[ruta].push(quien);
+      if (grande) { var g = ruta.replace(/\.(\w+)$/, grande.sufijo + ".$1"); if ((grande.salvo || []).indexOf(ruta) < 0) (mapa[g] = mapa[g] || []).indexOf(quien) < 0 && mapa[g].push(quien); }
+    }
+    TODOS_LOS_PRODUCTOS.forEach(function (p) {
+      var quien = p.nombre + " (" + p.id + ")", g = p.fotosGrandes || null;
+      [].concat(p.imagen || []).forEach(function (r) { anota(r, quien, g); });
+      Object.keys(p.imagenesPorOpcion || {}).forEach(function (k) { Object.keys(p.imagenesPorOpcion[k]).forEach(function (v) { anota(p.imagenesPorOpcion[k][v], quien, g); }); });
+      Object.keys(p.imagenesPorCombinacion || {}).forEach(function (k) { anota(p.imagenesPorCombinacion[k], quien, g); });
+      if (p.imagenPlantilla) plantillas(p, p.imagenPlantilla).forEach(function (r) { anota(r, quien, g); });
+    });
+    if (typeof SECCIONES_PRINCIPALES !== "undefined") SECCIONES_PRINCIPALES.forEach(function (x) { anota(x.imagen, "Sección «" + x.nombre + "»"); });
+    anota("imagenes/logo.png", "Logo");
+    return mapa;
+  }
+  var activo = 0;
+  function revisar(filtro) {
+    var corrida = ++activo, mapa = recoger(), rutas = Object.keys(mapa).filter(function (r) { return !filtro || filtro.test(r); }).sort();
+    var hechas = 0, faltan = [], dudosas = [], i = 0;
+    $("resumen").className = ""; $("resumen").textContent = "Revisando " + rutas.length + " fotos…"; $("faltan").innerHTML = ""; $("avance").style.width = "0";
+    function uno() {
+      if (corrida !== activo) return;
+      var r = rutas[i++]; if (!r) return;
+      fetch(r + "?v=" + Date.now(), { method: "HEAD", cache: "no-store" }).then(function (res) {
+        var tipo = res.headers.get("content-type") || "";
+        if (!res.ok || !/^image\//.test(tipo)) faltan.push(r);
+      }).catch(function () { dudosas.push(r); }).then(function () {
+        hechas++; $("avance").style.width = Math.round(100 * hechas / rutas.length) + "%";
+        if (hechas === rutas.length) terminar(); else uno();
+      });
+    }
+    function terminar() {
+      var res = $("resumen");
+      if (!faltan.length && !dudosas.length) { res.className = "ok"; res.textContent = "✓ Están las " + rutas.length + " fotos revisadas."; return; }
+      res.className = "mal"; res.textContent = (faltan.length ? "Faltan " + faltan.length + " de " + rutas.length + " fotos." : "No se pudo revisar " + dudosas.length + " fotos (error de red).") + (faltan.length ? " Abajo está la lista." : "");
+      var porProducto = {}; faltan.forEach(function (r) { mapa[r].forEach(function (q) { (porProducto[q] = porProducto[q] || []).push(r); }); });
+      var html = ""; Object.keys(porProducto).sort().forEach(function (q) {
+        html += "<h2>" + q.replace(/</g, "&lt;") + " — faltan " + porProducto[q].length + "</h2><ul>" + porProducto[q].map(function (r) { return "<li><a href=\"" + r + "\" target=\"_blank\" rel=\"noopener\">" + r + "</a></li>"; }).join("") + "</ul>";
+      });
+      if (dudosas.length) html += "<h2>Sin respuesta</h2><ul>" + dudosas.map(function (r) { return "<li>" + r + "</li>"; }).join("") + "</ul>";
+      $("faltan").innerHTML = html;
+    }
+    for (var k = 0; k < 8; k++) uno();
+  }
+  function iniciar() { revisar(null); $("btnTodo").onclick = function () { revisar(null); }; $("btnCal").onclick = function () { revisar(/calendario-imantado/); }; }
+})();
+</script>
+</body>
+</html>

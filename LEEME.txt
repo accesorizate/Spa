@@ -1,18 +1,26 @@
-FOTOS DEL CALENDARIO IMANTADO 2027  (solo imágenes, 24 archivos)
-=================================================================
+CALENDARIO IMANTADO: FOTOS + PÁGINA PARA VERIFICAR QUÉ FALTA   (zip 31; reemplaza al 30)
+======================================================================================
 
-Por qué: en tu sitio solo se alcanzó a ver la foto "boda"; las demás salían con el logo de relleno
-(portada, bebé celeste, bebé rosado, familiar, viajes, romántico, en refrigerador, en escritorio, en cordel,
-medidas y personalización). Las imágenes de tu .rar son las mismas que ya convertí: no falta ninguna.
-Lo que falta es que los 24 archivos estén dentro de la carpeta "imagenes" de GitHub.
+Este zip trae lo mismo que el 30 (las 24 fotos del calendario imantado) y una página que revisa tu sitio y te dice qué fotos faltan.
+Si ya subiste el 30, no pasa nada: se pueden volver a subir.
 
-QUÉ SUBIR: la carpeta imagenes/ de este zip (24 archivos .webp = 12 fotos × normal y "-grande").
-  GitHub web acepta hasta ~100 archivos por subida, así que sube este zip aparte, antes que la Entrega 4 o después.
-  Todos los archivos se llaman  calendario-imantado-2027-<nombre>.webp  y  calendario-imantado-2027-<nombre>-grande.webp.
+QUÉ SUBIR (25 archivos)
+  - imagenes/   →  24 fotos del calendario imantado (.webp)
+  - verificar-imagenes/index.html   (la página de revisión; no sale en Google ni en ningún menú)
 
-CÓMO COMPROBAR (después de subir, con Ctrl + F5):
-  - https://accesorizate.cl/imagenes/calendario-imantado-2027-portada.webp   → debe mostrar la foto, no el logo.
-  - https://accesorizate.cl/calendarios-personalizados/calendario-imantado-2027/ → las 12 fotos se ven en la ficha.
-  Si alguna sigue con el logo, abre su dirección directa (arriba): si da "404", ese archivo no se subió.
+CÓMO SUBIR (esto es lo que más se equivoca)
+  1) En GitHub entra al repositorio, a la carpeta de INICIO (la raíz): ahí se ven index.html, tienda.js, catalogo.js y la carpeta imagenes.
+  2) Sin entrar a ninguna carpeta, toca «Add file → Upload files» y arrastra las 2 carpetas de este zip: «imagenes» y «verificar-imagenes».
+  3) Si entras antes a la carpeta imagenes y subes ahí la carpeta imagenes, las fotos quedan en imagenes/imagenes/ y el sitio no las encuentra.
+  4) Baja y toca «Commit changes». Espera 1 o 2 minutos.
 
-NO tienes que tocar Cloudflare ni ningún otro archivo.
+CÓMO COMPROBAR
+  A) Abre https://accesorizate.cl/verificar-imagenes/ , toca «Solo calendario imantado».
+     - Si dice «✓ Están las 24 fotos»: todo bien. Abre el calendario con Ctrl + F5 (o en una ventana privada) y deberías ver las 12 fotos.
+     - Si dice «Faltan N de 24», te muestra la lista exacta. Mándame una captura de esa pantalla.
+  B) Alternativa, sin esa página: en GitHub, dentro del repositorio, presiona la tecla «t» y escribe calendario-imantado. Deben salir rutas
+     que empiecen con  imagenes/calendario-imantado-2027-...  (24 archivos). Si salen con imagenes/imagenes/ están en la carpeta equivocada.
+  C) También sirve abrir directo https://accesorizate.cl/imagenes/calendario-imantado-2027-portada.webp : debe mostrar la foto, no un error 404.
+
+Con el botón «Revisar de nuevo» (sin el filtro) la página revisa todas las fotos del catálogo; cuando termines la Fase 5 también te dirá si falta alguna de photocards.
+No tienes que tocar Cloudflare ni ningún otro archivo.
