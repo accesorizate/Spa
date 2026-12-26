@@ -916,16 +916,36 @@ const TODOS_LOS_PRODUCTOS = [
     opciones:[],
     personalizable:true },
 
-  { id:"photocards", categoria:"Photocards", nombre:"Photocards",
-    descripcion:"Elige el número de diseño y el acabado.",
-    imagen:"imagenes/photocards-personalizadas.webp",
-    alt:"Photocards con retratos de jóvenes con camisa y corbata, una sostenida en la mano y varias apiladas",
-    precioBase:500,
-    opciones:[
-      { nombre:"Diseño", valores:["1","2","3","4","5"] },
-      { nombre:"Acabado", valores:["Laminada","Plastificada"] }
-    ],
-    personalizable:true },
+  // Photocards personalizadas: ya no se venden en el carrito, se cotizan por WhatsApp (el precio base es $800 por unidad y puede bajar según
+  // la cantidad y el diseño). Las fotos están en imagenes/photocards-personalizadas-<nombre>.webp (+ "-grande").
+  { id:"photocards", categoria:"Photocards", nombre:"Photocards personalizadas con tu foto",
+    descripcion:"Photocards de 5,5 x 8,5 cm con tus fotos o tus diseños, impresas por ambos lados y laminadas. Desde 1 unidad. Arma tu cotización y la recibes por WhatsApp.",
+    imagen:["imagenes/photocards-personalizadas-portada.webp","imagenes/photocards-personalizadas-un-reverso.webp","imagenes/photocards-personalizadas-reversos-distintos.webp","imagenes/photocards-personalizadas-como-cotizar.webp","imagenes/photocards-personalizadas-medidas-material.webp"],
+    alt:"Photocards personalizadas de colores con los textos «Tu foto aquí» y «Tu reverso aquí», sobre un fondo gris",
+    vistaGrande:true,
+    fotosGrandes:{ sufijo:"-grande", salvo:[] },
+    opciones:[],
+    accionPersonalizada:{
+      tipo:"whatsapp",
+      mensaje:"Hola! Quiero cotizar photocards personalizadas."
+    },
+    notaBoton:"Precio base: $800 por unidad. Puede bajar según la cantidad y el diseño.",
+    cotizador:{
+      titulo:"Arma tu cotización",
+      intro:"Cuéntanos cuántas necesitas, qué fotos quieres y cómo será el reverso. Se arma un mensaje de WhatsApp con tus respuestas y te confirmamos el precio. Todavía no se cobra nada.",
+      campos:[
+        { id:"cantidad", tipo:"numero", etiqueta:"Cantidad de photocards", resumen:"Cantidad de photocards", min:1, max:9999, placeholder:"Ej.: 10",
+          error:"Escribe cuántas photocards necesitas (un número, por ejemplo 10)." },
+        { id:"diseno", tipo:"elegir", etiqueta:"Diseño", resumen:"Diseño", opciones:["Todas iguales","Fotos distintas"],
+          error:"Elige si serán todas iguales o con fotos distintas." },
+        { id:"reverso", tipo:"elegir", etiqueta:"Reverso", resumen:"Reverso", opciones:["El mismo para todas","Uno distinto para cada una"],
+          error:"Elige si el reverso será el mismo para todas o uno distinto para cada una." },
+        { id:"texto", tipo:"texto", etiqueta:"Texto: nombre, fecha o frase (opcional)", resumen:"Texto", max:80, placeholder:"Ej.: Camila, 2027" },
+        { id:"comentarios", tipo:"textarea", etiqueta:"Comentarios (opcional)", resumen:"Comentarios", max:300, placeholder:"Cualquier detalle que debamos saber." }
+      ]
+    },
+    sinPrecio:true,
+    personalizable:false },
 
   { id:"album", categoria:"Álbum fotográfico", nombre:"Álbum fotográfico personalizado",
     descripcion:"Envía tus fotos y armamos tu álbum.",

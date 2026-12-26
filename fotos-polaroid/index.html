@@ -24,7 +24,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226d"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226f"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261226d">
+<link rel="stylesheet" href="tienda.css?v=20261226f">
 </head>
 <body>
 
@@ -84,7 +84,7 @@
       </div>
       <div class="card-body">
         <h3>Foto Polaroid normal 5,5x8,5 cm</h3>
-        <p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="polaroid-normal">$1.990</span><span class="precio-unidad" data-unidad-de="polaroid-normal">$199 <abbr title="por unidad">c/u</abbr></span></span></p>
+        <p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="polaroid-normal">$1.990</span><s class="precio-antes" data-antes-de="polaroid-normal" hidden=""></s><span class="descuento-etiqueta" data-etiqueta-de="polaroid-normal" hidden=""></span><span class="precio-unidad" data-unidad-de="polaroid-normal">$199 <abbr title="por unidad">c/u</abbr></span></span></p>
         
       <div class="opcion">
         <label>Cantidad</label>
@@ -143,7 +143,7 @@
       </div>
       <div class="card-body">
         <h3>Foto Polaroid laminada 5,5x8,5 cm</h3>
-        <p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="polaroid-laminada">$2.990</span><span class="precio-unidad" data-unidad-de="polaroid-laminada">$299 <abbr title="por unidad">c/u</abbr></span></span></p>
+        <p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="polaroid-laminada">$2.990</span><s class="precio-antes" data-antes-de="polaroid-laminada" hidden=""></s><span class="descuento-etiqueta" data-etiqueta-de="polaroid-laminada" hidden=""></span><span class="precio-unidad" data-unidad-de="polaroid-laminada">$299 <abbr title="por unidad">c/u</abbr></span></span></p>
         
       <div class="opcion">
         <label>Cantidad</label>
@@ -202,7 +202,7 @@
       </div>
       <div class="card-body">
         <h3>Foto Polaroid imantada 5,5x8,5 cm</h3>
-        <p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="polaroid-imantada">$3.990</span><span class="precio-unidad" data-unidad-de="polaroid-imantada">$399 <abbr title="por unidad">c/u</abbr></span></span></p>
+        <p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="polaroid-imantada">$3.990</span><s class="precio-antes" data-antes-de="polaroid-imantada" hidden=""></s><span class="descuento-etiqueta" data-etiqueta-de="polaroid-imantada" hidden=""></span><span class="precio-unidad" data-unidad-de="polaroid-imantada">$399 <abbr title="por unidad">c/u</abbr></span></span></p>
         
       <div class="opcion">
         <label>Cantidad</label>
@@ -261,7 +261,7 @@
       </div>
       <div class="card-body">
         <h3>Tira Polaroid normal de 3 fotos 5,5x21 cm</h3>
-        <p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="polaroid-tira-normal">$990</span><span class="precio-unidad" data-unidad-de="polaroid-tira-normal" hidden=""></span></span></p>
+        <p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="polaroid-tira-normal">$990</span><s class="precio-antes" data-antes-de="polaroid-tira-normal" hidden=""></s><span class="descuento-etiqueta" data-etiqueta-de="polaroid-tira-normal" hidden=""></span><span class="precio-unidad" data-unidad-de="polaroid-tira-normal" hidden=""></span></span></p>
         
       <div class="opcion">
         <label>Cantidad</label>
@@ -320,7 +320,7 @@
       </div>
       <div class="card-body">
         <h3>Tira Polaroid laminada de 3 fotos 5,5x21 cm</h3>
-        <p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="polaroid-tira-laminada">$1.490</span><span class="precio-unidad" data-unidad-de="polaroid-tira-laminada" hidden=""></span></span></p>
+        <p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="polaroid-tira-laminada">$1.490</span><s class="precio-antes" data-antes-de="polaroid-tira-laminada" hidden=""></s><span class="descuento-etiqueta" data-etiqueta-de="polaroid-tira-laminada" hidden=""></span><span class="precio-unidad" data-unidad-de="polaroid-tira-laminada" hidden=""></span></span></p>
         
       <div class="opcion">
         <label>Cantidad</label>
@@ -379,7 +379,7 @@
       </div>
       <div class="card-body">
         <h3>Tira Polaroid imantada de 3 fotos 5,5x21 cm</h3>
-        <p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="polaroid-tira-imantada">$1.990</span><span class="precio-unidad" data-unidad-de="polaroid-tira-imantada" hidden=""></span></span></p>
+        <p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="polaroid-tira-imantada">$1.990</span><s class="precio-antes" data-antes-de="polaroid-tira-imantada" hidden=""></s><span class="descuento-etiqueta" data-etiqueta-de="polaroid-tira-imantada" hidden=""></span><span class="precio-unidad" data-unidad-de="polaroid-tira-imantada" hidden=""></span></span></p>
         
       <div class="opcion">
         <label>Cantidad</label>
@@ -635,7 +635,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226d"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226f"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");

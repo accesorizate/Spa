@@ -369,6 +369,32 @@ function descuentosCantidadHtml(prod, seleccion, conLista = false) {
           </ul>` : ""}
         </div>`;
 }
+// -- Precio de antes (tachado) junto al precio con descuento, como en las tiendas grandes --
+// Hoy sale de los descuentos por cantidad: 100 fotos 10x15 valen $25.000, y sueltas serían $40.000. Un producto también puede traer
+// "precioAntes: número" para una promoción fija («Antes $29.970, ahora $26.990»), y más adelante un cupón podrá usar el mismo camino.
+// Es solo para mostrar: lo que se cobra lo calcula el Worker, con el mismo precio que ya se ve.
+function precioAntesDe(prod, seleccion) {
+  if (prod.sinPrecio) return null;
+  const precio = precioProducto(prod, seleccion);
+  const info = packsConDescuento(prod, seleccion);
+  const fila = info && info.filas.find(f => f.valor === seleccion["Cantidad"]);
+  if (fila && fila.pct > 0.05) return { antes: fila.total + fila.ahorro, precio, pct: fila.pct };
+  if (typeof prod.precioAntes === "number" && prod.precioAntes > precio) return { antes: prod.precioAntes, precio, pct: (1 - precio / prod.precioAntes) * 100 };
+  return null;
+}
+// Precio tachado y etiqueta «−37,5%» junto al precio de la ficha. Solo los productos que pueden tener descuento los llevan (escondidos si no hay).
+function precioAntesHtml(prod, seleccion) {
+  if (!prod.descuentosCantidad && typeof prod.precioAntes !== "number") return "";
+  const d = precioAntesDe(prod, seleccion);
+  return `<s class="precio-antes" data-antes-de="${prod.id}"${d ? "" : " hidden"}>${d ? formatoCLP(d.antes) : ""}</s><span class="descuento-etiqueta" data-etiqueta-de="${prod.id}"${d ? "" : " hidden"}>${d ? "−" + formatoPorcentaje(d.pct) : ""}</span>`;
+}
+// Lo mismo, en la línea del carrito (el precio de antes por las veces que está esa línea).
+function precioAntesDeLinea(l) {
+  const prod = productos.find(p => p.id === l.id);
+  const d = prod && l.seleccion ? precioAntesDe(prod, l.seleccion) : null;
+  return d && d.precio === l.precio ? { antes: d.antes * l.cantidad, ahorro: (d.antes - d.precio) * l.cantidad } : null;
+}
+
 // Tocar una fila de la lista elige ese pack en la lista desplegable de cantidad.
 document.addEventListener("click", e => {
   const fila = e.target.closest("[data-elegir-pack]");
@@ -459,6 +485,8 @@ document.addEventListener("error", e => {
 //     cantidadLibre: ["id", ...] }. La página trae escrito un <div id="catalogo"></div> donde se dibujan las tarjetas, y el nombre y la
 //     foto de cada tarjeta llevan a la página del producto. "cantidadLibre" (opcional) pide la cantidad escrita o sumada de 1 en 1
 //     en esos productos solo en esta página, sin cambiar catalogo.js (por ejemplo, un pedido con una libreta por alumno).
+//   "compacta: true" (en cualquier página con tarjetas normales): las tarjetas se ven más chicas, de a 2 por fila y con la foto al lado,
+//     para páginas con muchos productos (así se ven 4 sin hacer scroll). Solo cambia el diseño, no el funcionamiento.
 //   Inicio: { inicio: true }. Muestra las 5 secciones principales (SECCIONES_PRINCIPALES en catalogo.js) como tarjetas con su "Desde $".
 //   Portada de una sección (/stickers/, /cuadros-personalizados/, /regalos-personalizados/, /pymes/...):
 //     { portada: true, seccionActiva: "stickers", tarjetas: [{ titulo, href, texto, categorias: [...] | productos: [...], imagen, alt }], secciones: [...] }
@@ -589,7 +617,7 @@ if (productosDeLaPagina.length) {
   const seccion = document.createElement("section");
   seccion.className = "categoria";
   seccion.id = "productos";
-  seccion.innerHTML = `<div class="wrap"><h2>${tituloDeSeccion("")}</h2><div class="grid">${productosDeLaPagina.map(renderCard).join("")}</div></div>`;
+  seccion.innerHTML = `<div class="wrap"><h2>${tituloDeSeccion("")}</h2><div class="grid${PAGINA.compacta ? " grid-compacta" : ""}">${productosDeLaPagina.map(renderCard).join("")}</div></div>`;
   catalogoEl.appendChild(seccion);
 }
 
@@ -605,7 +633,7 @@ seccionesDeLaPagina.forEach(s => {
   const seccion = document.createElement("section");
   seccion.className = "categoria";
   seccion.id = s.id;
-  seccion.innerHTML = `<div class="wrap"><h2>${s.titulo}</h2>${s.texto ? `<p class="seccion-texto">${s.texto}</p>` : ""}<div class="grid">${s.lista.map(renderCard).join("")}</div></div>`;
+  seccion.innerHTML = `<div class="wrap"><h2>${s.titulo}</h2>${s.texto ? `<p class="seccion-texto">${s.texto}</p>` : ""}<div class="grid${PAGINA.compacta ? " grid-compacta" : ""}">${s.lista.map(renderCard).join("")}</div></div>`;
   catalogoEl.appendChild(seccion);
 });
 
@@ -614,7 +642,7 @@ categoriasDeLaPagina.forEach(cat => {
   const seccion = document.createElement("section");
   seccion.className = "categoria";
   seccion.id = slug;
-  seccion.innerHTML = `<div class="wrap"><h2>${tituloDeSeccion(cat)}</h2><div class="grid">${
+  seccion.innerHTML = `<div class="wrap"><h2>${tituloDeSeccion(cat)}</h2><div class="grid${PAGINA.compacta ? " grid-compacta" : ""}">${
     productos.filter(p => p.categoria === cat).map(renderCard).join("")
   }</div></div>`;
   catalogoEl.appendChild(seccion);
@@ -762,7 +790,7 @@ function renderCardGrande(prod) {
     : `<button type="button" class="add-btn" onclick="agregarAlCarrito('${prod.id}')">Agregar</button>`;
   const precioHtml = prod.sinPrecio
     ? ""
-    : `<p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="${prod.id}">${formatoCLP(precioProducto(prod, seleccionInicial))}</span>${
+    : `<p class="precio-grande"><span class="precio-wrap"><span class="price${precioAntesDe(prod, seleccionInicial) ? " con-descuento" : ""}" data-precio-de="${prod.id}">${formatoCLP(precioProducto(prod, seleccionInicial))}</span>${precioAntesHtml(prod, seleccionInicial)}${
         (txt => `<span class="precio-unidad" data-unidad-de="${prod.id}"${txt ? "" : " hidden"}>${txt}</span>`)(precioPorUnidadHtml(prod, seleccionInicial))
       }</span></p>`;
 
@@ -782,7 +810,7 @@ function renderCardGrande(prod) {
         ${precioHtml}
         ${opcionesHtmlDe(prod, seleccionInicial, `data-prod="${prod.id}"`)}${prod.cotizador ? cotizadorHtml(prod) : ""}${descuentosCantidadHtml(prod, seleccionInicial, true)}${notaEnvioGratisHtml(prod, seleccionInicial)}
         ${notaHtml}
-        ${prod.requiere ? `<p class="aviso-requisito" data-aviso-de="${prod.id}" role="status" hidden></p>` : ""}
+        ${prod.notaBoton ? `<p class="nota-boton">${prod.notaBoton}</p>` : ""}${prod.requiere ? `<p class="aviso-requisito" data-aviso-de="${prod.id}" role="status" hidden></p>` : ""}
         <div class="card-foot${prod.sinPrecio ? " sin-precio" : ""}">${botonHtml}</div>
       </div>
       <div class="zoom-panel" hidden aria-hidden="true"></div>
@@ -1089,7 +1117,7 @@ function renderCard(prod) {
 
   const precioHtml = prod.sinPrecio
     ? ""
-    : `<span class="precio-wrap"><span class="price" data-precio-de="${prod.id}">${formatoCLP(precioProducto(prod, seleccionInicial))}</span>${
+    : `<span class="precio-wrap"><span class="price${precioAntesDe(prod, seleccionInicial) ? " con-descuento" : ""}" data-precio-de="${prod.id}">${formatoCLP(precioProducto(prod, seleccionInicial))}</span>${precioAntesHtml(prod, seleccionInicial)}${
         (txt => `<span class="precio-unidad" data-unidad-de="${prod.id}"${txt ? "" : " hidden"}>${txt}</span>`)(precioPorUnidadHtml(prod, seleccionInicial))
       }</span>`;
 
@@ -1153,7 +1181,7 @@ if (destacadosGrid) {
         <div class="destacado-media">${media}</div>
         <div class="destacado-body">
           <h3>${prod.nombre}</h3>
-          <span class="desde">Desde ${formatoCLP(precioDesde(prod))}</span>
+          ${etiquetaDesde([prod])}
         </div>
       </a>
     `;
@@ -1649,6 +1677,14 @@ function actualizarPrecioDeCard(prod, card) {
   const cantidad = leerCantidadDeCard(card);
   const unitario = precioProducto(prod, seleccion, cantidad);
   card.querySelector(`[data-precio-de="${id}"]`).textContent = formatoCLP(prod.cantidadLibre ? unitario * cantidad : unitario);
+  const antesEl = card.querySelector(`[data-antes-de="${id}"]`), etiquetaEl = card.querySelector(`[data-etiqueta-de="${id}"]`);
+  if (antesEl && etiquetaEl) {
+    const d = precioAntesDe(prod, seleccion);
+    antesEl.hidden = etiquetaEl.hidden = !d;
+    antesEl.textContent = d ? formatoCLP(d.antes) : "";
+    etiquetaEl.textContent = d ? "−" + formatoPorcentaje(d.pct) : "";
+    card.querySelector(`[data-precio-de="${id}"]`).classList.toggle("con-descuento", !!d);
+  }
   const totalUnidadesEl = card.querySelector(`[data-total-unidades-de="${id}"]`);
   if (totalUnidadesEl) {
     const unidades = cantidadNumerica(seleccion["Cantidad"]) * cantidad;
@@ -1753,7 +1789,7 @@ document.addEventListener("click", e => {
 
 // -- Formulario de cotización (producto con "cotizador" en catalogo.js, por ahora el cuadro de graduación) --
 // El cliente responde unas preguntas y el botón «Cotizar por WhatsApp» arma el mensaje con todas sus respuestas.
-// Tipos de campo: numero, texto, textarea, checks (varias casillas), sino (Sí/No con campos que aparecen según la respuesta: si / no),
+// Tipos de campo: numero, texto, textarea, checks (varias casillas), elegir (una opción entre varias, obligatoria), sino (Sí/No con campos que aparecen según la respuesta: si / no),
 // aviso (texto fijo) y confirmar (casilla obligatoria). Cada campo lleva "resumen", el nombre con que sale en el mensaje.
 // No hay precio ni se toca el carrito: solo se abre WhatsApp con el mensaje, y si falta una respuesta se marca lo que falta.
 function cotId(prod, c) { return `cot-${prod.id}-${c.id}`; }
@@ -1780,6 +1816,10 @@ function cotCampoHtml(prod, c) {
   }
   if (c.tipo === "confirmar") {
     return `<div class="cot-campo cot-confirmar" data-cot="${c.id}"><label class="cot-check"><input type="checkbox" name="${c.id}" id="${id}" ${describe}><span>${c.etiqueta}</span></label>${error}</div>`;
+  }
+  if (c.tipo === "elegir") {
+    return `<fieldset class="cot-campo" data-cot="${c.id}" data-tipo="elegir"><legend>${c.etiqueta}</legend>${ayuda}<div class="cot-sino cot-elegir">${c.opciones.map((o, i) =>
+      `<label class="cot-radio"><input type="radio" name="${id}" value="${escaparHtml(o)}" id="${id}-${i}"><span>${o}</span></label>`).join("")}</div>${error}</fieldset>`;
   }
   if (c.tipo === "sino") {
     const rama = (cual, lista) => lista && lista.length ? `<div class="cot-hijos" data-cuando="${cual}" hidden>${lista.map(h => cotCampoHtml(prod, h)).join("")}</div>` : "";
@@ -1859,6 +1899,10 @@ function leerCotizador(prod, card) {
     } else if (c.tipo === "confirmar") {
       if (!campo.querySelector("input").checked) { falla(campo, c.error || "Marca esta casilla para continuar."); return; }
       linea(nivel, c.resumen || c.etiqueta);
+    } else if (c.tipo === "elegir") {
+      const marcado = campo.querySelector("input:checked");
+      if (!marcado) { falla(campo, c.error || "Elige una opción."); return; }
+      linea(nivel, `${nombre}: ${marcado.value}`);
     } else if (c.tipo === "sino") {
       const marcado = campo.querySelector("input:checked");
       if (!marcado) { falla(campo, c.error || "Elige Sí o No."); return; }
@@ -1989,6 +2033,10 @@ function guardarAvisosCarrito(lista) {
     guardarCarrito();
     guardarAvisosCarrito([...new Set([...leerAvisosCarrito(), ...quitadas.map(l => l.nombre)])]);
   }
+  // Un producto que antes se compraba en el carrito y ahora se cotiza por WhatsApp (por ejemplo las photocards personalizadas) ya no se puede
+  // pagar desde ahí: si alguien lo tenía guardado, se retira sin avisos ni errores.
+  const sinPrecioIds = new Set(productos.filter(p => p.sinPrecio).map(p => p.id));
+  if (carrito.some(l => sinPrecioIds.has(l.id))) { carrito = carrito.filter(l => !sinPrecioIds.has(l.id)); guardarCarrito(); }
 }
 
 
@@ -2491,7 +2539,7 @@ function htmlLineaCarrito(l) {
               <button onclick="cambiarCantidad(${l.lineaId}, 1)" aria-label="Agregar una unidad"${l.cantidad >= topeDeLinea(l) ? ' disabled title="No quedan más unidades de este marco"' : ""}>+</button>
             </div>
             <div class="cart-line-precio">
-              <span>${formatoCLP(l.precio * l.cantidad)}</span>
+              ${(d => d ? `<s class="precio-antes">${formatoCLP(d.antes)}</s>` : "")(precioAntesDeLinea(l))}<span${precioAntesDeLinea(l) ? ' class="con-descuento"' : ""}>${formatoCLP(l.precio * l.cantidad)}</span>
               ${l.cantidad > 1 ? `<small>${formatoCLP(l.precio)} c/u</small>` : ""}
             </div>
           </div>
@@ -2542,6 +2590,13 @@ function renderizarCarrito() {
   const subtotal = carrito.reduce((s, l) => s + l.precio * l.cantidad, 0);
   actualizarEtiquetaEnvio();
   const envio = carrito.length ? costoEnvioActual() : 0;
+  const ahorro = carrito.reduce((s, l) => s + ((precioAntesDeLinea(l) || {}).ahorro || 0), 0);
+  let ahorroEl = document.getElementById("cartAhorro");
+  if (!ahorroEl) {   // se crea la primera vez que hace falta, debajo del total (así no hay que tocar el HTML de cada página)
+    const totalEl = document.querySelector(".cart-foot .cart-total");
+    if (totalEl) { ahorroEl = document.createElement("p"); ahorroEl.id = "cartAhorro"; ahorroEl.className = "cart-ahorro"; ahorroEl.hidden = true; totalEl.after(ahorroEl); }
+  }
+  if (ahorroEl) { ahorroEl.hidden = ahorro <= 0; ahorroEl.textContent = ahorro > 0 ? `Con tus descuentos ahorras ${formatoCLP(ahorro)}.` : ""; }
   document.getElementById("cartSubtotal").textContent = formatoCLP(subtotal);
   document.getElementById("cartEnvio").textContent = formatoCLP(envio);
   document.getElementById("cartTotal").textContent = formatoCLP(subtotal + envio);
