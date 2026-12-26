@@ -276,8 +276,20 @@ function carritoTieneEnvioGratis() {
 function textoEnvioGratis(prod, seleccion) {
   const desde = envioGratisDesde(prod, seleccion);
   if (!desde) return "";
+  // desde 1 unidad = el producto siempre lo lleva (por ejemplo, el calendario imantado)
+  if (desde <= 1) return prod.envioGratis.todoChile ? "Con este producto, el envío a todo Chile es gratis." : "Con este producto, el envío dentro de Santiago es gratis.";
   return lineaTieneEnvioGratis(prod, seleccion) ? "Con esta cantidad, el envío dentro de Santiago es gratis."
     : `Envío gratis dentro de Santiago desde ${desde} fotos.`;
+}
+// Hay una línea con envío gratis que también vale para periferia y regiones («todoChile»: el calendario imantado).
+function carritoTieneEnvioGratisTodoChile() {
+  return carrito.some(l => { const prod = productos.find(p => p.id === l.id); return !!prod && !!prod.envioGratis && prod.envioGratis.todoChile === true && lineaTieneEnvioGratis(prod, l.seleccion, l.cantidad); });
+}
+// Por qué es gratis el envío «Estándar» del carrito (lo dice la etiqueta del envío y el mensaje de WhatsApp).
+function motivoEnvioGratis() {
+  const linea = carrito.find(l => { const prod = productos.find(p => p.id === l.id); return !!prod && lineaTieneEnvioGratis(prod, l.seleccion, l.cantidad); });
+  const prod = linea && productos.find(p => p.id === linea.id);
+  return (prod && prod.envioGratis && prod.envioGratis.motivo) || "por cantidad de fotos";
 }
 function notaEnvioGratisHtml(prod, seleccion) {
   if (!prod.envioGratis) return "";
@@ -285,6 +297,77 @@ function notaEnvioGratisHtml(prod, seleccion) {
   return `
         <p class="envio-gratis-nota${logrado ? " logrado" : ""}" data-envio-gratis-de="${prod.id}">${textoEnvioGratis(prod, seleccion)}</p>`;
 }
+
+// -- Descuento por cantidad en productos que se venden en packs ("Cantidad": "1 unidad", "25 unidades"...) --
+// Muestra, por cada pack, el precio por unidad, cuánto se ahorra frente al pack más chico y cuáles tienen envío gratis.
+// No cambia ningún precio: solo calcula con los precios que ya tiene el producto (el Worker sigue siendo quien cobra).
+function formatoPorcentaje(n) {
+  const r = Math.round(n * 10) / 10;
+  return `${String(Number.isInteger(r) ? r : r.toFixed(1)).replace(".", ",")}%`;
+}
+function packsConDescuento(prod, seleccion) {
+  const op = prod.opciones.find(o => o.nombre === "Cantidad");
+  if (!prod.descuentosCantidad) return null;   // se activa producto por producto en catalogo.js: descuentosCantidad:true
+  if (!op || prod.cantidadLibre || prod.escalasPrecio || prod.sinPrecio) return null;
+  const valores = op.dependeDe ? (op.valoresPorPadre?.[seleccion[op.dependeDe]] || []) : (op.valores || []);
+  const filas = valores.map(valor => {
+    const sel = { ...seleccion, Cantidad: valor };
+    return { valor, unidades: cantidadNumerica(valor), total: precioProducto(prod, sel), gratis: lineaTieneEnvioGratis(prod, sel) };
+  }).filter(f => f.unidades >= 1 && f.total > 0);
+  if (filas.length < 2) return null;
+  const base = filas[0];
+  const unitarioBase = base.total / base.unidades;
+  filas.forEach(f => {
+    f.unitario = f.total / f.unidades;
+    f.pct = (1 - f.unitario / unitarioBase) * 100;
+    f.ahorro = Math.round(unitarioBase * f.unidades - f.total);
+  });
+  if (!filas.some(f => f.pct > 0.05)) return null;
+  return { filas, base };
+}
+function textoUnidades(n) { return `${n} ${n === 1 ? "unidad" : "unidades"}`; }
+// Con "conLista" (la ficha grande del producto) se dibuja también la lista de packs; en las tarjetas chicas solo el resumen.
+function descuentosCantidadHtml(prod, seleccion, conLista = false) {
+  const info = packsConDescuento(prod, seleccion);
+  if (!info) return "";
+  const { filas, base } = info;
+  const actual = filas.find(f => f.valor === seleccion["Cantidad"]) || base;
+  const gratisUnidades = (filas.find(f => f.gratis) || {}).unidades;
+  let resumen;
+  if (actual.pct > 0.05) {
+    const frente = base.unidades === 1 ? `comprar ${textoUnidades(actual.unidades)} sueltas` : `llevar el pack de ${textoUnidades(base.unidades)} varias veces`;
+    resumen = `<b>${formatoPorcentaje(actual.pct)} de descuento</b>: ahorras ${formatoCLP(actual.ahorro)} frente a ${frente}.`;
+  } else {
+    const sig = filas.find(f => f.pct > 0.05);
+    resumen = sig ? `Llevando <b>${textoUnidades(sig.unidades)}</b> pagas ${formatoCLP(Math.round(sig.unitario))} c/u (<b>${formatoPorcentaje(sig.pct)} de descuento</b>).` : "";
+  }
+  const lista = filas.map(f => `
+      <li${f.valor === actual.valor ? ' class="actual"' : ""}><button type="button" data-elegir-pack="${f.valor}" aria-pressed="${f.valor === actual.valor}">
+        <span class="d-cant">${textoUnidades(f.unidades)}</span>
+        <span class="d-unit">${Number.isInteger(f.unitario) ? "" : "aprox. "}${formatoCLP(Math.round(f.unitario))} c/u</span>
+        <span class="d-pct">${f.pct > 0.05 ? `−${formatoPorcentaje(f.pct)}` : "precio base"}</span>
+        ${f.gratis ? '<span class="d-envio">Envío gratis</span>' : ""}
+      </button></li>`).join("");
+  return `
+        <div class="descuentos-cantidad" data-descuentos-de="${prod.id}">
+          <p class="descuentos-titulo">Mientras más llevas, menos pagas por unidad${gratisUnidades ? ` · envío gratis en Santiago desde ${textoUnidades(gratisUnidades)}` : ""}</p>
+          ${resumen ? `<p class="descuentos-resumen" aria-live="polite">${resumen}</p>` : ""}
+          ${conLista ? `<ul class="descuentos-lista">${lista}
+          </ul>` : ""}
+        </div>`;
+}
+// Tocar una fila de la lista elige ese pack en la lista desplegable de cantidad.
+document.addEventListener("click", e => {
+  const fila = e.target.closest("[data-elegir-pack]");
+  if (!fila) return;
+  const card = fila.closest(".card");
+  const select = card && card.querySelector('select[data-prod][data-opcion="Cantidad"]');
+  if (!select) return;
+  select.value = fila.dataset.elegirPack;
+  select.dispatchEvent(new Event("change", { bubbles: true }));
+  const nuevo = card.querySelector(`[data-elegir-pack="${fila.dataset.elegirPack}"]`);   // la lista se vuelve a dibujar: el foco vuelve a la misma fila
+  if (nuevo) nuevo.focus();
+});
 
 function precioDesde(prod) {
   // Con stock: el "Desde" cuenta solo los marcos que hoy se pueden pedir.
@@ -686,7 +769,7 @@ function renderCardGrande(prod) {
       <div class="card-body">
         <h3>${prod.nombre}</h3>
         ${precioHtml}
-        ${opcionesHtmlDe(prod, seleccionInicial, `data-prod="${prod.id}"`)}${prod.cotizador ? cotizadorHtml(prod) : ""}${notaEnvioGratisHtml(prod, seleccionInicial)}
+        ${opcionesHtmlDe(prod, seleccionInicial, `data-prod="${prod.id}"`)}${prod.cotizador ? cotizadorHtml(prod) : ""}${descuentosCantidadHtml(prod, seleccionInicial, true)}${notaEnvioGratisHtml(prod, seleccionInicial)}
         ${notaHtml}
         ${prod.requiere ? `<p class="aviso-requisito" data-aviso-de="${prod.id}" role="status" hidden></p>` : ""}
         <div class="card-foot${prod.sinPrecio ? " sin-precio" : ""}">${botonHtml}</div>
@@ -1009,7 +1092,7 @@ function renderCard(prod) {
         <h3>${enlazarFicha ? `<a class="card-titulo-link" href="${fichaDelProducto}">${prod.nombre}</a>` : prod.nombre}</h3>
         <p class="desc">${prod.descripcion}</p>
         ${enlazarFicha ? `<a class="ver-detalles" href="${fichaDelProducto}" aria-label="Ver detalles de ${prod.nombre}">Ver detalles</a>` : ""}
-        ${opcionesHtml}${cantidadHtml}${notaEnvioGratisHtml(prod, seleccionInicial)}
+        ${opcionesHtml}${cantidadHtml}${descuentosCantidadHtml(prod, seleccionInicial)}${notaEnvioGratisHtml(prod, seleccionInicial)}
         ${notaHtml}
         ${prod.requiere ? `<p class="aviso-requisito" data-aviso-de="${prod.id}" role="status" hidden></p>` : ""}
         <div class="card-foot${prod.sinPrecio ? " sin-precio" : ""}">
@@ -1562,6 +1645,8 @@ function actualizarPrecioDeCard(prod, card) {
     const unidades = cantidadNumerica(seleccion["Cantidad"]) * cantidad;
     totalUnidadesEl.textContent = textoTotalUnidades(unidades);
   }
+  const descuentosEl = card.querySelector(`[data-descuentos-de="${id}"]`);
+  if (descuentosEl) descuentosEl.outerHTML = descuentosCantidadHtml(prod, seleccion, card.classList.contains("card-grande")).trim();
   const envioGratisEl = card.querySelector(`[data-envio-gratis-de="${id}"]`);
   if (envioGratisEl) {
     envioGratisEl.textContent = textoEnvioGratis(prod, seleccion);
@@ -2258,20 +2343,33 @@ function guardarYRenderizarCarrito() {
 function costoEnvioActual() {
   const radio = document.querySelector('input[name="metodoEnvio"]:checked');
   if (!radio) return 0;
-  if (radio.value === "estandar" && carritoTieneEnvioGratis()) return 0;   // envío gratis por cantidad de fotos (producto con "envioGratis")
+  if (radio.value === "estandar" && carritoTieneEnvioGratis()) return 0;   // envío gratis (producto con "envioGratis": por cantidad de fotos o siempre, como el calendario imantado)
   return Number(radio.dataset.costo);
 }
 
 // Con envío gratis por cantidad, la opción «Estándar» del carrito lo dice (y avisa por qué); si no, vuelve a su texto de siempre.
 function actualizarEtiquetaEnvio() {
-  const radio = document.querySelector('input[name="metodoEnvio"][value="estandar"]');
-  const etiqueta = radio && radio.closest("label");
-  if (!etiqueta) return;
-  const texto = [...etiqueta.childNodes].reverse().find(n => n.nodeType === 3);
-  if (!texto) return;
-  if (!etiqueta.dataset.textoBase) etiqueta.dataset.textoBase = texto.textContent;
-  const gratis = carrito.length > 0 && carritoTieneEnvioGratis();
-  texto.textContent = gratis ? " Estándar (1 a 3 días hábiles) — Gratis por cantidad de fotos" : etiqueta.dataset.textoBase;
+  const textoDe = radio => {
+    const etiqueta = radio && radio.closest("label");
+    const texto = etiqueta && [...etiqueta.childNodes].reverse().find(n => n.nodeType === 3);
+    if (texto && !etiqueta.dataset.textoBase) etiqueta.dataset.textoBase = texto.textContent;
+    return texto ? { etiqueta, texto } : null;
+  };
+  const hay = carrito.length > 0;
+  const gratis = hay && carritoTieneEnvioGratis();
+  const todoChile = hay && carritoTieneEnvioGratisTodoChile();
+  const est = textoDe(document.querySelector('input[name="metodoEnvio"][value="estandar"]'));
+  if (est) est.texto.textContent = gratis ? ` Estándar (1 a 3 días hábiles) — Gratis ${motivoEnvioGratis()}` : est.etiqueta.dataset.textoBase;
+  // Con un producto de envío gratis a todo Chile, «Periferia / regiones» también dice que es gratis (si no, queda «por pagar»)
+  const reg = textoDe(document.querySelector('input[name="metodoEnvio"][value="regiones"]'));
+  if (reg) reg.texto.textContent = todoChile ? ` Periferia / regiones — Gratis ${motivoEnvioGratis()}` : reg.etiqueta.dataset.textoBase;
+  const nota = document.querySelector(".envio-metodo .envio-nota");
+  if (nota) {
+    if (!nota.dataset.textoBase) nota.dataset.textoBase = nota.textContent;
+    nota.textContent = todoChile
+      ? "Tu pedido tiene envío gratis a todo Chile. Para periferia o regiones enviamos con Starken o Bluexpress, sin costo de transporte para ti."
+      : nota.dataset.textoBase;
+  }
 }
 
 // Describe el método de envío elegido para el mensaje de WhatsApp.
@@ -2283,9 +2381,9 @@ function envioDescripcionActual() {
   }
   if (radio.value === "regiones") {
     const transportista = document.getElementById("selectTransportista").value;
-    return `Periferia / regiones — ${transportista} (envío por pagar al recibir)`;
+    return carritoTieneEnvioGratisTodoChile() ? `Periferia / regiones — ${transportista} (gratis ${motivoEnvioGratis()})` : `Periferia / regiones — ${transportista} (envío por pagar al recibir)`;
   }
-  return carritoTieneEnvioGratis() ? "Estándar (Santiago), gratis por cantidad de fotos" : "Estándar (Santiago)";
+  return carritoTieneEnvioGratis() ? `Estándar (Santiago), gratis ${motivoEnvioGratis()}` : "Estándar (Santiago)";
 }
 
 // Si el método elegido es "Retiro en domicilio".

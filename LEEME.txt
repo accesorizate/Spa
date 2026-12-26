@@ -1,61 +1,40 @@
-ENTREGA 25 · FASE 1 + AVISO DE AÑO NUEVO
-=========================================
+ENTREGA 26b — AJUSTES DEL CALENDARIO IMANTADO (con tus respuestas)
+===================================================================
+Esta entrega se sube ENCIMA de la 26 (mismos archivos y carpetas). Si todavía no subiste la 26, sube primero la 26 y luego esta.
 
-QUÉ HACE
---------
-1. Títulos, descripciones y H1 de la Fase 1 (las 7 páginas de la tabla), con la misma descripción en og:description.
-2. Se sacó "Navidad" del menú y del inicio. En su lugar va "San Valentín" (menú, botones del inicio y carrusel de la portada).
-   La página /navidad/ y todos los productos navideños siguen publicados con la misma dirección; solo dejan de destacarse.
-3. Se quitaron todas las menciones al 17 y al 21 de diciembre (texto visible, preguntas frecuentes, descripciones y datos para Google)
-   en 40 páginas. Se reemplazaron por: "Fabricamos tu pedido en 1 a 3 días hábiles, más el tiempo de envío. En fechas de alta
-   demanda puede tardar más."
-4. H2 de /regalos-personalizados/: Libretas personalizadas, Posters personalizados, Calendarios 2027 con tus fotos,
-   Marcapáginas personalizados, Llaveros con fotos, Photocards personalizadas.
-5. Barra de arriba (33 páginas) con cuenta regresiva a Año Nuevo, en horario de Chile, que corre segundo a segundo:
-     - Hasta las 00:00 del 1-ene-2027: "Año Nuevo: faltan 5 d 05 h 09 min 59 s · Estrena el 2027 con tu calendario".
-       Tocar el reloj lanza confeti. Si alguien tiene la página abierta a medianoche, cambia sola a "¡Feliz 2027!" con confeti.
-     - Del 1 al 7 de enero: "¡Feliz 2027! Empieza el año con tus fotos."
-     - Del 8 de enero al 14 de febrero: "San Valentín: faltan N días." (con enlace al cuadro de San Valentín).
-     - Después: el aviso de siempre ("¿No sabes qué regalar...?").
-   Quien pide "menos movimiento" en su dispositivo no ve el confeti.
+QUÉ CAMBIA
+1. Cómo es el calendario: en la ficha, en la página nueva y en las preguntas frecuentes ahora dice que cada tarjeta se imprime en una
+   hoja adhesiva que va pegada a un imán.
+2. Plazo: la página nueva dice «Fabricamos tu pedido en 1 a 3 días hábiles, más el tiempo de envío. En fechas de alta demanda puede tardar más.»
+   (la misma frase que ya usamos en el resto del sitio).
+3. Frases de cada mes: nueva pregunta frecuente, «¿Puedo elegir las frases de cada mes?» → sí, y cualquier duda se resuelve por WhatsApp al momento.
+4. ENVÍO GRATIS A TODO CHILE con el calendario imantado:
+   - La ficha dice «Con este producto, el envío a todo Chile es gratis.»
+   - En el carrito, si hay un calendario, «Periferia / regiones» ya no dice «envío por pagar»: dice «Gratis con tu calendario imantado»,
+     y la nota de abajo explica que el envío es gratis a todo Chile. También el resumen de WhatsApp.
+   - Los otros productos NO cambian: las 100 fotos siguen con envío gratis solo en Santiago, y a regiones sigue «por pagar».
+   - Página /envios/: una frase nueva avisa que el calendario tiene envío gratis a todo Chile.
+   - El cobro en el sitio no cambia: a regiones ya era $0 (el transporte se pagaba al recibir); ahora lo pagas tú a Starken/Bluexpress.
+5. Texto de pedidos (Worker): ahora un pedido con calendario dice «gratis con tu calendario imantado» en el panel y en los avisos,
+   en vez de «gratis por cantidad de fotos» (que era un error de texto), y a regiones dice «(gratis ...)» en vez de «por pagar al recibir».
+   Los cobros son idénticos: probé 540 pedidos (todos los productos, 3 envíos, 1 y 3 unidades) con el Worker nuevo y el de antes y cobran lo mismo.
+
+ARCHIVOS (50): 48 páginas .html, tienda.js y catalogo.js. Las páginas cambian además porque subí la versión de tienda.js/tienda.css
+(20261226c), para que nadie vea la versión vieja.
+NO incluye ocultos.js, pago-config.js, opiniones.js ni precios.json.
 
 CÓMO SUBIRLO
-------------
-1. Descomprime este zip.
-2. En github.com/accesorizate/Spa: Add file > Upload files. Arrastra TODO el contenido descomprimido (las carpetas y los 2 archivos
-   sueltos: index.html, tienda.js, tienda.css, etc.) a la raíz. GitHub reemplaza los que ya existen. Commit changes.
-   Son 49 archivos: caben en una sola subida.
-3. IMPORTANTE: este tienda.js reemplaza al del zip 24 (incluye todo el stock automático). Si todavía no habías subido el del
-   zip 24, NO lo subas: usa este.
-4. Las páginas ahora piden tienda.js y tienda.css con un número nuevo (?v=20261226a), así que Cloudflare debería traer los nuevos
-   sin purgar. Si algo se ve viejo, haz una vez Caching > Configuration > Purge Everything.
-5. Abre accesorizate.cl: arriba debe verse la barra oscura con el reloj, el menú con "San Valentín" y el carrusel de San Valentín.
+1. Sube las páginas, tienda.js y catalogo.js al repositorio (mismas rutas) y espera la marca verde de la Action que genera precios.json.
+2. WORKER (recomendado, es solo texto; la web funciona igual si no lo cambias):
+   Carpeta «WORKER-pegar-en-Cloudflare», archivo worker-flow.js.
+   Cloudflare > Workers y Pages > accesorizate-pagos > Editar código > borra todo, pega el contenido de worker-flow.js > Implementar (Deploy).
+   (No hay claves que pegar: las claves ya guardadas en el Worker no se tocan.)
 
-CÓMO CAMBIAR DESPUÉS (cuando quieras otra fecha)
-------------------------------------------------
-- Menú: en tienda.js, la línea  const DESTACADO_DEL_MENU = { nombre: "San Valentín", href: ... };  (y la misma entrada escrita en el menú de cada página).
-- Barra de arriba: las fechas están en la propia barra (data-ano-nuevo, data-fin-feliz, data-san-valentin).
-- Colores del carrusel: --hero-tinte en tienda.css.
-Cuando llegue la próxima fecha (vuelta a clases, etc.) me pides el cambio y lo dejo listo para todas las páginas.
+QUÉ MIRAR
+- Calendario al carrito > elige «Periferia / regiones»: «Gratis con tu calendario imantado», envío $0, total $14.990.
+- Una sola foto 10x15 al carrito > regiones: sigue «envío por pagar».
 
-QUÉ NO CAMBIÓ
--------------
-Precios, envíos, pagos, stock, catálogo (catalogo.js), Worker, ocultos.js y pago-config.js. No hace falta tocar Cloudflare.
-El sitemap se actualiza al final de las fases (Fase 6).
-
-QUÉ DECIDÍ POR MI CUENTA (dime si prefieres otra cosa)
-------------------------------------------------------
-- En la guía de profesores había un plazo de "4 días hábiles para envíos y 2 para retiros". Contradecía el "1 a 3 días hábiles" del
-  plan, así que lo reemplacé por la frase del plan.
-- Las guías de amigo secreto y de Navidad decían "para recibirlo antes del 24 de diciembre...". Quedaron con la frase del plan y
-  "paga y envíanos tus fotos cuanto antes".
-- Las "Etiquetas navideñas" siguen en la sección Regalos (no eliminé ningún producto navideño).
-- El carrusel del inicio tiene 5 diapositivas: cuadro San Valentín, cuadro enamorados, cuadro Spotify, fotos Polaroid ("desde $990",
-  que es la tira Polaroid normal de 1 unidad) y llaveros. La de llaveros usa imagenes/llaveros-personalizados-portada.webp,
-  que ya está en tu sitio (la usa la tarjeta "Regalos" del inicio).
-
-PRUEBAS
--------
-431 comprobaciones en navegador, todas bien: las 47 páginas sin errores; menú con San Valentín en todas; sin 17/21 de diciembre;
-title/descripción/H1 de las 7 páginas; carrusel; las 8 fases del aviso con hora falsa (incluyendo un visitante en Tokio); paso de
-medianoche con confeti; "menos movimiento"; stock de marcos (70/71, la diferencia es que ahora las páginas sí cambian) y stock en vivo (34/34).
+PENDIENTE QUE TE PREGUNTO
+- La página /envios/ dice que el plazo es de «4 días hábiles para envíos y 2 para retiros». Tú me dijiste que todos los plazos son de 1 a 3 días.
+  No lo toqué; dime si quieres que lo cambie.
+- El envío gratis de las fotos por cantidad (100 fotos 10x15, 50 fotos 21x29) sigue solo dentro de Santiago. ¿Lo extiendo a todo Chile también?

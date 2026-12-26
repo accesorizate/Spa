@@ -151,6 +151,7 @@ function crearPolaroid({ id, nombre, descripcion, imagenes, alt, precios }) {
     opciones:[ { nombre:"Cantidad", valores:Object.keys(tabla) } ],
     grupoPrecio:"Cantidad",
     precios:tabla,
+    descuentosCantidad:true,
     personalizable:true
   };
 }
@@ -174,6 +175,7 @@ function crearFotografia({ id, nombre, descripcion, imagen, alt, tamanos }) {
     combinacionPrecio:["Tamaño","Cantidad"],
     preciosPorCombinacion,
     envioGratis:{ opcion:"Tamaño", desde },
+    descuentosCantidad:true,
     personalizable:true
   };
 }
@@ -664,6 +666,30 @@ const TODOS_LOS_PRODUCTOS = [
   // --- Encendedores temáticos ---
   ...ENCENDEDORES_TEMATICOS.map(([slug, nombre, disenos, extra]) => crearEncendedor(slug, nombre, disenos, extra)),
 
+  // Calendario imantado 2027 con tus fotos: 12 tarjetas de 10 x 8 cm (una por mes) en 6 diseños dentro del mismo producto.
+  // Envío gratis a TODO Chile con cualquier diseño ("desde" 1 unidad); "motivo" es lo que dice el carrito. "todoChile" hace que también
+  // «Periferia / regiones» salga gratis (el cobro no cambia: ya es $0 en el sitio; solo cambia el texto, que antes decía «por pagar»).
+  // Las fotos están en imagenes/calendario-imantado-2027-<diseño>.webp (+ "-grande"); las del producto son las comunes a los 6 diseños.
+  { id:"calendario-imantado-2027", categoria:"Calendarios", nombre:"Calendario imantado 2027 con tus fotos",
+    descripcion:"Calendario 2027 de 12 tarjetas de 10 x 8 cm, una por mes. Cada tarjeta se imprime en una hoja adhesiva pegada a un imán, con tus fotos, tus nombres y tus fechas marcadas. Elige entre 6 diseños y envíanos tus fotos después de pagar.",
+    imagen:["imagenes/calendario-imantado-2027-portada.webp","imagenes/calendario-imantado-2027-en-cordel.webp","imagenes/calendario-imantado-2027-en-escritorio.webp",
+            "imagenes/calendario-imantado-2027-en-refrigerador.webp","imagenes/calendario-imantado-2027-medidas.webp","imagenes/calendario-imantado-2027-personalizacion.webp"],
+    alt:"Calendario imantado 2027 con tus fotos: seis diseños de tarjetas mensuales de 10 por 8 cm (romántico, boda, familiar, bebé celeste, bebé rosado y viajes)",
+    vistaGrande:true,
+    fotosGrandes:{ sufijo:"-grande", salvo:[] },
+    precioBase:14990,
+    opciones:[ { nombre:"Diseño", valores:["Romántico","Boda","Familiar","Bebé celeste","Bebé rosado","Viajes"] } ],
+    imagenesPorOpcion:{ "Diseño":{
+      "Romántico":"imagenes/calendario-imantado-2027-romantico.webp",
+      "Boda":"imagenes/calendario-imantado-2027-boda.webp",
+      "Familiar":"imagenes/calendario-imantado-2027-familiar.webp",
+      "Bebé celeste":"imagenes/calendario-imantado-2027-bebe-celeste.webp",
+      "Bebé rosado":"imagenes/calendario-imantado-2027-bebe-rosado.webp",
+      "Viajes":"imagenes/calendario-imantado-2027-viajes.webp"
+    } },
+    envioGratis:{ opcion:"Diseño", motivo:"con tu calendario imantado", todoChile:true, desde:{ "Romántico":1, "Boda":1, "Familiar":1, "Bebé celeste":1, "Bebé rosado":1, "Viajes":1 } },
+    personalizable:true },
+
   { id:"calendario", categoria:"Calendarios", nombre:"Calendario 2027 personalizado",
     descripcion:"Elige el tipo de calendario.",
     imagen:"imagenes/calendario-2027-personalizado.webp",
@@ -686,6 +712,7 @@ const TODOS_LOS_PRODUCTOS = [
     opciones:[
       { nombre:"Cantidad", valores:["1 unidad","2 unidades","6 unidades"] }
     ],
+    descuentosCantidad:true,
     personalizable:true },
 
   // Imanes: imán solo (7x7 o 5x5 cm) e imán de 7x7 con mini calendario. Cada uno se vende por pack de unidades.
@@ -1024,4 +1051,5 @@ const PAGINAS_DE_PRODUCTO = {
   "cuadro-nacimiento": "cuadros-personalizados/nacimiento/",
   "cuadro-diapadre": "cuadros-personalizados/dia-del-padre/",
   "cuadro-cumpleanos": "cuadros-personalizados/cumpleanos/",
+  "calendario-imantado-2027": "calendarios-personalizados/calendario-imantado-2027/",
 };

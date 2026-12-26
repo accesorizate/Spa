@@ -23,7 +23,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226a"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226c"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261226a">
+<link rel="stylesheet" href="tienda.css?v=20261226c">
 </head>
 <body>
 
@@ -99,9 +99,9 @@
           </a>
         </div>
         <div class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="5 de 5">
-          <a class="hero-slide-link" href="llaveros-personalizados/">
-            <img src="imagenes/llaveros-personalizados-portada.webp" data-respaldo="imagenes/cuadro-san-valentin-personalizado-afiche.webp" alt="Tres llaveros acrílicos con fotos y diseños personalizados" width="600" height="600" loading="lazy" decoding="async">
-            <span class="hero-slide-texto"><strong>Llaveros con la foto de los dos</strong><span>Ver llaveros</span></span>
+          <a class="hero-slide-link" href="calendarios-personalizados/calendario-imantado-2027/">
+            <img src="imagenes/calendario-imantado-2027-romantico.webp" data-respaldo="imagenes/cuadro-san-valentin-personalizado-afiche.webp" alt="Calendario imantado 2027 de enamorados: tarjeta de mayo con la foto de una pareja dentro de un corazón y su aniversario marcado" width="600" height="600" loading="lazy" decoding="async">
+            <span class="hero-slide-texto"><strong>Calendario imantado de enamorados</strong><span>Ver calendario</span></span>
           </a>
         </div>
       </div>
@@ -359,7 +359,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226a"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226c"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");
