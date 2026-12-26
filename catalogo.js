@@ -295,6 +295,74 @@ function crearStickersPersonalizados() {
 // el archivo ocultos.js.
 // Campo opcional "alt": texto alternativo de la foto principal (lo leen los lectores de pantalla y Google Imágenes).
 // Si no lo pones, se usa el nombre del producto.
+// Photocards de K-pop y de cantantes (Fase 5): 34 sets, cada uno es un producto con 3 opciones: Formato (set completo o suelta), Número (la que aparece en
+// la foto del set; con el set completo siempre «Todas») y, solo en BTS Arirang y BLACKPINK Jump, Reverso. La suelta cuesta $500 en todos; el set completo
+// tiene el precio de su fila (no depende de cuántos integrantes tenga el grupo). Las fotos están en imagenes/<id>-set-completo.webp, -medidas-material.webp,
+// -reversos.webp (si hay reversos) y -01.webp, -02.webp… (una por número). "pagina": k = /photocards-kpop/, c = /photocards-cantantes/.
+// Para agregar un set: una fila nueva aquí, sus fotos en imagenes/ y su id en la lista de su página (CONFIG_PAGINA, dentro del HTML de la página).
+const PHOTOCARDS_PRECIO_SUELTA = 500;
+const PHOTOCARDS_SETS = [
+    { id:"photocards-bts-map-of-the-soul-7", artista:"BTS", set:"Map of the Soul 7", pagina:"k", cantidad:7, precioSet:2990 },
+    { id:"photocards-bts-arirang", artista:"BTS", set:"Arirang", pagina:"k", cantidad:7, precioSet:2990, reversos:["Reverso 1", "Reverso 2"] },
+    { id:"photocards-bts-modelo-4", artista:"BTS", set:"Modelo 4", pagina:"k", cantidad:7, precioSet:2990 },
+    { id:"photocards-bts-modelo-5", artista:"BTS", set:"Modelo 5", pagina:"k", cantidad:7, precioSet:2990 },
+    { id:"photocards-bts-navidad", artista:"BTS", set:"Navidad", pagina:"k", cantidad:8, precioSet:2990, regalo:true },
+    { id:"photocards-blackpink-modelo-1", artista:"BLACKPINK", set:"Modelo 1", pagina:"k", cantidad:8, precioSet:3490, numeros:["01 - Rosé", "02 - Rosé", "03 - Jennie", "04 - Jisoo", "05 - Jisoo", "06 - Jennie", "07 - Lisa", "08 - Lisa"] },
+    { id:"photocards-blackpink-modelo-2", artista:"BLACKPINK", set:"Modelo 2", pagina:"k", cantidad:8, precioSet:3490 },
+    { id:"photocards-blackpink-modelo-3", artista:"BLACKPINK", set:"Modelo 3", pagina:"k", cantidad:8, precioSet:3490 },
+    { id:"photocards-blackpink-jump", artista:"BLACKPINK", set:"Jump", pagina:"k", cantidad:4, precioSet:1790, reversos:["Reverso 1", "Reverso 2"] },
+    { id:"photocards-blackpink-jump-selfies", artista:"BLACKPINK", set:"Jump selfies", pagina:"k", cantidad:4, precioSet:1790 },
+    { id:"photocards-blackpink-the-girls", artista:"BLACKPINK", set:"The Girls", pagina:"k", cantidad:4, precioSet:1790 },
+    { id:"photocards-blackpink-con-nombre", artista:"BLACKPINK", set:"Con nombre", pagina:"k", cantidad:4, precioSet:1790, numeros:["01 - Rosé", "02 - Lisa", "03 - Jennie", "04 - Jisoo"] },
+    { id:"photocards-stray-kids-modelo-1", artista:"Stray Kids", set:"Modelo 1", pagina:"k", cantidad:8, precioSet:3490 },
+    { id:"photocards-stray-kids-modelo-2", artista:"Stray Kids", set:"Modelo 2", pagina:"k", cantidad:8, precioSet:3490 },
+    { id:"photocards-stray-kids-modelo-3", artista:"Stray Kids", set:"Modelo 3", pagina:"k", cantidad:8, precioSet:3490 },
+    { id:"photocards-stray-kids-modelo-4", artista:"Stray Kids", set:"Modelo 4", pagina:"k", cantidad:8, precioSet:3490 },
+    { id:"photocards-stray-kids-modelo-5", artista:"Stray Kids", set:"Modelo 5", pagina:"k", cantidad:8, precioSet:3490 },
+    { id:"photocards-stray-kids-hallow", artista:"Stray Kids", set:"Hallow", pagina:"k", cantidad:8, precioSet:3490 },
+    { id:"photocards-twice-modelo-1", artista:"TWICE", set:"Modelo 1", pagina:"k", cantidad:9, precioSet:3890 },
+    { id:"photocards-twice-dive", artista:"TWICE", set:"Dive", pagina:"k", cantidad:9, precioSet:3890 },
+    { id:"photocards-twice-modelo-3", artista:"TWICE", set:"Modelo 3", pagina:"k", cantidad:9, precioSet:3890, numeros:["01 - Nayeon", "02 - Jeongyeon", "03 - Momo", "04 - Sana", "05 - Dahyun", "06 - Jihyo", "07 - Mina", "08 - Chaeyoung", "09 - Tzuyu"] },
+    { id:"photocards-twice-modelo-4", artista:"TWICE", set:"Modelo 4", pagina:"k", cantidad:9, precioSet:3890 },
+    { id:"photocards-twice-modelo-5", artista:"TWICE", set:"Modelo 5", pagina:"k", cantidad:9, precioSet:3890 },
+    { id:"photocards-seventeen-modelo-1", artista:"SEVENTEEN", set:"Modelo 1", pagina:"k", cantidad:13, precioSet:5490, numeros:["01 - Jeonghan", "02 - Hoshi", "03 - Jun", "04 - Joshua", "05 - Woozi", "06 - Wonwoo", "07 - Mingyu", "08 - S.Coups", "09 - DK", "10 - The8", "11 - Vernon", "12 - Seungkwan", "13 - Dino"] },
+    { id:"photocards-seventeen-modelo-2", artista:"SEVENTEEN", set:"Modelo 2", pagina:"k", cantidad:13, precioSet:5490 },
+    { id:"photocards-exo-modelo-1", artista:"EXO", set:"Modelo 1", pagina:"k", cantidad:9, precioSet:3890 },
+    { id:"photocards-taylor-swift-1989", artista:"Taylor Swift", set:"1989", pagina:"c", cantidad:10, precioSet:4290 },
+    { id:"photocards-taylor-swift-folklore", artista:"Taylor Swift", set:"folklore", pagina:"c", cantidad:9, precioSet:3890 },
+    { id:"photocards-taylor-swift-lover", artista:"Taylor Swift", set:"Lover", pagina:"c", cantidad:9, precioSet:3890 },
+    { id:"photocards-taylor-swift-modelo-4", artista:"Taylor Swift", set:"Modelo 4", pagina:"c", cantidad:9, precioSet:3890 },
+    { id:"photocards-billie-eilish-modelo-1", artista:"Billie Eilish", set:"Modelo 1", pagina:"c", cantidad:9, precioSet:3890 },
+    { id:"photocards-lana-del-rey-lust-for-life", artista:"Lana Del Rey", set:"Lust for Life", pagina:"c", cantidad:9, precioSet:3890 },
+    { id:"photocards-lana-del-rey-ultraviolence", artista:"Lana Del Rey", set:"Ultraviolence", pagina:"c", cantidad:9, precioSet:3890 },
+    { id:"photocards-sabrina-carpenter-modelo-1", artista:"Sabrina Carpenter", set:"Modelo 1", pagina:"c", cantidad:9, precioSet:3890 },
+];
+function crearSetPhotocards({ id, artista, set, pagina, cantidad, precioSet, numeros, reversos = [], regalo = false }) {
+  const TODAS = "Todas", base = `imagenes/${id}`;
+  const lista = numeros || rango(1, cantidad).map(n => n.padStart(2, "0"));
+  const formatoSet = `Set completo (${cantidad} photocards${regalo ? ", 1 de regalo" : ""})`;
+  const porNumero = {}; lista.forEach(n => { porNumero[n] = `${base}-${n.slice(0, 2)}.webp`; });
+  return {
+    id, categoria: pagina === "k" ? "Photocards K-pop" : "Photocards cantantes",
+    nombre: `Photocards ${artista} ${set}`,
+    descripcion: "Photocards de 5,5 x 8,5 cm, impresas por ambos lados y laminadas. Elige el set completo o una photocard suelta.",
+    imagen: [`${base}-set-completo.webp`, ...(reversos.length ? [`${base}-reversos.webp`] : []), `${base}-medidas-material.webp`],
+    alt: `Set completo de ${cantidad} photocards de ${artista} ${set}, con frente y reverso`,
+    altNumero: `Photocard {numero} de ${artista} ${set}, con frente y reverso`,
+    galeriaConOpciones: true,
+    grupoPrecio: "Formato",
+    precios: { [formatoSet]: precioSet, "Suelta": PHOTOCARDS_PRECIO_SUELTA },
+    opciones: [
+      { nombre: "Formato", valores: [formatoSet, "Suelta"] },
+      { nombre: "Número", dependeDe: "Formato", valoresPorPadre: { [formatoSet]: [TODAS], "Suelta": lista } },
+      ...(reversos.length ? [{ nombre: "Reverso", valores: reversos }] : [])
+    ],
+    imagenesPorOpcion: { "Número": { [TODAS]: `${base}-set-completo.webp`, ...porNumero } },
+    ...(regalo ? { notaBoton: "Incluye 1 photocard de regalo" } : {}),
+    personalizable: false
+  };
+}
+
 const TODOS_LOS_PRODUCTOS = [
 
   // --- Cuadro + foto: 5 productos, uno por tipo de marco ---
@@ -947,6 +1015,9 @@ const TODOS_LOS_PRODUCTOS = [
     sinPrecio:true,
     personalizable:false },
 
+  // Photocards de K-pop y de cantantes: los 34 sets salen de la tabla PHOTOCARDS_SETS (más arriba).
+  ...PHOTOCARDS_SETS.map(crearSetPhotocards),
+
   { id:"album", categoria:"Álbum fotográfico", nombre:"Álbum fotográfico personalizado",
     descripcion:"Envía tus fotos y armamos tu álbum.",
     imagen:"", precioBase:19950,
@@ -1030,6 +1101,8 @@ const PAGINAS_DE_CATEGORIA = {
   "Marcapáginas": "marcapaginas-personalizados/",
   "Libretas": "libretas/",
   "Photocards": "photocards-personalizadas/",
+  "Photocards K-pop": "photocards-kpop/",
+  "Photocards cantantes": "photocards-cantantes/",
   "Tarjetas de presentación": "tarjetas-de-presentacion/",
   "Imanes": "imanes-personalizados/",
   "Envoltorio de regalo": "regalos-personalizados/#papel-y-envoltorio",
@@ -1060,7 +1133,7 @@ const SECCIONES_PRINCIPALES = [
     categorias:["Fotografías","Fotografías Polaroid"],
     imagen:"imagenes/fotos-polaroid-portada.webp", alt:"Fotos estilo Polaroid colgadas de un cordel con un gancho de madera, sobre una pila de fotos" },
   { id:"regalos", nombre:"Regalos", href:"regalos-personalizados/",
-    categorias:["Libretas","Posters","Calendarios","Marcapáginas","Llaveros","Photocards","Envoltorio de regalo","Etiquetas navideñas","Pizarra infantil","Álbum fotográfico","Encendedores"],
+    categorias:["Libretas","Posters","Calendarios","Marcapáginas","Llaveros","Photocards","Photocards K-pop","Photocards cantantes","Envoltorio de regalo","Etiquetas navideñas","Pizarra infantil","Álbum fotográfico","Encendedores"],
     imagen:"imagenes/llaveros-personalizados-portada.webp", alt:"Tres llaveros acrílicos con fotos y diseños personalizados" },
   { id:"pymes", nombre:"Pymes", href:"pymes/",
     categorias:["Stickers personalizados","Imanes","Tarjetas de presentación"],

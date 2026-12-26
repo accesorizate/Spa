@@ -461,7 +461,11 @@ function imagenProducto(prod, seleccion, { priorizarPortada = false } = {}) {
 
 function listaImagenesProducto(prod, seleccion, opciones) {
   const resultado = imagenProducto(prod, seleccion, opciones);
-  return Array.isArray(resultado) ? resultado : [resultado];
+  const lista = Array.isArray(resultado) ? resultado : [resultado];
+  // "galeriaConOpciones: true" (los sets de photocards): la foto de la opción elegida (por ejemplo, la del número 03) va primero y las demás fotos
+  // del producto (set completo, reversos, medidas) siguen detrás, para poder verlas con los puntos de la tarjeta.
+  if (prod.galeriaConOpciones && Array.isArray(prod.imagen) && !(opciones && opciones.priorizarPortada)) return [lista[0], ...prod.imagen.filter(x => x !== lista[0])];
+  return lista;
 }
 
 document.addEventListener("error", e => {
@@ -1131,7 +1135,7 @@ function renderCard(prod) {
         ${enlazarFicha ? `<a class="ver-detalles" href="${fichaDelProducto}" aria-label="Ver detalles de ${prod.nombre}">Ver detalles</a>` : ""}
         ${opcionesHtml}${cantidadHtml}${descuentosCantidadHtml(prod, seleccionInicial)}${notaEnvioGratisHtml(prod, seleccionInicial)}
         ${notaHtml}
-        ${prod.requiere ? `<p class="aviso-requisito" data-aviso-de="${prod.id}" role="status" hidden></p>` : ""}
+        ${prod.notaBoton ? `<p class="nota-boton">${prod.notaBoton}</p>` : ""}${prod.requiere ? `<p class="aviso-requisito" data-aviso-de="${prod.id}" role="status" hidden></p>` : ""}
         <div class="card-foot${prod.sinPrecio ? " sin-precio" : ""}">
           ${precioHtml}
           ${botonHtml}
@@ -1762,7 +1766,11 @@ document.addEventListener("change", e => {
     const imagenes = listaImagenesProducto(prod, seleccion);
     mediaEl.dataset.imagenes = JSON.stringify(imagenes);
     const imgEl = mediaEl.querySelector("img");
-    if (imgEl) imgEl.src = imagenes[0];
+    if (imgEl) {
+      imgEl.src = imagenes[0];
+      // Con "altNumero" (los sets de photocards) la descripción de la foto sigue al número elegido; con «Todas» vuelve la del set.
+      if (prod.altNumero) { const n = seleccion["Número"]; imgEl.alt = n && n !== "Todas" ? prod.altNumero.replace("{numero}", n) : (prod.alt || prod.nombre); }
+    }
     const dotsPrevios = mediaEl.querySelector(".card-media-dots");
     if (dotsPrevios) dotsPrevios.remove();
     if (imagenes.length > 1) {
@@ -1785,6 +1793,33 @@ document.addEventListener("click", e => {
   const imgEl = contenedor.querySelector("img");
   if (imgEl && imagenes[indice]) imgEl.src = imagenes[indice];
   contenedor.querySelectorAll(".media-dot").forEach((d, i) => d.classList.toggle("active", i === indice));
+});
+
+// -- Foto ampliada en las tarjetas compactas (por ejemplo, los sets de photocards) --
+// Al tocar la foto de una tarjeta compacta se ve grande, para poder leer los números del set. Se cierra tocando fuera de la foto, con × o con Esc.
+let fotoAmpliadaEl = null;
+function cerrarFotoAmpliada() {
+  if (!fotoAmpliadaEl || fotoAmpliadaEl.hidden) return;
+  fotoAmpliadaEl.hidden = true; document.documentElement.style.overflow = "";
+  if (fotoAmpliadaEl._previo && fotoAmpliadaEl._previo.focus) fotoAmpliadaEl._previo.focus();
+}
+document.addEventListener("click", e => {
+  const img = e.target.closest(".grid-compacta .card-media img");
+  if (!img) return;
+  if (!fotoAmpliadaEl) {
+    fotoAmpliadaEl = document.createElement("div");
+    fotoAmpliadaEl.className = "foto-ampliada"; fotoAmpliadaEl.hidden = true;
+    fotoAmpliadaEl.setAttribute("role", "dialog"); fotoAmpliadaEl.setAttribute("aria-modal", "true"); fotoAmpliadaEl.setAttribute("aria-label", "Foto ampliada");
+    fotoAmpliadaEl.innerHTML = `<button type="button" class="foto-ampliada-cerrar" aria-label="Cerrar la foto">×</button><img alt="">`;
+    fotoAmpliadaEl.addEventListener("click", ev => { if (ev.target.tagName !== "IMG") cerrarFotoAmpliada(); });
+    document.addEventListener("keydown", ev => { if (ev.key === "Escape") cerrarFotoAmpliada(); });
+    document.body.appendChild(fotoAmpliadaEl);
+  }
+  const grande = fotoAmpliadaEl.querySelector("img");
+  grande.src = img.currentSrc || img.src; grande.alt = img.alt;
+  fotoAmpliadaEl._previo = document.activeElement;
+  fotoAmpliadaEl.hidden = false; document.documentElement.style.overflow = "hidden";
+  fotoAmpliadaEl.querySelector("button").focus();
 });
 
 // -- Formulario de cotización (producto con "cotizador" en catalogo.js, por ahora el cuadro de graduación) --

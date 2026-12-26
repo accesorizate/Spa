@@ -1126,3 +1126,19 @@
     .visor-anterior { left: 6px; }
     .visor-siguiente { right: 6px; }
   }
+
+  /* Fase 5: pestañas entre las 3 páginas de photocards (usan los botones de .cat-nav) y foto ampliada de las tarjetas compactas */
+  .tabs-photocards { padding: 16px 0 4px; }
+  .tabs-photocards a { font-size: 0.92rem; padding: 8px 16px; }
+  .tabs-photocards a[aria-current="page"] { border-color: var(--accent); color: var(--accent-ink); background: var(--accent); pointer-events: none; }
+  .grid-compacta .card-media img { cursor: zoom-in; }
+  .grid-compacta .nota-boton { font-size: 0.8rem; font-weight: 500; color: var(--accent); }
+  .foto-ampliada { position: fixed; inset: 0; z-index: 1001; background: rgba(20,16,14,0.9); display: flex; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+  .foto-ampliada[hidden] { display: none; }
+  .foto-ampliada img { max-width: min(96vw, 960px); max-height: 92vh; width: auto; height: auto; border-radius: 6px; background: #fff; cursor: default; }
+  .foto-ampliada-cerrar {
+    position: absolute; top: 10px; right: 12px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+    background: rgba(20,16,14,0.6); color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer;
+  }
+  .foto-ampliada-cerrar:hover { background: rgba(20,16,14,0.85); }
+  .foto-ampliada button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
