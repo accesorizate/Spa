@@ -1,71 +1,18 @@
-ENTREGA 4 — PHOTOCARDS PERSONALIZADAS (Fase 4) + PRECIO TACHADO + VISTA COMPACTA
-================================================================================
+FOTOS DEL CALENDARIO IMANTADO 2027  (solo imágenes, 24 archivos)
+=================================================================
 
-QUÉ SUBIR (22 archivos, todos a la vez, en un solo "commit"):
-  - tienda.js, tienda.css, catalogo.js, sitemap.xml
-  - photocards-personalizadas/index.html      (página nueva de la Fase 4)
-  - llaveros-personalizados/index.html        (solo cambia el número de versión del código, ver más abajo)
-  - navidad/index.html, impresion-de-fotos/index.html, fotos-polaroid/index.html,
-    calendarios-personalizados/index.html     (traen el precio tachado)
-  - regalos-personalizados/index.html         (la tarjeta de photocards dice "Cotiza por WhatsApp")
-  - descargas/plantilla-photocard-5-5x8-5.pdf (plantilla descargable)
-  - imagenes/  →  10 fotos de photocards personalizadas (5 normales + 5 "-grande"), todas .webp
+Por qué: en tu sitio solo se alcanzó a ver la foto "boda"; las demás salían con el logo de relleno
+(portada, bebé celeste, bebé rosado, familiar, viajes, romántico, en refrigerador, en escritorio, en cordel,
+medidas y personalización). Las imágenes de tu .rar son las mismas que ya convertí: no falta ninguna.
+Lo que falta es que los 24 archivos estén dentro de la carpeta "imagenes" de GitHub.
 
-  Descomprime el zip y sube su CONTENIDO a GitHub respetando las subcarpetas. LEEME.txt y
-  LISTA-DE-ARCHIVOS.txt no hace falta subirlos.
+QUÉ SUBIR: la carpeta imagenes/ de este zip (24 archivos .webp = 12 fotos × normal y "-grande").
+  GitHub web acepta hasta ~100 archivos por subida, así que sube este zip aparte, antes que la Entrega 4 o después.
+  Todos los archivos se llaman  calendario-imantado-2027-<nombre>.webp  y  calendario-imantado-2027-<nombre>-grande.webp.
 
-NO tienes que tocar Cloudflare: el Worker no cambia. Tampoco se tocan ocultos.js ni pago-config.js.
-No se borra ni cambia ninguna URL ni ninguna foto existente.
+CÓMO COMPROBAR (después de subir, con Ctrl + F5):
+  - https://accesorizate.cl/imagenes/calendario-imantado-2027-portada.webp   → debe mostrar la foto, no el logo.
+  - https://accesorizate.cl/calendarios-personalizados/calendario-imantado-2027/ → las 12 fotos se ven en la ficha.
+  Si alguna sigue con el logo, abre su dirección directa (arriba): si da "404", ese archivo no se subió.
 
-DESPUÉS DE SUBIR:
-  1) Espera a que termine la Action que actualiza precios.json (check verde en GitHub → Actions, 1 o 2 minutos).
-     Mientras no termine, no pruebes comprar: precios.json todavía no sabría que las photocards ahora se cotizan.
-  2) Abre las páginas con Ctrl + F5 (o en una ventana privada).
-
-QUÉ DEBES VER  (para darme el visto bueno)
-  1. https://accesorizate.cl/photocards-personalizadas/
-     - Pestaña: "Photocards personalizadas: impresión doble cara con tus fotos | Accesorizate".
-     - Título "Photocards personalizadas con tus fotos" y el texto de presentación del plan.
-     - Ficha grande "Photocards personalizadas con tu foto": 5 fotos en miniatura, y el formulario
-       "Arma tu cotización": cantidad, diseño (todas iguales / fotos distintas), reverso (el mismo para todas /
-       uno distinto para cada una), texto opcional y comentarios opcionales.
-     - Bajo el formulario: "Precio base: $800 por unidad. Puede bajar según la cantidad y el diseño." y el botón
-       "Cotizar por WhatsApp". Si falta cantidad, diseño o reverso, no abre WhatsApp y marca lo que falta.
-       Con todo completo abre WhatsApp con "Hola! Quiero cotizar photocards personalizadas." y tus respuestas.
-       No se cobra nada ni se agrega al carrito.
-     - Más abajo: impresión con tus fotos (con el enlace a la plantilla PDF), medidas/papel/terminación, precio,
-       cómo pedir y preguntas frecuentes.
-  2. https://accesorizate.cl/impresion-de-fotos/  → elige 100 fotos de 10x15: ahora se ve
-     "$25.000" en rojo, "$40.000" tachado y la etiqueta verde "−37,5%" (más "$250 c/u" como antes).
-     Con 1 unidad no sale ningún tachado. Pasa lo mismo en /fotos-polaroid/ y en "Fotografía + calendario 2027".
-  3. Carrito: agrega esas 100 fotos → la línea muestra "$40.000" tachado y "$25.000", y abajo
-     "Con tus descuentos ahorras $15.000." El total que se cobra es el de siempre ($25.000): el tachado es solo visual.
-  4. https://accesorizate.cl/regalos-personalizados/ → la tarjeta de photocards dice "Cotiza por WhatsApp" (antes "Desde $500").
-
-LO QUE ESTA ENTREGA INCLUYE
-  - Fase 4 completa: título, descripción, encabezados, textos, medidas, precio base, pasos y preguntas del plan
-    (las de antes se conservan palabra por palabra), plantilla PDF y 5 fotos.
-  - Las photocards personalizadas pasan de "$500 la unidad" a producto que se cotiza por WhatsApp.
-    Se quitó de Google el dato de precio $500 (que ya no es cierto): quedan solo las migas de pan.
-    Si alguien tenía photocards a $500 en el carrito de antes, esa línea se quita sola, sin error.
-  - Precio tachado estilo Falabella: el precio "de antes" (precio de 1 unidad × cantidad) tachado, el precio real
-    en rojo, la etiqueta con el % y, en el carrito, cuánto ahorra. Ya queda listo para el futuro:
-    cualquier producto puede declarar "precioAntes" (ej.: promo cuadro + calendario + flor eterna,
-    "Antes $29.970, ahora $26.990") y los cupones podrán usar la misma presentación.
-  - Vista compacta (2 columnas): cualquier página puede pedirla con "compacta":true y las fichas pasan a ser
-    más pequeñas, foto al lado del texto, de a 2 por fila (2 arriba y 2 abajo en una pantalla de PC; en celular,
-    1 columna). La usarán las páginas de K-pop y cantantes de la Entrega 5.
-  - Nuevo tipo de pregunta "elegir" (botones de una sola opción) en los formularios de cotización.
-  - Código nuevo: las 6 páginas que lo usan piden tienda.js y tienda.css de la versión 20261226f. Las otras
-    ~78 páginas siguen igual (versión d) y no hay que volver a subirlas.
-
-DECISIONES QUE TOMÉ (avísame si prefieres otra cosa)
-  - "Pedidos reales y opiniones": no hay opiniones de photocards, así que omití ese título y dejé el enlace a
-    /pedidos-reales/ en el texto, igual que en llaveros. No inventé ninguna opinión.
-  - El título "Photocards de K-pop y cantantes" y sus fichas llegan con la Entrega 5, junto con sus páginas
-    (no enlacé a páginas que todavía no existen).
-  - La pregunta "¿Cómo se paga?" quedó como en el plan; menciona el carrito porque ese texto es general de la tienda.
-  - La etiqueta de % usa un decimal cuando no es exacto ("−37,5%", "−9,9%").
-  - 1 URL → 3 URLs: entendí que cada tipo tendrá su página: /photocards-personalizadas/ (la tuya, ya lista),
-    /photocards-kpop/ y /photocards-cantantes/ (Entrega 5), con una barra de pestañas para pasar entre las 3.
-    Si querías algo distinto, dímelo antes de la Entrega 5.
+NO tienes que tocar Cloudflare ni ningún otro archivo.
