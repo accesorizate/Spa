@@ -1,7 +1,7 @@
-ZIP 43 - FASE 2B (ajustes) + FASE 3
-====================================
+ZIP 44 - FASE 2B (ajustes) + FASE 3 + FASE 4
+============================================
 NO SUBIR TODAVIA: espera mi aprobacion (asi lo pediste).
-Este zip incluye TODO lo de los zips 41 y 42 mas los ajustes de hoy y la fase 3. Si ya subiste el 41 o el 42, sube igual este 43 completo.
+Este zip incluye TODO lo de los zips 41, 42 y 43 mas la fase 4. Si ya subiste el 41, el 42 o el 43, sube igual este 44 completo.
 
 Combos de San Valentin (ajustes que pediste)
 - Mariposas en la guata y Amor eterno: solo rosa, sin selector de flor. Precios fijos: $6.790 y $24.990.
@@ -23,6 +23,15 @@ Fase 3 (textos que acercan los productos a San Valentin)
 - /cuadros-personalizados/san-valentin/: title (y og:title) "Cuadro de San Valentin con sus fotos desde $9.990". El H1 no cambia. En "Si prefieres un regalo mas pequeño..." se agrego un enlace a /regalos-de-san-valentin/ junto al de los llaveros.
 - /llaveros-personalizados/, /fotos-polaroid/, /cuadros-personalizados/spotify/ y /photocards-personalizadas/: se agrego el texto de tu plan (sin cambiar title ni H1). En llaveros, el parrafo de una frase que habia bajo "Llavero con foto de pareja" quedo reemplazado por el texto del plan (decia lo mismo).
 - sitemap.xml: fecha 2026-12-27 en esas 5 paginas.
+
+Fase 4 (guia nueva)
+- /ideas/medidas-de-una-photocard/ (pagina nueva). Title y H1: "Medidas de una photocard y como preparar tu foto". Meta description del plan: "Una photocard mide 5,5 x 8,5 cm. Aprende a elegir la foto, preparar el frente y el reverso, y descarga gratis la plantilla para imprimir."
+- Secciones (H2): Cuanto mide una photocard / Como elegir la foto / Como usar la plantilla / Frente y reverso / Preguntas frecuentes.
+- Enlaza a la plantilla /descargas/plantilla-photocard-5-5x8-5.pdf y a /photocards-personalizadas/ (tambien a K-pop, cantantes y Polaroid).
+- Solo usa datos que ya estan en la web: 5,5 x 8,5 cm, papel glossy 260 g, laminado brillante, puntas redondeadas, $800 base, sin pedido minimo, reverso incluido, y lo que dice el PDF de la plantilla (linea de corte y zona segura). No se inventaron precios, medidas ni plazos.
+- /ideas/ (indice de guias): se agrego la guia con su descripcion, antes de "Prefieres ir directo a los productos?".
+- sitemap.xml: se agrego la URL de la guia (fecha 2026-12-27).
+- No se agrego enlace a la guia desde /photocards-personalizadas/ (no estaba en el plan). Si quieres, lo hacemos.
 
 Tecnico
 - tienda.js: precio de antes por opcion (preciosAntes), fotos por opcion en los combos y la nota de fotos de cada combo. Version de tienda.css/tienda.js: 20261227c en las 51 paginas.
