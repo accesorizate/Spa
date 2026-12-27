@@ -1,20 +1,24 @@
-ZIP 41 - FASE 2A: página /regalos-de-san-valentin/
-===================================================
+ZIP 42 - FASE 2B: combos de San Valentín
+=========================================
 NO SUBIR TODAVÍA: espera mi aprobación (así lo pediste).
+Este zip incluye TODO lo del zip 41 (fase 2A) más los combos. Si ya subiste el 41, sube igual este 42 completo: no se pisa nada que no deba.
 
 Qué hace
-- Crea la página /regalos-de-san-valentin/ con los productos que ya existen
-  (cuadros, cuadro Spotify, llavero, tira Polaroid y fotos Polaroid).
-- Menú "San Valentín" y destacado de la portada apuntan a la página nueva.
-- Agrega una frase con enlace en: cuadros por ocasión, regalos personalizados e ideas.
-- Sitemap: URL nueva y fecha actualizada en esas 3 páginas.
-- tienda.css / tienda.js: estilo de la página y el destacado del menú.
-- Versión de tienda.css/tienda.js: 20261227a.
+- Crea la categoría "Combos San Valentín" con 6 combos en catalogo.js (precios fijos; Mariposas y Amor eterno cambian de precio según la flor).
+- Los combos con cuadro usan solo marcos de 20x30 y comparten el stock de marcos de los demás cuadros.
+- Amor eterno: envío gratis dentro de Santiago. En periferia y regiones se paga al recibir.
+- La página /regalos-de-san-valentin/ muestra los combos primero. La primera pregunta frecuente habla del combo Primer flechazo.
+- tienda.js: cada combo puede decir cuántas fotos hay que enviar (campo notaFotos). El resto de productos queda igual.
+- Versión de tienda.css/tienda.js: 20261227b.
+- 13 imágenes nuevas en imagenes/ (6 combos, cada uno normal y -grande, y la portada que se ve al compartir el enlace).
 
 Cómo subir (cuando apruebes)
-1. Descomprime. Sube TODO el contenido a la raíz del repositorio en UN solo commit
-   (son 54 archivos; entra bajo el límite de GitHub web).
-2. Espera el check verde de "Actualizar precios.json".
+1. Descomprime. Sube TODO el contenido a la raíz del repositorio en UN solo commit (la carpeta imagenes/ se mezcla con la que ya existe).
+2. Espera el check verde de "Actualizar precios.json": ahí el Worker aprende los precios de los combos.
 3. Ctrl+F5 en la web.
+El Worker (worker-flow.js) NO cambia: no hay que volver a publicarlo en Cloudflare.
 
-No se tocó: ocultos.js, pago-config.js, catalogo.js, precios.json, worker.
+No se tocó: ocultos.js, pago-config.js, opiniones.js, precios.json.
+
+Al terminar San Valentín: para esconder los combos, agrega esta línea en PRODUCTOS_OCULTOS de ocultos.js:   Categoría: Combos San Valentín
+La página /regalos-de-san-valentin/ sigue publicada.

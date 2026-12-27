@@ -298,7 +298,8 @@ function notaEnvioGratisHtml(prod, seleccion) {
         <p class="envio-gratis-nota${logrado ? " logrado" : ""}" data-envio-gratis-de="${prod.id}">${textoEnvioGratis(prod, seleccion)}</p>`;
 }
 
-// «Después de comprar, envíanos tu foto…»: lo llevan los productos "personalizable". Con "sinNotaCuando": { opcion, valor } se esconde
+// «Después de comprar, envíanos tu foto…»: lo llevan los productos "personalizable". Con "notaFotos" (por ejemplo, "hasta 5 fotos (...)") la nota dice
+// cuántas fotos hay que enviar en vez de «tu foto o diseño» (los combos de San Valentín). Con "sinNotaCuando": { opcion, valor } se esconde
 // si el cliente elige esa opción (por ejemplo, el llavero «Sin foto»: no hay nada que enviar).
 function notaSeEscondeCon(prod, seleccion) {
   const r = prod.sinNotaCuando;
@@ -308,7 +309,7 @@ function notaPersonalizadaHtml(prod, seleccion) {
   if (!prod.personalizable) return "";
   // Solo los productos con "sinNotaCuando" llevan la marca para encontrarla; en los demás el HTML queda exactamente como antes.
   const marca = prod.sinNotaCuando ? ` data-nota-de="${prod.id}"${notaSeEscondeCon(prod, seleccion) ? " hidden" : ""}` : "";
-  return `<p class="nota-personalizada"${marca}>Después de comprar, envíanos tu foto o diseño a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>`;
+  return `<p class="nota-personalizada"${marca}>Después de comprar, envíanos ${prod.notaFotos || "tu foto o diseño"} a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>`;
 }
 
 // -- Descuento por cantidad en productos que se venden en packs ("Cantidad": "1 unidad", "25 unidades"...) --

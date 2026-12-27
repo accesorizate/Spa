@@ -381,6 +381,35 @@ function crearPhotocardsArtista(artista, filas) {
 // Los artistas salen de la tabla, en el orden en que aparecen.
 const PHOTOCARDS_ARTISTAS = [...new Set(PHOTOCARDS_SETS.map(f => f.artista))].map(a => crearPhotocardsArtista(a, PHOTOCARDS_SETS.filter(f => f.artista === a)));
 
+// ===========================================================
+// COMBOS DE SAN VALENTÍN (6 niveles; categoría «Combos San Valentín»; se muestran en /regalos-de-san-valentin/)
+// Cada combo es un producto con precio fijo. Los dos que traen flor cambian de precio según la flor que se elige (grupoPrecio:"Flor").
+//   - Los llaveros usan los 5 modelos de «Llavero de acrílico con foto». Los cuadros son solo de 20x30 cm, con los 4 colores de marco de ese tamaño.
+//   - El marco comparte el stock de los demás cuadros: marco:{ tamanoFijo:"20x30", modelo:"Color del marco" }. Las unidades se escriben en ocultos.js (STOCK_MARCOS).
+//   - «Amor eterno» tiene envío gratis dentro de Santiago (envioGratis SIN "todoChile": en periferia y regiones el transporte se paga al recibir).
+//   - "notaFotos" dice cuántas fotos hay que enviar después de pagar (reemplaza a «tu foto o diseño» en la nota de la tarjeta).
+//   - Al terminar San Valentín, se esconden desde ocultos.js (Categoría: Combos San Valentín). La página /regalos-de-san-valentin/ sigue publicada.
+// ===========================================================
+const COMBO_MODELOS_LLAVERO = ["Rectangular facetado","Redondo","Corazón","Cuadrado","Rectangular curvo"];
+const COMBO_FLORES = ["Gerbera","Rosa","Lirio de 5 pétalos","Lirio de 6 pétalos"];
+const COMBO_COLORES_MARCO = ["Blanco","Negro","Madera clara","Madera naranjo"];
+const COMBO_MARCO = { tamanoFijo:"20x30", modelo:"Color del marco" };
+// «Cuadro» de los combos 5 y 6: cuál de los cuadros se pone, y cuántos diseños tiene cada uno.
+const COMBO_OPCIONES_CUADRO = [
+  { nombre:"Cuadro", valores:["Enamorados","San Valentín","Spotify"] },
+  { nombre:"Número de diseño", dependeDe:"Cuadro", valoresPorPadre:{ "Enamorados":rango(1, 19), "San Valentín":rango(1, 12), "Spotify":rango(1, 14) } },
+  { nombre:"Color del marco", valores:COMBO_COLORES_MARCO }
+];
+function crearComboSanValentin({ id, nombre, descripcion, imagen, alt, opciones, ...extra }) {
+  return {
+    id, categoria:"Combos San Valentín", nombre, descripcion, imagen, alt,
+    vistaGrande:true, fotosGrandes:{ sufijo:"-grande", salvo:[] },
+    opciones,
+    personalizable:true,
+    ...extra
+  };
+}
+
 const TODOS_LOS_PRODUCTOS = [
 
   // --- Cuadro + foto: 5 productos, uno por tipo de marco ---
@@ -1096,6 +1125,58 @@ const TODOS_LOS_PRODUCTOS = [
     imagen:"", opciones:[], proximamente:true, sinPrecio:true, personalizable:false,
     accionPersonalizada:{ tipo:"whatsapp", boton:"Avísame por WhatsApp", mensaje:"Hola! Quiero que me avisen cuando estén disponibles los toppers." } },
 
+  // --- Combos de San Valentín (ver COMBO_* más arriba) ---
+  // El precio de cada combo sale de sus partes con un pequeño descuento. Para cambiar un precio, cambia el número de "precioBase" o de "precios".
+  crearComboSanValentin({ id:"combo-primer-flechazo", nombre:"Primer flechazo",
+    descripcion:"Un detalle con su foto para llevar siempre: llavero de acrílico y una tira con 3 momentos juntos. Incluye 1 llavero con foto y 1 tira de 3 fotos.",
+    imagen:"imagenes/combo-san-valentin-primer-flechazo.webp",
+    alt:"Combo Primer flechazo: una tira de 3 fotos de pareja junto a un llavero de acrílico en forma de corazón con foto",
+    opciones:[ { nombre:"Modelo del llavero", valores:COMBO_MODELOS_LLAVERO } ],
+    precioBase:1990,
+    notaFotos:"hasta 5 fotos (hasta 2 para el llavero y 3 para la tira)" }),
+
+  crearComboSanValentin({ id:"combo-pololeo-oficial", nombre:"Pololeo oficial",
+    descripcion:"Un llavero para cada uno y 10 fotos de su historia. Incluye 2 llaveros con foto y 10 fotos estilo Polaroid.",
+    imagen:"imagenes/combo-san-valentin-pololeo-oficial.webp",
+    alt:"Combo Pololeo oficial: 10 fotos estilo Polaroid de parejas y dos llaveros de acrílico en forma de corazón con foto",
+    opciones:[ { nombre:"Modelo del llavero 1", valores:COMBO_MODELOS_LLAVERO }, { nombre:"Modelo del llavero 2", valores:COMBO_MODELOS_LLAVERO } ],
+    precioBase:4290,
+    notaFotos:"hasta 14 fotos (hasta 2 para cada llavero y 10 para las fotos Polaroid)" }),
+
+  crearComboSanValentin({ id:"combo-mariposas", nombre:"Mariposas en la guata",
+    descripcion:"Un llavero para cada uno, 10 fotos laminadas y una flor eterna. Incluye 2 llaveros con foto, 10 fotos estilo Polaroid laminadas y 1 flor eterna.",
+    imagen:"imagenes/combo-san-valentin-mariposas.webp",
+    alt:"Combo Mariposas en la guata: 10 fotos laminadas de parejas, dos llaveros de acrílico en forma de corazón con foto y una flor eterna roja",
+    opciones:[ { nombre:"Modelo del llavero 1", valores:COMBO_MODELOS_LLAVERO }, { nombre:"Modelo del llavero 2", valores:COMBO_MODELOS_LLAVERO }, { nombre:"Flor", valores:COMBO_FLORES } ],
+    grupoPrecio:"Flor", precios:{ "Gerbera":6790, "Rosa":6990, "Lirio de 5 pétalos":6990, "Lirio de 6 pétalos":7190 },
+    notaFotos:"hasta 14 fotos (hasta 2 para cada llavero y 10 para las fotos laminadas)" }),
+
+  crearComboSanValentin({ id:"combo-nuestra-cancion", nombre:"Nuestra canción",
+    descripcion:"Su canción convertida en cuadro, con una tira de fotos laminada. Incluye 1 cuadro Spotify de 20x30 cm y 1 tira laminada de 3 fotos.",
+    imagen:"imagenes/combo-san-valentin-nuestra-cancion.webp",
+    alt:"Combo Nuestra canción: un cuadro Spotify con la foto de una pareja y los datos de su canción, junto a una tira laminada de 3 fotos",
+    opciones:[ { nombre:"Color del marco", valores:COMBO_COLORES_MARCO }, { nombre:"Número de diseño", valores:rango(1, 14) } ],
+    precioBase:10990, marco:COMBO_MARCO,
+    notaFotos:"1 foto para el cuadro, 3 fotos para la tira y los datos de tu canción" }),
+
+  crearComboSanValentin({ id:"combo-aniversario", nombre:"Aniversario soñado",
+    descripcion:"Un cuadro con las fotos de los dos, un llavero y 10 fotos para revivir su historia. Incluye 1 cuadro de 20x30 cm, 1 llavero con foto y 10 fotos estilo Polaroid.",
+    imagen:"imagenes/combo-san-valentin-aniversario.webp",
+    alt:"Combo Aniversario soñado: un cuadro de San Valentín con la foto de una pareja, 10 fotos estilo Polaroid y un llavero de acrílico en forma de corazón",
+    opciones:[ ...COMBO_OPCIONES_CUADRO, { nombre:"Modelo del llavero", valores:COMBO_MODELOS_LLAVERO } ],
+    precioBase:12490, marco:COMBO_MARCO,
+    notaFotos:"las fotos del cuadro, hasta 2 para el llavero y 10 para las fotos Polaroid" }),
+
+  crearComboSanValentin({ id:"combo-amor-eterno", nombre:"Amor eterno",
+    descripcion:"El regalo completo: un cuadro, un calendario imantado con 12 fotos y una flor eterna. Con envío gratis en Santiago. Incluye 1 cuadro de 20x30 cm, 1 calendario imantado 2027 de 12 tarjetas y 1 flor eterna.",
+    imagen:"imagenes/combo-san-valentin-amor-eterno.webp",
+    alt:"Combo Amor eterno: un cuadro con un collage de fotos en forma de corazón, un calendario imantado 2027 de 12 tarjetas y una flor eterna roja",
+    opciones:[ ...COMBO_OPCIONES_CUADRO, { nombre:"Diseño del calendario", valores:["Romántico","Boda","Viajes"] }, { nombre:"Flor", valores:COMBO_FLORES } ],
+    grupoPrecio:"Flor", precios:{ "Gerbera":24990, "Rosa":25190, "Lirio de 5 pétalos":25190, "Lirio de 6 pétalos":25390 },
+    marco:COMBO_MARCO,
+    envioGratis:{ opcion:"Flor", motivo:"con tu combo Amor eterno", desde:{ "Gerbera":1, "Rosa":1, "Lirio de 5 pétalos":1, "Lirio de 6 pétalos":1 } },
+    notaFotos:"las fotos del cuadro y 12 fotos para el calendario" }),
+
 ];
 
 // ===========================================================
@@ -1121,6 +1202,7 @@ const PAGINAS_DE_CATEGORIA = {
   "Photocards": "photocards-personalizadas/",
   "Photocards K-pop": "photocards-kpop/",
   "Photocards cantantes": "photocards-cantantes/",
+  "Combos San Valentín": "regalos-de-san-valentin/",
   "Tarjetas de presentación": "tarjetas-de-presentacion/",
   "Imanes": "imanes-personalizados/",
   "Envoltorio de regalo": "regalos-personalizados/#papel-y-envoltorio",
