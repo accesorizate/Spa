@@ -1,16 +1,22 @@
-ZIP 38 - Calendarios y Photocards con su propia sección
-=======================================================
-Qué cambia
-- El menú de arriba y las tarjetas del inicio ahora tienen "Calendarios" y "Photocards" como secciones propias, entre "Fotografías" y "Regalos".
-- "Calendarios" lleva a /calendarios-personalizados/ y "Photocards" a /photocards-kpop/ (con las pestañas Photocards personalizadas | K-pop | Cantantes).
-- Regalos ya no tiene las tarjetas de Calendarios ni de Photocards (queda con Libretas, Posters, Marcapáginas, Llaveros, Etiquetas navideñas y "Más regalos").
-- En las 5 páginas de calendarios y photocards, la ruta ("migas de pan") queda Inicio > Calendarios, o Inicio > Photocards, sin pasar por Regalos.
+ZIP 39 - Fase 6: enlaces internos, pedidos reales y sitemap
+============================================================
+Qué cambia (10 archivos)
+- Inicio: debajo de "Productos destacados" hay una frase con dos enlaces: "Llaveros con fotos" y "Photocards personalizadas".
+  La tarjeta destacada "Photocards personalizadas con tu foto" ahora lleva a /photocards-personalizadas/ (antes iba a la página de K-pop).
+- /impresion-de-fotos/: enlace "impresión de photocards" -> /photocards-personalizadas/.
+- /fotos-polaroid/: enlace "photocards personalizadas" -> /photocards-personalizadas/.
+- /cuadros-personalizados/san-valentin/: enlace "llaveros con foto de pareja" -> /llaveros-personalizados/.
+- /ideas/regalos-para-amigo-secreto/: enlace "llaveros para poner fotos" -> /llaveros-personalizados/.
+- /regalos-personalizados/: enlaces "Photocards de K-pop" y "Photocards de cantantes".
+- /photocards-kpop/ y /photocards-cantantes/: frase "Mira cómo quedan otros pedidos en pedidos reales y opiniones" (enlaza a /pedidos-reales/).
+- sitemap.xml: fecha de actualización 2026-12-26 en inicio, San Valentín y amigo secreto (las demás páginas con texto nuevo ya tenían esa fecha). Las dos páginas de photocards ya estaban en el sitemap.
+- catalogo.js: solo cambia a dónde lleva la categoría "Photocards" (photocards-personalizadas/).
 - Precios, carrito, pagos, Worker, ocultos.js y pago-config.js NO cambian.
 
-Cómo subirlo (son 48 archivos: catalogo.js + 47 páginas)
+Cómo subirlo
 1. Descomprime este zip.
 2. En GitHub, repositorio accesorizate/Spa, "Add file" > "Upload files".
-3. Arrastra TODO el contenido de la carpeta descomprimida (catalogo.js, index.html y las carpetas), sin entrar a ninguna carpeta. No subas este LEEME.txt.
+3. Arrastra TODO el contenido de la carpeta descomprimida (catalogo.js, index.html, sitemap.xml y las carpetas), sin entrar a ninguna carpeta. No subas este LEEME.txt.
 4. "Commit changes".
 5. Espera el check verde de "Actualizar precios.json" (si sale con X roja: Actions > Actualizar precios.json > Run workflow).
-6. Ctrl + F5 en accesorizate.cl y revisa el menú y el inicio.
+6. Ctrl + F5 en accesorizate.cl y revisa el inicio y las páginas de la lista.

@@ -1118,7 +1118,7 @@ const PAGINAS_DE_CATEGORIA = {
   "Llaveros": "llaveros-personalizados/",
   "Marcapáginas": "marcapaginas-personalizados/",
   "Libretas": "libretas/",
-  "Photocards": "photocards-kpop/",
+  "Photocards": "photocards-personalizadas/",
   "Photocards K-pop": "photocards-kpop/",
   "Photocards cantantes": "photocards-cantantes/",
   "Tarjetas de presentación": "tarjetas-de-presentacion/",
