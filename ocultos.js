@@ -46,7 +46,7 @@ Pizarra infantil + plumones
 const STOCK_MARCOS = `
 # Marcos pequeños (Cuadro + foto)
 10x15 Café con blanco: 0
-13x18 Café con blanco: 1
+13x18 Café con blanco: 0
 15x20 Café con blanco: 1
 18x24 Café con blanco: 1
 13x18 Café: 3
