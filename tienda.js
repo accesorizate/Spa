@@ -373,6 +373,8 @@ function descuentosCantidadHtml(prod, seleccion, conLista = false) {
 // -- Precio de antes (tachado) junto al precio con descuento, como en las tiendas grandes --
 // Hoy sale de los descuentos por cantidad: 100 fotos 10x15 valen $25.000, y sueltas serían $40.000. Un producto también puede traer
 // "precioAntes: número" para una promoción fija («Antes $29.970, ahora $26.990»), y más adelante un cupón podrá usar el mismo camino.
+// "preciosAntes: { valor: número }" lo mismo cuando el precio de antes depende del valor de la opción "grupoPrecio" (los sets de photocards:
+// 7 photocards sueltas valen $3.500 y el set completo $2.990).
 // Es solo para mostrar: lo que se cobra lo calcula el Worker, con el mismo precio que ya se ve.
 function precioAntesDe(prod, seleccion) {
   if (prod.sinPrecio) return null;
@@ -381,11 +383,13 @@ function precioAntesDe(prod, seleccion) {
   const fila = info && info.filas.find(f => f.valor === seleccion["Cantidad"]);
   if (fila && fila.pct > 0.05) return { antes: fila.total + fila.ahorro, precio, pct: fila.pct };
   if (typeof prod.precioAntes === "number" && prod.precioAntes > precio) return { antes: prod.precioAntes, precio, pct: (1 - precio / prod.precioAntes) * 100 };
+  const antesOpcion = prod.preciosAntes && prod.grupoPrecio ? prod.preciosAntes[seleccion[prod.grupoPrecio]] : undefined;
+  if (typeof antesOpcion === "number" && antesOpcion > precio) return { antes: antesOpcion, precio, pct: (1 - precio / antesOpcion) * 100 };
   return null;
 }
 // Precio tachado y etiqueta «−37,5%» junto al precio de la ficha. Solo los productos que pueden tener descuento los llevan (escondidos si no hay).
 function precioAntesHtml(prod, seleccion) {
-  if (!prod.descuentosCantidad && typeof prod.precioAntes !== "number") return "";
+  if (!prod.descuentosCantidad && typeof prod.precioAntes !== "number" && !prod.preciosAntes) return "";
   const d = precioAntesDe(prod, seleccion);
   return `<s class="precio-antes" data-antes-de="${prod.id}"${d ? "" : " hidden"}>${d ? formatoCLP(d.antes) : ""}</s><span class="descuento-etiqueta" data-etiqueta-de="${prod.id}"${d ? "" : " hidden"}>${d ? "−" + formatoPorcentaje(d.pct) : ""}</span>`;
 }
@@ -465,8 +469,26 @@ function listaImagenesProducto(prod, seleccion, opciones) {
   const lista = Array.isArray(resultado) ? resultado : [resultado];
   // "galeriaConOpciones: true" (los sets de photocards): la foto de la opción elegida (por ejemplo, la del número 03) va primero y las demás fotos
   // del producto (set completo, reversos, medidas) siguen detrás, para poder verlas con los puntos de la tarjeta.
-  if (prod.galeriaConOpciones && Array.isArray(prod.imagen) && !(opciones && opciones.priorizarPortada)) return [lista[0], ...prod.imagen.filter(x => x !== lista[0])];
+  if (prod.galeriaConOpciones && Array.isArray(prod.imagen) && !(opciones && opciones.priorizarPortada)) {
+    const delante = [lista[0], ...fotosExtraPorOpcion(prod, seleccion)];
+    return [...delante, ...prod.imagen.filter(x => !delante.includes(x))];
+  }
   return lista;
+}
+// "imagenesExtraPorOpcion: { opción: { valor: ruta | [rutas] } }" (con galeriaConOpciones): fotos que van justo después de la de la variante, según lo elegido.
+// Los combos de San Valentín las usan para el calendario elegido y para las láminas con todos los diseños del cuadro elegido.
+function fotosExtraPorOpcion(prod, seleccion) {
+  const extra = [];
+  for (const nombre in (prod.imagenesExtraPorOpcion || {})) extra.push(...[].concat(prod.imagenesExtraPorOpcion[nombre][[].concat(seleccion[nombre])[0]] || []));
+  return extra;
+}
+// "opcionesDeFoto: [opciones]": solo esas opciones cambian la foto de la tarjeta (en los combos, elegir el modelo del llavero no la mueve).
+// "saltarAFotoDe: [opciones]": al cambiar una de ellas la tarjeta muestra la primera foto extra de esa opción (el calendario elegido).
+function fotoInicialTrasCambio(prod, seleccion, opcion, lista) {
+  if (!(prod.saltarAFotoDe || []).includes(opcion)) return 0;
+  const extra = [].concat((prod.imagenesExtraPorOpcion || {})[opcion]?.[[].concat(seleccion[opcion])[0]] || [])[0];
+  const i = extra ? lista.indexOf(extra) : -1;
+  return i > 0 ? i : 0;
 }
 
 document.addEventListener("error", e => {
@@ -1777,12 +1799,14 @@ document.addEventListener("change", e => {
 
   if (card.classList.contains("card-grande")) { actualizarGaleriaGrande(prod, card, seleccion); return; }
   const mediaEl = card.querySelector(`[data-media-de="${id}"]`);
+  if (mediaEl && prod.opcionesDeFoto && !prod.opcionesDeFoto.includes(e.target.dataset.opcion)) return;
   if (mediaEl) {
     const imagenes = listaImagenesProducto(prod, seleccion);
+    const inicial = fotoInicialTrasCambio(prod, seleccion, e.target.dataset.opcion, imagenes);
     mediaEl.dataset.imagenes = JSON.stringify(imagenes);
     const imgEl = mediaEl.querySelector("img");
     if (imgEl) {
-      imgEl.src = imagenes[0];
+      imgEl.src = imagenes[inicial];
       // Con "altNumero" (los sets de photocards) la descripción de la foto sigue al número elegido; con «Todas» vuelve la del set.
       if (prod.altNumero) { const n = seleccion["Número"]; imgEl.alt = n && n !== "Todas" ? prod.altNumero.replace("{numero}", n) : (prod.alt || prod.nombre); }
     }
@@ -1791,7 +1815,7 @@ document.addEventListener("change", e => {
     if (imagenes.length > 1) {
       mediaEl.insertAdjacentHTML("beforeend", `
         <div class="card-media-dots">${imagenes.map((_, i) =>
-          `<button type="button" class="media-dot${i === 0 ? " active" : ""}" data-indice="${i}" aria-label="Ver foto ${i + 1}"></button>`
+          `<button type="button" class="media-dot${i === inicial ? " active" : ""}" data-indice="${i}" aria-label="Ver foto ${i + 1}"></button>`
         ).join("")}</div>
       `);
     }

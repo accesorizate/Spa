@@ -1,24 +1,41 @@
-ZIP 42 - FASE 2B: combos de San Valentín
-=========================================
-NO SUBIR TODAVÍA: espera mi aprobación (así lo pediste).
-Este zip incluye TODO lo del zip 41 (fase 2A) más los combos. Si ya subiste el 41, sube igual este 42 completo: no se pisa nada que no deba.
+ZIP 43 - FASE 2B (ajustes) + FASE 3
+====================================
+NO SUBIR TODAVIA: espera mi aprobacion (asi lo pediste).
+Este zip incluye TODO lo de los zips 41 y 42 mas los ajustes de hoy y la fase 3. Si ya subiste el 41 o el 42, sube igual este 43 completo.
 
-Qué hace
-- Crea la categoría "Combos San Valentín" con 6 combos en catalogo.js (precios fijos; Mariposas y Amor eterno cambian de precio según la flor).
-- Los combos con cuadro usan solo marcos de 20x30 y comparten el stock de marcos de los demás cuadros.
-- Amor eterno: envío gratis dentro de Santiago. En periferia y regiones se paga al recibir.
-- La página /regalos-de-san-valentin/ muestra los combos primero. La primera pregunta frecuente habla del combo Primer flechazo.
-- tienda.js: cada combo puede decir cuántas fotos hay que enviar (campo notaFotos). El resto de productos queda igual.
-- Versión de tienda.css/tienda.js: 20261227b.
-- 13 imágenes nuevas en imagenes/ (6 combos, cada uno normal y -grande, y la portada que se ve al compartir el enlace).
+Combos de San Valentin (ajustes que pediste)
+- Mariposas en la guata y Amor eterno: solo rosa, sin selector de flor. Precios fijos: $6.790 y $24.990.
+- Nuestra cancion: cuadro Spotify 20x30 con marco Gris o Beige, $10.990.
+- Aniversario soñado y Amor eterno: eliges tamaño 20x30 o 21x29 (mismo precio) y los 4 colores de marco. Cada tamaño y color usa el stock de los demas cuadros.
+- Combos con cuadro: al elegir cuadro (Enamorados, San Valentin o Spotify) y numero de diseño, la tarjeta muestra ese diseño; detras van las laminas con todos los diseños, el afiche, las fotos reales y la caja.
+- Amor eterno: eliges el calendario (Romantico, Boda o Viajes) y la tarjeta muestra su foto. El envio gratis en Santiago se mantiene.
+- Fotos reales: se sumaron a la galeria de cada combo; la foto principal (afiche) no se reemplazo.
+- Precio normal tachado + % de descuento en los 6 combos (tambien en el carrito: "Con tus descuentos ahorras $X"):
+  Primer flechazo $2.280 -> $1.990 | Pololeo oficial $4.570 -> $4.290 | Mariposas $7.360 -> $6.790 | Nuestra cancion $12.480 -> $10.990 | Aniversario $13.270 -> $12.490 | Amor eterno $26.770 -> $24.990.
+  El precio normal es la suma de las partes a los precios de hoy (rosa a $1.790). Si cambias el precio de un llavero, cuadro, etc., cambia tambien "precioAntes" del combo en catalogo.js (cada uno tiene la cuenta en un comentario).
 
-Cómo subir (cuando apruebes)
-1. Descomprime. Sube TODO el contenido a la raíz del repositorio en UN solo commit (la carpeta imagenes/ se mezcla con la que ya existe).
-2. Espera el check verde de "Actualizar precios.json": ahí el Worker aprende los precios de los combos.
+Photocards (K-pop y cantantes)
+- Los sets completos muestran el precio de las photocards sueltas tachado: por ejemplo BTS de 7, $3.500 -> $2.990 (-14,6%). Las sueltas ($500) no llevan descuento.
+- En los sets con una photocard de regalo, el precio normal cuenta solo las que se cobran (BTS Navidad: 7 x $500 = $3.500).
+- Solo se muestra; el Worker sigue cobrando el precio de siempre.
+
+Fase 3 (textos que acercan los productos a San Valentin)
+- /cuadros-personalizados/san-valentin/: title (y og:title) "Cuadro de San Valentin con sus fotos desde $9.990". El H1 no cambia. En "Si prefieres un regalo mas pequeño..." se agrego un enlace a /regalos-de-san-valentin/ junto al de los llaveros.
+- /llaveros-personalizados/, /fotos-polaroid/, /cuadros-personalizados/spotify/ y /photocards-personalizadas/: se agrego el texto de tu plan (sin cambiar title ni H1). En llaveros, el parrafo de una frase que habia bajo "Llavero con foto de pareja" quedo reemplazado por el texto del plan (decia lo mismo).
+- sitemap.xml: fecha 2026-12-27 en esas 5 paginas.
+
+Tecnico
+- tienda.js: precio de antes por opcion (preciosAntes), fotos por opcion en los combos y la nota de fotos de cada combo. Version de tienda.css/tienda.js: 20261227c en las 51 paginas.
+- Se reescribieron las tarjetas escritas en el HTML de /regalos-de-san-valentin/, /photocards-kpop/ y /photocards-cantantes/ (son las mismas que dibuja la tienda).
+- 29 imagenes nuevas en imagenes/ (afiches, fotos reales, caja y portada de los combos).
+
+Como subir (cuando apruebes)
+1. Descomprime. Sube TODO el contenido a la raiz del repositorio en UN solo commit (la carpeta imagenes/ se mezcla con la que ya existe).
+2. Espera el check verde de "Actualizar precios.json": ahi el Worker aprende los precios de los combos.
 3. Ctrl+F5 en la web.
 El Worker (worker-flow.js) NO cambia: no hay que volver a publicarlo en Cloudflare.
 
-No se tocó: ocultos.js, pago-config.js, opiniones.js, precios.json.
+No se toco: ocultos.js, pago-config.js, opiniones.js, precios.json.
 
-Al terminar San Valentín: para esconder los combos, agrega esta línea en PRODUCTOS_OCULTOS de ocultos.js:   Categoría: Combos San Valentín
-La página /regalos-de-san-valentin/ sigue publicada.
+Al terminar San Valentin: para esconder los combos, agrega esta linea en PRODUCTOS_OCULTOS de ocultos.js:   Categoría: Combos San Valentín
+La pagina /regalos-de-san-valentin/ sigue publicada.

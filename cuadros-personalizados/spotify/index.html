@@ -25,7 +25,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227b"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227c"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261227b">
+<link rel="stylesheet" href="tienda.css?v=20261227c">
 </head>
 <body>
 
@@ -129,6 +129,7 @@
 <p>El cuadro personalizado Spotify lleva tu canción favorita en formato placa. Es un regalo para quien tiene una canción que cuenta su historia: la del primer baile, la que sonaba ese verano, la que cantaban los papás.</p>
 <h3>Para regalar a tu pareja</h3>
 <p>Una canción compartida dice mucho de una pareja. En un cuadro, esa canción se queda a la vista y se vuelve parte de la decoración.</p>
+<p>Es un regalo especial para San Valentín o un aniversario: su canción y su foto en un mismo cuadro. Mira más <a href="/regalos-de-san-valentin/">regalos de San Valentín</a>.</p>
 <h3>Para amigos y familia</h3>
 <p>También funciona para un cumpleaños, un aniversario de matrimonio o para quien no se despega de sus audífonos: es un regalo que no se parece a otro.</p>
 <h3>Cómo elegir la canción</h3>
@@ -329,7 +330,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227b"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227c"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");

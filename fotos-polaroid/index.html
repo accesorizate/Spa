@@ -24,7 +24,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227b"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227c"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261227b">
+<link rel="stylesheet" href="tienda.css?v=20261227c">
 </head>
 <body>
 
@@ -447,6 +447,7 @@
 
 <h2>Para regalar y para decorar</h2>
 <p>Un set de fotos o de tiras con tus recuerdos es un regalo fácil de repartir entre amigos, pareja o familia. Si prefieres imprimir en formatos más tradicionales, mira la <a href="/impresion-de-fotos/">impresión de fotografías</a>. Si quieres el mismo tamaño, 5,5 x 8,5 cm, pero impresa por ambos lados y laminada, mira las <a href="/photocards-personalizadas/">photocards personalizadas</a>.</p>
+<p>Para San Valentín, una tira con 3 fotos cuenta su historia por $990. Mira más <a href="/regalos-de-san-valentin/">regalos de San Valentín</a>.</p>
 
 <h2>Cómo pedir tus fotos Polaroid</h2>
 <ol>
@@ -635,7 +636,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227b"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227c"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");

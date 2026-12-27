@@ -24,7 +24,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227b"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227c"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261227b">
+<link rel="stylesheet" href="tienda.css?v=20261227c">
 </head>
 <body class="hub-sanvalentin">
 
@@ -79,10 +79,10 @@
 <main id="catalogo" class="wrap"><div data-catalogo-base><section class="categoria" id="combos"><div class="wrap"><h2>Combos de San Valentín: del primer flechazo al amor eterno</h2><p class="seccion-texto">Seis combos para sorprender a tu pareja, desde un detalle hasta el regalo completo. Mientras más subes, más historia cuentan.</p><div class="grid">
     <article class="card" data-card-id="combo-primer-flechazo">
       
-    <div class="card-media" data-media-de="combo-primer-flechazo" data-imagenes="[&quot;imagenes/combo-san-valentin-primer-flechazo.webp&quot;]">
+    <div class="card-media" data-media-de="combo-primer-flechazo" data-imagenes="[&quot;imagenes/combo-san-valentin-primer-flechazo.webp&quot;,&quot;imagenes/combo-san-valentin-primer-flechazo-real.webp&quot;]">
       <img data-imagen-de="combo-primer-flechazo" src="imagenes/combo-san-valentin-primer-flechazo.webp" data-respaldo="imagenes/combo-san-valentin-primer-flechazo.webp" alt="Combo Primer flechazo: una tira de 3 fotos de pareja junto a un llavero de acrílico en forma de corazón con foto" loading="eager" fetchpriority="high" decoding="async">
       
-      
+      <div class="card-media-dots"><button type="button" class="media-dot active" data-indice="0" aria-label="Ver foto 1"></button><button type="button" class="media-dot" data-indice="1" aria-label="Ver foto 2"></button></div>
     </div>
   
       <div class="card-body">
@@ -103,7 +103,7 @@
         <p class="nota-personalizada">Después de comprar, envíanos hasta 5 fotos (hasta 2 para el llavero y 3 para la tira) a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
         
         <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="combo-primer-flechazo">$1.990</span><span class="precio-unidad" data-unidad-de="combo-primer-flechazo" hidden=""></span></span>
+          <span class="precio-wrap"><span class="price con-descuento" data-precio-de="combo-primer-flechazo">$1.990</span><s class="precio-antes" data-antes-de="combo-primer-flechazo">$2.280</s><span class="descuento-etiqueta" data-etiqueta-de="combo-primer-flechazo">−12,7%</span><span class="precio-unidad" data-unidad-de="combo-primer-flechazo" hidden=""></span></span>
           <button type="button" class="add-btn" onclick="agregarAlCarrito('combo-primer-flechazo')">Agregar</button>
         </div>
       </div>
@@ -111,10 +111,10 @@
   
     <article class="card" data-card-id="combo-pololeo-oficial">
       
-    <div class="card-media" data-media-de="combo-pololeo-oficial" data-imagenes="[&quot;imagenes/combo-san-valentin-pololeo-oficial.webp&quot;]">
-      <img data-imagen-de="combo-pololeo-oficial" src="imagenes/combo-san-valentin-pololeo-oficial.webp" data-respaldo="imagenes/combo-san-valentin-pololeo-oficial.webp" alt="Combo Pololeo oficial: 10 fotos estilo Polaroid de parejas y dos llaveros de acrílico en forma de corazón con foto" loading="lazy" fetchpriority="low" decoding="async">
+    <div class="card-media" data-media-de="combo-pololeo-oficial" data-imagenes="[&quot;imagenes/combo-san-valentin-pololeo-oficial.webp&quot;,&quot;imagenes/combo-san-valentin-pololeo-oficial-real.webp&quot;]">
+      <img data-imagen-de="combo-pololeo-oficial" src="imagenes/combo-san-valentin-pololeo-oficial.webp" data-respaldo="imagenes/combo-san-valentin-pololeo-oficial.webp" alt="Combo Pololeo oficial: 10 fotos estilo Polaroid y dos llaveros de acrílico en forma de corazón con foto" loading="lazy" fetchpriority="low" decoding="async">
       
-      
+      <div class="card-media-dots"><button type="button" class="media-dot active" data-indice="0" aria-label="Ver foto 1"></button><button type="button" class="media-dot" data-indice="1" aria-label="Ver foto 2"></button></div>
     </div>
   
       <div class="card-body">
@@ -144,7 +144,7 @@
         <p class="nota-personalizada">Después de comprar, envíanos hasta 14 fotos (hasta 2 para cada llavero y 10 para las fotos Polaroid) a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
         
         <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="combo-pololeo-oficial">$4.290</span><span class="precio-unidad" data-unidad-de="combo-pololeo-oficial" hidden=""></span></span>
+          <span class="precio-wrap"><span class="price con-descuento" data-precio-de="combo-pololeo-oficial">$4.290</span><s class="precio-antes" data-antes-de="combo-pololeo-oficial">$4.570</s><span class="descuento-etiqueta" data-etiqueta-de="combo-pololeo-oficial">−6,1%</span><span class="precio-unidad" data-unidad-de="combo-pololeo-oficial" hidden=""></span></span>
           <button type="button" class="add-btn" onclick="agregarAlCarrito('combo-pololeo-oficial')">Agregar</button>
         </div>
       </div>
@@ -152,16 +152,16 @@
   
     <article class="card" data-card-id="combo-mariposas">
       
-    <div class="card-media" data-media-de="combo-mariposas" data-imagenes="[&quot;imagenes/combo-san-valentin-mariposas.webp&quot;]">
-      <img data-imagen-de="combo-mariposas" src="imagenes/combo-san-valentin-mariposas.webp" data-respaldo="imagenes/combo-san-valentin-mariposas.webp" alt="Combo Mariposas en la guata: 10 fotos laminadas de parejas, dos llaveros de acrílico en forma de corazón con foto y una flor eterna roja" loading="lazy" fetchpriority="low" decoding="async">
+    <div class="card-media" data-media-de="combo-mariposas" data-imagenes="[&quot;imagenes/combo-san-valentin-mariposas.webp&quot;,&quot;imagenes/combo-san-valentin-mariposas-real.webp&quot;]">
+      <img data-imagen-de="combo-mariposas" src="imagenes/combo-san-valentin-mariposas.webp" data-respaldo="imagenes/combo-san-valentin-mariposas.webp" alt="Combo Mariposas en la guata: 10 fotos laminadas, dos llaveros de acrílico en forma de corazón con foto y una rosa eterna" loading="lazy" fetchpriority="low" decoding="async">
       
-      
+      <div class="card-media-dots"><button type="button" class="media-dot active" data-indice="0" aria-label="Ver foto 1"></button><button type="button" class="media-dot" data-indice="1" aria-label="Ver foto 2"></button></div>
     </div>
   
       <div class="card-body">
         
         <h3>Mariposas en la guata</h3>
-        <p class="desc">Un llavero para cada uno, 10 fotos laminadas y una flor eterna. Incluye 2 llaveros con foto, 10 fotos estilo Polaroid laminadas y 1 flor eterna.</p>
+        <p class="desc">Un llavero para cada uno, 10 fotos laminadas y una flor eterna. Incluye 2 llaveros con foto, 10 fotos estilo Polaroid laminadas y 1 rosa eterna.</p>
         
         
       <div class="opcion">
@@ -182,19 +182,10 @@
   
       </div>
     
-      <div class="opcion">
-        <label>Flor</label>
-        
-    <select data-prod="combo-mariposas" data-opcion="Flor" aria-label="Flor de Mariposas en la guata">
-      <option value="Gerbera" selected="">Gerbera</option><option value="Rosa">Rosa</option><option value="Lirio de 5 pétalos">Lirio de 5 pétalos</option><option value="Lirio de 6 pétalos">Lirio de 6 pétalos</option>
-    </select>
-  
-      </div>
-    
         <p class="nota-personalizada">Después de comprar, envíanos hasta 14 fotos (hasta 2 para cada llavero y 10 para las fotos laminadas) a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
         
         <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="combo-mariposas">$6.790</span><span class="precio-unidad" data-unidad-de="combo-mariposas" hidden=""></span></span>
+          <span class="precio-wrap"><span class="price con-descuento" data-precio-de="combo-mariposas">$6.790</span><s class="precio-antes" data-antes-de="combo-mariposas">$7.360</s><span class="descuento-etiqueta" data-etiqueta-de="combo-mariposas">−7,7%</span><span class="precio-unidad" data-unidad-de="combo-mariposas" hidden=""></span></span>
           <button type="button" class="add-btn" onclick="agregarAlCarrito('combo-mariposas')">Agregar</button>
         </div>
       </div>
@@ -202,10 +193,10 @@
   
     <article class="card" data-card-id="combo-nuestra-cancion">
       
-    <div class="card-media" data-media-de="combo-nuestra-cancion" data-imagenes="[&quot;imagenes/combo-san-valentin-nuestra-cancion.webp&quot;]">
+    <div class="card-media" data-media-de="combo-nuestra-cancion" data-imagenes="[&quot;imagenes/combo-san-valentin-nuestra-cancion.webp&quot;,&quot;imagenes/combo-san-valentin-nuestra-cancion-real.webp&quot;,&quot;imagenes/combo-san-valentin-caja.webp&quot;]">
       <img data-imagen-de="combo-nuestra-cancion" src="imagenes/combo-san-valentin-nuestra-cancion.webp" data-respaldo="imagenes/combo-san-valentin-nuestra-cancion.webp" alt="Combo Nuestra canción: un cuadro Spotify con la foto de una pareja y los datos de su canción, junto a una tira laminada de 3 fotos" loading="lazy" fetchpriority="low" decoding="async">
       
-      
+      <div class="card-media-dots"><button type="button" class="media-dot active" data-indice="0" aria-label="Ver foto 1"></button><button type="button" class="media-dot" data-indice="1" aria-label="Ver foto 2"></button><button type="button" class="media-dot" data-indice="2" aria-label="Ver foto 3"></button></div>
     </div>
   
       <div class="card-body">
@@ -218,7 +209,7 @@
         <label>Color del marco</label>
         
     <select data-prod="combo-nuestra-cancion" data-opcion="Color del marco" aria-label="Color del marco de Nuestra canción">
-      <option value="Blanco" selected="">Blanco</option><option value="Negro">Negro</option><option value="Madera clara">Madera clara</option><option value="Madera naranjo">Madera naranjo</option>
+      <option value="Gris" selected="">Gris</option><option value="Beige">Beige</option>
     </select>
   
       </div>
@@ -235,7 +226,7 @@
         <p class="nota-personalizada">Después de comprar, envíanos 1 foto para el cuadro, 3 fotos para la tira y los datos de tu canción a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
         
         <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="combo-nuestra-cancion">$10.990</span><span class="precio-unidad" data-unidad-de="combo-nuestra-cancion" hidden=""></span></span>
+          <span class="precio-wrap"><span class="price con-descuento" data-precio-de="combo-nuestra-cancion">$10.990</span><s class="precio-antes" data-antes-de="combo-nuestra-cancion">$12.480</s><span class="descuento-etiqueta" data-etiqueta-de="combo-nuestra-cancion">−11,9%</span><span class="precio-unidad" data-unidad-de="combo-nuestra-cancion" hidden=""></span></span>
           <button type="button" class="add-btn" onclick="agregarAlCarrito('combo-nuestra-cancion')">Agregar</button>
         </div>
       </div>
@@ -243,16 +234,16 @@
   
     <article class="card" data-card-id="combo-aniversario">
       
-    <div class="card-media" data-media-de="combo-aniversario" data-imagenes="[&quot;imagenes/combo-san-valentin-aniversario.webp&quot;]">
-      <img data-imagen-de="combo-aniversario" src="imagenes/combo-san-valentin-aniversario.webp" data-respaldo="imagenes/combo-san-valentin-aniversario.webp" alt="Combo Aniversario soñado: un cuadro de San Valentín con la foto de una pareja, 10 fotos estilo Polaroid y un llavero de acrílico en forma de corazón" loading="lazy" fetchpriority="low" decoding="async">
+    <div class="card-media" data-media-de="combo-aniversario" data-imagenes="[&quot;imagenes/combo-san-valentin-aniversario.webp&quot;,&quot;imagenes/combo-san-valentin-aniversario-real.webp&quot;,&quot;imagenes/combo-san-valentin-caja.webp&quot;]">
+      <img data-imagen-de="combo-aniversario" src="imagenes/combo-san-valentin-aniversario.webp" data-respaldo="imagenes/combo-san-valentin-aniversario.webp" alt="Combo Aniversario soñado: un cuadro con las fotos de una pareja, 10 fotos estilo Polaroid y un llavero de acrílico en forma de corazón" loading="lazy" fetchpriority="low" decoding="async">
       
-      
+      <div class="card-media-dots"><button type="button" class="media-dot active" data-indice="0" aria-label="Ver foto 1"></button><button type="button" class="media-dot" data-indice="1" aria-label="Ver foto 2"></button><button type="button" class="media-dot" data-indice="2" aria-label="Ver foto 3"></button></div>
     </div>
   
       <div class="card-body">
         
         <h3>Aniversario soñado</h3>
-        <p class="desc">Un cuadro con las fotos de los dos, un llavero y 10 fotos para revivir su historia. Incluye 1 cuadro de 20x30 cm, 1 llavero con foto y 10 fotos estilo Polaroid.</p>
+        <p class="desc">Un cuadro con las fotos de los dos, un llavero y 10 fotos para revivir su historia. Incluye 1 cuadro de 20x30 o 21x29 cm, 1 llavero con foto y 10 fotos estilo Polaroid.</p>
         
         
       <div class="opcion">
@@ -269,6 +260,15 @@
         
     <select data-prod="combo-aniversario" data-opcion="Número de diseño" aria-label="Número de diseño de Aniversario soñado" data-depende-de="Cuadro">
       <option value="1" selected="">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option>
+    </select>
+  
+      </div>
+    
+      <div class="opcion">
+        <label>Tamaño</label>
+        
+    <select data-prod="combo-aniversario" data-opcion="Tamaño" aria-label="Tamaño de Aniversario soñado">
+      <option value="20x30" selected="">20x30</option><option value="21x29">21x29</option>
     </select>
   
       </div>
@@ -294,7 +294,7 @@
         <p class="nota-personalizada">Después de comprar, envíanos las fotos del cuadro, hasta 2 para el llavero y 10 para las fotos Polaroid a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
         
         <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="combo-aniversario">$12.490</span><span class="precio-unidad" data-unidad-de="combo-aniversario" hidden=""></span></span>
+          <span class="precio-wrap"><span class="price con-descuento" data-precio-de="combo-aniversario">$12.490</span><s class="precio-antes" data-antes-de="combo-aniversario">$13.270</s><span class="descuento-etiqueta" data-etiqueta-de="combo-aniversario">−5,9%</span><span class="precio-unidad" data-unidad-de="combo-aniversario" hidden=""></span></span>
           <button type="button" class="add-btn" onclick="agregarAlCarrito('combo-aniversario')">Agregar</button>
         </div>
       </div>
@@ -302,16 +302,16 @@
   
     <article class="card" data-card-id="combo-amor-eterno">
       
-    <div class="card-media" data-media-de="combo-amor-eterno" data-imagenes="[&quot;imagenes/combo-san-valentin-amor-eterno.webp&quot;]">
-      <img data-imagen-de="combo-amor-eterno" src="imagenes/combo-san-valentin-amor-eterno.webp" data-respaldo="imagenes/combo-san-valentin-amor-eterno.webp" alt="Combo Amor eterno: un cuadro con un collage de fotos en forma de corazón, un calendario imantado 2027 de 12 tarjetas y una flor eterna roja" loading="lazy" fetchpriority="low" decoding="async">
+    <div class="card-media" data-media-de="combo-amor-eterno" data-imagenes="[&quot;imagenes/combo-san-valentin-amor-eterno.webp&quot;,&quot;imagenes/combo-san-valentin-amor-eterno-real.webp&quot;,&quot;imagenes/combo-san-valentin-amor-eterno-calendario-boda-real.webp&quot;,&quot;imagenes/combo-san-valentin-caja.webp&quot;]">
+      <img data-imagen-de="combo-amor-eterno" src="imagenes/combo-san-valentin-amor-eterno.webp" data-respaldo="imagenes/combo-san-valentin-amor-eterno.webp" alt="Combo Amor eterno: un cuadro con un collage de fotos en forma de corazón, un calendario imantado 2027 de 12 tarjetas y una rosa eterna" loading="lazy" fetchpriority="low" decoding="async">
       
-      
+      <div class="card-media-dots"><button type="button" class="media-dot active" data-indice="0" aria-label="Ver foto 1"></button><button type="button" class="media-dot" data-indice="1" aria-label="Ver foto 2"></button><button type="button" class="media-dot" data-indice="2" aria-label="Ver foto 3"></button><button type="button" class="media-dot" data-indice="3" aria-label="Ver foto 4"></button></div>
     </div>
   
       <div class="card-body">
         
         <h3>Amor eterno</h3>
-        <p class="desc">El regalo completo: un cuadro, un calendario imantado con 12 fotos y una flor eterna. Con envío gratis en Santiago. Incluye 1 cuadro de 20x30 cm, 1 calendario imantado 2027 de 12 tarjetas y 1 flor eterna.</p>
+        <p class="desc">El regalo completo: un cuadro, un calendario imantado con 12 fotos y una flor eterna. Con envío gratis en Santiago. Incluye 1 cuadro de 20x30 o 21x29 cm, 1 calendario imantado 2027 de 12 tarjetas y 1 rosa eterna.</p>
         
         
       <div class="opcion">
@@ -328,6 +328,15 @@
         
     <select data-prod="combo-amor-eterno" data-opcion="Número de diseño" aria-label="Número de diseño de Amor eterno" data-depende-de="Cuadro">
       <option value="1" selected="">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option>
+    </select>
+  
+      </div>
+    
+      <div class="opcion">
+        <label>Tamaño</label>
+        
+    <select data-prod="combo-amor-eterno" data-opcion="Tamaño" aria-label="Tamaño de Amor eterno">
+      <option value="20x30" selected="">20x30</option><option value="21x29">21x29</option>
     </select>
   
       </div>
@@ -350,20 +359,11 @@
   
       </div>
     
-      <div class="opcion">
-        <label>Flor</label>
-        
-    <select data-prod="combo-amor-eterno" data-opcion="Flor" aria-label="Flor de Amor eterno">
-      <option value="Gerbera" selected="">Gerbera</option><option value="Rosa">Rosa</option><option value="Lirio de 5 pétalos">Lirio de 5 pétalos</option><option value="Lirio de 6 pétalos">Lirio de 6 pétalos</option>
-    </select>
-  
-      </div>
-    
         <p class="envio-gratis-nota logrado" data-envio-gratis-de="combo-amor-eterno">Con este producto, el envío dentro de Santiago es gratis.</p>
         <p class="nota-personalizada">Después de comprar, envíanos las fotos del cuadro y 12 fotos para el calendario a <strong>venta.accesorizate@gmail.com</strong> indicando tu número de pedido.</p>
         
         <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="combo-amor-eterno">$24.990</span><span class="precio-unidad" data-unidad-de="combo-amor-eterno" hidden=""></span></span>
+          <span class="precio-wrap"><span class="price con-descuento" data-precio-de="combo-amor-eterno">$24.990</span><s class="precio-antes" data-antes-de="combo-amor-eterno">$26.770</s><span class="descuento-etiqueta" data-etiqueta-de="combo-amor-eterno">−6,6%</span><span class="precio-unidad" data-unidad-de="combo-amor-eterno" hidden=""></span></span>
           <button type="button" class="add-btn" onclick="agregarAlCarrito('combo-amor-eterno')">Agregar</button>
         </div>
       </div>
@@ -825,7 +825,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227b"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227c"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");

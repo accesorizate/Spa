@@ -24,7 +24,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227b"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227c"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261227b">
+<link rel="stylesheet" href="tienda.css?v=20261227c">
 </head>
 <body>
 
@@ -104,6 +104,7 @@
     <div class="texto">
 <h2>Impresión de photocards con tus propias fotos</h2>
 <p>Puedes imprimir una foto tuya, de tu pareja, de tu mascota o un diseño hecho por ti. Envíanos el archivo original para que la impresión salga nítida. También puedes descargar <a href="/descargas/plantilla-photocard-5-5x8-5.pdf" target="_blank" rel="noopener">nuestra plantilla de 5,5 x 8,5 cm</a>.</p>
+<p>También sirve como detalle de San Valentín: tu foto al frente y un mensaje en el reverso.</p>
 <h3>Un reverso para todas</h3>
 <p>Cada photocard lleva su propia foto al frente y todas comparten el mismo reverso.</p>
 <h3>Un reverso distinto para cada una</h3>
@@ -316,7 +317,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227b"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227c"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");

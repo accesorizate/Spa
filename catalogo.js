@@ -342,7 +342,7 @@ const PHOTOCARDS_SETS = [
 function crearPhotocardsArtista(artista, filas) {
   const TODAS = "Todas";
   const slug = artista.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  const sets = [], formatosPorSet = {}, numerosPorFormato = {}, precios = {}, listas = {}, alts = {}, porCombinacion = {}, sinZoom = [];
+  const sets = [], formatosPorSet = {}, numerosPorFormato = {}, precios = {}, preciosAntes = {}, listas = {}, alts = {}, porCombinacion = {}, sinZoom = [];
   filas.forEach(f => {
     const lista = f.numeros || rango(1, f.cantidad).map(n => n.padStart(2, "0")), base = `imagenes/${f.id}`;
     const formatoSet = `Set completo (${f.cantidad} photocards${f.regalo ? ", 1 de regalo" : ""})`;
@@ -351,6 +351,7 @@ function crearPhotocardsArtista(artista, filas) {
     if (numerosPorFormato[formatoSuelta] && numerosPorFormato[formatoSuelta].join("|") !== lista.join("|")) formatoSuelta += ` de ${f.set}`;
     numerosPorFormato[formatoSet] = [TODAS]; numerosPorFormato[formatoSuelta] = lista;
     precios[formatoSet] = f.precioSet; precios[formatoSuelta] = PHOTOCARDS_PRECIO_SUELTA;
+    preciosAntes[formatoSet] = (f.cantidad - (f.regalo ? 1 : 0)) * PHOTOCARDS_PRECIO_SUELTA;   // lo que costarían sueltas (se muestra tachado junto al precio del set)
     const fotos = [`${base}-set-completo.webp`, ...((f.reversos || []).length ? [`${base}-reversos.webp`] : []), `${base}-medidas-material.webp`];
     const variantes = (f.reversos || []).length ? f.reversos.map(r => `${f.set} (${r.toLowerCase()})`) : [f.set];
     variantes.forEach(valor => {
@@ -369,7 +370,7 @@ function crearPhotocardsArtista(artista, filas) {
     fotosGrandes: { sufijo: "-grande", salvo: sinZoom },
     galeriaPorOpcion: { opcion: "Set", listas, alts },
     combinacionImagen: ["Set", "Número"], imagenesPorCombinacion: porCombinacion,
-    grupoPrecio: "Formato", precios,
+    grupoPrecio: "Formato", precios, preciosAntes,
     opciones: [
       { nombre: "Set", valores: sets },
       { nombre: "Formato", dependeDe: "Set", valoresPorPadre: formatosPorSet, mantenerPorInicio: true },
@@ -383,21 +384,28 @@ const PHOTOCARDS_ARTISTAS = [...new Set(PHOTOCARDS_SETS.map(f => f.artista))].ma
 
 // ===========================================================
 // COMBOS DE SAN VALENTÍN (6 niveles; categoría «Combos San Valentín»; se muestran en /regalos-de-san-valentin/)
-// Cada combo es un producto con precio fijo. Los dos que traen flor cambian de precio según la flor que se elige (grupoPrecio:"Flor").
-//   - Los llaveros usan los 5 modelos de «Llavero de acrílico con foto». Los cuadros son solo de 20x30 cm, con los 4 colores de marco de ese tamaño.
-//   - El marco comparte el stock de los demás cuadros: marco:{ tamanoFijo:"20x30", modelo:"Color del marco" }. Las unidades se escriben en ocultos.js (STOCK_MARCOS).
+// Cada combo es un producto con precio fijo; "precioAntes" es lo que cuestan sus partes por separado (la tienda lo muestra tachado, con el % de descuento).
+//   - Los llaveros usan los 5 modelos de «Llavero de acrílico con foto». «Nuestra canción» trae el cuadro de 20x30 con marco Gris o Beige
+//     (los dos cuestan $10.990 como cuadro suelto, por eso el combo da el descuento real de la tira). «Aniversario soñado» y «Amor eterno» traen el cuadro
+//     de 20x30 o de 21x29 (mismo precio) con los 4 colores de marco; el cliente elige el tamaño.
+//   - El marco comparte el stock de los demás cuadros (STOCK_MARCOS en ocultos.js): marco:{ tamano:"Tamaño", modelo:"Color del marco" }, o con el tamaño fijo en «Nuestra canción».
+//   - La flor eterna de los combos es siempre una rosa (la única que cabe en la caja): no se elige.
 //   - «Amor eterno» tiene envío gratis dentro de Santiago (envioGratis SIN "todoChile": en periferia y regiones el transporte se paga al recibir).
+//   - Los combos con cuadro muestran la foto del diseño elegido (las de los cuadros personalizados) y las láminas con todos los diseños; el 6, también el calendario elegido.
+//     Eso se arma más abajo, después de la lista de productos (bloque «Vista previa de los combos con cuadro»).
 //   - "notaFotos" dice cuántas fotos hay que enviar después de pagar (reemplaza a «tu foto o diseño» en la nota de la tarjeta).
+//   - La primera foto de cada combo es su afiche; después van las fotos reales (y la caja en los combos 4, 5 y 6).
 //   - Al terminar San Valentín, se esconden desde ocultos.js (Categoría: Combos San Valentín). La página /regalos-de-san-valentin/ sigue publicada.
 // ===========================================================
 const COMBO_MODELOS_LLAVERO = ["Rectangular facetado","Redondo","Corazón","Cuadrado","Rectangular curvo"];
-const COMBO_FLORES = ["Gerbera","Rosa","Lirio de 5 pétalos","Lirio de 6 pétalos"];
 const COMBO_COLORES_MARCO = ["Blanco","Negro","Madera clara","Madera naranjo"];
-const COMBO_MARCO = { tamanoFijo:"20x30", modelo:"Color del marco" };
-// «Cuadro» de los combos 5 y 6: cuál de los cuadros se pone, y cuántos diseños tiene cada uno.
+const COMBO_COLORES_MARCO_SPOTIFY = ["Gris","Beige"];
+const COMBO_MARCO_FIJO = { tamanoFijo:"20x30", modelo:"Color del marco" };
+// «Cuadro» de los combos 5 y 6: cuál de los cuadros se pone, cuántos diseños tiene cada uno, el tamaño (mismo precio) y el color del marco.
 const COMBO_OPCIONES_CUADRO = [
   { nombre:"Cuadro", valores:["Enamorados","San Valentín","Spotify"] },
   { nombre:"Número de diseño", dependeDe:"Cuadro", valoresPorPadre:{ "Enamorados":rango(1, 19), "San Valentín":rango(1, 12), "Spotify":rango(1, 14) } },
+  { nombre:"Tamaño", valores:["20x30","21x29"] },
   { nombre:"Color del marco", valores:COMBO_COLORES_MARCO }
 ];
 function crearComboSanValentin({ id, nombre, descripcion, imagen, alt, opciones, ...extra }) {
@@ -1126,58 +1134,96 @@ const TODOS_LOS_PRODUCTOS = [
     accionPersonalizada:{ tipo:"whatsapp", boton:"Avísame por WhatsApp", mensaje:"Hola! Quiero que me avisen cuando estén disponibles los toppers." } },
 
   // --- Combos de San Valentín (ver COMBO_* más arriba) ---
-  // El precio de cada combo sale de sus partes con un pequeño descuento. Para cambiar un precio, cambia el número de "precioBase" o de "precios".
+  // El precio de cada combo sale de sus partes con un pequeño descuento. Para cambiar un precio, cambia el número de "precioBase".
   crearComboSanValentin({ id:"combo-primer-flechazo", nombre:"Primer flechazo",
     descripcion:"Un detalle con su foto para llevar siempre: llavero de acrílico y una tira con 3 momentos juntos. Incluye 1 llavero con foto y 1 tira de 3 fotos.",
-    imagen:"imagenes/combo-san-valentin-primer-flechazo.webp",
+    imagen:["imagenes/combo-san-valentin-primer-flechazo.webp","imagenes/combo-san-valentin-primer-flechazo-real.webp"],
     alt:"Combo Primer flechazo: una tira de 3 fotos de pareja junto a un llavero de acrílico en forma de corazón con foto",
     opciones:[ { nombre:"Modelo del llavero", valores:COMBO_MODELOS_LLAVERO } ],
-    precioBase:1990,
+    precioBase:1990, precioAntes:2280,   // 1.290 (llavero) + 990 (tira)
     notaFotos:"hasta 5 fotos (hasta 2 para el llavero y 3 para la tira)" }),
 
   crearComboSanValentin({ id:"combo-pololeo-oficial", nombre:"Pololeo oficial",
     descripcion:"Un llavero para cada uno y 10 fotos de su historia. Incluye 2 llaveros con foto y 10 fotos estilo Polaroid.",
-    imagen:"imagenes/combo-san-valentin-pololeo-oficial.webp",
-    alt:"Combo Pololeo oficial: 10 fotos estilo Polaroid de parejas y dos llaveros de acrílico en forma de corazón con foto",
+    imagen:["imagenes/combo-san-valentin-pololeo-oficial.webp","imagenes/combo-san-valentin-pololeo-oficial-real.webp"],
+    alt:"Combo Pololeo oficial: 10 fotos estilo Polaroid y dos llaveros de acrílico en forma de corazón con foto",
     opciones:[ { nombre:"Modelo del llavero 1", valores:COMBO_MODELOS_LLAVERO }, { nombre:"Modelo del llavero 2", valores:COMBO_MODELOS_LLAVERO } ],
-    precioBase:4290,
+    precioBase:4290, precioAntes:4570,   // 2 x 1.290 (llaveros) + 1.990 (10 fotos Polaroid)
     notaFotos:"hasta 14 fotos (hasta 2 para cada llavero y 10 para las fotos Polaroid)" }),
 
   crearComboSanValentin({ id:"combo-mariposas", nombre:"Mariposas en la guata",
-    descripcion:"Un llavero para cada uno, 10 fotos laminadas y una flor eterna. Incluye 2 llaveros con foto, 10 fotos estilo Polaroid laminadas y 1 flor eterna.",
-    imagen:"imagenes/combo-san-valentin-mariposas.webp",
-    alt:"Combo Mariposas en la guata: 10 fotos laminadas de parejas, dos llaveros de acrílico en forma de corazón con foto y una flor eterna roja",
-    opciones:[ { nombre:"Modelo del llavero 1", valores:COMBO_MODELOS_LLAVERO }, { nombre:"Modelo del llavero 2", valores:COMBO_MODELOS_LLAVERO }, { nombre:"Flor", valores:COMBO_FLORES } ],
-    grupoPrecio:"Flor", precios:{ "Gerbera":6790, "Rosa":6990, "Lirio de 5 pétalos":6990, "Lirio de 6 pétalos":7190 },
+    descripcion:"Un llavero para cada uno, 10 fotos laminadas y una flor eterna. Incluye 2 llaveros con foto, 10 fotos estilo Polaroid laminadas y 1 rosa eterna.",
+    imagen:["imagenes/combo-san-valentin-mariposas.webp","imagenes/combo-san-valentin-mariposas-real.webp"],
+    alt:"Combo Mariposas en la guata: 10 fotos laminadas, dos llaveros de acrílico en forma de corazón con foto y una rosa eterna",
+    opciones:[ { nombre:"Modelo del llavero 1", valores:COMBO_MODELOS_LLAVERO }, { nombre:"Modelo del llavero 2", valores:COMBO_MODELOS_LLAVERO } ],
+    precioBase:6790, precioAntes:7360,   // 2 x 1.290 (llaveros) + 2.990 (10 fotos laminadas) + 1.790 (rosa)
     notaFotos:"hasta 14 fotos (hasta 2 para cada llavero y 10 para las fotos laminadas)" }),
 
   crearComboSanValentin({ id:"combo-nuestra-cancion", nombre:"Nuestra canción",
     descripcion:"Su canción convertida en cuadro, con una tira de fotos laminada. Incluye 1 cuadro Spotify de 20x30 cm y 1 tira laminada de 3 fotos.",
-    imagen:"imagenes/combo-san-valentin-nuestra-cancion.webp",
+    imagen:["imagenes/combo-san-valentin-nuestra-cancion.webp","imagenes/combo-san-valentin-nuestra-cancion-real.webp","imagenes/combo-san-valentin-caja.webp"],
     alt:"Combo Nuestra canción: un cuadro Spotify con la foto de una pareja y los datos de su canción, junto a una tira laminada de 3 fotos",
-    opciones:[ { nombre:"Color del marco", valores:COMBO_COLORES_MARCO }, { nombre:"Número de diseño", valores:rango(1, 14) } ],
-    precioBase:10990, marco:COMBO_MARCO,
+    opciones:[ { nombre:"Color del marco", valores:COMBO_COLORES_MARCO_SPOTIFY }, { nombre:"Número de diseño", valores:rango(1, 14) } ],
+    precioBase:10990, precioAntes:12480,   // 10.990 (cuadro 20x30 gris o beige) + 1.490 (tira laminada)
+    marco:COMBO_MARCO_FIJO,
     notaFotos:"1 foto para el cuadro, 3 fotos para la tira y los datos de tu canción" }),
 
   crearComboSanValentin({ id:"combo-aniversario", nombre:"Aniversario soñado",
-    descripcion:"Un cuadro con las fotos de los dos, un llavero y 10 fotos para revivir su historia. Incluye 1 cuadro de 20x30 cm, 1 llavero con foto y 10 fotos estilo Polaroid.",
-    imagen:"imagenes/combo-san-valentin-aniversario.webp",
-    alt:"Combo Aniversario soñado: un cuadro de San Valentín con la foto de una pareja, 10 fotos estilo Polaroid y un llavero de acrílico en forma de corazón",
+    descripcion:"Un cuadro con las fotos de los dos, un llavero y 10 fotos para revivir su historia. Incluye 1 cuadro de 20x30 o 21x29 cm, 1 llavero con foto y 10 fotos estilo Polaroid.",
+    imagen:["imagenes/combo-san-valentin-aniversario.webp","imagenes/combo-san-valentin-aniversario-real.webp","imagenes/combo-san-valentin-caja.webp"],
+    alt:"Combo Aniversario soñado: un cuadro con las fotos de una pareja, 10 fotos estilo Polaroid y un llavero de acrílico en forma de corazón",
     opciones:[ ...COMBO_OPCIONES_CUADRO, { nombre:"Modelo del llavero", valores:COMBO_MODELOS_LLAVERO } ],
-    precioBase:12490, marco:COMBO_MARCO,
+    precioBase:12490, precioAntes:13270,   // 9.990 (cuadro) + 1.290 (llavero) + 1.990 (10 fotos Polaroid)
+    marco:MARCO_TAMANO_Y_COLOR,
     notaFotos:"las fotos del cuadro, hasta 2 para el llavero y 10 para las fotos Polaroid" }),
 
   crearComboSanValentin({ id:"combo-amor-eterno", nombre:"Amor eterno",
-    descripcion:"El regalo completo: un cuadro, un calendario imantado con 12 fotos y una flor eterna. Con envío gratis en Santiago. Incluye 1 cuadro de 20x30 cm, 1 calendario imantado 2027 de 12 tarjetas y 1 flor eterna.",
-    imagen:"imagenes/combo-san-valentin-amor-eterno.webp",
-    alt:"Combo Amor eterno: un cuadro con un collage de fotos en forma de corazón, un calendario imantado 2027 de 12 tarjetas y una flor eterna roja",
-    opciones:[ ...COMBO_OPCIONES_CUADRO, { nombre:"Diseño del calendario", valores:["Romántico","Boda","Viajes"] }, { nombre:"Flor", valores:COMBO_FLORES } ],
-    grupoPrecio:"Flor", precios:{ "Gerbera":24990, "Rosa":25190, "Lirio de 5 pétalos":25190, "Lirio de 6 pétalos":25390 },
-    marco:COMBO_MARCO,
-    envioGratis:{ opcion:"Flor", motivo:"con tu combo Amor eterno", desde:{ "Gerbera":1, "Rosa":1, "Lirio de 5 pétalos":1, "Lirio de 6 pétalos":1 } },
+    descripcion:"El regalo completo: un cuadro, un calendario imantado con 12 fotos y una flor eterna. Con envío gratis en Santiago. Incluye 1 cuadro de 20x30 o 21x29 cm, 1 calendario imantado 2027 de 12 tarjetas y 1 rosa eterna.",
+    imagen:["imagenes/combo-san-valentin-amor-eterno.webp","imagenes/combo-san-valentin-amor-eterno-real.webp","imagenes/combo-san-valentin-amor-eterno-calendario-boda-real.webp","imagenes/combo-san-valentin-caja.webp"],
+    alt:"Combo Amor eterno: un cuadro con un collage de fotos en forma de corazón, un calendario imantado 2027 de 12 tarjetas y una rosa eterna",
+    opciones:[ ...COMBO_OPCIONES_CUADRO, { nombre:"Diseño del calendario", valores:["Romántico","Boda","Viajes"] } ],
+    precioBase:24990, precioAntes:26770,   // 9.990 (cuadro) + 14.990 (calendario imantado 2027) + 1.790 (rosa)
+    marco:MARCO_TAMANO_Y_COLOR,
+    envioGratis:{ opcion:"Cuadro", motivo:"con tu combo Amor eterno", desde:{ "Enamorados":1, "San Valentín":1, "Spotify":1 } },   // siempre: se elija el cuadro que se elija
     notaFotos:"las fotos del cuadro y 12 fotos para el calendario" }),
-
 ];
+
+// -----------------------------------------------------------
+// Vista previa de los combos con cuadro (Nuestra canción, Aniversario soñado y Amor eterno).
+// Al elegir cuadro, diseño y marco, la tarjeta muestra la foto de ese diseño: la misma que ve quien compra el cuadro suelto. Se arma aquí, a partir de los
+// cuadros personalizados, para no repetir las rutas de las fotos (si cambias las fotos de un cuadro, el combo las toma solo).
+//   - imagenesPorCombinacion: la foto del diseño elegido. La llave es "Cuadro|Color del marco|Número de diseño" ("Color del marco|Número de diseño" en Nuestra canción).
+//   - imagenesExtraPorOpcion: fotos que van justo detrás: la del calendario elegido (Amor eterno) y las láminas con todos los diseños del cuadro elegido.
+//   - Después van las fotos del combo (afiche, fotos reales y caja). Al abrir la página se ve primero el afiche.
+//   - opcionesDeFoto: solo estas opciones mueven la foto; saltarAFotoDe: al elegir el calendario se muestra su foto.
+// -----------------------------------------------------------
+(function () {
+  const buscar = id => TODOS_LOS_PRODUCTOS.find(p => p.id === id);
+  const laminas = cuadro => cuadro.imagen.slice(1);   // las fotos de portada de un cuadro, menos el afiche: las láminas con los diseños
+  const CUADROS = { "Enamorados":buscar("cuadro-enamorados"), "San Valentín":buscar("cuadro-sanvalentin"), "Spotify":buscar("cuadro-spotify") };
+  const DISENOS = COMBO_OPCIONES_CUADRO[1].valoresPorPadre;
+  { // Nuestra canción: cuadro Spotify, marco Gris o Beige
+    const c = buscar("combo-nuestra-cancion"), spotify = CUADROS["Spotify"], fotos = {}, extra = {};
+    COMBO_COLORES_MARCO_SPOTIFY.forEach(color => { extra[color] = laminas(spotify); rango(1, 14).forEach(n => { fotos[`${color}|${n}`] = spotify.imagenesPorCombinacion[`${color}|${n}`]; }); });
+    Object.assign(c, { galeriaConOpciones:true, combinacionImagen:["Color del marco","Número de diseño"], imagenesPorCombinacion:fotos,
+      imagenesExtraPorOpcion:{ "Color del marco":extra }, opcionesDeFoto:["Número de diseño"] });   // Gris y Beige comparten la foto del diseño: elegir el color no mueve la foto
+  }
+  ["combo-aniversario", "combo-amor-eterno"].forEach(id => { // Aniversario soñado y Amor eterno: los 3 cuadros, con los 4 colores de marco
+    const c = buscar(id), fotos = {}, extra = { "Cuadro":{} };
+    Object.keys(CUADROS).forEach(nombre => {
+      extra["Cuadro"][nombre] = laminas(CUADROS[nombre]);
+      COMBO_COLORES_MARCO.forEach(color => DISENOS[nombre].forEach(n => { fotos[`${nombre}|${color}|${n}`] = CUADROS[nombre].imagenesPorCombinacion[`${color}|${n}`]; }));
+    });
+    Object.assign(c, { galeriaConOpciones:true, combinacionImagen:["Cuadro","Color del marco","Número de diseño"], imagenesPorCombinacion:fotos,
+      imagenesExtraPorOpcion:extra, opcionesDeFoto:["Cuadro","Número de diseño"] });   // los 4 colores comparten la foto del diseño: elegir el color no mueve la foto
+  });
+  { // Amor eterno: además, la foto del calendario imantado elegido (las del producto «Calendario imantado 2027»)
+    const c = buscar("combo-amor-eterno"), calendario = buscar("calendario-imantado-2027").imagenesPorOpcion["Diseño"];
+    const delCalendario = {}; ["Romántico","Boda","Viajes"].forEach(d => { delCalendario[d] = calendario[d]; });
+    c.imagenesExtraPorOpcion = { "Diseño del calendario":delCalendario, ...c.imagenesExtraPorOpcion };   // el calendario va antes que las láminas
+    c.opcionesDeFoto = [...c.opcionesDeFoto, "Diseño del calendario"]; c.saltarAFotoDe = ["Diseño del calendario"];
+  }
+})();
 
 // ===========================================================
 // 2) PÁGINAS DE CATEGORÍA
