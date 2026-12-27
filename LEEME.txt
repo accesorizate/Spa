@@ -1,41 +1,16 @@
-ENTREGA 5.1 — ZIP 37: PÁGINAS Y CÓDIGO (súbelo DESPUÉS del zip 36)
-====================================================================
+ZIP 38 - Calendarios y Photocards con su propia sección
+=======================================================
+Qué cambia
+- El menú de arriba y las tarjetas del inicio ahora tienen "Calendarios" y "Photocards" como secciones propias, entre "Fotografías" y "Regalos".
+- "Calendarios" lleva a /calendarios-personalizados/ y "Photocards" a /photocards-kpop/ (con las pestañas Photocards personalizadas | K-pop | Cantantes).
+- Regalos ya no tiene las tarjetas de Calendarios ni de Photocards (queda con Libretas, Posters, Marcapáginas, Llaveros, Etiquetas navideñas y "Más regalos").
+- En las 5 páginas de calendarios y photocards, la ruta ("migas de pan") queda Inicio > Calendarios, o Inicio > Photocards, sin pasar por Regalos.
+- Precios, carrito, pagos, Worker, ocultos.js y pago-config.js NO cambian.
 
-QUÉ SUBIR (10 archivos): arrastra todo lo de este zip (menos LEEME.txt) a la RAÍZ del repositorio, sin entrar antes a ninguna carpeta. GitHub pregunta si reemplaza: sí.
-  - tienda.js y catalogo.js
-  - index.html (inicio: solo cambia el nombre de una foto del calendario)
-  - calendarios-personalizados/index.html y calendarios-personalizados/calendario-imantado-2027/index.html
-  - photocards-kpop/index.html, photocards-cantantes/index.html y photocards-personalizadas/index.html
-  - regalos-personalizados/index.html
-  - verificar-imagenes/index.html
-No se toca ocultos.js, pago-config.js ni Cloudflare (el Worker no cambia). Tampoco hace falta subir precios.json: lo genera la Action.
-
-DESPUÉS DE SUBIR
-  1) Espera el check verde de «Actualizar precios.json» (GitHub → Actions, 1 o 2 minutos). Se ejecuta porque cambió catalogo.js. Si sale con X roja: Actions → «Actualizar precios.json» → «Run workflow».
-     Hasta que esté verde no pruebes comprar photocards con tarjeta.
-  2) Ctrl + F5 en las páginas.
-  3) Abre https://accesorizate.cl/verificar-imagenes/ y toca «Revisar de nuevo»: debe decir «✓ Están las N fotos». Si falta alguna, te muestra la lista exacta.
-
-QUÉ DEBES VER
-  1. Calendario imantado (/calendarios-personalizados/calendario-imantado-2027/ y la tarjeta «Calendarios 2027» de Regalos): las fotos de los 6 diseños, con zoom.
-  2. Regalos (/regalos-personalizados/):
-     - Llaveros con fotos: ahora con la foto de los 5 modelos.
-     - «Photocards»: con la foto de siempre, dice «Desde $500» y lleva directo a /photocards-kpop/, donde ya se ve el producto. Arriba están las pestañas
-       «Photocards personalizadas» (cotizar con tu foto) | «Photocards K-pop» | «Photocards de cantantes».
-       Si la foto de siempre (photocards-personalizadas.webp) no estuviera en el sitio, la tarjeta muestra la del primer set de BTS en vez del logo.
-  3. /photocards-kpop/ (6 productos: BTS, BLACKPINK, Stray Kids, TWICE, SEVENTEEN, EXO) y /photocards-cantantes/ (4: Taylor Swift, Billie Eilish, Lana Del Rey, Sabrina Carpenter):
-     - Cada artista es UN producto grande, con la foto a la izquierda (miniaturas y lupa para hacer zoom) y las opciones a la derecha:
-         Set (Map of the Soul 7, Arirang, Modelo 4…)  →  Formato (Set completo o Suelta)  →  Número (con el set completo, «Todas»; con la suelta, la photocard).
-     - Al cambiar de Set cambian las fotos (set completo, reversos, medidas). Al elegir un número aparece la foto de esa photocard al final de las miniaturas.
-     - Si eliges «Suelta» y cambias de set, se queda en «Suelta» (con el número, si el nuevo set lo tiene).
-     - La suelta cuesta $500 y el set completo su precio ($1.790 a $5.490). BTS Navidad: «Set completo (8 photocards, 1 de regalo)» a $2.990.
-     - La lupa abre la foto a pantalla completa: la del set, los reversos y las medidas se ven en alta resolución (versión -grande); la de cada número se abre con su propia foto.
-     - Carrito: aparece «Photocards BTS» con Set, Formato y Número; $500 la suelta (retiro $500, envío estándar $3.500).
-
-DECISIONES QUE TOMÉ (avísame si prefieres otra cosa)
-  - BTS Arirang y BLACKPINK Jump: el reverso se elige en el mismo selector Set, como «Arirang (reverso 1)» y «Arirang (reverso 2)» (antes era un selector aparte).
-    Así el producto no cambia de forma según el set y no hay que tocar Cloudflare.
-  - La opción «Formato» incluye la cantidad: «Set completo (7 photocards)» y «Suelta (1 de las 7)». En los sets con nombres de integrantes la suelta dice «con nombre» (por ejemplo «Suelta (1 de las 8, con nombre)»).
-  - Los 34 productos de antes (uno por set) ya no existen: si algún cliente los dejó en el carrito, la línea se quita sola, sin errores. Hace 2 horas que estaban publicados, así que no esperamos pedidos con ellos.
-  - El enlace «Photocards» del menú y del inicio ahora lleva a /photocards-kpop/. Los enlaces «Photocards» del pie de página de las 78 páginas siguen llevando a /photocards-personalizadas/ (se cambian en la Fase 6 con los demás enlaces internos).
-  - La foto del inicio de la sección Regalos sigue siendo la de llaveros de siempre (solo cambié la de la tarjeta de Regalos).
+Cómo subirlo (son 48 archivos: catalogo.js + 47 páginas)
+1. Descomprime este zip.
+2. En GitHub, repositorio accesorizate/Spa, "Add file" > "Upload files".
+3. Arrastra TODO el contenido de la carpeta descomprimida (catalogo.js, index.html y las carpetas), sin entrar a ninguna carpeta. No subas este LEEME.txt.
+4. "Commit changes".
+5. Espera el check verde de "Actualizar precios.json" (si sale con X roja: Actions > Actualizar precios.json > Run workflow).
+6. Ctrl + F5 en accesorizate.cl y revisa el menú y el inicio.
