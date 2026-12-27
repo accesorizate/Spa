@@ -23,7 +23,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227c"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227d"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261227c">
+<link rel="stylesheet" href="tienda.css?v=20261227d">
 </head>
 <body>
 
@@ -74,31 +74,37 @@
     </div>
     <div class="hero-carrusel" id="heroCarrusel" role="region" aria-roledescription="carrusel" aria-label="Regalos de San Valentín personalizados">
       <div class="hero-pista">
-        <div class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="1 de 5">
+                <div class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="1 de 6" data-categoria="Combos San Valentín">
+          <a class="hero-slide-link" href="regalos-de-san-valentin/">
+            <img src="imagenes/inicio-combos-san-valentin.webp" data-respaldo="imagenes/cuadro-san-valentin-personalizado-afiche.webp" alt="Los seis combos de San Valentín: llaveros, fotos Polaroid, cuadros, calendario y flor eterna, desde $1.990" width="600" height="600" loading="eager" fetchpriority="high" decoding="async">
+            <span class="hero-slide-texto"><strong>Combos de San Valentín desde <data value="1990">$1.990</data></strong><span>Ver los combos</span></span>
+          </a>
+        </div>
+<div class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 6">
           <a class="hero-slide-link" href="cuadros-personalizados/san-valentin/">
-            <img src="imagenes/cuadro-san-valentin-personalizado-afiche.webp" data-respaldo="imagenes/cuadro-san-valentin-personalizado-afiche.webp" alt="Cuadros personalizados de San Valentín con fotos de pareja en distintos diseños y marcos, bajo el título «Feliz San Valentín»" width="600" height="600" loading="eager" fetchpriority="high" decoding="async">
+            <img src="imagenes/cuadro-san-valentin-personalizado-afiche.webp" data-respaldo="imagenes/cuadro-san-valentin-personalizado-afiche.webp" alt="Cuadros personalizados de San Valentín con fotos de pareja en distintos diseños y marcos, bajo el título «Feliz San Valentín»" width="600" height="600" loading="lazy" decoding="async">
             <span class="hero-slide-texto"><strong>Cuadro de San Valentín con las fotos de los dos</strong><span>Ver cuadros de San Valentín</span></span>
           </a>
         </div>
-        <div class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 5">
+        <div class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 6">
           <a class="hero-slide-link" href="cuadros-personalizados/san-valentin/">
             <img src="imagenes/cuadro-enamorados-personalizado-afiche.webp" data-respaldo="imagenes/cuadro-san-valentin-personalizado-afiche.webp" alt="Cuadros personalizados de enamorados y aniversario con fotos de pareja en distintos diseños y marcos, bajo el título «Nuestra Historia»" width="600" height="600" loading="lazy" decoding="async">
             <span class="hero-slide-texto"><strong>Cuadro de enamorados y aniversario</strong><span>Ver cuadros para enamorados</span></span>
           </a>
         </div>
-        <div class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 5">
+        <div class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="4 de 6">
           <a class="hero-slide-link" href="cuadros-personalizados/spotify/">
             <img src="imagenes/cuadro-spotify-personalizado-afiche.webp" data-respaldo="imagenes/cuadro-san-valentin-personalizado-afiche.webp" alt="Cuadros personalizados Spotify con la foto de una pareja y una placa de canción en distintos marcos, bajo el título «Tu Canción Favorita»" width="600" height="600" loading="lazy" decoding="async">
             <span class="hero-slide-texto"><strong>Cuadro Spotify con su canción favorita</strong><span>Ver cuadros Spotify</span></span>
           </a>
         </div>
-        <div class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="4 de 5">
+        <div class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="5 de 6">
           <a class="hero-slide-link" href="fotos-polaroid/">
             <img src="imagenes/foto-polaroid-normal-afiche.webp" data-respaldo="imagenes/cuadro-san-valentin-personalizado-afiche.webp" alt="Fotos estilo Polaroid normales en formato clásico, con borde blanco, sobre un fondo rosado con corazones" width="600" height="600" loading="lazy" decoding="async">
             <span class="hero-slide-texto"><strong>Fotos estilo Polaroid desde $990</strong><span>Ver fotos Polaroid</span></span>
           </a>
         </div>
-        <div class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="5 de 5">
+        <div class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="6 de 6">
           <a class="hero-slide-link" href="calendarios-personalizados/calendario-imantado-2027/">
             <img src="imagenes/calendario-imantado-2027-v2-romantico.webp" data-respaldo="imagenes/cuadro-san-valentin-personalizado-afiche.webp" alt="Calendario imantado 2027 de enamorados: tarjeta de mayo con la foto de una pareja dentro de un corazón y su aniversario marcado" width="600" height="600" loading="lazy" decoding="async">
             <span class="hero-slide-texto"><strong>Calendario imantado de enamorados</strong><span>Ver calendario</span></span>
@@ -111,6 +117,7 @@
         <button type="button" class="hero-punto" aria-label="Ir a la diapositiva 3"></button>
         <button type="button" class="hero-punto" aria-label="Ir a la diapositiva 4"></button>
         <button type="button" class="hero-punto" aria-label="Ir a la diapositiva 5"></button>
+        <button type="button" class="hero-punto" aria-label="Ir a la diapositiva 6"></button>
       </div>
       <button type="button" class="hero-pausa" aria-label="Pausar el carrusel" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect class="ic-pausa" x="6" y="5" width="4" height="14"/><rect class="ic-pausa" x="14" y="5" width="4" height="14"/><path class="ic-play" d="M8 5l11 7-11 7z"/></svg></button>
     </div>
@@ -365,7 +372,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227c"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227d"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");
@@ -376,6 +383,6 @@
   setTimeout(function () { document.body.classList.add("tienda-lista"); }, 6000);
 })();
 </script>
-<script src="medicion.js?v=20261129b" data-ga="G-68D6H2FVEW" defer></script>
+<script src="medicion.js?v=20261227a" data-ga="G-68D6H2FVEW" defer></script>
 </body>
 </html>

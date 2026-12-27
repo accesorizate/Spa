@@ -1,6 +1,73 @@
-ZIP 45 - FASE 2B (ajustes) + FASE 3 + FASE 4 + LIMPIA PIPAS
-==========================================================
-NO SUBIR TODAVIA: espera mi aprobacion (asi lo pediste).
+ZIP 46 - RONDA 6 (Flores eternas, Limpia pipas, combos en la portada, botones de San Valentin, guia de photocards, pixel de Meta)
+================================================================================================================
+NO SUBIR TODAVIA: espera mi aprobacion (asi lo pediste: "muestramelos antes de publicar").
+Este zip incluye TODO lo de los zips 41 al 45 mas los 7 cambios de esta ronda. Si ya subiste alguno de esos, sube igual este 46 completo.
+OJO: las 4 fotos de la flor eterna siguen sin estar. No las toque: las subes tu con los nombres que ya usa el catalogo
+(flor-eterna-gerbera.webp, flor-eterna-rosa.webp, flor-eterna-lirio-5-petalos.webp, flor-eterna-lirio-6-petalos.webp). Hasta entonces la tarjeta muestra el logo.
+
+1) /flores-eternas/ (pagina nueva con el contenido que tenia /limpia-pipas/)
+- Title: "Flores eternas de limpiapipas desde $1.590". H1: "Flores eternas para regalar". Migas: Inicio > Regalos > Flores eternas.
+- Meta description: "Flores eternas de limpiapipas: gerbera, rosa y lirio desde $1.590, para agregar a tu regalo. Envios a todo Chile o retiro en Maipu." (la escribi yo; cambiala si quieres).
+- El texto es el mismo de antes, salvo UNA frase que agregue para que calce con tu title: "Las nuestras son de limpiapipas." (primer parrafo). Si no la quieres, se borra y listo.
+- Entra al sitemap.xml (fecha 2026-12-27). La categoria del producto pasa a llamarse "Flores eternas" (catalogo.js): la tarjeta de /regalos-personalizados/, la seccion "Flores eternas" de San Valentin y los enlaces de "Mas productos" ahora llevan a /flores-eternas/. Precios y modelos NO cambian.
+- Para esconder las flores: en PRODUCTOS_OCULTOS de ocultos.js agrega la linea   Categoría: Flores eternas   (antes decia "Limpia pipas"; esa linea ya no sirve).
+
+2) /limpia-pipas/ (portada de la categoria, oculta por ahora)
+- Es una portada con una tarjeta hacia Flores eternas ("Desde $1.590"). Tiene noindex, follow, NO esta en el sitemap y ninguna pagina enlaza a ella (ni el menu, ni Regalos, ni San Valentin).
+- Esta lista para sumar materiales y otros productos: dentro de la propia pagina (index.html de limpia-pipas, arriba del script) hay un comentario con los 4 pasos
+  (crear los productos con una categoria nueva, ponerle pagina en PAGINAS_DE_CATEGORIA, agregar su tarjeta en la lista "tarjetas" y, cuando quieras que salga en Google, cambiar noindex por index, agregarla al sitemap y enlazarla).
+  catalogo.js tiene un comentario resumido encima de la flor eterna.
+- En el menu de arriba, Regalos aparece resaltado pero no como "pagina actual" (pequeño ajuste en tienda.js: opcion "dentroDeSeccion").
+
+3) Fotos de las flores: sin cambios (ver arriba).
+
+4) Portada: primera diapositiva del carrusel "Combos de San Valentin desde $1.990" -> /regalos-de-san-valentin/
+- Imagen nueva: imagenes/inicio-combos-san-valentin.webp (1000x1000, 79 KB). La arme yo juntando las 6 fotos reales de los combos. Si prefieres otra, sube la tuya con ESE nombre y se reemplaza.
+- El "$1.990" se actualiza solo con el precio mas bajo de los combos que esten a la venta. Si escondes los combos (Categoría: Combos San Valentín en ocultos.js), la diapositiva desaparece sola y el carrusel sigue con las otras 5.
+- El carrusel pasa de 5 a 6 diapositivas (puntos y "n de 6" actualizados). Las otras 5 quedan igual y en el mismo orden.
+
+5) San Valentin: fila de botones bajo el titulo (Combos, Cuadros, Spotify, Llaveros, Fotos, Flores)
+- Usan el estilo de los botones de photocards (sobre el fondo vino llevan fondo claro). En celular se deslizan hacia el lado dentro de su fila, sin mover la pagina.
+- Si una seccion no esta (por ejemplo, escondes las flores), su boton desaparece solo.
+- Arreglo extra: el boton "Ver los regalos" de esa pagina te llevaba al inicio de la tienda en vez de bajar a los combos (la direccion #combos se leia desde la portada). Ahora baja a los combos.
+- En PC el margen de desplazamiento sube de 84 a 112 px para que el menu fijo no tape el titulo de cada seccion. Lo mismo para los titulos con ancla de las paginas de texto en PC (por ejemplo #meta y #medicion de la politica de privacidad).
+
+6) /photocards-personalizadas/ enlaza la guia /ideas/medidas-de-una-photocard/
+- 2 enlaces: un parrafo despues de "Medidas, papel y terminacion" y una frase en la pregunta "¿Que tamaño tienen las photocards?". No cambia nada mas de esa pagina.
+
+7) Pixel de Meta (APAGADO)
+- Todo esta en medicion.js. Arriba del archivo hay una linea:   var META_PIXEL_ID = "";   Mientras este vacia no se descarga nada de Meta, el aviso de cookies y la politica de privacidad se ven exactamente como hoy.
+- Para encenderlo: (a) pasame el ID y te armo el zip con todo listo (tambien actualizo la fecha de la politica), o (b) tu mismo, en GitHub, abre medicion.js, escribe el ID (solo numeros) entre las comillas y haz commit. El ID esta en Meta Events Manager > Origenes de datos > tu pixel.
+- Solo se activa si la persona acepta el aviso de cookies. Antes de aceptar: no se carga nada, no hay cookies ni peticiones a Facebook. Si rechaza o retira el permiso: no se carga o se deja de enviar (consent revoke) y se borran las cookies _fbp y _fbc.
+- Eventos: ViewContent (una tarjeta de producto vista mas de la mitad por 1 segundo, una vez por producto), AddToCart (agregar al carrito, con producto, cantidad y valor), Lead (cotizar por WhatsApp, con el producto) y Purchase (pago con tarjeta confirmado en la pagina de gracias: monto y productos; no se cuenta dos veces si se recarga). No se envian nombre, RUT, direccion, telefono, correo ni comentario. Se apaga la deteccion automatica de botones y datos de la pagina (autoConfig).
+- IMPORTANTE (en Meta, no en el sitio): deja APAGADA la "Coincidencia avanzada automatica" en Events Manager > tu pixel > Configuracion. Si estuviera encendida, Meta podria leer el correo y el telefono que la persona escribe en el carrito, y la politica dice que no los enviamos.
+- Las compras por transferencia (boton "Ya transferi, enviar comprobante") no se pueden medir como compra porque no hay confirmacion automatica. Se puede agregar despues un evento aparte.
+- Google Analytics sigue igual (los mismos eventos). "ver_producto" es solo de Meta.
+- Aviso de cookies cuando Meta esta encendido: primera visita -> un solo aviso "Usamos Google Analytics y el pixel de Meta (Facebook e Instagram)... Solo se activan si lo aceptas."; quien ya habia elegido por Analytics ve un aviso solo por Meta ("Ahora tambien usamos el pixel de Meta..."). Las dos elecciones se guardan por separado (medicionVisitas y medicionMeta).
+- Politica de privacidad: ya incluye la seccion "Pixel de Meta (Facebook e Instagram)" (oculta mientras este apagado) con los botones para permitir o no permitir, y la frase "El sitio no usa cookies de publicidad." cambia sola a "Las unicas cookies de publicidad son las del pixel de Meta, y solo si las aceptas" cuando se enciende. La fecha "Ultima actualizacion" se cambia al encenderlo.
+
+Tecnico
+- tienda.js / tienda.css: version 20261227d. medicion.js: version 20261227a. Se subieron en todas las paginas que los cargan.
+- tienda.js: portada "dentroDeSeccion", diapositivas con data-categoria (se quitan si la categoria esta oculta y toman el "desde $"), botones data-saltos (se quitan los de secciones que no existen), vista de producto para Meta y el codigo del producto en el ultimo pedido (para el evento Purchase).
+- gracias.html: la compra lleva el codigo de cada producto.
+- precios.json: el GitHub Action lo vuelve a generar solo; lo unico que cambia es la categoria de la flor. El Worker NO cambia (no hay que publicarlo de nuevo en Cloudflare).
+- 30 imagenes en imagenes/ (29 de los combos, de antes, y la diapositiva nueva).
+
+Como subir (cuando apruebes)
+1. Descomprime. Sube TODO el contenido a la raiz del repositorio en UN solo commit (la carpeta imagenes/ se mezcla con la que ya existe).
+2. Espera el check verde de "Actualizar precios.json".
+3. Ctrl+F5 en la web.
+4. Cuando tengas las 4 fotos de las flores, subelas a imagenes/ con los nombres de arriba (te las convierto si me las pasas).
+
+No se toco: ocultos.js, pago-config.js, opiniones.js, precios.json.
+
+Al terminar San Valentin: para esconder los combos (y su diapositiva), agrega esta linea en PRODUCTOS_OCULTOS de ocultos.js:   Categoría: Combos San Valentín
+La pagina /regalos-de-san-valentin/ sigue publicada.
+
+====================================================================================================
+LO DE LOS ZIPS 41 AL 45 (sigue incluido; se deja como referencia)
+OJO: en la parte de Limpia pipas, la categoria ahora se llama "Flores eternas" y la pagina es /flores-eternas/ (ver el punto 1 de arriba).
+====================================================================================================
 Este zip incluye TODO lo de los zips 41 al 44 mas la seccion Limpia pipas. Si ya subiste alguno de esos, sube igual este 45 completo.
 OJO: la seccion Limpia pipas todavia NO tiene las 4 fotos de la flor eterna. Sube este zip solo cuando esas fotos esten listas (te las convierto y te armo el zip final), o sube el 44 si quieres publicar lo demas antes.
 
@@ -48,14 +115,3 @@ Tecnico
 - tienda.js: precio de antes por opcion (preciosAntes), fotos por opcion en los combos y la nota de fotos de cada combo. Version de tienda.css/tienda.js: 20261227c en las 51 paginas.
 - Se reescribieron las tarjetas escritas en el HTML de /regalos-de-san-valentin/, /photocards-kpop/ y /photocards-cantantes/ (son las mismas que dibuja la tienda).
 - 29 imagenes nuevas en imagenes/ (afiches, fotos reales, caja y portada de los combos).
-
-Como subir (cuando apruebes)
-1. Descomprime. Sube TODO el contenido a la raiz del repositorio en UN solo commit (la carpeta imagenes/ se mezcla con la que ya existe).
-2. Espera el check verde de "Actualizar precios.json": ahi el Worker aprende los precios de los combos.
-3. Ctrl+F5 en la web.
-El Worker (worker-flow.js) NO cambia: no hay que volver a publicarlo en Cloudflare.
-
-No se toco: ocultos.js, pago-config.js, opiniones.js, precios.json.
-
-Al terminar San Valentin: para esconder los combos, agrega esta linea en PRODUCTOS_OCULTOS de ocultos.js:   Categoría: Combos San Valentín
-La pagina /regalos-de-san-valentin/ sigue publicada.

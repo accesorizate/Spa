@@ -907,17 +907,20 @@ const TODOS_LOS_PRODUCTOS = [
     personalizable:false },
 
   // ===========================================================
-  // LIMPIA PIPAS (categoría nueva, página /limpia-pipas/)
-  // Hoy tiene un producto: la flor eterna. Para agregar más (sets de limpia pipas, limpia pipas sueltos, etc.):
+  // FLORES ETERNAS (categoría «Flores eternas», página /flores-eternas/)
+  // /limpia-pipas/ es la portada de todo lo hecho con limpia pipas (hoy oculta del buscador y sin enlaces); ahí se agregan las tarjetas nuevas.
+  // Hoy tiene un producto: la flor eterna. Para agregar otra flor u otro modelo:
   //   1) copia el producto de abajo y pégalo debajo de él,
   //   2) cambia id (sin espacios ni tildes), nombre, descripcion, imagen, alt y los precios,
-  //   3) deja categoria:"Limpia pipas": aparece solo en /limpia-pipas/ y se suma a "Regalos" (portada y búsqueda).
+  //   3) deja categoria:"Flores eternas": aparece solo en /flores-eternas/ y se suma a "Regalos" (portada y búsqueda).
+  // Para productos que no son flores (sets, limpia pipas sueltos, materiales): usa otra categoría, con su página en PAGINAS_DE_CATEGORIA, y sumas su
+  // tarjeta en /limpia-pipas/index.html (las instrucciones están dentro de esa página).
   // Las fotos van en imagenes/ (cuadradas 1:1, .webp) y se piden con el nombre que escribas en "imagen".
   // Si el producto es de un solo precio, borra grupoPrecio y precios y escribe precioBase:1500 (por ejemplo).
-  // Para esconder toda la sección (por ejemplo mientras no estén las fotos), agrega en ocultos.js la línea:  Categoría: Limpia pipas
+  // Para esconder toda la sección (por ejemplo mientras no estén las fotos), agrega en ocultos.js la línea:  Categoría: Flores eternas
   // ===========================================================
   // Flor eterna: el precio depende del modelo. Las fotos de cada modelo son las que se ven al elegirlo (la de gerbera es la principal).
-  { id:"flor-eterna", categoria:"Limpia pipas", nombre:"Flor eterna",
+  { id:"flor-eterna", categoria:"Flores eternas", nombre:"Flor eterna",
     descripcion:"Una flor que no se marchita, para agregar a tu regalo o regalar sola. Elige el modelo: gerbera, rosa, lirio de 5 pétalos o lirio de 6 pétalos. Se hacen en colores estándar. ¿Buscas otro color? Escríbenos por WhatsApp.",
     imagen:"imagenes/flor-eterna-gerbera.webp",
     alt:"Flor eterna",
@@ -1272,7 +1275,7 @@ const PAGINAS_DE_CATEGORIA = {
   "Stickers personalizados": "stickers-personalizados/",
   "Llaveros": "llaveros-personalizados/",
   "Marcapáginas": "marcapaginas-personalizados/",
-  "Limpia pipas": "limpia-pipas/",
+  "Flores eternas": "flores-eternas/",
   "Libretas": "libretas/",
   "Photocards": "photocards-personalizadas/",
   "Photocards K-pop": "photocards-kpop/",
@@ -1314,7 +1317,7 @@ const SECCIONES_PRINCIPALES = [
     categorias:["Photocards","Photocards K-pop","Photocards cantantes"],
     imagen:"imagenes/photocards-personalizadas.webp", alt:"Photocards con retratos de jóvenes con camisa y corbata, una sostenida en la mano y varias apiladas" },
   { id:"regalos", nombre:"Regalos", href:"regalos-personalizados/",
-    categorias:["Libretas","Posters","Marcapáginas","Limpia pipas","Llaveros","Envoltorio de regalo","Etiquetas navideñas","Pizarra infantil","Álbum fotográfico","Encendedores"],
+    categorias:["Libretas","Posters","Marcapáginas","Flores eternas","Llaveros","Envoltorio de regalo","Etiquetas navideñas","Pizarra infantil","Álbum fotográfico","Encendedores"],
     imagen:"imagenes/llaveros-personalizados-portada.webp", alt:"Tres llaveros acrílicos con fotos y diseños personalizados" },
   { id:"pymes", nombre:"Pymes", href:"pymes/",
     categorias:["Stickers personalizados","Imanes","Tarjetas de presentación"],

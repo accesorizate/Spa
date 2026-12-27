@@ -577,7 +577,8 @@ const seccionActivaId = PAGINA.seccionActiva
   || (PAGINA.categorias ? seccionDeCategoria(PAGINA.categorias[0]) : PAGINA.categoriaActiva ? seccionDeCategoria(PAGINA.categoriaActiva) : null);
 if (SECCIONES.length) {
   SECCIONES.filter(s => productos.some(p => s.categorias.includes(p.categoria))).forEach(s => {
-    const esLaPortada = !!PAGINA.portada && seccionActivaId === s.id;
+    // "dentroDeSeccion": una portada que cuelga de una sección (por ejemplo, una portada de limpia pipas dentro de Regalos) no es la portada de esa sección.
+    const esLaPortada = !!PAGINA.portada && !PAGINA.dentroDeSeccion && seccionActivaId === s.id;
     const estoyDentro = !esLaPortada && seccionActivaId === s.id;
     menuHtml += `<a href="${s.href}"${esLaPortada ? ' class="activa" aria-current="page"' : estoyDentro ? ' class="activa"' : ""}>${s.nombre}</a>`;
   });
@@ -1429,8 +1430,21 @@ document.querySelectorAll("[data-plazo]").forEach(el => {
   const carrusel = document.getElementById("heroCarrusel");
   if (!carrusel) return;
   const pista = carrusel.querySelector(".hero-pista");
+  // Una diapositiva con data-categoria solo se muestra si esa categoría tiene productos disponibles: si la escondes desde ocultos.js, desaparece sola.
+  // El <data> de su título ("desde $1.990") toma siempre el precio más bajo disponible de esa categoría.
+  carrusel.querySelectorAll(".hero-slide[data-categoria]").forEach(sl => {
+    const lista = productos.filter(p => p.categoria === sl.dataset.categoria);
+    if (!lista.length) { sl.remove(); return; }
+    const precios = lista.filter(p => !p.sinPrecio && !p.proximamente).map(precioDesde).filter(n => n > 0);
+    const dato = sl.querySelector("data");
+    if (dato && precios.length) { dato.textContent = formatoCLP(Math.min(...precios)); dato.value = String(Math.min(...precios)); }
+  });
   const slides = [...carrusel.querySelectorAll(".hero-slide")];
   const puntos = [...carrusel.querySelectorAll(".hero-punto")];
+  while (puntos.length > slides.length) puntos.pop().remove();   // un punto por diapositiva y "n de N" al día
+  slides.forEach((sl, n) => sl.setAttribute("aria-label", `${n + 1} de ${slides.length}`));
+  const fotoInicial = slides[0] && slides[0].querySelector("img");
+  if (fotoInicial && fotoInicial.getAttribute("loading") === "lazy") fotoInicial.setAttribute("loading", "eager");
   const botonPausa = carrusel.querySelector(".hero-pausa");
   if (!pista || slides.length < 2) { if (botonPausa) botonPausa.remove(); return; }
   const menosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1662,6 +1676,34 @@ document.querySelectorAll("[data-plazo]").forEach(el => {
       listo("tu correo");
     });
   }
+})();
+
+// Botones que bajan a cada sección (data-saltos, por ejemplo en San Valentín): si una sección no existe o está escondida, su botón se quita.
+document.querySelectorAll("[data-saltos]").forEach(nav => {
+  nav.querySelectorAll("a").forEach(a => { const id = (a.hash || "").slice(1); if (id && !document.getElementById(id)) a.remove(); });
+  if (!nav.querySelector("a")) nav.remove();
+});
+
+// Vista de producto para la medición (solo el píxel de Meta la usa, y solo si la persona aceptó): una tarjeta cuenta como vista cuando se ve
+// más de la mitad durante 1 segundo, una sola vez por producto en cada visita. Nunca lleva datos personales.
+(function medirVistaDeProducto() {
+  if (!("IntersectionObserver" in window)) return;
+  const vistos = new Set(), esperas = new Map();
+  const lleno = en => en.isIntersecting && (en.intersectionRatio >= 0.6 || en.intersectionRect.height >= 0.5 * (en.rootBounds ? en.rootBounds.height : innerHeight));
+  const io = new IntersectionObserver(entradas => entradas.forEach(en => {
+    const card = en.target, id = card.getAttribute("data-card-id");
+    if (lleno(en)) {
+      if (vistos.has(id) || esperas.has(card)) return;
+      esperas.set(card, setTimeout(() => {
+        esperas.delete(card); vistos.add(id); io.unobserve(card);
+        const prod = productos.find(p => p.id === id);
+        if (!prod || !window.medirEvento) return;
+        const desde = precioDesde(prod);
+        medirEvento("ver_producto", { currency: "CLP", value: desde > 0 ? desde : undefined, items: [{ item_id: id, item_name: prod.nombre, price: desde > 0 ? desde : undefined }] });
+      }, 1000));
+    } else if (esperas.has(card)) { clearTimeout(esperas.get(card)); esperas.delete(card); }
+  }), { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
+  document.querySelectorAll("article.card[data-card-id]").forEach(c => io.observe(c));
 })();
 
 // Catálogo y destacados ya están armados: se muestra lo que iba debajo (ver .esperar-catalogo en tienda.css).
@@ -2936,7 +2978,7 @@ async function pagarConTarjeta() {
       try {
         localStorage.setItem("ultimoPedidoFlow", JSON.stringify({
           pedido: datos.pedido, total: datos.total, fecha: new Date().toISOString(), envio: envioDescripcionActual(), correo: cuerpo.cliente.email,
-          items: carrito.map(l => ({ nombre: l.nombre, cantidad: l.cantidad, detalle: Object.values(l.seleccion).map(formatoValorSeleccion).join(", "), total: l.precio * l.cantidad }))
+          items: carrito.map(l => ({ id: l.id, nombre: l.nombre, cantidad: l.cantidad, detalle: Object.values(l.seleccion).map(formatoValorSeleccion).join(", "), total: l.precio * l.cantidad }))
         }));
       } catch (e) { /* sin almacenamiento: gracias.html igual muestra el número de pedido que llega en la dirección */ }
       location.assign(datos.url);

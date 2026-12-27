@@ -24,7 +24,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227c"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227d"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261227c">
+<link rel="stylesheet" href="tienda.css?v=20261227d">
 </head>
 <body>
 
@@ -97,8 +97,18 @@
 <p>Tu elección actual: <strong data-medicion-estado>sin elegir</strong>. Puedes cambiarla cuando quieras. Si eliges no permitir la medición, dejamos de medir y borramos las cookies de Google Analytics de este navegador.</p>
 <p><button type="button" class="btn btn-secondary" data-medicion-eleccion="si" hidden>Permitir la medición</button> <button type="button" class="btn btn-secondary" data-medicion-eleccion="no" hidden>No permitir la medición</button></p>
 
+<div data-meta-activo hidden>
+<h2 id="meta">Píxel de Meta (Facebook e Instagram)</h2>
+<p>Para saber si nuestros avisos en Facebook e Instagram funcionan y mostrárselos a personas parecidas a quienes nos visitan, usamos el píxel de Meta, un servicio de Meta Platforms. El píxel está desactivado: solo se activa si aceptas el aviso que aparece al entrar al sitio. Si lo rechazas, no se carga nada de Meta.</p>
+<p>Si lo aceptas, el píxel guarda en tu navegador cookies del sitio (_fbp y, si llegas desde un aviso de Facebook o Instagram, _fbc) que, según Meta, duran 90 días, y Meta recibe datos de tu visita: las páginas que ves, tu dirección IP y el tipo de dispositivo y de navegador que usas. Si tienes una cuenta de Facebook o Instagram abierta en ese navegador, Meta puede relacionar la visita con tu cuenta. También recibe cuatro acciones: cuando ves un producto, cuando lo agregas al carrito (qué producto, cuántas unidades y su valor), cuando pulsas el botón para consultar o cotizar por WhatsApp (qué producto) y cuando se confirma un pago con tarjeta (el monto y los productos). No le enviamos tu nombre, tu RUT, tu dirección, tu teléfono, tu correo, las fotos o diseños que nos mandas ni nada de lo que escribes en el pedido.</p>
+<p>Usamos esa información para medir nuestros avisos y mostrarlos a personas con intereses parecidos. Meta es una empresa internacional y puede tratar estos datos fuera de Chile. Puedes ver cómo los usa en <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">la política de privacidad de Meta</a>.</p>
+<h3>Tu elección sobre el píxel de Meta</h3>
+<p>Tu elección actual: <strong data-meta-estado>sin elegir</strong>. Puedes cambiarla cuando quieras. Si eliges no permitirlo, dejamos de enviar datos a Meta y borramos sus cookies de este navegador.</p>
+<p><button type="button" class="btn btn-secondary" data-meta-eleccion="si" hidden>Permitir el píxel de Meta</button> <button type="button" class="btn btn-secondary" data-meta-eleccion="no" hidden>No permitir el píxel de Meta</button></p>
+</div>
+
 <h2>Otros servicios de terceros</h2>
-<p>El sitio no usa cookies de publicidad. Para cobrar con tarjeta usamos Flow, y el sitio se publica en GitHub Pages y se entrega a través de Cloudflare: son empresas internacionales y pueden tratar datos técnicos de tu conexión (como la dirección IP) fuera de Chile. Las tipografías se cargan desde Google Fonts, por lo que tu navegador se conecta a los servidores de Google para mostrarlas. Los enlaces a <a href="https://wa.me/56920635715" target="_blank" rel="noopener">WhatsApp</a>, Instagram y TikTok te llevan a sitios de terceros, que tienen sus propias políticas de privacidad.</p>
+<p><span data-meta-apagado>El sitio no usa cookies de publicidad.</span><span data-meta-activo hidden>Las únicas cookies de publicidad son las del píxel de Meta, y solo si las aceptas (ver más arriba).</span> Para cobrar con tarjeta usamos Flow, y el sitio se publica en GitHub Pages y se entrega a través de Cloudflare: son empresas internacionales y pueden tratar datos técnicos de tu conexión (como la dirección IP) fuera de Chile. Las tipografías se cargan desde Google Fonts, por lo que tu navegador se conecta a los servidores de Google para mostrarlas. Los enlaces a <a href="https://wa.me/56920635715" target="_blank" rel="noopener">WhatsApp</a>, Instagram y TikTok te llevan a sitios de terceros, que tienen sus propias políticas de privacidad.</p>
 
 <h2>Tus derechos</h2>
 <p>Puedes pedirnos acceder a los datos que tenemos sobre ti, corregirlos o eliminarlos, de acuerdo con la legislación chilena sobre protección de datos personales. Escríbenos a <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=Venta.accesorizate@gmail.com" target="_blank" rel="noopener">venta.accesorizate@gmail.com</a> o por <a href="https://wa.me/56920635715" target="_blank" rel="noopener">WhatsApp</a> indicando tu nombre y tu número de pedido.</p>
@@ -266,7 +276,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227c"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227d"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");
@@ -277,6 +287,6 @@
   setTimeout(function () { document.body.classList.add("tienda-lista"); }, 6000);
 })();
 </script>
-<script src="medicion.js?v=20261129b" data-ga="G-68D6H2FVEW" defer></script>
+<script src="medicion.js?v=20261227a" data-ga="G-68D6H2FVEW" defer></script>
 </body>
 </html>

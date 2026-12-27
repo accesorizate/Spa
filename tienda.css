@@ -1186,10 +1186,21 @@
   .sv-banner .btn-secondary { color: #FBFAF7; border-color: rgba(251, 250, 247, 0.7); }
   .sv-banner .btn-secondary:hover { color: #F1D58B; border-color: #F1D58B; }
   .sv-cta { display: flex; gap: 12px; flex-wrap: wrap; }
-  body.hub-sanvalentin section.categoria { scroll-margin-top: 84px; }
+  body.hub-sanvalentin section.categoria { scroll-margin-top: 112px; }
+  /* Fila de botones que bajan a cada sección de San Valentín: usan los botones de .cat-nav y .tabs-photocards; sobre el fondo oscuro del banner llevan fondo claro.
+     En celular no se parten en varias filas: se deslizan hacia el lado dentro de su propia fila, sin mover la página. */
+  /* En PC, los títulos con ancla de las páginas de texto (por ejemplo #meta y #medicion en la política de privacidad) no quedan tapados por el menú fijo. */
+  @media (min-width: 1280px) { .contenido-cat h2[id] { scroll-margin-top: 112px; } }
+  .saltos-seccion { padding: 0 0 20px; }
+  .sv-banner .saltos-seccion a { background: #FBFAF7; border-color: #FBFAF7; color: var(--ink-soft); }
+  .sv-banner .saltos-seccion a:hover { background: #F1D58B; border-color: #F1D58B; color: #6F232C; }
+  .sv-banner .saltos-seccion a:focus-visible { outline: 3px solid #F1D58B; outline-offset: 2px; }
   body.hub-sanvalentin .seccion-texto a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
   body.hub-sanvalentin .contenido-cat h2 { border-left: 4px solid var(--accent); padding-left: 12px; }
   @media (max-width: 640px) {
     .sv-banner { padding: 28px 0 30px; }
     .sv-cta .btn { flex: 1 1 100%; text-align: center; }
+    .saltos-seccion { flex-wrap: nowrap; max-width: none; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin: 0 -24px; padding: 2px 24px 20px; }
+    .saltos-seccion::-webkit-scrollbar { display: none; }
+    .saltos-seccion a { flex: 0 0 auto; white-space: nowrap; }
   }

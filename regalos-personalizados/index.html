@@ -24,7 +24,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227c"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227d"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261227c">
+<link rel="stylesheet" href="tienda.css?v=20261227d">
 </head>
 <body>
 
@@ -86,9 +86,9 @@
   </a><a class="tarjeta-portada" href="etiquetas-navidenas/">
     <div class="tarjeta-portada-media"><img src="imagenes/etiqueta-navidena-personalizada.webp" data-respaldo="imagenes/etiqueta-navidena-personalizada.webp" alt="Etiquetas navideñas" loading="lazy" decoding="async"></div>
     <div class="tarjeta-portada-body"><h2>Etiquetas navideñas</h2><span class="desde">Desde $300</span></div>
-  </a><a class="tarjeta-portada" href="limpia-pipas/">
-    <div class="tarjeta-portada-media"><img src="imagenes/flor-eterna-gerbera.webp" data-respaldo="imagenes/flor-eterna-gerbera.webp" alt="Limpia pipas" loading="lazy" decoding="async"></div>
-    <div class="tarjeta-portada-body"><h2>Limpia pipas</h2><span class="desde">Desde $1.590</span></div>
+  </a><a class="tarjeta-portada" href="flores-eternas/">
+    <div class="tarjeta-portada-media"><img src="imagenes/flor-eterna-gerbera.webp" data-respaldo="imagenes/flor-eterna-gerbera.webp" alt="Flores eternas" loading="lazy" decoding="async"></div>
+    <div class="tarjeta-portada-body"><h2>Flores eternas</h2><span class="desde">Desde $1.590</span></div>
   </a></div></main>
 
 <section class="contenido-cat esperar-catalogo">
@@ -282,7 +282,7 @@
   </div>
 </aside>
 
-<script>window.CONFIG_PAGINA = {"portada":true,"seccionActiva":"regalos","tarjetas":[{"titulo":"Libretas personalizadas","href":"libretas/","categorias":["Libretas"]},{"titulo":"Posters personalizados","href":"posters-personalizados/","categorias":["Posters"],"imagen":"imagenes/posters-personalizados-portada.webp","alt":"Seis pósters personalizados de anime, música y fútbol"},{"titulo":"Marcapáginas personalizados","href":"marcapaginas-personalizados/","categorias":["Marcapáginas"]},{"titulo":"Llaveros con fotos","href":"llaveros-personalizados/","categorias":["Llaveros"],"imagen":"imagenes/llaveros-personalizados-modelos.webp","alt":"Cinco modelos de llaveros acrílicos con foto: rectangular facetado, redondo, corazón, cuadrado y rectangular curvo"},{"titulo":"Papel y envoltorio de regalo","href":"#papel-y-envoltorio","categorias":["Envoltorio de regalo"]},{"titulo":"Etiquetas navideñas","href":"etiquetas-navidenas/","categorias":["Etiquetas navideñas"]},{"titulo":"Limpia pipas","href":"limpia-pipas/","categorias":["Limpia pipas"]}],"secciones":[{"id":"papel-y-envoltorio","titulo":"Papel de regalo y servicio de envoltorio","texto":"Papel de regalo con diseños de BTS, Spider-Man, Stitch, Hello Kitty, Mickey Mouse, Minnie Mouse, Princesas Disney, Dragon Ball, Colo-Colo y la U y, si quieres, nos encargamos de envolverlos. El servicio de envoltorio se agrega después de añadir el papel a tu pedido.","categorias":["Envoltorio de regalo"]},{"id":"mas-regalos","titulo":"Más regalos","categorias":["Pizarra infantil","Álbum fotográfico","Encendedores"]}]};</script>
+<script>window.CONFIG_PAGINA = {"portada":true,"seccionActiva":"regalos","tarjetas":[{"titulo":"Libretas personalizadas","href":"libretas/","categorias":["Libretas"]},{"titulo":"Posters personalizados","href":"posters-personalizados/","categorias":["Posters"],"imagen":"imagenes/posters-personalizados-portada.webp","alt":"Seis pósters personalizados de anime, música y fútbol"},{"titulo":"Marcapáginas personalizados","href":"marcapaginas-personalizados/","categorias":["Marcapáginas"]},{"titulo":"Llaveros con fotos","href":"llaveros-personalizados/","categorias":["Llaveros"],"imagen":"imagenes/llaveros-personalizados-modelos.webp","alt":"Cinco modelos de llaveros acrílicos con foto: rectangular facetado, redondo, corazón, cuadrado y rectangular curvo"},{"titulo":"Papel y envoltorio de regalo","href":"#papel-y-envoltorio","categorias":["Envoltorio de regalo"]},{"titulo":"Etiquetas navideñas","href":"etiquetas-navidenas/","categorias":["Etiquetas navideñas"]},{"titulo":"Flores eternas","href":"flores-eternas/","categorias":["Flores eternas"]}],"secciones":[{"id":"papel-y-envoltorio","titulo":"Papel de regalo y servicio de envoltorio","texto":"Papel de regalo con diseños de BTS, Spider-Man, Stitch, Hello Kitty, Mickey Mouse, Minnie Mouse, Princesas Disney, Dragon Ball, Colo-Colo y la U y, si quieres, nos encargamos de envolverlos. El servicio de envoltorio se agrega después de añadir el papel a tu pedido.","categorias":["Envoltorio de regalo"]},{"id":"mas-regalos","titulo":"Más regalos","categorias":["Pizarra infantil","Álbum fotográfico","Encendedores"]}]};</script>
 <script>
 // Carga los archivos de la tienda en orden (ya se pidieron desde la cabecera, ver más arriba).
 // Si algo falla, a los 6 segundos se muestra igual el resto de la página.
@@ -290,7 +290,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227c"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227d"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");
@@ -301,6 +301,6 @@
   setTimeout(function () { document.body.classList.add("tienda-lista"); }, 6000);
 })();
 </script>
-<script src="medicion.js?v=20261129b" data-ga="G-68D6H2FVEW" defer></script>
+<script src="medicion.js?v=20261227a" data-ga="G-68D6H2FVEW" defer></script>
 </body>
 </html>
