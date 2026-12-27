@@ -1,29 +1,20 @@
-ZIP 40 - Encabezado en celular (Fase 0) y ajustes de la Fase 1
-================================================================
-Incluye TODO lo del zip 39 (Fase 6), así que sirve aunque ese no lo hayas subido.
+ZIP 41 - FASE 2A: página /regalos-de-san-valentin/
+===================================================
+NO SUBIR TODAVÍA: espera mi aprobación (así lo pediste).
 
-Qué cambia (55 archivos)
-FASE 0 - Encabezado
-- Celular (hasta 640 px): en vez del logo completo se muestra el ícono "A" (archivo NUEVO imagenes/logo-icono.webp, de 7 KB).
-  El Carrito vuelve a verse entero, junto a Contacto y buscar, en todos los anchos de 320 a 640 px. El menú queda en una segunda fila y se desliza hacia el lado.
-- Tablet y computador: siguen con el logo completo. Además, con 9 secciones en el menú, ahora el encabezado se ordena así:
-  desde 1280 px, una sola fila (entre 1280 y 1439 px "Contacto" muestra solo su ícono); hasta 1279 px, dos filas (arriba logo y botones, abajo el menú).
-- Para volver al logo completo en celular basta borrar la línea <source ...> dentro de <picture> en el encabezado (o pedírmelo).
+Qué hace
+- Crea la página /regalos-de-san-valentin/ con los productos que ya existen
+  (cuadros, cuadro Spotify, llavero, tira Polaroid y fotos Polaroid).
+- Menú "San Valentín" y destacado de la portada apuntan a la página nueva.
+- Agrega una frase con enlace en: cuadros por ocasión, regalos personalizados e ideas.
+- Sitemap: URL nueva y fecha actualizada en esas 3 páginas.
+- tienda.css / tienda.js: estilo de la página y el destacado del menú.
+- Versión de tienda.css/tienda.js: 20261227a.
 
-FASE 1 - Correcciones
-1. El menú "Photocards", la tarjeta de la portada y las secciones principales llevan a /photocards-personalizadas/. Las pestañas de arriba siguen uniendo las 3 páginas (personalizadas, K-pop y cantantes).
-2. Títulos sin " | Accesorizate" (y og:title igual): /llaveros-personalizados/, /photocards-personalizadas/ y /photocards-cantantes/.
-3. K-pop y cantantes: el H3 de cada tarjeta pasa a "Sets de photocards BTS" (igual con cada artista; en el carrito el producto se sigue llamando "Photocards BTS").
-   Bajo cada H2 hay una frase con los sets, por ejemplo: "Sets disponibles: Map of the Soul 7, Arirang, Modelo 4, Modelo 5 y Navidad. Llévate el set completo o elige una suelta a $500."
-4. Guía de Navidad: título "Ideas de regalos con fotos para Navidad"; en la descripción "Mira precios y cómo pedir."
-5. sitemap.xml: la guía de Navidad pasa a 2026-12-26 (las demás páginas cambiadas ya tenían esa fecha).
-- tienda.css y tienda.js tienen versión nueva (20261226i) en las 50 páginas que los cargan, para que el celular no use la copia vieja.
-- Precios, carrito, pagos, Worker, ocultos.js y pago-config.js NO cambian.
+Cómo subir (cuando apruebes)
+1. Descomprime. Sube TODO el contenido a la raíz del repositorio en UN solo commit
+   (son 54 archivos; entra bajo el límite de GitHub web).
+2. Espera el check verde de "Actualizar precios.json".
+3. Ctrl+F5 en la web.
 
-Cómo subirlo (todo en UN solo commit)
-1. Descomprime este zip.
-2. En GitHub, repositorio accesorizate/Spa, "Add file" > "Upload files".
-3. Arrastra TODO el contenido de la carpeta descomprimida (index.html, catalogo.js, tienda.css, tienda.js, sitemap.xml y las carpetas, incluida "imagenes"), sin entrar a ninguna carpeta. No subas este LEEME.txt.
-4. "Commit changes".
-5. Espera el check verde de "Actualizar precios.json" (si sale con X roja: Actions > Actualizar precios.json > Run workflow).
-6. Ctrl + F5 en accesorizate.cl. En el celular, cierra y abre el navegador (o borra la caché del sitio) y revisa que el Carrito se vea.
+No se tocó: ocultos.js, pago-config.js, catalogo.js, precios.json, worker.

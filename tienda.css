@@ -1161,7 +1161,7 @@
     header .wrap { flex-wrap: wrap; row-gap: 8px; padding-top: 10px; padding-bottom: 8px; }
     .header-actions { margin-left: auto; }
     #catNav { order: 3; flex: 1 1 100%; max-width: none; justify-content: center; gap: 6px 16px; }
-    #productos, .contenido-cat h2[id], body.hub-navidad section.categoria { scroll-margin-top: 120px; }
+    #productos, .contenido-cat h2[id], body.hub-navidad section.categoria, body.hub-sanvalentin section.categoria { scroll-margin-top: 120px; }
     .op-seccion { scroll-margin-top: 108px; }
   }
   @media (max-width: 640px) {
@@ -1169,4 +1169,27 @@
     header .logo-link, header .wrap > picture { flex: none; }
     header .logo-link .logo, header .wrap > picture .logo { width: 48px; max-width: none; height: auto; }
     #catNav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; gap: 18px; padding-bottom: 2px; }
+  }
+  /* --- Página /regalos-de-san-valentin/ (hub de temporada con la misma estructura que /navidad/, en tonos vino) --- */
+  .sv-banner {
+    position: relative; overflow: hidden; color: #FBFAF7; padding: 44px 0 40px;
+    background: radial-gradient(120% 90% at 85% 0%, #B34A57 0%, rgba(179, 74, 87, 0) 55%), linear-gradient(175deg, #8C2F39 0%, #6F232C 100%);
+  }
+  .sv-corazones { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.07; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath fill='%23FBFAF7' d='M30 40c0-6 5-11 11-11 4 0 8 3 9 6 1-3 5-6 9-6 6 0 11 5 11 11 0 10-11 16-20 24-9-8-20-14-20-24z'/%3E%3Cpath fill='%23FBFAF7' d='M92 92c0-4 3-7 7-7 3 0 5 2 6 4 1-2 3-4 6-4 4 0 7 3 7 7 0 6-7 10-13 16-6-6-13-10-13-16z' transform='translate%28-18 -14%29 scale%28.8%29'/%3E%3C/svg%3E") repeat; background-size: 168px 168px; }
+  .sv-banner .wrap { position: relative; z-index: 2; }
+  .sv-banner h1 { color: #FBFAF7; font-size: clamp(2rem, 5.2vw, 3.2rem); max-width: 27ch; line-height: 1.12; }
+  .sv-banner .intro { color: rgba(251, 250, 247, 0.92); max-width: 60ch; font-size: 1.02rem; margin-bottom: 22px; }
+  .sv-banner nav.migas, .sv-banner nav.migas a { color: rgba(251, 250, 247, 0.85); }
+  .sv-banner nav.migas a:hover { color: #F1D58B; }
+  .sv-banner .btn-primary { background: #FBFAF7; color: #6F232C; border-color: #FBFAF7; }
+  .sv-banner .btn-primary:hover { background: #F1D58B; border-color: #F1D58B; color: #6F232C; }
+  .sv-banner .btn-secondary { color: #FBFAF7; border-color: rgba(251, 250, 247, 0.7); }
+  .sv-banner .btn-secondary:hover { color: #F1D58B; border-color: #F1D58B; }
+  .sv-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  body.hub-sanvalentin section.categoria { scroll-margin-top: 84px; }
+  body.hub-sanvalentin .seccion-texto a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  body.hub-sanvalentin .contenido-cat h2 { border-left: 4px solid var(--accent); padding-left: 12px; }
+  @media (max-width: 640px) {
+    .sv-banner { padding: 28px 0 30px; }
+    .sv-cta .btn { flex: 1 1 100%; text-align: center; }
   }

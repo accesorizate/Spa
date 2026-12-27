@@ -537,11 +537,11 @@ function tituloDeSeccion(cat) {
 // El menú ya viene escrito en el HTML de cada página; aquí se vuelve a armar con lo que hay disponible
 // hoy, así que si coincide no se mueve nada.
 const direccionesDelMenu = new Set();
-// Temporada destacada: va primero en el menú, con otro color, y lleva a la página de la fecha (hoy, San Valentín).
+// Temporada destacada: va primero en el menú, con otro color, y lleva a la página de la fecha (hoy, /regalos-de-san-valentin/).
 // Para cambiar de temporada, cambia el nombre y la dirección de abajo (y la misma entrada en el menú escrito en el HTML de cada página).
 // Para quitar la entrada del menú de todas las páginas, pon  const DESTACADO_DEL_MENU = null;
 // La página /navidad/ sigue publicada, pero ya no se destaca en el menú ni en el inicio.
-const DESTACADO_DEL_MENU = { nombre: "San Valentín", href: "cuadros-personalizados/san-valentin/" };
+const DESTACADO_DEL_MENU = { nombre: "San Valentín", href: "regalos-de-san-valentin/" };
 const rutaDeLaPagina = location.pathname.replace(/index\.html$/, "");
 const destacadoActivo = !!DESTACADO_DEL_MENU && rutaDeLaPagina.endsWith("/" + DESTACADO_DEL_MENU.href);
 let menuHtml = DESTACADO_DEL_MENU
