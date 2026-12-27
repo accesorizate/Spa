@@ -127,6 +127,7 @@
   [data-catalogo-base] { display: contents; }
   header { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
   header .wrap { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; gap: 16px; }
+  header .wrap > picture { display: flex; }
   .logo {
     max-width: 225px;
     height: auto;
@@ -1142,3 +1143,30 @@
   }
   .foto-ampliada-cerrar:hover { background: rgba(20,16,14,0.85); }
   .foto-ampliada button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+  /* Encabezado (corrección de la Fase 0). El logo ocupa 225 px y el menú ya tiene 9 secciones, así que ya no caben en una sola fila.
+     - Desde 1280 px: una sola fila (logo, menú y botones), con el contenedor del encabezado un poco más ancho. De 1280 a 1439 px "Contacto" queda solo con su ícono.
+     - Hasta 1279 px: dos filas. Arriba el logo y los botones (Contacto, buscar y Carrito, siempre a la vista); abajo el menú completo.
+     - En celular (hasta 640 px) el logo se reemplaza por el ícono «A» (imagenes/logo-icono.webp, vía <picture>) para dejarle lugar al Carrito, y el menú de la segunda fila se desliza hacia el lado. */
+  @media (min-width: 1280px) {
+    header .wrap { max-width: 1320px; }
+    #catNav { gap: 18px; }
+  }
+  @media (min-width: 1280px) and (max-width: 1439px) {
+    .contacto-btn { width: 38px; padding: 0; justify-content: center; }
+    .contacto-btn svg { display: block; }
+    .contacto-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
+  @media (max-width: 1279px) {
+    header .wrap { flex-wrap: wrap; row-gap: 8px; padding-top: 10px; padding-bottom: 8px; }
+    .header-actions { margin-left: auto; }
+    #catNav { order: 3; flex: 1 1 100%; max-width: none; justify-content: center; gap: 6px 16px; }
+    #productos, .contenido-cat h2[id], body.hub-navidad section.categoria { scroll-margin-top: 120px; }
+    .op-seccion { scroll-margin-top: 108px; }
+  }
+  @media (max-width: 640px) {
+    header .wrap { padding-left: 16px; padding-right: 16px; column-gap: 10px; row-gap: 6px; padding-top: 8px; padding-bottom: 6px; }
+    header .logo-link, header .wrap > picture { flex: none; }
+    header .logo-link .logo, header .wrap > picture .logo { width: 48px; max-width: none; height: auto; }
+    #catNav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; gap: 18px; padding-bottom: 2px; }
+  }

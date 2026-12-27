@@ -362,7 +362,7 @@ function crearPhotocardsArtista(artista, filas) {
   });
   return {
     id: `photocards-${slug}`, categoria: filas[0].pagina === "k" ? "Photocards K-pop" : "Photocards cantantes",
-    nombre: `Photocards ${artista}`,
+    nombre: `Photocards ${artista}`, tituloTarjeta: `Sets de photocards ${artista}`,
     descripcion: `Photocards de ${artista} de 5,5 x 8,5 cm, impresas por ambos lados y laminadas. Sets: ${sets.join(", ")}. Elige el set completo o una photocard suelta.`,
     imagen: listas[sets[0]], alt: alts[sets[0]],
     vistaGrande: true,
@@ -1153,7 +1153,7 @@ const SECCIONES_PRINCIPALES = [
   { id:"calendarios", nombre:"Calendarios", href:"calendarios-personalizados/",
     categorias:["Calendarios"],
     imagen:"imagenes/calendario-imantado-2027-v2-portada.webp", alt:"Calendario imantado 2027 con tus fotos: seis diseños de tarjetas mensuales de 10 por 8 cm" },
-  { id:"photocards", nombre:"Photocards", href:"photocards-kpop/",
+  { id:"photocards", nombre:"Photocards", href:"photocards-personalizadas/",
     categorias:["Photocards","Photocards K-pop","Photocards cantantes"],
     imagen:"imagenes/photocards-personalizadas.webp", alt:"Photocards con retratos de jóvenes con camisa y corbata, una sostenida en la mano y varias apiladas" },
   { id:"regalos", nombre:"Regalos", href:"regalos-personalizados/",

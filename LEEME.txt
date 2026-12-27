@@ -1,22 +1,29 @@
-ZIP 39 - Fase 6: enlaces internos, pedidos reales y sitemap
-============================================================
-Qué cambia (10 archivos)
-- Inicio: debajo de "Productos destacados" hay una frase con dos enlaces: "Llaveros con fotos" y "Photocards personalizadas".
-  La tarjeta destacada "Photocards personalizadas con tu foto" ahora lleva a /photocards-personalizadas/ (antes iba a la página de K-pop).
-- /impresion-de-fotos/: enlace "impresión de photocards" -> /photocards-personalizadas/.
-- /fotos-polaroid/: enlace "photocards personalizadas" -> /photocards-personalizadas/.
-- /cuadros-personalizados/san-valentin/: enlace "llaveros con foto de pareja" -> /llaveros-personalizados/.
-- /ideas/regalos-para-amigo-secreto/: enlace "llaveros para poner fotos" -> /llaveros-personalizados/.
-- /regalos-personalizados/: enlaces "Photocards de K-pop" y "Photocards de cantantes".
-- /photocards-kpop/ y /photocards-cantantes/: frase "Mira cómo quedan otros pedidos en pedidos reales y opiniones" (enlaza a /pedidos-reales/).
-- sitemap.xml: fecha de actualización 2026-12-26 en inicio, San Valentín y amigo secreto (las demás páginas con texto nuevo ya tenían esa fecha). Las dos páginas de photocards ya estaban en el sitemap.
-- catalogo.js: solo cambia a dónde lleva la categoría "Photocards" (photocards-personalizadas/).
+ZIP 40 - Encabezado en celular (Fase 0) y ajustes de la Fase 1
+================================================================
+Incluye TODO lo del zip 39 (Fase 6), así que sirve aunque ese no lo hayas subido.
+
+Qué cambia (55 archivos)
+FASE 0 - Encabezado
+- Celular (hasta 640 px): en vez del logo completo se muestra el ícono "A" (archivo NUEVO imagenes/logo-icono.webp, de 7 KB).
+  El Carrito vuelve a verse entero, junto a Contacto y buscar, en todos los anchos de 320 a 640 px. El menú queda en una segunda fila y se desliza hacia el lado.
+- Tablet y computador: siguen con el logo completo. Además, con 9 secciones en el menú, ahora el encabezado se ordena así:
+  desde 1280 px, una sola fila (entre 1280 y 1439 px "Contacto" muestra solo su ícono); hasta 1279 px, dos filas (arriba logo y botones, abajo el menú).
+- Para volver al logo completo en celular basta borrar la línea <source ...> dentro de <picture> en el encabezado (o pedírmelo).
+
+FASE 1 - Correcciones
+1. El menú "Photocards", la tarjeta de la portada y las secciones principales llevan a /photocards-personalizadas/. Las pestañas de arriba siguen uniendo las 3 páginas (personalizadas, K-pop y cantantes).
+2. Títulos sin " | Accesorizate" (y og:title igual): /llaveros-personalizados/, /photocards-personalizadas/ y /photocards-cantantes/.
+3. K-pop y cantantes: el H3 de cada tarjeta pasa a "Sets de photocards BTS" (igual con cada artista; en el carrito el producto se sigue llamando "Photocards BTS").
+   Bajo cada H2 hay una frase con los sets, por ejemplo: "Sets disponibles: Map of the Soul 7, Arirang, Modelo 4, Modelo 5 y Navidad. Llévate el set completo o elige una suelta a $500."
+4. Guía de Navidad: título "Ideas de regalos con fotos para Navidad"; en la descripción "Mira precios y cómo pedir."
+5. sitemap.xml: la guía de Navidad pasa a 2026-12-26 (las demás páginas cambiadas ya tenían esa fecha).
+- tienda.css y tienda.js tienen versión nueva (20261226i) en las 50 páginas que los cargan, para que el celular no use la copia vieja.
 - Precios, carrito, pagos, Worker, ocultos.js y pago-config.js NO cambian.
 
-Cómo subirlo
+Cómo subirlo (todo en UN solo commit)
 1. Descomprime este zip.
 2. En GitHub, repositorio accesorizate/Spa, "Add file" > "Upload files".
-3. Arrastra TODO el contenido de la carpeta descomprimida (catalogo.js, index.html, sitemap.xml y las carpetas), sin entrar a ninguna carpeta. No subas este LEEME.txt.
+3. Arrastra TODO el contenido de la carpeta descomprimida (index.html, catalogo.js, tienda.css, tienda.js, sitemap.xml y las carpetas, incluida "imagenes"), sin entrar a ninguna carpeta. No subas este LEEME.txt.
 4. "Commit changes".
 5. Espera el check verde de "Actualizar precios.json" (si sale con X roja: Actions > Actualizar precios.json > Run workflow).
-6. Ctrl + F5 en accesorizate.cl y revisa el inicio y las páginas de la lista.
+6. Ctrl + F5 en accesorizate.cl. En el celular, cierra y abre el navegador (o borra la caché del sitio) y revisa que el Carrito se vea.

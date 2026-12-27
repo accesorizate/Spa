@@ -820,7 +820,7 @@ function renderCardGrande(prod) {
         </div>
       </div>
       <div class="card-body">
-        <h3>${prod.nombre}</h3>
+        <h3>${prod.tituloTarjeta || prod.nombre}</h3>
         ${precioHtml}
         ${opcionesHtmlDe(prod, seleccionInicial, `data-prod="${prod.id}"`)}${prod.cotizador ? cotizadorHtml(prod) : ""}${descuentosCantidadHtml(prod, seleccionInicial, true)}${notaEnvioGratisHtml(prod, seleccionInicial)}
         ${notaHtml}
