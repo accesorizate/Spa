@@ -24,7 +24,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226g"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226h"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261226g">
+<link rel="stylesheet" href="tienda.css?v=20261226h">
 </head>
 <body>
 
@@ -71,26 +71,35 @@
   </div>
 </section>
 
-<main id="catalogo" class="wrap"><div data-catalogo-base><section class="categoria" id="taylor-swift"><div class="wrap"><h2>Photocards Taylor Swift</h2><div class="grid grid-compacta">
-  <article class="card" data-card-id="photocards-taylor-swift-1989">
-      
-    <div class="card-media" data-media-de="photocards-taylor-swift-1989" data-imagenes="[&quot;imagenes/photocards-taylor-swift-1989-set-completo.webp&quot;,&quot;imagenes/photocards-taylor-swift-1989-medidas-material.webp&quot;]">
-      <img data-imagen-de="photocards-taylor-swift-1989" src="imagenes/photocards-taylor-swift-1989-set-completo.webp" data-respaldo="imagenes/photocards-taylor-swift-1989-set-completo.webp" alt="Set completo de 10 photocards de Taylor Swift 1989, con frente y reverso" loading="eager" fetchpriority="high" decoding="async">
-      
-      <div class="card-media-dots"><button type="button" class="media-dot active" data-indice="0" aria-label="Ver foto 1"></button><button type="button" class="media-dot" data-indice="1" aria-label="Ver foto 2"></button></div>
-    </div>
-  
+<main id="catalogo" class="wrap"><div data-catalogo-base><section class="categoria" id="taylor-swift"><div class="wrap"><h2>Photocards Taylor Swift</h2><div class="grid">
+  <article class="card card-grande" data-card-id="photocards-taylor-swift">
+      <div class="galeria">
+        <div class="galeria-miniaturas" role="group" aria-label="Fotos del producto"><button type="button" class="miniatura active" data-indice="0" aria-label="Ver foto 1" aria-current="true"><img src="imagenes/photocards-taylor-swift-1989-set-completo.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/photocards-taylor-swift-1989-set-completo.webp"></button><button type="button" class="miniatura" data-indice="1" aria-label="Ver foto 2" aria-current="false"><img src="imagenes/photocards-taylor-swift-1989-medidas-material.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/photocards-taylor-swift-1989-set-completo.webp"></button></div>
+        <div class="card-media galeria-principal" data-media-de="photocards-taylor-swift" data-imagenes="[&quot;imagenes/photocards-taylor-swift-1989-set-completo.webp&quot;,&quot;imagenes/photocards-taylor-swift-1989-medidas-material.webp&quot;]" data-alts="[&quot;Set completo de 10 photocards de Taylor Swift 1989, con frente y reverso&quot;,&quot;Photocards Taylor Swift, foto 2&quot;]" data-activa="0">
+          <img data-imagen-de="photocards-taylor-swift" src="imagenes/photocards-taylor-swift-1989-set-completo.webp" data-respaldo="imagenes/photocards-taylor-swift-1989-set-completo.webp" alt="Set completo de 10 photocards de Taylor Swift 1989, con frente y reverso" loading="eager" fetchpriority="high" decoding="async">
+          <span class="zoom-lente" hidden=""></span>
+          <button type="button" class="galeria-ampliar" aria-label="Ver la foto a pantalla completa"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></button>
+          <span class="galeria-contador" aria-hidden="true">1 / 2</span>
+        </div>
+      </div>
       <div class="card-body">
+        <h3>Photocards Taylor Swift</h3>
+        <p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="photocards-taylor-swift">$4.290</span><span class="precio-unidad" data-unidad-de="photocards-taylor-swift" hidden=""></span></span></p>
         
-        <h3>Photocards Taylor Swift 1989</h3>
-        <p class="desc">Photocards de 5,5 x 8,5 cm, impresas por ambos lados y laminadas. Elige el set completo o una photocard suelta.</p>
+      <div class="opcion">
+        <label>Set</label>
         
-        
+    <select data-prod="photocards-taylor-swift" data-opcion="Set" aria-label="Set de Photocards Taylor Swift">
+      <option value="1989" selected="">1989</option><option value="folklore">folklore</option><option value="Lover">Lover</option><option value="Modelo 4">Modelo 4</option>
+    </select>
+  
+      </div>
+    
       <div class="opcion">
         <label>Formato</label>
         
-    <select data-prod="photocards-taylor-swift-1989" data-opcion="Formato" aria-label="Formato de Photocards Taylor Swift 1989">
-      <option value="Set completo (10 photocards)" selected="">Set completo (10 photocards)</option><option value="Suelta">Suelta</option>
+    <select data-prod="photocards-taylor-swift" data-opcion="Formato" aria-label="Formato de Photocards Taylor Swift" data-depende-de="Set">
+      <option value="Set completo (10 photocards)" selected="">Set completo (10 photocards)</option><option value="Suelta (1 de las 10)">Suelta (1 de las 10)</option>
     </select>
   
       </div>
@@ -98,7 +107,7 @@
       <div class="opcion">
         <label>Número</label>
         
-    <select data-prod="photocards-taylor-swift-1989" data-opcion="Número" aria-label="Número de Photocards Taylor Swift 1989" data-depende-de="Formato">
+    <select data-prod="photocards-taylor-swift" data-opcion="Número" aria-label="Número de Photocards Taylor Swift" data-depende-de="Formato">
       <option value="Todas" selected="">Todas</option>
     </select>
   
@@ -106,32 +115,39 @@
     
         
         
-        <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="photocards-taylor-swift-1989">$4.290</span><span class="precio-unidad" data-unidad-de="photocards-taylor-swift-1989" hidden=""></span></span>
-          <button type="button" class="add-btn" onclick="agregarAlCarrito('photocards-taylor-swift-1989')">Agregar</button>
-        </div>
+        <div class="card-foot"><button type="button" class="add-btn" onclick="agregarAlCarrito('photocards-taylor-swift')">Agregar</button></div>
       </div>
+      <div class="zoom-panel" hidden="" aria-hidden="true"></div>
     </article>
-  
-  <article class="card" data-card-id="photocards-taylor-swift-folklore">
-      
-    <div class="card-media" data-media-de="photocards-taylor-swift-folklore" data-imagenes="[&quot;imagenes/photocards-taylor-swift-folklore-set-completo.webp&quot;,&quot;imagenes/photocards-taylor-swift-folklore-medidas-material.webp&quot;]">
-      <img data-imagen-de="photocards-taylor-swift-folklore" src="imagenes/photocards-taylor-swift-folklore-set-completo.webp" data-respaldo="imagenes/photocards-taylor-swift-folklore-set-completo.webp" alt="Set completo de 9 photocards de Taylor Swift folklore, con frente y reverso" loading="lazy" fetchpriority="low" decoding="async">
-      
-      <div class="card-media-dots"><button type="button" class="media-dot active" data-indice="0" aria-label="Ver foto 1"></button><button type="button" class="media-dot" data-indice="1" aria-label="Ver foto 2"></button></div>
-    </div>
-  
+  </div></div></section><section class="categoria" id="billie-eilish"><div class="wrap"><h2>Photocards Billie Eilish</h2><div class="grid">
+  <article class="card card-grande" data-card-id="photocards-billie-eilish">
+      <div class="galeria">
+        <div class="galeria-miniaturas" role="group" aria-label="Fotos del producto"><button type="button" class="miniatura active" data-indice="0" aria-label="Ver foto 1" aria-current="true"><img src="imagenes/photocards-billie-eilish-modelo-1-set-completo.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/photocards-billie-eilish-modelo-1-set-completo.webp"></button><button type="button" class="miniatura" data-indice="1" aria-label="Ver foto 2" aria-current="false"><img src="imagenes/photocards-billie-eilish-modelo-1-medidas-material.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/photocards-billie-eilish-modelo-1-set-completo.webp"></button></div>
+        <div class="card-media galeria-principal" data-media-de="photocards-billie-eilish" data-imagenes="[&quot;imagenes/photocards-billie-eilish-modelo-1-set-completo.webp&quot;,&quot;imagenes/photocards-billie-eilish-modelo-1-medidas-material.webp&quot;]" data-alts="[&quot;Set completo de 9 photocards de Billie Eilish Modelo 1, con frente y reverso&quot;,&quot;Photocards Billie Eilish, foto 2&quot;]" data-activa="0">
+          <img data-imagen-de="photocards-billie-eilish" src="imagenes/photocards-billie-eilish-modelo-1-set-completo.webp" data-respaldo="imagenes/photocards-billie-eilish-modelo-1-set-completo.webp" alt="Set completo de 9 photocards de Billie Eilish Modelo 1, con frente y reverso" loading="lazy" fetchpriority="low" decoding="async">
+          <span class="zoom-lente" hidden=""></span>
+          <button type="button" class="galeria-ampliar" aria-label="Ver la foto a pantalla completa"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></button>
+          <span class="galeria-contador" aria-hidden="true">1 / 2</span>
+        </div>
+      </div>
       <div class="card-body">
+        <h3>Photocards Billie Eilish</h3>
+        <p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="photocards-billie-eilish">$3.890</span><span class="precio-unidad" data-unidad-de="photocards-billie-eilish" hidden=""></span></span></p>
         
-        <h3>Photocards Taylor Swift folklore</h3>
-        <p class="desc">Photocards de 5,5 x 8,5 cm, impresas por ambos lados y laminadas. Elige el set completo o una photocard suelta.</p>
+      <div class="opcion">
+        <label>Set</label>
         
-        
+    <select data-prod="photocards-billie-eilish" data-opcion="Set" aria-label="Set de Photocards Billie Eilish">
+      <option value="Modelo 1" selected="">Modelo 1</option>
+    </select>
+  
+      </div>
+    
       <div class="opcion">
         <label>Formato</label>
         
-    <select data-prod="photocards-taylor-swift-folklore" data-opcion="Formato" aria-label="Formato de Photocards Taylor Swift folklore">
-      <option value="Set completo (9 photocards)" selected="">Set completo (9 photocards)</option><option value="Suelta">Suelta</option>
+    <select data-prod="photocards-billie-eilish" data-opcion="Formato" aria-label="Formato de Photocards Billie Eilish" data-depende-de="Set">
+      <option value="Set completo (9 photocards)" selected="">Set completo (9 photocards)</option><option value="Suelta (1 de las 9)">Suelta (1 de las 9)</option>
     </select>
   
       </div>
@@ -139,7 +155,7 @@
       <div class="opcion">
         <label>Número</label>
         
-    <select data-prod="photocards-taylor-swift-folklore" data-opcion="Número" aria-label="Número de Photocards Taylor Swift folklore" data-depende-de="Formato">
+    <select data-prod="photocards-billie-eilish" data-opcion="Número" aria-label="Número de Photocards Billie Eilish" data-depende-de="Formato">
       <option value="Todas" selected="">Todas</option>
     </select>
   
@@ -147,32 +163,39 @@
     
         
         
-        <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="photocards-taylor-swift-folklore">$3.890</span><span class="precio-unidad" data-unidad-de="photocards-taylor-swift-folklore" hidden=""></span></span>
-          <button type="button" class="add-btn" onclick="agregarAlCarrito('photocards-taylor-swift-folklore')">Agregar</button>
-        </div>
+        <div class="card-foot"><button type="button" class="add-btn" onclick="agregarAlCarrito('photocards-billie-eilish')">Agregar</button></div>
       </div>
+      <div class="zoom-panel" hidden="" aria-hidden="true"></div>
     </article>
-  
-  <article class="card" data-card-id="photocards-taylor-swift-lover">
-      
-    <div class="card-media" data-media-de="photocards-taylor-swift-lover" data-imagenes="[&quot;imagenes/photocards-taylor-swift-lover-set-completo.webp&quot;,&quot;imagenes/photocards-taylor-swift-lover-medidas-material.webp&quot;]">
-      <img data-imagen-de="photocards-taylor-swift-lover" src="imagenes/photocards-taylor-swift-lover-set-completo.webp" data-respaldo="imagenes/photocards-taylor-swift-lover-set-completo.webp" alt="Set completo de 9 photocards de Taylor Swift Lover, con frente y reverso" loading="lazy" fetchpriority="low" decoding="async">
-      
-      <div class="card-media-dots"><button type="button" class="media-dot active" data-indice="0" aria-label="Ver foto 1"></button><button type="button" class="media-dot" data-indice="1" aria-label="Ver foto 2"></button></div>
-    </div>
-  
+  </div></div></section><section class="categoria" id="lana-del-rey"><div class="wrap"><h2>Photocards Lana Del Rey</h2><div class="grid">
+  <article class="card card-grande" data-card-id="photocards-lana-del-rey">
+      <div class="galeria">
+        <div class="galeria-miniaturas" role="group" aria-label="Fotos del producto"><button type="button" class="miniatura active" data-indice="0" aria-label="Ver foto 1" aria-current="true"><img src="imagenes/photocards-lana-del-rey-lust-for-life-set-completo.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/photocards-lana-del-rey-lust-for-life-set-completo.webp"></button><button type="button" class="miniatura" data-indice="1" aria-label="Ver foto 2" aria-current="false"><img src="imagenes/photocards-lana-del-rey-lust-for-life-medidas-material.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/photocards-lana-del-rey-lust-for-life-set-completo.webp"></button></div>
+        <div class="card-media galeria-principal" data-media-de="photocards-lana-del-rey" data-imagenes="[&quot;imagenes/photocards-lana-del-rey-lust-for-life-set-completo.webp&quot;,&quot;imagenes/photocards-lana-del-rey-lust-for-life-medidas-material.webp&quot;]" data-alts="[&quot;Set completo de 9 photocards de Lana Del Rey Lust for Life, con frente y reverso&quot;,&quot;Photocards Lana Del Rey, foto 2&quot;]" data-activa="0">
+          <img data-imagen-de="photocards-lana-del-rey" src="imagenes/photocards-lana-del-rey-lust-for-life-set-completo.webp" data-respaldo="imagenes/photocards-lana-del-rey-lust-for-life-set-completo.webp" alt="Set completo de 9 photocards de Lana Del Rey Lust for Life, con frente y reverso" loading="lazy" fetchpriority="low" decoding="async">
+          <span class="zoom-lente" hidden=""></span>
+          <button type="button" class="galeria-ampliar" aria-label="Ver la foto a pantalla completa"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></button>
+          <span class="galeria-contador" aria-hidden="true">1 / 2</span>
+        </div>
+      </div>
       <div class="card-body">
+        <h3>Photocards Lana Del Rey</h3>
+        <p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="photocards-lana-del-rey">$3.890</span><span class="precio-unidad" data-unidad-de="photocards-lana-del-rey" hidden=""></span></span></p>
         
-        <h3>Photocards Taylor Swift Lover</h3>
-        <p class="desc">Photocards de 5,5 x 8,5 cm, impresas por ambos lados y laminadas. Elige el set completo o una photocard suelta.</p>
+      <div class="opcion">
+        <label>Set</label>
         
-        
+    <select data-prod="photocards-lana-del-rey" data-opcion="Set" aria-label="Set de Photocards Lana Del Rey">
+      <option value="Lust for Life" selected="">Lust for Life</option><option value="Ultraviolence">Ultraviolence</option>
+    </select>
+  
+      </div>
+    
       <div class="opcion">
         <label>Formato</label>
         
-    <select data-prod="photocards-taylor-swift-lover" data-opcion="Formato" aria-label="Formato de Photocards Taylor Swift Lover">
-      <option value="Set completo (9 photocards)" selected="">Set completo (9 photocards)</option><option value="Suelta">Suelta</option>
+    <select data-prod="photocards-lana-del-rey" data-opcion="Formato" aria-label="Formato de Photocards Lana Del Rey" data-depende-de="Set">
+      <option value="Set completo (9 photocards)" selected="">Set completo (9 photocards)</option><option value="Suelta (1 de las 9)">Suelta (1 de las 9)</option>
     </select>
   
       </div>
@@ -180,7 +203,7 @@
       <div class="opcion">
         <label>Número</label>
         
-    <select data-prod="photocards-taylor-swift-lover" data-opcion="Número" aria-label="Número de Photocards Taylor Swift Lover" data-depende-de="Formato">
+    <select data-prod="photocards-lana-del-rey" data-opcion="Número" aria-label="Número de Photocards Lana Del Rey" data-depende-de="Formato">
       <option value="Todas" selected="">Todas</option>
     </select>
   
@@ -188,32 +211,39 @@
     
         
         
-        <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="photocards-taylor-swift-lover">$3.890</span><span class="precio-unidad" data-unidad-de="photocards-taylor-swift-lover" hidden=""></span></span>
-          <button type="button" class="add-btn" onclick="agregarAlCarrito('photocards-taylor-swift-lover')">Agregar</button>
-        </div>
+        <div class="card-foot"><button type="button" class="add-btn" onclick="agregarAlCarrito('photocards-lana-del-rey')">Agregar</button></div>
       </div>
+      <div class="zoom-panel" hidden="" aria-hidden="true"></div>
     </article>
-  
-  <article class="card" data-card-id="photocards-taylor-swift-modelo-4">
-      
-    <div class="card-media" data-media-de="photocards-taylor-swift-modelo-4" data-imagenes="[&quot;imagenes/photocards-taylor-swift-modelo-4-set-completo.webp&quot;,&quot;imagenes/photocards-taylor-swift-modelo-4-medidas-material.webp&quot;]">
-      <img data-imagen-de="photocards-taylor-swift-modelo-4" src="imagenes/photocards-taylor-swift-modelo-4-set-completo.webp" data-respaldo="imagenes/photocards-taylor-swift-modelo-4-set-completo.webp" alt="Set completo de 9 photocards de Taylor Swift Modelo 4, con frente y reverso" loading="lazy" fetchpriority="low" decoding="async">
-      
-      <div class="card-media-dots"><button type="button" class="media-dot active" data-indice="0" aria-label="Ver foto 1"></button><button type="button" class="media-dot" data-indice="1" aria-label="Ver foto 2"></button></div>
-    </div>
-  
+  </div></div></section><section class="categoria" id="sabrina-carpenter"><div class="wrap"><h2>Photocards Sabrina Carpenter</h2><div class="grid">
+  <article class="card card-grande" data-card-id="photocards-sabrina-carpenter">
+      <div class="galeria">
+        <div class="galeria-miniaturas" role="group" aria-label="Fotos del producto"><button type="button" class="miniatura active" data-indice="0" aria-label="Ver foto 1" aria-current="true"><img src="imagenes/photocards-sabrina-carpenter-modelo-1-set-completo.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/photocards-sabrina-carpenter-modelo-1-set-completo.webp"></button><button type="button" class="miniatura" data-indice="1" aria-label="Ver foto 2" aria-current="false"><img src="imagenes/photocards-sabrina-carpenter-modelo-1-medidas-material.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/photocards-sabrina-carpenter-modelo-1-set-completo.webp"></button></div>
+        <div class="card-media galeria-principal" data-media-de="photocards-sabrina-carpenter" data-imagenes="[&quot;imagenes/photocards-sabrina-carpenter-modelo-1-set-completo.webp&quot;,&quot;imagenes/photocards-sabrina-carpenter-modelo-1-medidas-material.webp&quot;]" data-alts="[&quot;Set completo de 9 photocards de Sabrina Carpenter Modelo 1, con frente y reverso&quot;,&quot;Photocards Sabrina Carpenter, foto 2&quot;]" data-activa="0">
+          <img data-imagen-de="photocards-sabrina-carpenter" src="imagenes/photocards-sabrina-carpenter-modelo-1-set-completo.webp" data-respaldo="imagenes/photocards-sabrina-carpenter-modelo-1-set-completo.webp" alt="Set completo de 9 photocards de Sabrina Carpenter Modelo 1, con frente y reverso" loading="lazy" fetchpriority="low" decoding="async">
+          <span class="zoom-lente" hidden=""></span>
+          <button type="button" class="galeria-ampliar" aria-label="Ver la foto a pantalla completa"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></button>
+          <span class="galeria-contador" aria-hidden="true">1 / 2</span>
+        </div>
+      </div>
       <div class="card-body">
+        <h3>Photocards Sabrina Carpenter</h3>
+        <p class="precio-grande"><span class="precio-wrap"><span class="price" data-precio-de="photocards-sabrina-carpenter">$3.890</span><span class="precio-unidad" data-unidad-de="photocards-sabrina-carpenter" hidden=""></span></span></p>
         
-        <h3>Photocards Taylor Swift Modelo 4</h3>
-        <p class="desc">Photocards de 5,5 x 8,5 cm, impresas por ambos lados y laminadas. Elige el set completo o una photocard suelta.</p>
+      <div class="opcion">
+        <label>Set</label>
         
-        
+    <select data-prod="photocards-sabrina-carpenter" data-opcion="Set" aria-label="Set de Photocards Sabrina Carpenter">
+      <option value="Modelo 1" selected="">Modelo 1</option>
+    </select>
+  
+      </div>
+    
       <div class="opcion">
         <label>Formato</label>
         
-    <select data-prod="photocards-taylor-swift-modelo-4" data-opcion="Formato" aria-label="Formato de Photocards Taylor Swift Modelo 4">
-      <option value="Set completo (9 photocards)" selected="">Set completo (9 photocards)</option><option value="Suelta">Suelta</option>
+    <select data-prod="photocards-sabrina-carpenter" data-opcion="Formato" aria-label="Formato de Photocards Sabrina Carpenter" data-depende-de="Set">
+      <option value="Set completo (9 photocards)" selected="">Set completo (9 photocards)</option><option value="Suelta (1 de las 9)">Suelta (1 de las 9)</option>
     </select>
   
       </div>
@@ -221,7 +251,7 @@
       <div class="opcion">
         <label>Número</label>
         
-    <select data-prod="photocards-taylor-swift-modelo-4" data-opcion="Número" aria-label="Número de Photocards Taylor Swift Modelo 4" data-depende-de="Formato">
+    <select data-prod="photocards-sabrina-carpenter" data-opcion="Número" aria-label="Número de Photocards Sabrina Carpenter" data-depende-de="Formato">
       <option value="Todas" selected="">Todas</option>
     </select>
   
@@ -229,175 +259,9 @@
     
         
         
-        <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="photocards-taylor-swift-modelo-4">$3.890</span><span class="precio-unidad" data-unidad-de="photocards-taylor-swift-modelo-4" hidden=""></span></span>
-          <button type="button" class="add-btn" onclick="agregarAlCarrito('photocards-taylor-swift-modelo-4')">Agregar</button>
-        </div>
+        <div class="card-foot"><button type="button" class="add-btn" onclick="agregarAlCarrito('photocards-sabrina-carpenter')">Agregar</button></div>
       </div>
-    </article>
-  </div></div></section><section class="categoria" id="billie-eilish"><div class="wrap"><h2>Photocards Billie Eilish</h2><div class="grid grid-compacta">
-  <article class="card" data-card-id="photocards-billie-eilish-modelo-1">
-      
-    <div class="card-media" data-media-de="photocards-billie-eilish-modelo-1" data-imagenes="[&quot;imagenes/photocards-billie-eilish-modelo-1-set-completo.webp&quot;,&quot;imagenes/photocards-billie-eilish-modelo-1-medidas-material.webp&quot;]">
-      <img data-imagen-de="photocards-billie-eilish-modelo-1" src="imagenes/photocards-billie-eilish-modelo-1-set-completo.webp" data-respaldo="imagenes/photocards-billie-eilish-modelo-1-set-completo.webp" alt="Set completo de 9 photocards de Billie Eilish Modelo 1, con frente y reverso" loading="lazy" fetchpriority="low" decoding="async">
-      
-      <div class="card-media-dots"><button type="button" class="media-dot active" data-indice="0" aria-label="Ver foto 1"></button><button type="button" class="media-dot" data-indice="1" aria-label="Ver foto 2"></button></div>
-    </div>
-  
-      <div class="card-body">
-        
-        <h3>Photocards Billie Eilish Modelo 1</h3>
-        <p class="desc">Photocards de 5,5 x 8,5 cm, impresas por ambos lados y laminadas. Elige el set completo o una photocard suelta.</p>
-        
-        
-      <div class="opcion">
-        <label>Formato</label>
-        
-    <select data-prod="photocards-billie-eilish-modelo-1" data-opcion="Formato" aria-label="Formato de Photocards Billie Eilish Modelo 1">
-      <option value="Set completo (9 photocards)" selected="">Set completo (9 photocards)</option><option value="Suelta">Suelta</option>
-    </select>
-  
-      </div>
-    
-      <div class="opcion">
-        <label>Número</label>
-        
-    <select data-prod="photocards-billie-eilish-modelo-1" data-opcion="Número" aria-label="Número de Photocards Billie Eilish Modelo 1" data-depende-de="Formato">
-      <option value="Todas" selected="">Todas</option>
-    </select>
-  
-      </div>
-    
-        
-        
-        <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="photocards-billie-eilish-modelo-1">$3.890</span><span class="precio-unidad" data-unidad-de="photocards-billie-eilish-modelo-1" hidden=""></span></span>
-          <button type="button" class="add-btn" onclick="agregarAlCarrito('photocards-billie-eilish-modelo-1')">Agregar</button>
-        </div>
-      </div>
-    </article>
-  </div></div></section><section class="categoria" id="lana-del-rey"><div class="wrap"><h2>Photocards Lana Del Rey</h2><div class="grid grid-compacta">
-  <article class="card" data-card-id="photocards-lana-del-rey-lust-for-life">
-      
-    <div class="card-media" data-media-de="photocards-lana-del-rey-lust-for-life" data-imagenes="[&quot;imagenes/photocards-lana-del-rey-lust-for-life-set-completo.webp&quot;,&quot;imagenes/photocards-lana-del-rey-lust-for-life-medidas-material.webp&quot;]">
-      <img data-imagen-de="photocards-lana-del-rey-lust-for-life" src="imagenes/photocards-lana-del-rey-lust-for-life-set-completo.webp" data-respaldo="imagenes/photocards-lana-del-rey-lust-for-life-set-completo.webp" alt="Set completo de 9 photocards de Lana Del Rey Lust for Life, con frente y reverso" loading="lazy" fetchpriority="low" decoding="async">
-      
-      <div class="card-media-dots"><button type="button" class="media-dot active" data-indice="0" aria-label="Ver foto 1"></button><button type="button" class="media-dot" data-indice="1" aria-label="Ver foto 2"></button></div>
-    </div>
-  
-      <div class="card-body">
-        
-        <h3>Photocards Lana Del Rey Lust for Life</h3>
-        <p class="desc">Photocards de 5,5 x 8,5 cm, impresas por ambos lados y laminadas. Elige el set completo o una photocard suelta.</p>
-        
-        
-      <div class="opcion">
-        <label>Formato</label>
-        
-    <select data-prod="photocards-lana-del-rey-lust-for-life" data-opcion="Formato" aria-label="Formato de Photocards Lana Del Rey Lust for Life">
-      <option value="Set completo (9 photocards)" selected="">Set completo (9 photocards)</option><option value="Suelta">Suelta</option>
-    </select>
-  
-      </div>
-    
-      <div class="opcion">
-        <label>Número</label>
-        
-    <select data-prod="photocards-lana-del-rey-lust-for-life" data-opcion="Número" aria-label="Número de Photocards Lana Del Rey Lust for Life" data-depende-de="Formato">
-      <option value="Todas" selected="">Todas</option>
-    </select>
-  
-      </div>
-    
-        
-        
-        <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="photocards-lana-del-rey-lust-for-life">$3.890</span><span class="precio-unidad" data-unidad-de="photocards-lana-del-rey-lust-for-life" hidden=""></span></span>
-          <button type="button" class="add-btn" onclick="agregarAlCarrito('photocards-lana-del-rey-lust-for-life')">Agregar</button>
-        </div>
-      </div>
-    </article>
-  
-  <article class="card" data-card-id="photocards-lana-del-rey-ultraviolence">
-      
-    <div class="card-media" data-media-de="photocards-lana-del-rey-ultraviolence" data-imagenes="[&quot;imagenes/photocards-lana-del-rey-ultraviolence-set-completo.webp&quot;,&quot;imagenes/photocards-lana-del-rey-ultraviolence-medidas-material.webp&quot;]">
-      <img data-imagen-de="photocards-lana-del-rey-ultraviolence" src="imagenes/photocards-lana-del-rey-ultraviolence-set-completo.webp" data-respaldo="imagenes/photocards-lana-del-rey-ultraviolence-set-completo.webp" alt="Set completo de 9 photocards de Lana Del Rey Ultraviolence, con frente y reverso" loading="lazy" fetchpriority="low" decoding="async">
-      
-      <div class="card-media-dots"><button type="button" class="media-dot active" data-indice="0" aria-label="Ver foto 1"></button><button type="button" class="media-dot" data-indice="1" aria-label="Ver foto 2"></button></div>
-    </div>
-  
-      <div class="card-body">
-        
-        <h3>Photocards Lana Del Rey Ultraviolence</h3>
-        <p class="desc">Photocards de 5,5 x 8,5 cm, impresas por ambos lados y laminadas. Elige el set completo o una photocard suelta.</p>
-        
-        
-      <div class="opcion">
-        <label>Formato</label>
-        
-    <select data-prod="photocards-lana-del-rey-ultraviolence" data-opcion="Formato" aria-label="Formato de Photocards Lana Del Rey Ultraviolence">
-      <option value="Set completo (9 photocards)" selected="">Set completo (9 photocards)</option><option value="Suelta">Suelta</option>
-    </select>
-  
-      </div>
-    
-      <div class="opcion">
-        <label>Número</label>
-        
-    <select data-prod="photocards-lana-del-rey-ultraviolence" data-opcion="Número" aria-label="Número de Photocards Lana Del Rey Ultraviolence" data-depende-de="Formato">
-      <option value="Todas" selected="">Todas</option>
-    </select>
-  
-      </div>
-    
-        
-        
-        <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="photocards-lana-del-rey-ultraviolence">$3.890</span><span class="precio-unidad" data-unidad-de="photocards-lana-del-rey-ultraviolence" hidden=""></span></span>
-          <button type="button" class="add-btn" onclick="agregarAlCarrito('photocards-lana-del-rey-ultraviolence')">Agregar</button>
-        </div>
-      </div>
-    </article>
-  </div></div></section><section class="categoria" id="sabrina-carpenter"><div class="wrap"><h2>Photocards Sabrina Carpenter</h2><div class="grid grid-compacta">
-  <article class="card" data-card-id="photocards-sabrina-carpenter-modelo-1">
-      
-    <div class="card-media" data-media-de="photocards-sabrina-carpenter-modelo-1" data-imagenes="[&quot;imagenes/photocards-sabrina-carpenter-modelo-1-set-completo.webp&quot;,&quot;imagenes/photocards-sabrina-carpenter-modelo-1-medidas-material.webp&quot;]">
-      <img data-imagen-de="photocards-sabrina-carpenter-modelo-1" src="imagenes/photocards-sabrina-carpenter-modelo-1-set-completo.webp" data-respaldo="imagenes/photocards-sabrina-carpenter-modelo-1-set-completo.webp" alt="Set completo de 9 photocards de Sabrina Carpenter Modelo 1, con frente y reverso" loading="lazy" fetchpriority="low" decoding="async">
-      
-      <div class="card-media-dots"><button type="button" class="media-dot active" data-indice="0" aria-label="Ver foto 1"></button><button type="button" class="media-dot" data-indice="1" aria-label="Ver foto 2"></button></div>
-    </div>
-  
-      <div class="card-body">
-        
-        <h3>Photocards Sabrina Carpenter Modelo 1</h3>
-        <p class="desc">Photocards de 5,5 x 8,5 cm, impresas por ambos lados y laminadas. Elige el set completo o una photocard suelta.</p>
-        
-        
-      <div class="opcion">
-        <label>Formato</label>
-        
-    <select data-prod="photocards-sabrina-carpenter-modelo-1" data-opcion="Formato" aria-label="Formato de Photocards Sabrina Carpenter Modelo 1">
-      <option value="Set completo (9 photocards)" selected="">Set completo (9 photocards)</option><option value="Suelta">Suelta</option>
-    </select>
-  
-      </div>
-    
-      <div class="opcion">
-        <label>Número</label>
-        
-    <select data-prod="photocards-sabrina-carpenter-modelo-1" data-opcion="Número" aria-label="Número de Photocards Sabrina Carpenter Modelo 1" data-depende-de="Formato">
-      <option value="Todas" selected="">Todas</option>
-    </select>
-  
-      </div>
-    
-        
-        
-        <div class="card-foot">
-          <span class="precio-wrap"><span class="price" data-precio-de="photocards-sabrina-carpenter-modelo-1">$3.890</span><span class="precio-unidad" data-unidad-de="photocards-sabrina-carpenter-modelo-1" hidden=""></span></span>
-          <button type="button" class="add-btn" onclick="agregarAlCarrito('photocards-sabrina-carpenter-modelo-1')">Agregar</button>
-        </div>
-      </div>
+      <div class="zoom-panel" hidden="" aria-hidden="true"></div>
     </article>
   </div></div></section></div></main>
 
@@ -414,7 +278,7 @@
 
 <h2>Cómo pedir tus photocards</h2>
 <ol>
-  <li>Elige el set completo o una photocard suelta. Para una suelta, escoge el número que aparece en la foto del set.</li>
+  <li>Elige el set que quieres y después el set completo o una photocard suelta. Para una suelta, escoge el número que aparece en la foto del set.</li>
   <li>Agrégala al carrito y escoge cómo recibirla: envío estándar dentro de Santiago, envío por pagar a regiones o retiro en Maipú.</li>
   <li>Paga con tarjeta o con transferencia bancaria.</li>
   <li>Fabricamos tu pedido en 1 a 3 días hábiles y coordinamos el envío o el retiro.</li>
@@ -594,7 +458,7 @@
   </div>
 </aside>
 
-<script>window.CONFIG_PAGINA = {"compacta":true,"seccionActiva":"regalos","secciones":[{"id":"taylor-swift","titulo":"Photocards Taylor Swift","productos":["photocards-taylor-swift-1989","photocards-taylor-swift-folklore","photocards-taylor-swift-lover","photocards-taylor-swift-modelo-4"]},{"id":"billie-eilish","titulo":"Photocards Billie Eilish","productos":["photocards-billie-eilish-modelo-1"]},{"id":"lana-del-rey","titulo":"Photocards Lana Del Rey","productos":["photocards-lana-del-rey-lust-for-life","photocards-lana-del-rey-ultraviolence"]},{"id":"sabrina-carpenter","titulo":"Photocards Sabrina Carpenter","productos":["photocards-sabrina-carpenter-modelo-1"]}]};</script>
+<script>window.CONFIG_PAGINA = {"grande":true,"seccionActiva":"regalos","secciones":[{"id":"taylor-swift","titulo":"Photocards Taylor Swift","productos":["photocards-taylor-swift"]},{"id":"billie-eilish","titulo":"Photocards Billie Eilish","productos":["photocards-billie-eilish"]},{"id":"lana-del-rey","titulo":"Photocards Lana Del Rey","productos":["photocards-lana-del-rey"]},{"id":"sabrina-carpenter","titulo":"Photocards Sabrina Carpenter","productos":["photocards-sabrina-carpenter"]}]};</script>
 <script>
 // Carga los archivos de la tienda en orden (ya se pidieron desde la cabecera, ver más arriba).
 // Si algo falla, a los 6 segundos se muestra igual el resto de la página.
@@ -602,7 +466,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226g"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261226h"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");

@@ -295,11 +295,13 @@ function crearStickersPersonalizados() {
 // el archivo ocultos.js.
 // Campo opcional "alt": texto alternativo de la foto principal (lo leen los lectores de pantalla y Google Imágenes).
 // Si no lo pones, se usa el nombre del producto.
-// Photocards de K-pop y de cantantes (Fase 5): 34 sets, cada uno es un producto con 3 opciones: Formato (set completo o suelta), Número (la que aparece en
-// la foto del set; con el set completo siempre «Todas») y, solo en BTS Arirang y BLACKPINK Jump, Reverso. La suelta cuesta $500 en todos; el set completo
-// tiene el precio de su fila (no depende de cuántos integrantes tenga el grupo). Las fotos están en imagenes/<id>-set-completo.webp, -medidas-material.webp,
-// -reversos.webp (si hay reversos) y -01.webp, -02.webp… (una por número). "pagina": k = /photocards-kpop/, c = /photocards-cantantes/.
-// Para agregar un set: una fila nueva aquí, sus fotos en imagenes/ y su id en la lista de su página (CONFIG_PAGINA, dentro del HTML de la página).
+// Photocards de K-pop y de cantantes (Fase 5): 34 sets que se muestran como 10 productos, uno por artista (BTS, BLACKPINK, Taylor Swift…).
+// Cada producto tiene 3 opciones: Set (por ejemplo «Arirang»), Formato (set completo o una suelta) y Número (el de la foto del set; con el set completo siempre «Todas»).
+// En BTS Arirang y BLACKPINK Jump el reverso se elige en el mismo selector Set: «Arirang (reverso 1)» y «Arirang (reverso 2)».
+// La suelta cuesta $500 en todos; el set completo tiene el precio de su fila (no depende de cuántos integrantes tenga el grupo).
+// Las fotos están en imagenes/<id>-set-completo.webp, -medidas-material.webp, -reversos.webp (si hay reversos) y -01.webp, -02.webp… (una por número);
+// las tres primeras tienen su versión -grande.webp para el zoom. "pagina": k = /photocards-kpop/, c = /photocards-cantantes/.
+// Para agregar un set: una fila nueva aquí (con su artista) y sus fotos en imagenes/. Para un artista nuevo, además su id (photocards-<artista>) en la lista de su página (CONFIG_PAGINA, dentro del HTML de la página).
 const PHOTOCARDS_PRECIO_SUELTA = 500;
 const PHOTOCARDS_SETS = [
     { id:"photocards-bts-map-of-the-soul-7", artista:"BTS", set:"Map of the Soul 7", pagina:"k", cantidad:7, precioSet:2990 },
@@ -337,31 +339,47 @@ const PHOTOCARDS_SETS = [
     { id:"photocards-lana-del-rey-ultraviolence", artista:"Lana Del Rey", set:"Ultraviolence", pagina:"c", cantidad:9, precioSet:3890 },
     { id:"photocards-sabrina-carpenter-modelo-1", artista:"Sabrina Carpenter", set:"Modelo 1", pagina:"c", cantidad:9, precioSet:3890 },
 ];
-function crearSetPhotocards({ id, artista, set, pagina, cantidad, precioSet, numeros, reversos = [], regalo = false }) {
-  const TODAS = "Todas", base = `imagenes/${id}`;
-  const lista = numeros || rango(1, cantidad).map(n => n.padStart(2, "0"));
-  const formatoSet = `Set completo (${cantidad} photocards${regalo ? ", 1 de regalo" : ""})`;
-  const porNumero = {}; lista.forEach(n => { porNumero[n] = `${base}-${n.slice(0, 2)}.webp`; });
+function crearPhotocardsArtista(artista, filas) {
+  const TODAS = "Todas";
+  const slug = artista.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const sets = [], formatosPorSet = {}, numerosPorFormato = {}, precios = {}, listas = {}, alts = {}, porCombinacion = {}, sinZoom = [];
+  filas.forEach(f => {
+    const lista = f.numeros || rango(1, f.cantidad).map(n => n.padStart(2, "0")), base = `imagenes/${f.id}`;
+    const formatoSet = `Set completo (${f.cantidad} photocards${f.regalo ? ", 1 de regalo" : ""})`;
+    let formatoSuelta = `Suelta (1 de las ${f.cantidad}${f.numeros ? ", con nombre" : ""})`;
+    // Un formato siempre significa lo mismo (mismo precio y mismos números); si dos sets chocaran, se distingue con el nombre del set.
+    if (numerosPorFormato[formatoSuelta] && numerosPorFormato[formatoSuelta].join("|") !== lista.join("|")) formatoSuelta += ` de ${f.set}`;
+    numerosPorFormato[formatoSet] = [TODAS]; numerosPorFormato[formatoSuelta] = lista;
+    precios[formatoSet] = f.precioSet; precios[formatoSuelta] = PHOTOCARDS_PRECIO_SUELTA;
+    const fotos = [`${base}-set-completo.webp`, ...((f.reversos || []).length ? [`${base}-reversos.webp`] : []), `${base}-medidas-material.webp`];
+    const variantes = (f.reversos || []).length ? f.reversos.map(r => `${f.set} (${r.toLowerCase()})`) : [f.set];
+    variantes.forEach(valor => {
+      sets.push(valor); formatosPorSet[valor] = [formatoSet, formatoSuelta]; listas[valor] = fotos;
+      alts[valor] = `Set completo de ${f.cantidad} photocards de ${artista} ${f.set}, con frente y reverso`;
+      porCombinacion[`${valor}|${TODAS}`] = fotos[0];
+      lista.forEach(n => { const ruta = `${base}-${n.slice(0, 2)}.webp`; porCombinacion[`${valor}|${n}`] = ruta; if (!sinZoom.includes(ruta)) sinZoom.push(ruta); });
+    });
+  });
   return {
-    id, categoria: pagina === "k" ? "Photocards K-pop" : "Photocards cantantes",
-    nombre: `Photocards ${artista} ${set}`,
-    descripcion: "Photocards de 5,5 x 8,5 cm, impresas por ambos lados y laminadas. Elige el set completo o una photocard suelta.",
-    imagen: [`${base}-set-completo.webp`, ...(reversos.length ? [`${base}-reversos.webp`] : []), `${base}-medidas-material.webp`],
-    alt: `Set completo de ${cantidad} photocards de ${artista} ${set}, con frente y reverso`,
-    altNumero: `Photocard {numero} de ${artista} ${set}, con frente y reverso`,
-    galeriaConOpciones: true,
-    grupoPrecio: "Formato",
-    precios: { [formatoSet]: precioSet, "Suelta": PHOTOCARDS_PRECIO_SUELTA },
+    id: `photocards-${slug}`, categoria: filas[0].pagina === "k" ? "Photocards K-pop" : "Photocards cantantes",
+    nombre: `Photocards ${artista}`,
+    descripcion: `Photocards de ${artista} de 5,5 x 8,5 cm, impresas por ambos lados y laminadas. Sets: ${sets.join(", ")}. Elige el set completo o una photocard suelta.`,
+    imagen: listas[sets[0]], alt: alts[sets[0]],
+    vistaGrande: true,
+    fotosGrandes: { sufijo: "-grande", salvo: sinZoom },
+    galeriaPorOpcion: { opcion: "Set", listas, alts },
+    combinacionImagen: ["Set", "Número"], imagenesPorCombinacion: porCombinacion,
+    grupoPrecio: "Formato", precios,
     opciones: [
-      { nombre: "Formato", valores: [formatoSet, "Suelta"] },
-      { nombre: "Número", dependeDe: "Formato", valoresPorPadre: { [formatoSet]: [TODAS], "Suelta": lista } },
-      ...(reversos.length ? [{ nombre: "Reverso", valores: reversos }] : [])
+      { nombre: "Set", valores: sets },
+      { nombre: "Formato", dependeDe: "Set", valoresPorPadre: formatosPorSet, mantenerPorInicio: true },
+      { nombre: "Número", dependeDe: "Formato", valoresPorPadre: numerosPorFormato }
     ],
-    imagenesPorOpcion: { "Número": { [TODAS]: `${base}-set-completo.webp`, ...porNumero } },
-    ...(regalo ? { notaBoton: "Incluye 1 photocard de regalo" } : {}),
     personalizable: false
   };
 }
+// Los artistas salen de la tabla, en el orden en que aparecen.
+const PHOTOCARDS_ARTISTAS = [...new Set(PHOTOCARDS_SETS.map(f => f.artista))].map(a => crearPhotocardsArtista(a, PHOTOCARDS_SETS.filter(f => f.artista === a)));
 
 const TODOS_LOS_PRODUCTOS = [
 
@@ -737,23 +755,23 @@ const TODOS_LOS_PRODUCTOS = [
   // Calendario imantado 2027 con tus fotos: 12 tarjetas de 10 x 8 cm (una por mes) en 6 diseños dentro del mismo producto.
   // Envío gratis a TODO Chile con cualquier diseño ("desde" 1 unidad); "motivo" es lo que dice el carrito. "todoChile" hace que también
   // «Periferia / regiones» salga gratis (el cobro no cambia: ya es $0 en el sitio; solo cambia el texto, que antes decía «por pagar»).
-  // Las fotos están en imagenes/calendario-imantado-2027-<diseño>.webp (+ "-grande"); las del producto son las comunes a los 6 diseños.
+  // Las fotos están en imagenes/calendario-imantado-2027-v2-<diseño>.webp (+ "-grande"); las del producto son las comunes a los 6 diseños.
   { id:"calendario-imantado-2027", categoria:"Calendarios", nombre:"Calendario imantado 2027 con tus fotos",
     descripcion:"Calendario 2027 de 12 tarjetas de 10 x 8 cm, una por mes. Cada tarjeta se imprime en una hoja adhesiva pegada a un imán, con tus fotos, tus nombres y tus fechas marcadas. Elige entre 6 diseños y envíanos tus fotos después de pagar.",
-    imagen:["imagenes/calendario-imantado-2027-portada.webp","imagenes/calendario-imantado-2027-en-cordel.webp","imagenes/calendario-imantado-2027-en-escritorio.webp",
-            "imagenes/calendario-imantado-2027-en-refrigerador.webp","imagenes/calendario-imantado-2027-medidas.webp","imagenes/calendario-imantado-2027-personalizacion.webp"],
+    imagen:["imagenes/calendario-imantado-2027-v2-portada.webp","imagenes/calendario-imantado-2027-v2-en-cordel.webp","imagenes/calendario-imantado-2027-v2-en-escritorio.webp",
+            "imagenes/calendario-imantado-2027-v2-en-refrigerador.webp","imagenes/calendario-imantado-2027-v2-medidas.webp","imagenes/calendario-imantado-2027-v2-personalizacion.webp"],
     alt:"Calendario imantado 2027 con tus fotos: seis diseños de tarjetas mensuales de 10 por 8 cm (romántico, boda, familiar, bebé celeste, bebé rosado y viajes)",
     vistaGrande:true,
     fotosGrandes:{ sufijo:"-grande", salvo:[] },
     precioBase:14990,
     opciones:[ { nombre:"Diseño", valores:["Romántico","Boda","Familiar","Bebé celeste","Bebé rosado","Viajes"] } ],
     imagenesPorOpcion:{ "Diseño":{
-      "Romántico":"imagenes/calendario-imantado-2027-romantico.webp",
-      "Boda":"imagenes/calendario-imantado-2027-boda.webp",
-      "Familiar":"imagenes/calendario-imantado-2027-familiar.webp",
-      "Bebé celeste":"imagenes/calendario-imantado-2027-bebe-celeste.webp",
-      "Bebé rosado":"imagenes/calendario-imantado-2027-bebe-rosado.webp",
-      "Viajes":"imagenes/calendario-imantado-2027-viajes.webp"
+      "Romántico":"imagenes/calendario-imantado-2027-v2-romantico.webp",
+      "Boda":"imagenes/calendario-imantado-2027-v2-boda.webp",
+      "Familiar":"imagenes/calendario-imantado-2027-v2-familiar.webp",
+      "Bebé celeste":"imagenes/calendario-imantado-2027-v2-bebe-celeste.webp",
+      "Bebé rosado":"imagenes/calendario-imantado-2027-v2-bebe-rosado.webp",
+      "Viajes":"imagenes/calendario-imantado-2027-v2-viajes.webp"
     } },
     envioGratis:{ opcion:"Diseño", motivo:"con tu calendario imantado", todoChile:true, desde:{ "Romántico":1, "Boda":1, "Familiar":1, "Bebé celeste":1, "Bebé rosado":1, "Viajes":1 } },
     personalizable:true },
@@ -1015,8 +1033,8 @@ const TODOS_LOS_PRODUCTOS = [
     sinPrecio:true,
     personalizable:false },
 
-  // Photocards de K-pop y de cantantes: los 34 sets salen de la tabla PHOTOCARDS_SETS (más arriba).
-  ...PHOTOCARDS_SETS.map(crearSetPhotocards),
+  // Photocards de K-pop y de cantantes: un producto por artista; sus sets salen de la tabla PHOTOCARDS_SETS (más arriba).
+  ...PHOTOCARDS_ARTISTAS,
 
   { id:"album", categoria:"Álbum fotográfico", nombre:"Álbum fotográfico personalizado",
     descripcion:"Envía tus fotos y armamos tu álbum.",
@@ -1100,7 +1118,7 @@ const PAGINAS_DE_CATEGORIA = {
   "Llaveros": "llaveros-personalizados/",
   "Marcapáginas": "marcapaginas-personalizados/",
   "Libretas": "libretas/",
-  "Photocards": "photocards-personalizadas/",
+  "Photocards": "photocards-kpop/",
   "Photocards K-pop": "photocards-kpop/",
   "Photocards cantantes": "photocards-cantantes/",
   "Tarjetas de presentación": "tarjetas-de-presentacion/",

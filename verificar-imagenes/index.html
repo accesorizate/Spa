@@ -68,6 +68,8 @@
       [].concat(p.imagen || []).forEach(function (r) { anota(r, quien, g); });
       Object.keys(p.imagenesPorOpcion || {}).forEach(function (k) { Object.keys(p.imagenesPorOpcion[k]).forEach(function (v) { anota(p.imagenesPorOpcion[k][v], quien, g); }); });
       Object.keys(p.imagenesPorCombinacion || {}).forEach(function (k) { anota(p.imagenesPorCombinacion[k], quien, g); });
+      var gl = (p.galeriaPorOpcion && p.galeriaPorOpcion.listas) || {};
+      Object.keys(gl).forEach(function (k) { [].concat(gl[k]).forEach(function (r) { anota(r, quien, g); }); });
       if (p.imagenPlantilla) plantillas(p, p.imagenPlantilla).forEach(function (r) { anota(r, quien, g); });
     });
     if (typeof SECCIONES_PRINCIPALES !== "undefined") SECCIONES_PRINCIPALES.forEach(function (x) { anota(x.imagen, "Sección «" + x.nombre + "»"); });

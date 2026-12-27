@@ -754,14 +754,24 @@ function jsonEnAtributo(valor) { return JSON.stringify(valor).replace(/&/g, "&am
 function zoomConMouse() { return window.matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)").matches; }
 
 function usaVistaGrande(prod) {
-  // Solo en la página propia del producto (las listas, el inicio y las guías siguen con la tarjeta normal)
+  // Solo en la página propia del producto (las listas, el inicio y las guías siguen con la tarjeta normal).
+  // Una página con "grande: true" (las de photocards) usa la vista grande en cada producto de sus secciones: un producto por artista.
   return !!prod.vistaGrande && !prod.cantidadLibre && !prod.escalasPrecio && !PAGINA.guia && !PAGINA.hub
-    && Array.isArray(PAGINA.productos) && PAGINA.productos.includes(prod.id);
+    && ((Array.isArray(PAGINA.productos) && PAGINA.productos.includes(prod.id))
+      || (!!PAGINA.grande && (PAGINA.secciones || []).some(sec => (sec.productos || []).includes(prod.id))));
+}
+
+// "galeriaPorOpcion: { opcion:'Set', listas:{ valor: [fotos] }, alts:{ valor: texto } }": las fotos de portada cambian con la opción
+// (las fotos del set elegido en las photocards); si el valor no está en la lista, se usan las del producto.
+function portadaDeGaleria(prod, seleccion) {
+  const g = prod.galeriaPorOpcion;
+  const lista = g && g.listas && g.listas[seleccion[g.opcion]];
+  return [].concat(lista || prod.imagen || []);
 }
 
 // Fotos de la galería: la portada del producto y, al final, la de la variante elegida si no es una de ellas.
 function fotosDeGaleria(prod, seleccion) {
-  const portada = [].concat(prod.imagen || []);
+  const portada = portadaDeGaleria(prod, seleccion);
   const variante = listaImagenesProducto(prod, seleccion);
   const fotos = [...portada];
   variante.forEach(ruta => { if (!fotos.includes(ruta)) fotos.push(ruta); });
@@ -772,7 +782,7 @@ function fotosDeGaleria(prod, seleccion) {
 function altsDeGaleria(prod, galeria, seleccion) {
   const detalle = Object.entries(seleccion).map(([k, v]) => `${k}: ${formatoValorSeleccion(v)}`).join(", ");
   return galeria.fotos.map((_, i) =>
-    i >= galeria.portadas ? `${prod.nombre}, ${detalle}` : i === 0 ? (prod.alt || prod.nombre) : `${prod.nombre}, foto ${i + 1}`);
+    i >= galeria.portadas ? `${prod.nombre}, ${detalle}` : i === 0 ? ((prod.galeriaPorOpcion?.alts?.[seleccion[prod.galeriaPorOpcion.opcion]]) || prod.alt || prod.nombre) : `${prod.nombre}, foto ${i + 1}`);
 }
 
 function miniaturasHtml(prod, fotos, activa) {
@@ -1642,8 +1652,12 @@ function actualizarOpcionesDependientes(prod, contenedor, opcionCambiada, valorC
   prod.opciones.filter(op => op.dependeDe === opcionCambiada).forEach(op => {
     const sel = contenedor.querySelector(`select[data-opcion="${op.nombre}"]`);
     if (!sel) return;
-    const valorPrevio = sel.value;
-    sel.innerHTML = htmlOpciones(op.valoresPorPadre?.[valorCambiado] || [], valorPrevio);
+    const lista = op.valoresPorPadre?.[valorCambiado] || [];
+    let valorPrevio = sel.value;
+    // "mantenerPorInicio: true" (el Formato de las photocards): si el valor de antes ya no existe (cambia la cantidad entre paréntesis),
+    // se elige el que empieza igual: quien tenía «Suelta (1 de las 7)» sigue con «Suelta (1 de las 8)» al cambiar de set.
+    if (op.mantenerPorInicio && !lista.includes(valorPrevio)) { const inicio = String(valorPrevio).split(" (")[0]; valorPrevio = lista.find(v => v.split(" (")[0] === inicio) || valorPrevio; }
+    sel.innerHTML = htmlOpciones(lista, valorPrevio);
     actualizarOpcionesDependientes(prod, contenedor, op.nombre, sel.value, attrId);
   });
 
