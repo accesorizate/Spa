@@ -1,7 +1,8 @@
-ZIP 44 - FASE 2B (ajustes) + FASE 3 + FASE 4
-============================================
+ZIP 45 - FASE 2B (ajustes) + FASE 3 + FASE 4 + LIMPIA PIPAS
+==========================================================
 NO SUBIR TODAVIA: espera mi aprobacion (asi lo pediste).
-Este zip incluye TODO lo de los zips 41, 42 y 43 mas la fase 4. Si ya subiste el 41, el 42 o el 43, sube igual este 44 completo.
+Este zip incluye TODO lo de los zips 41 al 44 mas la seccion Limpia pipas. Si ya subiste alguno de esos, sube igual este 45 completo.
+OJO: la seccion Limpia pipas todavia NO tiene las 4 fotos de la flor eterna. Sube este zip solo cuando esas fotos esten listas (te las convierto y te armo el zip final), o sube el 44 si quieres publicar lo demas antes.
 
 Combos de San Valentin (ajustes que pediste)
 - Mariposas en la guata y Amor eterno: solo rosa, sin selector de flor. Precios fijos: $6.790 y $24.990.
@@ -32,6 +33,16 @@ Fase 4 (guia nueva)
 - /ideas/ (indice de guias): se agrego la guia con su descripcion, antes de "Prefieres ir directo a los productos?".
 - sitemap.xml: se agrego la URL de la guia (fecha 2026-12-27).
 - No se agrego enlace a la guia desde /photocards-personalizadas/ (no estaba en el plan). Si quieres, lo hacemos.
+
+Limpia pipas (seccion nueva)
+- Categoria "Limpia pipas" y pagina /limpia-pipas/ (title "Limpia pipas: flores eternas desde $1.590", H1 "Limpia pipas: flores eternas para regalar", migas Inicio > Regalos > Limpia pipas). Cuelga de la seccion Regalos: sale como tarjeta en /regalos-personalizados/ ("Desde $1.590", la portada pasa de 5 a 6 tarjetas) y en la busqueda. El menu de arriba no cambia.
+- Producto "Flor eterna" (id flor-eterna), precio segun el modelo: Gerbera $1.590 | Rosa $1.790 | Lirio de 5 petalos $1.790 | Lirio de 6 petalos $1.990. Sin foto del cliente (no es personalizable). Texto del plan: "Se hacen en colores estandar. Buscas otro color? Escribenos por WhatsApp." No se describe el material.
+- Fotos que debes enviar (1:1): flor-eterna-gerbera.webp, flor-eterna-rosa.webp, flor-eterna-lirio-5-petalos.webp, flor-eterna-lirio-6-petalos.webp (+ las "-grande" las genero yo). Mientras no existan, la tarjeta muestra el logo.
+- /regalos-de-san-valentin/: nueva seccion "Flores eternas" al final de los productos, con el texto del plan "Agrega una flor que no se marchita a tu regalo, desde $1.590." y la tarjeta de la flor (las photocards de esa pagina son solo texto, por eso la flor va despues de la ultima tarjeta de producto).
+- sitemap.xml: /limpia-pipas/ nueva; fecha 2026-12-27 en Regalos y San Valentin.
+- Para agregar mas productos (sets, limpia pipas sueltos...): catalogo.js tiene un comentario con los pasos, justo encima de la flor-eterna. Basta copiar el producto, cambiar id, nombre, descripcion, imagen y precio, y dejar categoria:"Limpia pipas": aparece solo en /limpia-pipas/.
+- Para esconder la seccion entera (por ejemplo mientras no estan las fotos), agrega esta linea en PRODUCTOS_OCULTOS de ocultos.js:   Categoria: Limpia pipas   (la tarjeta de Regalos y la seccion de San Valentin desaparecen solas).
+- El Worker NO cambia: lee los precios de precios.json, que el GitHub Action genera solo con la flor.
 
 Tecnico
 - tienda.js: precio de antes por opcion (preciosAntes), fotos por opcion en los combos y la nota de fotos de cada combo. Version de tienda.css/tienda.js: 20261227c en las 51 paginas.

@@ -906,6 +906,34 @@ const TODOS_LOS_PRODUCTOS = [
     ],
     personalizable:false },
 
+  // ===========================================================
+  // LIMPIA PIPAS (categoría nueva, página /limpia-pipas/)
+  // Hoy tiene un producto: la flor eterna. Para agregar más (sets de limpia pipas, limpia pipas sueltos, etc.):
+  //   1) copia el producto de abajo y pégalo debajo de él,
+  //   2) cambia id (sin espacios ni tildes), nombre, descripcion, imagen, alt y los precios,
+  //   3) deja categoria:"Limpia pipas": aparece solo en /limpia-pipas/ y se suma a "Regalos" (portada y búsqueda).
+  // Las fotos van en imagenes/ (cuadradas 1:1, .webp) y se piden con el nombre que escribas en "imagen".
+  // Si el producto es de un solo precio, borra grupoPrecio y precios y escribe precioBase:1500 (por ejemplo).
+  // Para esconder toda la sección (por ejemplo mientras no estén las fotos), agrega en ocultos.js la línea:  Categoría: Limpia pipas
+  // ===========================================================
+  // Flor eterna: el precio depende del modelo. Las fotos de cada modelo son las que se ven al elegirlo (la de gerbera es la principal).
+  { id:"flor-eterna", categoria:"Limpia pipas", nombre:"Flor eterna",
+    descripcion:"Una flor que no se marchita, para agregar a tu regalo o regalar sola. Elige el modelo: gerbera, rosa, lirio de 5 pétalos o lirio de 6 pétalos. Se hacen en colores estándar. ¿Buscas otro color? Escríbenos por WhatsApp.",
+    imagen:"imagenes/flor-eterna-gerbera.webp",
+    alt:"Flor eterna",
+    grupoPrecio:"Modelo",
+    precios:{ "Gerbera":1590, "Rosa":1790, "Lirio de 5 pétalos":1790, "Lirio de 6 pétalos":1990 },
+    opciones:[
+      { nombre:"Modelo", valores:["Gerbera","Rosa","Lirio de 5 pétalos","Lirio de 6 pétalos"] }
+    ],
+    imagenesPorOpcion:{ "Modelo":{
+      "Gerbera":"imagenes/flor-eterna-gerbera.webp",
+      "Rosa":"imagenes/flor-eterna-rosa.webp",
+      "Lirio de 5 pétalos":"imagenes/flor-eterna-lirio-5-petalos.webp",
+      "Lirio de 6 pétalos":"imagenes/flor-eterna-lirio-6-petalos.webp"
+    } },
+    personalizable:false },
+
   // Libretas: la primera es personalizada (el cliente envía su foto o diseño para la tapa). Después vienen las libretas con diseño listo,
   // una por tema (flores, mascotas, Navidad y princesas), con selector de diseño numerado: el cliente elige el número y envía la foto
   // que va en el marco de la tapa. Mismo tamaño y mismo precio que la libreta personalizada.
@@ -1244,6 +1272,7 @@ const PAGINAS_DE_CATEGORIA = {
   "Stickers personalizados": "stickers-personalizados/",
   "Llaveros": "llaveros-personalizados/",
   "Marcapáginas": "marcapaginas-personalizados/",
+  "Limpia pipas": "limpia-pipas/",
   "Libretas": "libretas/",
   "Photocards": "photocards-personalizadas/",
   "Photocards K-pop": "photocards-kpop/",
@@ -1285,7 +1314,7 @@ const SECCIONES_PRINCIPALES = [
     categorias:["Photocards","Photocards K-pop","Photocards cantantes"],
     imagen:"imagenes/photocards-personalizadas.webp", alt:"Photocards con retratos de jóvenes con camisa y corbata, una sostenida en la mano y varias apiladas" },
   { id:"regalos", nombre:"Regalos", href:"regalos-personalizados/",
-    categorias:["Libretas","Posters","Marcapáginas","Llaveros","Envoltorio de regalo","Etiquetas navideñas","Pizarra infantil","Álbum fotográfico","Encendedores"],
+    categorias:["Libretas","Posters","Marcapáginas","Limpia pipas","Llaveros","Envoltorio de regalo","Etiquetas navideñas","Pizarra infantil","Álbum fotográfico","Encendedores"],
     imagen:"imagenes/llaveros-personalizados-portada.webp", alt:"Tres llaveros acrílicos con fotos y diseños personalizados" },
   { id:"pymes", nombre:"Pymes", href:"pymes/",
     categorias:["Stickers personalizados","Imanes","Tarjetas de presentación"],
