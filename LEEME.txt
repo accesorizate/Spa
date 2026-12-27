@@ -1,62 +1,18 @@
-ENTREGA 5 — FASE 5: PÁGINAS DE PHOTOCARDS K-POP Y CANTANTES   (zip 35 de 4: el ÚLTIMO)
-=========================================================================================
+ENTREGA 5.1 — ZIP 36: FOTOS (calendario imantado con nombre nuevo + fotos grandes para el zoom de las photocards)
+=================================================================================================================
 
-ORDEN DE SUBIDA
-  Zips 32, 33, 34 y 35 (en cualquier orden, pero el 35 al final, porque trae las páginas).
-  Cada uno se sube a la RAÍZ del repositorio (donde están index.html, tienda.js y catalogo.js): arrastra ahí las carpetas del zip.
-  No entres antes a la carpeta "imagenes" de GitHub: si lo haces las fotos quedan en imagenes/imagenes/ y no se ven.
-  Este zip (35) trae 77 fotos y 7 archivos:
-    - tienda.js, tienda.css, catalogo.js, sitemap.xml
-    - photocards-kpop/index.html            (página nueva)
-    - photocards-cantantes/index.html       (página nueva)
-    - photocards-personalizadas/index.html  (la de la Entrega 4, ahora con las pestañas)
-    - imagenes/  →  77 fotos de TWICE, Billie Eilish y Sabrina Carpenter
-  LEEME.txt no hace falta subirlo. No tienes que tocar Cloudflare (el Worker no cambia); ocultos.js y pago-config.js no se tocan.
+QUÉ SUBIR: la carpeta imagenes/ de este zip (94 fotos .webp). Súbela a la RAÍZ del repositorio de GitHub (donde están index.html, tienda.js y catalogo.js):
+  1) En GitHub abre el repositorio, sin entrar a ninguna carpeta (se ven index.html, tienda.js, catalogo.js y la carpeta imagenes).
+  2) «Add file → Upload files» y arrastra la carpeta «imagenes» de este zip.
+  3) Baja y toca «Commit changes».
+IMPORTANTE: no entres antes a la carpeta imagenes de GitHub; si lo haces, las fotos quedan en imagenes/imagenes/ y el sitio no las encuentra.
 
-DESPUÉS DE SUBIR
-  1) Espera el check verde de la Action que actualiza precios.json (GitHub → Actions, 1 o 2 minutos). Hasta entonces no pruebes comprar un set.
-  2) Ctrl + F5 en las páginas. Si algo no se ve, abre https://accesorizate.cl/verificar-imagenes/ (zip 31): te dice cuáles fotos faltan.
+QUÉ TRAE
+  - 24 fotos del calendario imantado con nombre nuevo: calendario-imantado-2027-v2-portada.webp, ...-v2-boda.webp, etc. (12 y sus 12 versiones -grande).
+    Son las mismas fotos de antes; solo cambia el nombre. ¿Por qué? Las direcciones con el nombre anterior seguían mostrando el logo aunque las fotos ya estaban en GitHub:
+    lo más probable es que el sitio o Cloudflare guardó el error «no encontrado» de cuando todavía no estaban. Con un nombre nuevo eso no puede pasar.
+    Las fotos con el nombre anterior pueden quedarse en GitHub (no molestan) o borrarse cuando quieras.
+  - 70 fotos -grande de las photocards (set completo, reversos y medidas de cada set), para que se pueda hacer zoom y leer los números. Pesan 10 MB en total.
 
-QUÉ DEBES VER
-  1. https://accesorizate.cl/photocards-kpop/   (título de la pestaña: «Photocards K-pop: BTS, BLACKPINK, Stray Kids y TWICE | Accesorizate»)
-     - H1 «Photocards de K-pop», el texto de presentación del plan y, debajo, 3 pestañas: Photocards personalizadas | Photocards K-pop | Photocards de cantantes.
-     - 6 secciones: BTS, BLACKPINK, Stray Kids, TWICE, SEVENTEEN y EXO (26 sets). Las tarjetas son chicas, con la foto al lado,
-       de 2 en 2: en un computador se ven 2 arriba y 2 abajo; en celular, una bajo otra.
-     - Cada tarjeta: Formato (set completo o suelta), Número (con el set completo dice «Todas»; con suelta eliges el número de la foto)
-       y, solo en BTS Arirang y BLACKPINK Jump, Reverso 1 o 2. La suelta cuesta $500; el set, el precio de su ficha ($1.790 a $5.490).
-     - Al elegir un número, la foto cambia a esa photocard. Los puntitos bajo la foto pasan a la foto de reversos (si hay) y a la de medidas.
-       Al tocar la foto se abre grande, para leer los números del set.
-     - BTS Navidad: $2.990 y dice «Incluye 1 photocard de regalo».
-     - Más abajo: Medidas, papel y terminación / Cómo pedir tus photocards / Preguntas frecuentes (las 5 del plan) /
-       «¿Quieres una photocard con tu propia foto?» con el enlace a /photocards-personalizadas/.
-  2. https://accesorizate.cl/photocards-cantantes/   (título: «Photocards de Taylor Swift, Billie Eilish y Lana Del Rey | Accesorizate»)
-     - 4 secciones: Taylor Swift, Billie Eilish, Lana Del Rey y Sabrina Carpenter (8 sets), igual que K-pop.
-  3. https://accesorizate.cl/photocards-personalizadas/  → ahora tiene las 3 pestañas bajo el texto de presentación.
-  4. Carrito: agrega una suelta (por ejemplo BTS Arirang, suelta, número 03, Reverso 2) → $500 con su foto del 03; con retiro el total es $500;
-     con envío estándar suma $3.000 (las photocards no tienen envío gratis). Un set completo se cobra a su precio.
-  5. Buscador: «arirang» o «blackpink» encuentra los sets.
-
-LO QUE ESTA ENTREGA INCLUYE
-  - Los 34 sets como productos (catalogo.js), con los nombres, precios, números y fotos de tu archivo catalogo-photocards.json (comprobado uno a uno).
-    Para agregar un set más, basta una fila en la tabla PHOTOCARDS_SETS de catalogo.js.
-  - Categorías «Photocards K-pop» y «Photocards cantantes» (páginas de categoría y sección Regalos).
-  - Los 34 sets ya están en la lista de precios del cobro (precios.json la genera la Action): el Worker de Cloudflare cobra el precio correcto
-    y rechaza combinaciones inválidas (set con número suelto, suelta con «Todas», Arirang/Jump sin reverso, etc.).
-  - Las fotos se descargan solo cuando hace falta: al abrir la página se cargan las fotos principales de los sets; las de cada número, los reversos
-    y las medidas, cuando la clienta las elige o las mira.
-  - Vista compacta (la de las 2 columnas) y foto ampliada al tocarla; pestañas entre las 3 páginas de photocards.
-  - Datos para Google: migas de pan en las 2 páginas nuevas; sin precio de producto (los precios varían por set).
-  - sitemap.xml: las 2 páginas nuevas y /photocards-personalizadas/ con fecha de hoy.
-  - Código nuevo: las 3 páginas de photocards piden tienda.js y tienda.css de la versión 20261226g; las demás páginas no hay que volver a subirlas.
-
-DECISIONES QUE TOMÉ (avísame si prefieres otra cosa)
-  - Solo subí la foto de tamaño normal (1000 x 1000, menos de 120 KB). Las tarjetas son chicas, así que no hace falta la versión «grande»
-    y las 347 fotos caben en 4 zips en vez de 8.
-  - Las preguntas frecuentes son exactamente las 5 del plan. No agregué las de envío y pago que sí tiene /photocards-personalizadas/.
-  - «Medidas, papel y terminación»: el plan no trae el texto para estas páginas. Puse medida, papel glossy de 260 g, impresión por ambos lados y laminado
-    con puntas redondeadas, igual que en las personalizadas. ¿Las photocards de K-pop y cantantes son del mismo papel? Si no, dime y lo cambio.
-  - «Cómo pedir tus photocards» (4 pasos) y el párrafo de «¿Quieres una photocard con tu propia foto?»: los escribí con datos que ya están en el sitio
-    (elegir set o suelta, envío estándar / regiones / retiro, tarjeta o transferencia, 1 a 3 días hábiles). Revísalos.
-  - Todavía no hay enlaces desde el inicio ni desde /regalos-personalizados/ hacia las 2 páginas nuevas: eso es la Fase 6. Por ahora se llega por las
-    pestañas, el buscador y Google (sitemap).
-  - Sin opiniones: no hay reseñas reales de photocards, así que no puse ninguna.
+ORDEN: primero este zip (36) y después el 37 (las páginas y el código). Estas fotos no cambian nada por sí solas: se empiezan a ver cuando subes el 37.
+No hay que tocar Cloudflare.
