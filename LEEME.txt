@@ -1,23 +1,24 @@
-ZIP 48 - FASE 2 (pagina /cuadros-personalizados/aniversario/)
-============================================================
-Este zip incluye TODO lo de los zips 41 al 47 mas la Fase 2. Si ya subiste el 46 o el 47, basta con subir este 48 completo (lo que no cambia queda igual).
-Sigues revisando al final, asi que NO hay nada que redirigir todavia. No toca ocultos.js, pago-config.js, opiniones.js ni precios.json. No cambia precios, stock, envios, el boton de WhatsApp ni el carrito. El worker no cambia.
+ZIP 49 - FASE 3 (pagina /cuadros-personalizados/collage/)
+==========================================================
+Este zip incluye TODO lo de los zips 41 al 48 mas la Fase 3. Si ya subiste el 48, basta con subir este 49 completo (lo que no cambia queda igual).
+Sigues revisando al final, asi que NO hay nada que redirigir todavia. No toca ocultos.js, pago-config.js, opiniones.js ni precios.json. No cambia precios, stock, envios, el boton de WhatsApp ni el carrito. El worker no cambia. tienda.js y tienda.css tampoco cambian (el estilo de la pagina nueva va dentro de la propia pagina, asi no hay que cambiar la version del CSS en todo el sitio).
 
-QUE HAY DE NUEVO (solo Fase 2)
-- Pagina nueva: /cuadros-personalizados/aniversario/ (carpeta cuadros-personalizados/aniversario/index.html). Usa el MISMO producto cuadro-enamorados (19 disenos, 4 tamanos, 7 marcos, mismos precios y mismo stock). El producto sigue tambien en San Valentin, asi se vende todo el ano.
-- Title: "Cuadro de aniversario personalizado con fotos desde $9.990". Meta description: la del plan (160 caracteres). H1: "Cuadro de aniversario personalizado con sus fotos". Introduccion: la del plan.
-- Encabezados como el plan: "Elige tu cuadro" (el producto), "Ideas de cuadros de aniversario" (con H3 Primer aniversario / Aniversario de matrimonio / Aniversario de pololeo), "Que fotos elegir", "Tamanos, marcos y precios", "Como pedir tu cuadro de aniversario" y "Preguntas frecuentes".
-- Textos propios: ninguna frase de las secciones nuevas se repite con San Valentin (lo comprobe con una prueba automatica). Las partes de envios, pago y pasos para pedir son los mismos datos de la tienda que ya salen en las demas paginas de cuadros. No invente resenas, cantidad de fotos por diseno ni medidas: dice solo lo que ya esta en la tienda (algunos disenos con una foto grande, otros con varias; los 19 son verticales).
-- Enlaza al cuadro Spotify (/cuadros-personalizados/spotify/) y a la pagina principal de cuadros (con el texto "cuadros personalizados con fotos"). No enlaza a /por-ocasion/.
-- Datos de producto (para Google): precio real $9.990 (el mas bajo del catalogo), sin calificaciones ni resenas. Migas: Inicio > Cuadros > Cuadro de aniversario. Foto para compartir: la de "Nuestra Historia".
-- Sitemap: se agrega la pagina nueva (fecha 2026-12-27) y se actualiza la fecha de las paginas que cambiaron.
+QUE HAY DE NUEVO (solo Fase 3)
+- Pagina nueva: /cuadros-personalizados/collage/ (carpeta cuadros-personalizados/collage/index.html).
+- Title: "Cuadros collage con tus fotos desde $9.990". Meta description: la del plan (156 caracteres). H1: "Cuadros collage personalizados con tus fotos".
+- H2 en el orden del plan: Collage para parejas / Collage de cumpleanos / Collage familiar / Cuantas fotos lleva cada diseno / Tamanos, marcos y precios / Como elegir las fotos / Preguntas frecuentes.
+- Muestra 63 disenos con 4 fotos o mas, cada uno con su miniatura, numero, orientacion (vertical u horizontal), rango de fotos y texto alternativo propio (distinto en cada uno, sin marcas ni personajes con derechos). Tocar un diseno lleva a la pagina de su cuadro. Son: Enamorados 14, San Valentin 6, Cumpleanos 1 (solo el 4), Dia de la Madre 9, Dia del Padre 9, Dia del Nino y de la Nina 14, Nacimiento 10.
+- La cantidad de fotos NO se publica exacta: va en 3 rangos (4 a 6, 7 a 12, mas de 12) porque en los mosaicos densos mi conteo es aproximado. Si me confirmas la lista (te mande el PDF para confirmar) la ajusto.
+- Dejados fuera a proposito: Funebre y Navidad (tema sensible / de temporada), Spotify (ninguno llega a 4 fotos) y los disenos con 1 a 3 fotos. Si quieres incluir Navidad o Funebre, lo agrego.
+- Precios: la tabla de la pagina sale del catalogo (desde $9.990 / $9.990 / $12.990 / $16.990) y los 7 cuadros tienen exactamente la misma tabla de precios. El stock sigue siendo compartido.
+- Textos propios: no repiten frases de 7 palabras de San Valentin, cumpleanos ni aniversario (prueba automatica). Envios y pago son los mismos datos de la tienda. No hay resenas inventadas ni medidas nuevas.
+- Enlaza a la pagina principal con el texto "cuadros personalizados con fotos". No enlaza a /por-ocasion/. Migas: Inicio > Cuadros > Cuadros collage.
 
 QUE CAMBIA EN OTRAS PAGINAS (solo enlaces)
-- catalogo.js: una sola linea: PAGINAS_DE_PRODUCTO["cuadro-enamorados"] ahora apunta a cuadros-personalizados/aniversario/ (antes a san-valentin/). "cuadro-sanvalentin" sigue en su pagina. La pagina de San Valentin no cambia: sigue con sus dos cuadros (enamorados y San Valentin).
-- /cuadros-personalizados/: la tarjeta "Enamorados" ahora lleva a aniversario (la de San Valentin sigue en la suya) y el texto de "Pareja" enlaza tambien al cuadro de aniversario.
-- /regalos-de-san-valentin/ y /cuadros-personalizados/por-ocasion/: la foto, el nombre y "Ver detalles" de la tarjeta de Enamorados ahora llevan a aniversario. Nada mas cambia.
-- La busqueda de la tienda tambien lleva "Cuadro personalizado enamorados" a la pagina nueva.
+- /cuadros-personalizados/: en el parrafo "Cuadros con varias fotos o con una sola" se agrego una frase con el enlace a "cuadros collage". Nada mas cambia.
+- Sitemap: se agrega /cuadros-personalizados/collage/ (fecha 2026-12-27). No se tocan las demas fechas.
+- Imagenes nuevas: 62 miniaturas (imagenes/...-diseno-N-miniatura.webp, 360 px, todas de 45 KB o menos; 1,9 MB en total), con carga diferida.
 
 PRUEBAS
-- Prueba nueva (ronda 8): 65 comprobaciones (archivos que cambian, textos exactos del plan, datos de producto, 15 precios tamano-marco iguales al catalogo en ambas paginas, carrito, stock igual en las dos paginas, tarjetas escritas = dibujadas, celular 360/390/430 sin desbordes, sin errores de JS).
-- Toda la bateria anterior en verde (se actualizo 1 prueba vieja que contaba 38 paginas con el aviso: ahora son 39 con la nueva). La revision de todas las paginas solo marca las meta descriptions largas de siempre (/fotografias/, /impresion-de-fotos/, /fotos-polaroid/ y /cuadros-personalizados/graduacion/).
+- Prueba nueva (ronda 9): 90 comprobaciones (archivos que cambian, textos exactos del plan, cada diseno en su lista y enlazado a su pagina, orientacion y rango, miniaturas livianas y con su tamano real, textos alternativos, tabla de precios = catalogo, 4 columnas en computador y 2 en celular, 360/390/430 sin desbordes, teclado, sin errores de JS).
+- Toda la bateria anterior en verde (se actualizo 1 prueba vieja que contaba las paginas con el aviso: ahora son 40). La revision de todas las paginas solo marca las meta descriptions largas de siempre.
