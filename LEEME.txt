@@ -1,117 +1,34 @@
-ZIP 46 - RONDA 6 (Flores eternas, Limpia pipas, combos en la portada, botones de San Valentin, guia de photocards, pixel de Meta)
-================================================================================================================
-NO SUBIR TODAVIA: espera mi aprobacion (asi lo pediste: "muestramelos antes de publicar").
-Este zip incluye TODO lo de los zips 41 al 45 mas los 7 cambios de esta ronda. Si ya subiste alguno de esos, sube igual este 46 completo.
-OJO: las 4 fotos de la flor eterna siguen sin estar. No las toque: las subes tu con los nombres que ya usa el catalogo
-(flor-eterna-gerbera.webp, flor-eterna-rosa.webp, flor-eterna-lirio-5-petalos.webp, flor-eterna-lirio-6-petalos.webp). Hasta entonces la tarjeta muestra el logo.
+ZIP 47 - RONDA 7 (pagina principal de Cuadros con tarjetas simples + galeria de los 20 disenos de cumpleanos)
+=============================================================================================================
+NO SUBIR TODAVIA: espera mi aprobacion (asi lo pediste: "muestramela y espera mi aprobacion"). No se publica ni se redirige nada.
+Este zip incluye TODO lo de los zips 41 al 46 mas los 2 cambios de esta ronda. Si ya subiste el 46, sube igual este 47 completo (los archivos que no cambian quedan iguales).
+No toca ocultos.js, pago-config.js, opiniones.js, catalogo.js ni precios.json. No cambia precios, stock, envios, el boton de WhatsApp ni el carrito.
 
-1) /flores-eternas/ (pagina nueva con el contenido que tenia /limpia-pipas/)
-- Title: "Flores eternas de limpiapipas desde $1.590". H1: "Flores eternas para regalar". Migas: Inicio > Regalos > Flores eternas.
-- Meta description: "Flores eternas de limpiapipas: gerbera, rosa y lirio desde $1.590, para agregar a tu regalo. Envios a todo Chile o retiro en Maipu." (la escribi yo; cambiala si quieres).
-- El texto es el mismo de antes, salvo UNA frase que agregue para que calce con tu title: "Las nuestras son de limpiapipas." (primer parrafo). Si no la quieres, se borra y listo.
-- Entra al sitemap.xml (fecha 2026-12-27). La categoria del producto pasa a llamarse "Flores eternas" (catalogo.js): la tarjeta de /regalos-personalizados/, la seccion "Flores eternas" de San Valentin y los enlaces de "Mas productos" ahora llevan a /flores-eternas/. Precios y modelos NO cambian.
-- Para esconder las flores: en PRODUCTOS_OCULTOS de ocultos.js agrega la linea   Categoría: Flores eternas   (antes decia "Limpia pipas"; esa linea ya no sirve).
+A) /cuadros-personalizados/  (Fase 1 de INSTRUCCIONES-cuadros.md)
+- Title: "Cuadros personalizados con fotos: 157 disenos desde $9.990". H1 y texto de introduccion: los del plan.
+- Meta description: la del plan, pero sin la palabra "tus" ("...con fotos para aniversario...") porque con ella pasaba de 160 caracteres (tenia 161).
+- 12 tarjetas simples, escritas en el HTML (se ven aunque falle JavaScript): foto, nombre, cantidad de disenos, "Desde $X" y boton "Ver disenos". Sin menus de tamano, marco ni diseno.
+  Enamorados, San Valentin, Cumpleanos, Dia de la Madre, Dia del Padre, Dia del Nino, Nacimiento, Spotify, Graduacion, Funebre, Navidad y Cuadro + foto.
+- Cada boton lleva a la URL de hoy de ese cuadro. Enamorados y San Valentin abren la MISMA pagina (/cuadros-personalizados/san-valentin/, que hoy tiene los dos productos). Cuando hagamos la Fase 2 (/aniversario/), Enamorados pasa a la suya.
+- Cuadro + foto lleva "8 tamanos" y el boton dice "Ver tamanos" (no tiene disenos). Graduacion dice "12 disenos" y, en vez de precio, "Cotiza por WhatsApp".
+- La cantidad de disenos sale del catalogo (si agregas un diseno, la tarjeta se actualiza sola). Suman 157.
+- El "Desde" sale de los tamanos que tienen stock: si 20x30 y 21x29 se agotan, el "Desde" sube a $12.990; si se agotan todos los marcos de un cuadro, la tarjeta dice "Agotado por ahora". Tambien se recalcula con el stock en vivo (lo que queda despues de las ventas), sin recargar la pagina.
+- Una sola cuadricula: 2 tarjetas por fila en celular, 3 en tablet y 4 en computador. Los titulos H2 por grupo del plan ("Cuadros para parejas y aniversarios", "Cuadros de cumpleanos personalizados", etc.) estan en el HTML pero ocultos a la vista (los leen buscadores y lectores de pantalla): asi no quedan filas medio vacias en el celular. Si prefieres titulos visibles por grupo, se cambia rapido.
+- Botones de salto (estilo photocards): Pareja, Cumpleanos, Familia, Bebes, Musica, Graduacion, Recuerdo, Una sola foto. En celular se deslizan hacia el lado sin mover la pagina. (Navidad no lleva boton porque no estaba en tu lista.)
+- Navidad va al final y pasa a ser la primera tarjeta entre el 1 de octubre y el 25 de diciembre.
+- Textos: "Un cuadro para cada ocasion" (los textos de /por-ocasion/ por tipo de cuadro, con sus enlaces), "Tamanos, marcos y precios" (tabla: 20x30 desde $9.990, 21x29 desde $9.990, 30x40 desde $12.990, 33x48 desde $16.990; los precios salen del catalogo), "Cuadros con varias fotos o con una sola", "Pedidos reales y opiniones", "Como pedir tu cuadro" y "Preguntas frecuentes" (las de las dos paginas, sin repetir, mas "Cuanto cuesta un cuadro personalizado?").
+- "Pedidos reales y opiniones": por ahora solo enlaza a /pedidos-reales/. El opiniones.js que tengo esta vacio y no invento fotos ni resenas. Si me pasas las 3 fotos y las 3 opiniones de cuadros que quieres mostrar aqui, las agrego.
+- Ya no hay ningun enlace a /por-ocasion/ en esta pagina (en "Mas productos personalizados" lo cambie por Posters). /por-ocasion/ sigue existiendo igual y NO se redirige todavia. Las paginas de cada cuadro y /cuadros-con-foto/ no cambian (solo el numero de version de los archivos).
+- La foto que se comparte en redes (og:image) pasa a ser la de Enamorados ("Nuestra Historia"), en vez de la de Cuadro + foto. Ninguna tarjeta usa fotos de Navidad como portada.
 
-2) /limpia-pipas/ (portada de la categoria, oculta por ahora)
-- Es una portada con una tarjeta hacia Flores eternas ("Desde $1.590"). Tiene noindex, follow, NO esta en el sitemap y ninguna pagina enlaza a ella (ni el menu, ni Regalos, ni San Valentin).
-- Esta lista para sumar materiales y otros productos: dentro de la propia pagina (index.html de limpia-pipas, arriba del script) hay un comentario con los 4 pasos
-  (crear los productos con una categoria nueva, ponerle pagina en PAGINAS_DE_CATEGORIA, agregar su tarjeta en la lista "tarjetas" y, cuando quieras que salga en Google, cambiar noindex por index, agregarla al sitemap y enlazarla).
-  catalogo.js tiene un comentario resumido encima de la flor eterna.
-- En el menu de arriba, Regalos aparece resaltado pero no como "pagina actual" (pequeño ajuste en tienda.js: opcion "dentroDeSeccion").
-
-3) Fotos de las flores: sin cambios (ver arriba).
-
-4) Portada: primera diapositiva del carrusel "Combos de San Valentin desde $1.990" -> /regalos-de-san-valentin/
-- Imagen nueva: imagenes/inicio-combos-san-valentin.webp (1000x1000, 79 KB). La arme yo juntando las 6 fotos reales de los combos. Si prefieres otra, sube la tuya con ESE nombre y se reemplaza.
-- El "$1.990" se actualiza solo con el precio mas bajo de los combos que esten a la venta. Si escondes los combos (Categoría: Combos San Valentín en ocultos.js), la diapositiva desaparece sola y el carrusel sigue con las otras 5.
-- El carrusel pasa de 5 a 6 diapositivas (puntos y "n de 6" actualizados). Las otras 5 quedan igual y en el mismo orden.
-
-5) San Valentin: fila de botones bajo el titulo (Combos, Cuadros, Spotify, Llaveros, Fotos, Flores)
-- Usan el estilo de los botones de photocards (sobre el fondo vino llevan fondo claro). En celular se deslizan hacia el lado dentro de su fila, sin mover la pagina.
-- Si una seccion no esta (por ejemplo, escondes las flores), su boton desaparece solo.
-- Arreglo extra: el boton "Ver los regalos" de esa pagina te llevaba al inicio de la tienda en vez de bajar a los combos (la direccion #combos se leia desde la portada). Ahora baja a los combos.
-- En PC el margen de desplazamiento sube de 84 a 112 px para que el menu fijo no tape el titulo de cada seccion. Lo mismo para los titulos con ancla de las paginas de texto en PC (por ejemplo #meta y #medicion de la politica de privacidad).
-
-6) /photocards-personalizadas/ enlaza la guia /ideas/medidas-de-una-photocard/
-- 2 enlaces: un parrafo despues de "Medidas, papel y terminacion" y una frase en la pregunta "¿Que tamaño tienen las photocards?". No cambia nada mas de esa pagina.
-
-7) Pixel de Meta (APAGADO)
-- Todo esta en medicion.js. Arriba del archivo hay una linea:   var META_PIXEL_ID = "";   Mientras este vacia no se descarga nada de Meta, el aviso de cookies y la politica de privacidad se ven exactamente como hoy.
-- Para encenderlo: (a) pasame el ID y te armo el zip con todo listo (tambien actualizo la fecha de la politica), o (b) tu mismo, en GitHub, abre medicion.js, escribe el ID (solo numeros) entre las comillas y haz commit. El ID esta en Meta Events Manager > Origenes de datos > tu pixel.
-- Solo se activa si la persona acepta el aviso de cookies. Antes de aceptar: no se carga nada, no hay cookies ni peticiones a Facebook. Si rechaza o retira el permiso: no se carga o se deja de enviar (consent revoke) y se borran las cookies _fbp y _fbc.
-- Eventos: ViewContent (una tarjeta de producto vista mas de la mitad por 1 segundo, una vez por producto), AddToCart (agregar al carrito, con producto, cantidad y valor), Lead (cotizar por WhatsApp, con el producto) y Purchase (pago con tarjeta confirmado en la pagina de gracias: monto y productos; no se cuenta dos veces si se recarga). No se envian nombre, RUT, direccion, telefono, correo ni comentario. Se apaga la deteccion automatica de botones y datos de la pagina (autoConfig).
-- IMPORTANTE (en Meta, no en el sitio): deja APAGADA la "Coincidencia avanzada automatica" en Events Manager > tu pixel > Configuracion. Si estuviera encendida, Meta podria leer el correo y el telefono que la persona escribe en el carrito, y la politica dice que no los enviamos.
-- Las compras por transferencia (boton "Ya transferi, enviar comprobante") no se pueden medir como compra porque no hay confirmacion automatica. Se puede agregar despues un evento aparte.
-- Google Analytics sigue igual (los mismos eventos). "ver_producto" es solo de Meta.
-- Aviso de cookies cuando Meta esta encendido: primera visita -> un solo aviso "Usamos Google Analytics y el pixel de Meta (Facebook e Instagram)... Solo se activan si lo aceptas."; quien ya habia elegido por Analytics ve un aviso solo por Meta ("Ahora tambien usamos el pixel de Meta..."). Las dos elecciones se guardan por separado (medicionVisitas y medicionMeta).
-- Politica de privacidad: ya incluye la seccion "Pixel de Meta (Facebook e Instagram)" (oculta mientras este apagado) con los botones para permitir o no permitir, y la frase "El sitio no usa cookies de publicidad." cambia sola a "Las unicas cookies de publicidad son las del pixel de Meta, y solo si las aceptas" cuando se enciende. La fecha "Ultima actualizacion" se cambia al encenderlo.
+B) /cuadros-personalizados/cumpleanos/  (galeria de los 20 disenos)
+- Seccion nueva "Los 20 disenos de cumpleanos" debajo del producto: 2 por fila en celular y 4 en computador, cada foto con su numero y un texto alternativo propio que describe el diseno (sin inventar cantidad de fotos ni medidas).
+- Al tocar un diseno (o Enter con el teclado) se elige ese numero en el producto, la foto del producto cambia y la pagina sube hasta la compra. Si cambias el numero desde el menu de la tarjeta, la galeria marca el mismo diseno.
+- Sigue siendo UN solo producto, la misma URL y los mismos precios. Lo que ya tenia la pagina no cambia.
+- Imagenes livianas: 20 miniaturas nuevas de 360x509 px (unos 25 KB cada una, 532 KB en total), recortadas de las fotos del marco cafe sin el marco: imagenes/cuadro-cumpleanos-diseno-N-miniatura.webp. Cargan con carga diferida (loading=lazy).
+- La galeria se puede copiar a los otros cuadros con las mismas 3 piezas (bloque HTML + miniaturas + data-galeria-disenos="<codigo del producto>"); el codigo ya es generico.
 
 Tecnico
-- tienda.js / tienda.css: version 20261227d. medicion.js: version 20261227a. Se subieron en todas las paginas que los cargan.
-- tienda.js: portada "dentroDeSeccion", diapositivas con data-categoria (se quitan si la categoria esta oculta y toman el "desde $"), botones data-saltos (se quitan los de secciones que no existen), vista de producto para Meta y el codigo del producto en el ultimo pedido (para el evento Purchase).
-- gracias.html: la compra lleva el codigo de cada producto.
-- precios.json: el GitHub Action lo vuelve a generar solo; lo unico que cambia es la categoria de la flor. El Worker NO cambia (no hay que publicarlo de nuevo en Cloudflare).
-- 30 imagenes en imagenes/ (29 de los combos, de antes, y la diapositiva nueva).
-
-Como subir (cuando apruebes)
-1. Descomprime. Sube TODO el contenido a la raiz del repositorio en UN solo commit (la carpeta imagenes/ se mezcla con la que ya existe).
-2. Espera el check verde de "Actualizar precios.json".
-3. Ctrl+F5 en la web.
-4. Cuando tengas las 4 fotos de las flores, subelas a imagenes/ con los nombres de arriba (te las convierto si me las pasas).
-
-No se toco: ocultos.js, pago-config.js, opiniones.js, precios.json.
-
-Al terminar San Valentin: para esconder los combos (y su diapositiva), agrega esta linea en PRODUCTOS_OCULTOS de ocultos.js:   Categoría: Combos San Valentín
-La pagina /regalos-de-san-valentin/ sigue publicada.
-
-====================================================================================================
-LO DE LOS ZIPS 41 AL 45 (sigue incluido; se deja como referencia)
-OJO: en la parte de Limpia pipas, la categoria ahora se llama "Flores eternas" y la pagina es /flores-eternas/ (ver el punto 1 de arriba).
-====================================================================================================
-Este zip incluye TODO lo de los zips 41 al 44 mas la seccion Limpia pipas. Si ya subiste alguno de esos, sube igual este 45 completo.
-OJO: la seccion Limpia pipas todavia NO tiene las 4 fotos de la flor eterna. Sube este zip solo cuando esas fotos esten listas (te las convierto y te armo el zip final), o sube el 44 si quieres publicar lo demas antes.
-
-Combos de San Valentin (ajustes que pediste)
-- Mariposas en la guata y Amor eterno: solo rosa, sin selector de flor. Precios fijos: $6.790 y $24.990.
-- Nuestra cancion: cuadro Spotify 20x30 con marco Gris o Beige, $10.990.
-- Aniversario soñado y Amor eterno: eliges tamaño 20x30 o 21x29 (mismo precio) y los 4 colores de marco. Cada tamaño y color usa el stock de los demas cuadros.
-- Combos con cuadro: al elegir cuadro (Enamorados, San Valentin o Spotify) y numero de diseño, la tarjeta muestra ese diseño; detras van las laminas con todos los diseños, el afiche, las fotos reales y la caja.
-- Amor eterno: eliges el calendario (Romantico, Boda o Viajes) y la tarjeta muestra su foto. El envio gratis en Santiago se mantiene.
-- Fotos reales: se sumaron a la galeria de cada combo; la foto principal (afiche) no se reemplazo.
-- Precio normal tachado + % de descuento en los 6 combos (tambien en el carrito: "Con tus descuentos ahorras $X"):
-  Primer flechazo $2.280 -> $1.990 | Pololeo oficial $4.570 -> $4.290 | Mariposas $7.360 -> $6.790 | Nuestra cancion $12.480 -> $10.990 | Aniversario $13.270 -> $12.490 | Amor eterno $26.770 -> $24.990.
-  El precio normal es la suma de las partes a los precios de hoy (rosa a $1.790). Si cambias el precio de un llavero, cuadro, etc., cambia tambien "precioAntes" del combo en catalogo.js (cada uno tiene la cuenta en un comentario).
-
-Photocards (K-pop y cantantes)
-- Los sets completos muestran el precio de las photocards sueltas tachado: por ejemplo BTS de 7, $3.500 -> $2.990 (-14,6%). Las sueltas ($500) no llevan descuento.
-- En los sets con una photocard de regalo, el precio normal cuenta solo las que se cobran (BTS Navidad: 7 x $500 = $3.500).
-- Solo se muestra; el Worker sigue cobrando el precio de siempre.
-
-Fase 3 (textos que acercan los productos a San Valentin)
-- /cuadros-personalizados/san-valentin/: title (y og:title) "Cuadro de San Valentin con sus fotos desde $9.990". El H1 no cambia. En "Si prefieres un regalo mas pequeño..." se agrego un enlace a /regalos-de-san-valentin/ junto al de los llaveros.
-- /llaveros-personalizados/, /fotos-polaroid/, /cuadros-personalizados/spotify/ y /photocards-personalizadas/: se agrego el texto de tu plan (sin cambiar title ni H1). En llaveros, el parrafo de una frase que habia bajo "Llavero con foto de pareja" quedo reemplazado por el texto del plan (decia lo mismo).
-- sitemap.xml: fecha 2026-12-27 en esas 5 paginas.
-
-Fase 4 (guia nueva)
-- /ideas/medidas-de-una-photocard/ (pagina nueva). Title y H1: "Medidas de una photocard y como preparar tu foto". Meta description del plan: "Una photocard mide 5,5 x 8,5 cm. Aprende a elegir la foto, preparar el frente y el reverso, y descarga gratis la plantilla para imprimir."
-- Secciones (H2): Cuanto mide una photocard / Como elegir la foto / Como usar la plantilla / Frente y reverso / Preguntas frecuentes.
-- Enlaza a la plantilla /descargas/plantilla-photocard-5-5x8-5.pdf y a /photocards-personalizadas/ (tambien a K-pop, cantantes y Polaroid).
-- Solo usa datos que ya estan en la web: 5,5 x 8,5 cm, papel glossy 260 g, laminado brillante, puntas redondeadas, $800 base, sin pedido minimo, reverso incluido, y lo que dice el PDF de la plantilla (linea de corte y zona segura). No se inventaron precios, medidas ni plazos.
-- /ideas/ (indice de guias): se agrego la guia con su descripcion, antes de "Prefieres ir directo a los productos?".
-- sitemap.xml: se agrego la URL de la guia (fecha 2026-12-27).
-- No se agrego enlace a la guia desde /photocards-personalizadas/ (no estaba en el plan). Si quieres, lo hacemos.
-
-Limpia pipas (seccion nueva)
-- Categoria "Limpia pipas" y pagina /limpia-pipas/ (title "Limpia pipas: flores eternas desde $1.590", H1 "Limpia pipas: flores eternas para regalar", migas Inicio > Regalos > Limpia pipas). Cuelga de la seccion Regalos: sale como tarjeta en /regalos-personalizados/ ("Desde $1.590", la portada pasa de 5 a 6 tarjetas) y en la busqueda. El menu de arriba no cambia.
-- Producto "Flor eterna" (id flor-eterna), precio segun el modelo: Gerbera $1.590 | Rosa $1.790 | Lirio de 5 petalos $1.790 | Lirio de 6 petalos $1.990. Sin foto del cliente (no es personalizable). Texto del plan: "Se hacen en colores estandar. Buscas otro color? Escribenos por WhatsApp." No se describe el material.
-- Fotos que debes enviar (1:1): flor-eterna-gerbera.webp, flor-eterna-rosa.webp, flor-eterna-lirio-5-petalos.webp, flor-eterna-lirio-6-petalos.webp (+ las "-grande" las genero yo). Mientras no existan, la tarjeta muestra el logo.
-- /regalos-de-san-valentin/: nueva seccion "Flores eternas" al final de los productos, con el texto del plan "Agrega una flor que no se marchita a tu regalo, desde $1.590." y la tarjeta de la flor (las photocards de esa pagina son solo texto, por eso la flor va despues de la ultima tarjeta de producto).
-- sitemap.xml: /limpia-pipas/ nueva; fecha 2026-12-27 en Regalos y San Valentin.
-- Para agregar mas productos (sets, limpia pipas sueltos...): catalogo.js tiene un comentario con los pasos, justo encima de la flor-eterna. Basta copiar el producto, cambiar id, nombre, descripcion, imagen y precio, y dejar categoria:"Limpia pipas": aparece solo en /limpia-pipas/.
-- Para esconder la seccion entera (por ejemplo mientras no estan las fotos), agrega esta linea en PRODUCTOS_OCULTOS de ocultos.js:   Categoria: Limpia pipas   (la tarjeta de Regalos y la seccion de San Valentin desaparecen solas).
-- El Worker NO cambia: lee los precios de precios.json, que el GitHub Action genera solo con la flor.
-
-Tecnico
-- tienda.js: precio de antes por opcion (preciosAntes), fotos por opcion en los combos y la nota de fotos de cada combo. Version de tienda.css/tienda.js: 20261227c en las 51 paginas.
-- Se reescribieron las tarjetas escritas en el HTML de /regalos-de-san-valentin/, /photocards-kpop/ y /photocards-cantantes/ (son las mismas que dibuja la tienda).
-- 29 imagenes nuevas en imagenes/ (afiches, fotos reales, caja y portada de los combos).
+- tienda.js / tienda.css: version 20261227e (se subio en todas las paginas que los cargan). medicion.js: version 20261227a (igual que antes).
+- tienda.js: portadas con "grupos" (id de salto, boton y cantidad de disenos), "Desde" con stock vivo y "Agotado por ahora", tabla de precios por tamano (data-precio-tamano) y galeria de disenos (data-galeria-disenos).
+- Pruebas: 156 nuevas (ronda 7) y toda la bateria anterior en verde (se actualizaron 3 pruebas viejas que miraban la portada antigua de Cuadros o el numero de version). La revision de todas las paginas solo marca las 4 meta descriptions largas de siempre (/fotografias/, /impresion-de-fotos/, /fotos-polaroid/ y /cuadros-personalizados/graduacion/).

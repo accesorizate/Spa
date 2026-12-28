@@ -604,6 +604,8 @@ function productosDeTarjeta(t) {
   return productos.filter(p => (t.categorias || []).includes(p.categoria));
 }
 function etiquetaDesde(lista) {
+  // Un cuadro cuyos marcos están todos agotados no muestra precio: dice que está agotado (hoy).
+  if (lista.length && lista.every(productoAgotado)) return `<span class="desde sin-precio">Agotado por ahora</span>`;
   const precios = lista.filter(p => !p.sinPrecio && !p.proximamente).map(precioDesde).filter(n => n > 0);
   if (precios.length) return `<span class="desde">Desde ${formatoCLP(Math.min(...precios))}</span>`;
   return `<span class="desde sin-precio">${lista.every(p => p.proximamente) ? "Próximamente" : "Cotiza por WhatsApp"}</span>`;
@@ -612,22 +614,38 @@ function hrefDeTarjeta(href) {
   // Un enlace a un lugar de esta misma página (#imanes) lleva la dirección de la página: las páginas usan <base href="/">.
   return href.startsWith("#") ? location.pathname + href : href;
 }
+// «Número de diseño» de los cuadros: cuántos diseños tiene la tarjeta (suma de sus productos).
+function cantidadDeDisenos(lista) {
+  return lista.reduce((n, p) => { const op = (p.opciones || []).find(o => o.nombre === "Número de diseño"); return n + (op ? op.valores.length : 0); }, 0);
+}
 function renderTarjetaPortada(t, lista, prioridad) {
   const primero = lista[0];
   const foto = t.imagen || listaImagenesProducto(primero, valoresPorDefecto(primero), { priorizarPortada: true })[0];
   const carga = prioridad ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
   // En el inicio las tarjetas van bajo un título H2 ("Elige qué quieres personalizar"), así que llevan H3; en las portadas van justo bajo el H1, así que llevan H2.
-  const h = PAGINA.inicio ? "h3" : "h2";
-  return `<a class="tarjeta-portada" href="${hrefDeTarjeta(t.href)}">
+  const h = PAGINA.inicio || PAGINA.grupos ? "h3" : "h2";
+  // Con "contarDisenos" el texto es «N diseños» y sale del catálogo; con "boton", la tarjeta lleva un botón (que es parte del enlace de toda la tarjeta).
+  const nDisenos = t.contarDisenos ? cantidadDeDisenos(lista) : 0;
+  const texto = nDisenos ? `${nDisenos} diseños` : t.texto;
+  return `<a class="tarjeta-portada"${t.id ? ` id="${t.id}"` : ""} href="${hrefDeTarjeta(t.href)}">
     <div class="tarjeta-portada-media"><img src="${foto}" data-respaldo="${imagenRespaldo(primero)}" alt="${t.alt || t.titulo}" ${carga} decoding="async"></div>
-    <div class="tarjeta-portada-body"><${h}>${t.titulo}</${h}>${t.texto ? `<p>${t.texto}</p>` : ""}${etiquetaDesde(lista)}</div>
+    <div class="tarjeta-portada-body"><${h}>${t.titulo}</${h}>${texto ? `<p>${texto}</p>` : ""}${etiquetaDesde(lista)}${t.boton ? `<span class="tarjeta-boton">${t.boton}</span>` : ""}</div>
   </a>`;
 }
-const tarjetasVisibles = (PAGINA.inicio
+const conProductos = tarjetas => tarjetas.map(t => ({ t, lista: productosDeTarjeta(t) })).filter(x => x.lista.length);
+// Portada con grupos (/cuadros-personalizados/): cada grupo lleva un título H2 (solo para buscadores y lectores de pantalla), su primera tarjeta lleva el
+// id del grupo (a ella bajan los botones de salto) y todas las tarjetas se ven en una sola cuadrícula. Un grupo con "primeroEntre": ["10-01", "12-25"]
+// (mes-día) pasa al comienzo mientras dure esa temporada y el resto del año va al final.
+const gruposVisibles = !(PAGINA.portada && PAGINA.grupos) ? null : PAGINA.grupos
+  .map(g => ({ g, items: conProductos(g.tarjetas || []) })).filter(x => x.items.length)
+  .map((x, i) => ({ ...x, i }))
+  .sort((a, b) => {
+    const enTemporada = x => { if (!x.g.primeroEntre) return false; const hoy = hoyEnChile().slice(5); return hoy >= x.g.primeroEntre[0] && hoy <= x.g.primeroEntre[1]; };
+    return (enTemporada(b) - enTemporada(a)) || (a.i - b.i);
+  });
+const tarjetasVisibles = gruposVisibles ? gruposVisibles.flatMap(x => x.items) : conProductos(PAGINA.inicio
     ? SECCIONES.map(s => ({ titulo: s.nombre, href: s.href, categorias: s.categorias, imagen: s.imagen, alt: s.alt }))
-    : PAGINA.portada ? (PAGINA.tarjetas || []) : [])
-  .map(t => ({ t, lista: productosDeTarjeta(t) }))
-  .filter(x => x.lista.length);
+    : PAGINA.portada ? (PAGINA.tarjetas || []) : []);
 if (esPortadaDeTarjetas && tarjetasVisibles.length) {
   let contenedor = document.getElementById("tarjetasPortada");
   if (!contenedor) {
@@ -635,8 +653,16 @@ if (esPortadaDeTarjetas && tarjetasVisibles.length) {
     contenedor.id = "tarjetasPortada";
     catalogoEl.prepend(contenedor);
   }
-  contenedor.className = `portada-tarjetas n-${tarjetasVisibles.length}`;
-  contenedor.innerHTML = tarjetasVisibles.map((x, i) => renderTarjetaPortada(x.t, x.lista, !!PAGINA.portada && i === 0)).join("");
+  if (gruposVisibles) {
+    contenedor.className = "portada-tarjetas portada-grupos";
+    let n = 0;
+    contenedor.innerHTML = gruposVisibles.map(({ g, items }) => `<section class="portada-grupo"><h2 class="solo-lectores">${g.titulo}</h2>${
+      items.map((x, j) => renderTarjetaPortada(j === 0 && g.id ? { ...x.t, id: g.id } : x.t, x.lista, n++ === 0)).join("")
+    }</section>`).join("");
+  } else {
+    contenedor.className = `portada-tarjetas n-${tarjetasVisibles.length}`;
+    contenedor.innerHTML = tarjetasVisibles.map((x, i) => renderTarjetaPortada(x.t, x.lista, !!PAGINA.portada && i === 0)).join("");
+  }
 }
 
 // Página de producto: una sola sección con los productos que ella nombra (los ocultos no aparecen).
@@ -1338,6 +1364,38 @@ function resumenDePrecios(prod) {
   if (texto) destinos.forEach(el => { el.textContent = texto; });
 })();
 
+// Tabla de precios de /cuadros-personalizados/: cada celda con data-precio-tamano="20x30" lleva el precio más bajo de ese tamaño entre los cuadros
+// por ocasión, sin contar los marcos agotados (igual que el "Desde" de las tarjetas). El HTML trae escrito el valor de cuando se armó la página.
+function escribirPreciosPorTamano() {
+  const celdas = document.querySelectorAll("[data-precio-tamano]");
+  if (!celdas.length) return;
+  const cuadros = productos.filter(p => p.categoria === "Cuadros personalizados" && p.preciosPorCombinacion && p.marco);
+  celdas.forEach(el => {
+    const tamano = el.dataset.precioTamano;
+    const precios = [];
+    cuadros.forEach(p => Object.entries(p.preciosPorCombinacion).forEach(([clave, precio]) => {
+      const [t, color] = clave.split("|");
+      if (t !== tamano) return;
+      if (hayStock && marcoAgotado(p, { ...valoresBase(p), Tamaño: t, "Color del marco": color })) return;
+      precios.push(precio);
+    }));
+    if (precios.length) el.textContent = `desde ${formatoCLP(Math.min(...precios))}`;
+    else if (cuadros.length) el.textContent = "Agotado por ahora";
+  });
+}
+escribirPreciosPorTamano();
+// Con el stock vivo (lo que queda después de las ventas) el "Desde" de las tarjetas y de la tabla de precios se vuelve a calcular.
+function actualizarDesdeDePortada() {
+  const cont = document.getElementById("tarjetasPortada");
+  if (cont && gruposVisibles) {
+    cont.querySelectorAll(".tarjeta-portada").forEach((a, i) => {
+      const x = tarjetasVisibles[i], actual = a.querySelector(".desde");
+      if (x && actual) actual.outerHTML = etiquetaDesde(x.lista);
+    });
+  }
+  escribirPreciosPorTamano();
+}
+
 // -- Navidad: cuenta regresiva de las fechas límite (solo en /navidad/, donde hay elementos con data-plazo) --
 // La fecha de hoy se toma en horario de Chile, sin importar la zona horaria de quien mira la página.
 function hoyEnChile() {
@@ -1682,6 +1740,38 @@ document.querySelectorAll("[data-plazo]").forEach(el => {
 document.querySelectorAll("[data-saltos]").forEach(nav => {
   nav.querySelectorAll("a").forEach(a => { const id = (a.hash || "").slice(1); if (id && !document.getElementById(id)) a.remove(); });
   if (!nav.querySelector("a")) nav.remove();
+});
+
+// Galería de diseños de un cuadro (data-galeria-disenos="<código del producto>", por ejemplo en /cuadros-personalizados/cumpleanos/): al tocar un diseño
+// se elige ese número en la tarjeta de compra y la página va hasta ella (baja o sube). Es el mismo producto: el precio y el stock no cambian.
+document.querySelectorAll("[data-galeria-disenos]").forEach(galeria => {
+  const id = galeria.dataset.galeriaDisenos;
+  const tarjeta = () => document.querySelector(`.card[data-card-id="${id}"]`);
+  const selector = () => { const c = tarjeta(); return c ? c.querySelector('select[data-opcion="Número de diseño"]') : null; };
+  const aviso = galeria.querySelector("[data-galeria-aviso]");
+  const marcar = valor => galeria.querySelectorAll("[data-diseno]").forEach(b => {
+    const elegido = b.dataset.diseno === String(valor);
+    b.setAttribute("aria-pressed", elegido ? "true" : "false");
+    b.classList.toggle("elegido", elegido);
+  });
+  galeria.addEventListener("click", e => {
+    const boton = e.target.closest("[data-diseno]");
+    const sel = selector(), card = tarjeta();
+    if (!boton || !sel || !card) return;
+    sel.value = boton.dataset.diseno;
+    sel.dispatchEvent(new Event("change", { bubbles: true }));   // la tarjeta cambia la foto y el precio igual que con el menú
+    marcar(sel.value);
+    if (aviso) aviso.textContent = `Elegiste el diseño ${sel.value}. Ahora escoge el tamaño y el marco, y agrégalo al carrito.`;
+    const arriba = card.getBoundingClientRect().top + window.scrollY - (headerEl ? headerEl.offsetHeight : 0) - 12;
+    window.scrollTo({ top: Math.max(0, arriba), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    card.setAttribute("tabindex", "-1");
+    card.focus({ preventScroll: true });
+  });
+  document.addEventListener("change", e => {   // si el diseño se cambia desde el menú de la tarjeta, la galería también lo marca
+    if (e.target.matches(`select[data-prod="${id}"][data-opcion="Número de diseño"]`)) marcar(e.target.value);
+  });
+  const inicial = selector();
+  if (inicial) marcar(inicial.value);
 });
 
 // Vista de producto para la medición (solo el píxel de Meta la usa, y solo si la persona aceptó): una tarjeta cuenta como vista cuando se ve
@@ -2299,7 +2389,9 @@ function pedidosPropiosRecientes() {
 }
 function usaStockEnEstaPagina() {
   const conMarco = id => { const p = productos.find(x => x.id === id); return !!(p && p.marco); };
-  return carrito.some(l => conMarco(l.id)) || [...document.querySelectorAll(".card[data-card-id]")].some(c => conMarco(c.dataset.cardId));
+  // /cuadros-personalizados/ no tiene tarjetas de compra, pero su "Desde" y su tabla de precios dependen del stock.
+  return carrito.some(l => conMarco(l.id)) || [...document.querySelectorAll(".card[data-card-id]")].some(c => conMarco(c.dataset.cardId))
+    || (!!gruposVisibles && tarjetasVisibles.some(x => x.lista.some(p => p.marco)));
 }
 // Aplica lo que respondió el Worker. Devuelve true si tuvo que ajustar el carrito (y ya lo explicó en el aviso).
 function aplicarStockVivo(marcos) {
@@ -2310,6 +2402,7 @@ function aplicarStockVivo(marcos) {
     if (STOCK.get(clave) !== valor) { STOCK.set(clave, valor); cambio = true; }
   }
   if (!cambio) return false;
+  actualizarDesdeDePortada();
   if (edicion) { actualizarStockDeTarjetas(); return false; }   // con un producto a medio editar no se mueve el carrito
   const ajustado = aplicarStockAlCarrito();
   if (ajustado) guardarYRenderizarCarrito(); else renderizarCarrito();   // renderizarCarrito también actualiza las tarjetas

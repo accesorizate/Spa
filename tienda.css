@@ -281,6 +281,54 @@
     .portada-tarjetas.n-7, .portada-tarjetas.n-8 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 
+  /* Portada con grupos (/cuadros-personalizados/): una sola cuadrícula de tarjetas (2 por fila en celular, 3 en tableta y 4 en computador). Los títulos de cada
+     grupo (H2) solo los leen los buscadores y los lectores de pantalla; la primera tarjeta de cada grupo es a donde bajan los botones de salto. */
+  .solo-lectores { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .portada-grupo { display: contents; }
+  .tarjeta-portada[id] { scroll-margin-top: 120px; }
+  @media (min-width: 1280px) { .tarjeta-portada[id] { scroll-margin-top: 112px; } }
+  .tarjeta-portada .tarjeta-boton {
+    display: block; margin-top: 10px; padding: 9px 10px; text-align: center; font-size: 0.9rem; font-weight: 600;
+    border: 1px solid var(--accent); color: var(--accent); background: transparent;
+  }
+  .tarjeta-portada:hover .tarjeta-boton, .tarjeta-portada:focus-visible .tarjeta-boton { background: var(--accent); color: var(--accent-ink); }
+  @media (min-width: 720px) { .portada-tarjetas.portada-grupos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1000px) { .portada-tarjetas.portada-grupos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 400px) {
+    .portada-tarjetas.portada-grupos { gap: 10px; }
+    .portada-grupos .tarjeta-portada-body { padding: 10px 10px 12px; }
+    .portada-grupos .tarjeta-portada-body h3 { font-size: 0.98rem; }
+  }
+
+  /* Galería de diseños de un cuadro (cumpleaños): 2 por fila en celular y 4 en computador. Al tocar uno se elige en la tarjeta de compra. */
+  .galeria-disenos { padding: 40px 0 12px; border-top: 1px solid var(--line); }
+  .galeria-disenos h2 { font-size: 1.5rem; margin: 0 0 6px; }
+  .galeria-disenos .wrap > p { max-width: 62ch; color: var(--ink-soft); margin: 0 0 4px; }
+  .galeria-disenos-lista { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (min-width: 720px) { .galeria-disenos-lista { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
+  .galeria-disenos-lista button {
+    position: relative; display: block; width: 100%; margin: 0; padding: 0; border: 2px solid var(--line); background: var(--bg-alt);
+    cursor: pointer; font: inherit; color: inherit; line-height: 0;
+  }
+  .galeria-disenos-lista img { display: block; width: 100%; height: auto; aspect-ratio: 360 / 509; object-fit: cover; }
+  .galeria-numero {
+    position: absolute; left: 8px; top: 8px; min-width: 30px; height: 30px; padding: 0 8px; border-radius: 15px; box-sizing: border-box;
+    display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 600; line-height: 1;
+    background: rgba(32, 27, 24, 0.88); color: #FBFAF7;
+  }
+  .galeria-disenos-lista button:hover { border-color: var(--accent); }
+  .galeria-disenos-lista button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .galeria-disenos-lista button.elegido { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .galeria-disenos-lista button.elegido .galeria-numero { background: var(--accent); color: var(--accent-ink); }
+  .galeria-aviso { min-height: 1.5em; margin: 12px 0 0; font-size: 0.92rem; color: var(--accent); font-weight: 600; }
+  .card[tabindex="-1"]:focus { outline: none; }
+  /* Tabla de tamaños y precios de /cuadros-personalizados/: el tamaño y el precio no se parten; la lista de marcos sí. */
+  .tabla-precios tbody th, .tabla-precios td:last-child { white-space: nowrap; }
+  .tabla-precios td:nth-child(2) { white-space: normal; }
+  /* Botones de salto bajo la introducción de una página de categoría (/cuadros-personalizados/) */
+  .pagina-cat .saltos-seccion { margin-top: 18px; }
+  @media (max-width: 640px) { .pagina-cat .saltos-seccion { margin: 18px -24px 0; } }
+
   /* Resultados del buscador en el inicio y en las portadas */
   .resultados-busqueda { padding: 32px 0 20px; }
   .resultados-busqueda h2 { font-size: 1.3rem; margin-bottom: 16px; }
