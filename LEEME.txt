@@ -1,34 +1,23 @@
-ZIP 47 - RONDA 7 (pagina principal de Cuadros con tarjetas simples + galeria de los 20 disenos de cumpleanos)
-=============================================================================================================
-NO SUBIR TODAVIA: espera mi aprobacion (asi lo pediste: "muestramela y espera mi aprobacion"). No se publica ni se redirige nada.
-Este zip incluye TODO lo de los zips 41 al 46 mas los 2 cambios de esta ronda. Si ya subiste el 46, sube igual este 47 completo (los archivos que no cambian quedan iguales).
-No toca ocultos.js, pago-config.js, opiniones.js, catalogo.js ni precios.json. No cambia precios, stock, envios, el boton de WhatsApp ni el carrito.
+ZIP 48 - FASE 2 (pagina /cuadros-personalizados/aniversario/)
+============================================================
+Este zip incluye TODO lo de los zips 41 al 47 mas la Fase 2. Si ya subiste el 46 o el 47, basta con subir este 48 completo (lo que no cambia queda igual).
+Sigues revisando al final, asi que NO hay nada que redirigir todavia. No toca ocultos.js, pago-config.js, opiniones.js ni precios.json. No cambia precios, stock, envios, el boton de WhatsApp ni el carrito. El worker no cambia.
 
-A) /cuadros-personalizados/  (Fase 1 de INSTRUCCIONES-cuadros.md)
-- Title: "Cuadros personalizados con fotos: 157 disenos desde $9.990". H1 y texto de introduccion: los del plan.
-- Meta description: la del plan, pero sin la palabra "tus" ("...con fotos para aniversario...") porque con ella pasaba de 160 caracteres (tenia 161).
-- 12 tarjetas simples, escritas en el HTML (se ven aunque falle JavaScript): foto, nombre, cantidad de disenos, "Desde $X" y boton "Ver disenos". Sin menus de tamano, marco ni diseno.
-  Enamorados, San Valentin, Cumpleanos, Dia de la Madre, Dia del Padre, Dia del Nino, Nacimiento, Spotify, Graduacion, Funebre, Navidad y Cuadro + foto.
-- Cada boton lleva a la URL de hoy de ese cuadro. Enamorados y San Valentin abren la MISMA pagina (/cuadros-personalizados/san-valentin/, que hoy tiene los dos productos). Cuando hagamos la Fase 2 (/aniversario/), Enamorados pasa a la suya.
-- Cuadro + foto lleva "8 tamanos" y el boton dice "Ver tamanos" (no tiene disenos). Graduacion dice "12 disenos" y, en vez de precio, "Cotiza por WhatsApp".
-- La cantidad de disenos sale del catalogo (si agregas un diseno, la tarjeta se actualiza sola). Suman 157.
-- El "Desde" sale de los tamanos que tienen stock: si 20x30 y 21x29 se agotan, el "Desde" sube a $12.990; si se agotan todos los marcos de un cuadro, la tarjeta dice "Agotado por ahora". Tambien se recalcula con el stock en vivo (lo que queda despues de las ventas), sin recargar la pagina.
-- Una sola cuadricula: 2 tarjetas por fila en celular, 3 en tablet y 4 en computador. Los titulos H2 por grupo del plan ("Cuadros para parejas y aniversarios", "Cuadros de cumpleanos personalizados", etc.) estan en el HTML pero ocultos a la vista (los leen buscadores y lectores de pantalla): asi no quedan filas medio vacias en el celular. Si prefieres titulos visibles por grupo, se cambia rapido.
-- Botones de salto (estilo photocards): Pareja, Cumpleanos, Familia, Bebes, Musica, Graduacion, Recuerdo, Una sola foto. En celular se deslizan hacia el lado sin mover la pagina. (Navidad no lleva boton porque no estaba en tu lista.)
-- Navidad va al final y pasa a ser la primera tarjeta entre el 1 de octubre y el 25 de diciembre.
-- Textos: "Un cuadro para cada ocasion" (los textos de /por-ocasion/ por tipo de cuadro, con sus enlaces), "Tamanos, marcos y precios" (tabla: 20x30 desde $9.990, 21x29 desde $9.990, 30x40 desde $12.990, 33x48 desde $16.990; los precios salen del catalogo), "Cuadros con varias fotos o con una sola", "Pedidos reales y opiniones", "Como pedir tu cuadro" y "Preguntas frecuentes" (las de las dos paginas, sin repetir, mas "Cuanto cuesta un cuadro personalizado?").
-- "Pedidos reales y opiniones": por ahora solo enlaza a /pedidos-reales/. El opiniones.js que tengo esta vacio y no invento fotos ni resenas. Si me pasas las 3 fotos y las 3 opiniones de cuadros que quieres mostrar aqui, las agrego.
-- Ya no hay ningun enlace a /por-ocasion/ en esta pagina (en "Mas productos personalizados" lo cambie por Posters). /por-ocasion/ sigue existiendo igual y NO se redirige todavia. Las paginas de cada cuadro y /cuadros-con-foto/ no cambian (solo el numero de version de los archivos).
-- La foto que se comparte en redes (og:image) pasa a ser la de Enamorados ("Nuestra Historia"), en vez de la de Cuadro + foto. Ninguna tarjeta usa fotos de Navidad como portada.
+QUE HAY DE NUEVO (solo Fase 2)
+- Pagina nueva: /cuadros-personalizados/aniversario/ (carpeta cuadros-personalizados/aniversario/index.html). Usa el MISMO producto cuadro-enamorados (19 disenos, 4 tamanos, 7 marcos, mismos precios y mismo stock). El producto sigue tambien en San Valentin, asi se vende todo el ano.
+- Title: "Cuadro de aniversario personalizado con fotos desde $9.990". Meta description: la del plan (160 caracteres). H1: "Cuadro de aniversario personalizado con sus fotos". Introduccion: la del plan.
+- Encabezados como el plan: "Elige tu cuadro" (el producto), "Ideas de cuadros de aniversario" (con H3 Primer aniversario / Aniversario de matrimonio / Aniversario de pololeo), "Que fotos elegir", "Tamanos, marcos y precios", "Como pedir tu cuadro de aniversario" y "Preguntas frecuentes".
+- Textos propios: ninguna frase de las secciones nuevas se repite con San Valentin (lo comprobe con una prueba automatica). Las partes de envios, pago y pasos para pedir son los mismos datos de la tienda que ya salen en las demas paginas de cuadros. No invente resenas, cantidad de fotos por diseno ni medidas: dice solo lo que ya esta en la tienda (algunos disenos con una foto grande, otros con varias; los 19 son verticales).
+- Enlaza al cuadro Spotify (/cuadros-personalizados/spotify/) y a la pagina principal de cuadros (con el texto "cuadros personalizados con fotos"). No enlaza a /por-ocasion/.
+- Datos de producto (para Google): precio real $9.990 (el mas bajo del catalogo), sin calificaciones ni resenas. Migas: Inicio > Cuadros > Cuadro de aniversario. Foto para compartir: la de "Nuestra Historia".
+- Sitemap: se agrega la pagina nueva (fecha 2026-12-27) y se actualiza la fecha de las paginas que cambiaron.
 
-B) /cuadros-personalizados/cumpleanos/  (galeria de los 20 disenos)
-- Seccion nueva "Los 20 disenos de cumpleanos" debajo del producto: 2 por fila en celular y 4 en computador, cada foto con su numero y un texto alternativo propio que describe el diseno (sin inventar cantidad de fotos ni medidas).
-- Al tocar un diseno (o Enter con el teclado) se elige ese numero en el producto, la foto del producto cambia y la pagina sube hasta la compra. Si cambias el numero desde el menu de la tarjeta, la galeria marca el mismo diseno.
-- Sigue siendo UN solo producto, la misma URL y los mismos precios. Lo que ya tenia la pagina no cambia.
-- Imagenes livianas: 20 miniaturas nuevas de 360x509 px (unos 25 KB cada una, 532 KB en total), recortadas de las fotos del marco cafe sin el marco: imagenes/cuadro-cumpleanos-diseno-N-miniatura.webp. Cargan con carga diferida (loading=lazy).
-- La galeria se puede copiar a los otros cuadros con las mismas 3 piezas (bloque HTML + miniaturas + data-galeria-disenos="<codigo del producto>"); el codigo ya es generico.
+QUE CAMBIA EN OTRAS PAGINAS (solo enlaces)
+- catalogo.js: una sola linea: PAGINAS_DE_PRODUCTO["cuadro-enamorados"] ahora apunta a cuadros-personalizados/aniversario/ (antes a san-valentin/). "cuadro-sanvalentin" sigue en su pagina. La pagina de San Valentin no cambia: sigue con sus dos cuadros (enamorados y San Valentin).
+- /cuadros-personalizados/: la tarjeta "Enamorados" ahora lleva a aniversario (la de San Valentin sigue en la suya) y el texto de "Pareja" enlaza tambien al cuadro de aniversario.
+- /regalos-de-san-valentin/ y /cuadros-personalizados/por-ocasion/: la foto, el nombre y "Ver detalles" de la tarjeta de Enamorados ahora llevan a aniversario. Nada mas cambia.
+- La busqueda de la tienda tambien lleva "Cuadro personalizado enamorados" a la pagina nueva.
 
-Tecnico
-- tienda.js / tienda.css: version 20261227e (se subio en todas las paginas que los cargan). medicion.js: version 20261227a (igual que antes).
-- tienda.js: portadas con "grupos" (id de salto, boton y cantidad de disenos), "Desde" con stock vivo y "Agotado por ahora", tabla de precios por tamano (data-precio-tamano) y galeria de disenos (data-galeria-disenos).
-- Pruebas: 156 nuevas (ronda 7) y toda la bateria anterior en verde (se actualizaron 3 pruebas viejas que miraban la portada antigua de Cuadros o el numero de version). La revision de todas las paginas solo marca las 4 meta descriptions largas de siempre (/fotografias/, /impresion-de-fotos/, /fotos-polaroid/ y /cuadros-personalizados/graduacion/).
+PRUEBAS
+- Prueba nueva (ronda 8): 65 comprobaciones (archivos que cambian, textos exactos del plan, datos de producto, 15 precios tamano-marco iguales al catalogo en ambas paginas, carrito, stock igual en las dos paginas, tarjetas escritas = dibujadas, celular 360/390/430 sin desbordes, sin errores de JS).
+- Toda la bateria anterior en verde (se actualizo 1 prueba vieja que contaba 38 paginas con el aviso: ahora son 39 con la nueva). La revision de todas las paginas solo marca las meta descriptions largas de siempre (/fotografias/, /impresion-de-fotos/, /fotos-polaroid/ y /cuadros-personalizados/graduacion/).

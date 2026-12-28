@@ -1334,7 +1334,7 @@ const SECCIONES_PRINCIPALES = [
 // ===========================================================
 const PAGINAS_DE_PRODUCTO = {
   "cuadro-navideno": "cuadros-personalizados/navidad/",
-  "cuadro-enamorados": "cuadros-personalizados/san-valentin/",
+  "cuadro-enamorados": "cuadros-personalizados/aniversario/",   // también se vende en /cuadros-personalizados/san-valentin/ (el producto es el mismo)
   "cuadro-sanvalentin": "cuadros-personalizados/san-valentin/",
   "cuadro-spotify": "cuadros-personalizados/spotify/",
   "cuadro-diamadre": "cuadros-personalizados/dia-de-la-madre/",
