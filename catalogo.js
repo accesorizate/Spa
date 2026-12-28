@@ -1296,12 +1296,12 @@ const PAGINAS_DE_CATEGORIA = {
 // Son las 6 secciones grandes de la tienda: salen en el menú de arriba y como tarjetas en el inicio.
 // Cada una abre su portada. El "Desde $" lo calcula la tienda sola con el precio más bajo de los productos de las
 // categorías de esa sección (los ocultos y los que se cotizan por WhatsApp no cuentan), así que no hay que escribirlo.
-//   nombre: lo que se ve · href: la portada · categorias: las categorías que cuentan para el "Desde"
+//   nombre: lo que se ve en el menú (tituloInicio: el nombre de la tarjeta del inicio, si es otro) · href: la portada · categorias: las categorías que cuentan para el "Desde"
 //   imagen / alt: la foto cuadrada (1:1) de la tarjeta del inicio y su descripción
 // Si una sección se queda sin productos disponibles, desaparece sola del menú y del inicio.
 // ===========================================================
 const SECCIONES_PRINCIPALES = [
-  { id:"cuadros", nombre:"Cuadros", href:"cuadros-personalizados/",
+  { id:"cuadros", nombre:"Cuadros", tituloInicio:"Cuadros personalizados", href:"cuadros-personalizados/",
     categorias:["Cuadros","Cuadros personalizados"],
     imagen:"imagenes/cuadro-con-foto-elige-tu-cuadro-afiche.webp", alt:"Elige tu cuadro: marcos vacíos de madera en tres estilos, plano grande café, gris y beige, y con profundidad en cuatro colores" },
   { id:"stickers", nombre:"Stickers", href:"stickers/",

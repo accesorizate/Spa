@@ -25,7 +25,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227f"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227g"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261227f">
+<link rel="stylesheet" href="tienda.css?v=20261227g">
 </head>
 <body>
 
@@ -167,7 +167,7 @@
   <li><strong>33x48 cm:</strong> marco café.</li>
 </ul>
 <p>Eliges el número de diseño, del 1 al 14, y la foto de la tarjeta cambia para mostrarte ese diseño en el marco que elegiste. Todos los diseños son verticales. Precios: <span data-precios-pagina>20x30 cm: desde $9.990 · 21x29 cm: desde $9.990 · 30x40 cm: desde $12.990 · 33x48 cm: desde $16.990</span>. En 20x30 cm el precio depende del marco: lo ves en la tarjeta al elegirlo.</p>
-<p>Si quieres armar un rincón con tus gustos, mira también los <a href="/posters-personalizados/">posters personalizados</a> y las <a href="/photocards-personalizadas/">photocards personalizadas</a>, o revisa todos los <a href="/cuadros-personalizados/">cuadros personalizados</a>.</p>
+<p>Si quieres armar un rincón con tus gustos, mira también los <a href="/posters-personalizados/">posters personalizados</a> y las <a href="/photocards-personalizadas/">photocards personalizadas</a>, o revisa todos los <a href="/cuadros-personalizados/">cuadros personalizados con fotos</a>.</p>
 
 <h2>Cómo pedir tu cuadro Spotify</h2>
 <ol>
@@ -225,6 +225,7 @@
           <li><a href="/">Inicio</a></li>
           <li><a href="/#catalogo">Productos</a></li>
           <li><a href="/#personalizar">Personalizados</a></li>
+          <li><a href="/cuadros-personalizados/">Cuadros personalizados</a></li>
           <li><a href="/ideas/">Ideas y guías</a></li>
           <li><a href="/pedidos-reales/">Pedidos reales y opiniones</a></li>
           <li><a href="/envios/">Envíos y plazos</a></li>
@@ -354,7 +355,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227f"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227g"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");

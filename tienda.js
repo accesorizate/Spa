@@ -644,7 +644,7 @@ const gruposVisibles = !(PAGINA.portada && PAGINA.grupos) ? null : PAGINA.grupos
     return (enTemporada(b) - enTemporada(a)) || (a.i - b.i);
   });
 const tarjetasVisibles = gruposVisibles ? gruposVisibles.flatMap(x => x.items) : conProductos(PAGINA.inicio
-    ? SECCIONES.map(s => ({ titulo: s.nombre, href: s.href, categorias: s.categorias, imagen: s.imagen, alt: s.alt }))
+    ? SECCIONES.map(s => ({ titulo: s.tituloInicio || s.nombre, href: s.href, categorias: s.categorias, imagen: s.imagen, alt: s.alt }))
     : PAGINA.portada ? (PAGINA.tarjetas || []) : []);
 if (esPortadaDeTarjetas && tarjetasVisibles.length) {
   let contenedor = document.getElementById("tarjetasPortada");

@@ -1,24 +1,23 @@
-ZIP 50 - FASE 4 (galeria "Todos los disenos" en 4 paginas de cuadros)
-======================================================================
-Este zip incluye TODO lo de los zips 41 al 49 mas la Fase 4. Si ya subiste el 49, basta con subir este 50 completo (lo que no cambia queda igual).
-Sigues revisando al final, asi que NO hay nada que redirigir todavia. No toca ocultos.js, pago-config.js, opiniones.js ni precios.json. No cambia precios, stock, envios, el boton de WhatsApp ni el carrito. El worker no cambia. tienda.js no cambia.
+ZIP 51 - FASE 5 (portada, pie de pagina, enlaces entre cuadros, /cuadros-con-foto/ y sitemap)
+================================================================================================
+Este zip incluye TODO lo de los zips 41 al 50 mas la Fase 5. Si ya subiste el 50, basta con subir este 51 completo (lo que no cambia queda igual).
+Sigues revisando al final, asi que NO redirigi /cuadros-personalizados/por-ocasion/ ni quite sus enlaces (esa pagina sigue publicada). No toca ocultos.js, pago-config.js, opiniones.js ni precios.json. No cambia precios, stock, envios, el boton de WhatsApp ni el carrito. El worker no cambia.
 
-QUE HAY DE NUEVO (solo Fase 4)
-- Galeria con el H2 "Todos los disenos" en las 4 paginas con las que partia el plan:
-  /cuadros-personalizados/aniversario/ (Enamorados, 19 disenos), /cuadros-personalizados/spotify/ (14), /cuadros-personalizados/cumpleanos/ (20; ya tenia galeria desde el zip 47, ahora con este titulo y con pie) y /cuadros-personalizados/dia-de-la-madre/ (12).
-- Cada diseno: una imagen, su numero, y un pie corto como "Diseno 7 - Vertical - Varias fotos" (o "Horizontal - Una foto"). El texto alternativo de cada imagen es distinto y empieza igual que el pie: "Diseno 7, vertical, varias fotos: ..." y describe el diseno (sin marcas ni personajes con derechos).
-- Al tocar un diseno se elige ese numero en el producto (el mismo producto, los mismos precios y el mismo stock) y la pagina sube hasta la tarjeta de compra. Si cambias el numero desde el menu, la galeria marca el mismo diseno. Funciona con teclado y en celular.
-- 2 columnas en celular y 4 en computador; imagenes livianas (360 px, WebP) con carga diferida. Los disenos horizontales (Dia de la Madre 3 al 12) se ven completos y centrados dentro de su cuadro.
-- "Una foto" / "Varias fotos" sale de mi conteo de cada diseno (1 foto = una foto; 2 o mas = varias). Todos los de Spotify llevan una sola foto. Si ves alguno mal clasificado, dime el numero y lo corrijo. No se publican cantidades exactas.
-- 22 miniaturas nuevas: Enamorados 8, 9, 11, 18 y 19; Spotify 1 al 14; Dia de la Madre 3, 4 y 7.
+QUE HAY DE NUEVO (solo Fase 5)
+- Inicio: la primera tarjeta (la de cuadros) ahora se llama "Cuadros personalizados" y lleva a /cuadros-personalizados/. El menu de arriba y los botones siguen diciendo "Cuadros" (nombre corto); solo cambia el titulo de la tarjeta del inicio. Para eso: catalogo.js tiene una linea nueva en la seccion Cuadros (tituloInicio:"Cuadros personalizados") y tienda.js una linea que la usa; si una seccion no la tiene, la tarjeta usa su nombre de siempre.
+- Pie de pagina: el enlace "Cuadros personalizados" (a /cuadros-personalizados/) aparece en la lista "Enlaces" de las 53 paginas que tienen esa lista, justo antes de "Ideas y guias". No se agrego en 404, gracias, pago fallido ni verificar-imagenes (no tienen esa lista).
+- Cada pagina de cuadro enlaza a la principal con el texto "cuadros personalizados con fotos": aniversario y collage ya lo tenian; en las otras 10 (cumpleanos, Dia de la Madre, Dia del Nino, Dia del Padre, funebre, graduacion, nacimiento, navidad, San Valentin y Spotify) solo cambie el texto de un enlace que ya existia ("cuadros personalizados" o "... con foto") por "cuadros personalizados con fotos". No cambia ni un parrafo mas.
+- /cuadros-con-foto/: nuevo H2 "Cuadros para fotos en 8 tamanos" (antes de "Tamanos y marcos"): dice que hay 8 tamanos, de 10x15 a 33x48 cm, que cada cuadro se entrega con tu foto ya impresa y puesta en el marco que escogiste, y enlaza a los "cuadros personalizados con fotos". Titulo, descripcion, H1 y los 5 productos no cambian.
+- Datos de producto de /cuadros-personalizados/aniversario/ (para Google) con el precio real 9.990 y sin resenas: ya estaban desde el zip 48; la prueba lo vuelve a verificar. La pagina nueva de collage solo lleva migas (no vende un producto).
+- Sitemap: la fecha (2026-12-28) solo en las paginas cuyo contenido cambio: inicio, /cuadros-con-foto/ y las 10 paginas de cuadros con texto nuevo (las del zip 50 ya la tenian). Las paginas que solo recibieron el enlace del pie (y el numero de version) NO cambian de fecha, porque el pie es parte de la plantilla y no cambia su contenido. Las paginas aniversario y collage ya estaban en el sitemap.
 
-QUE CAMBIA EN OTROS ARCHIVOS
-- tienda.css: se agrego un bloque de reglas (marco de la miniatura, pie, alturas parejas y los estilos de /cuadros-personalizados/collage/, que antes iban dentro de esa pagina). No se quito ni cambio nada de lo anterior.
-- Como tienda.css cambio, el numero de version subio de 20261227e a 20261227f en las paginas (solo ese numero), para que los navegadores y Cloudflare traigan el CSS nuevo. Por eso este zip trae todas las paginas con ese cambio.
-- Sitemap: la fecha de las 4 paginas con galeria pasa a 2026-12-28; ninguna otra fecha ni URL cambia.
-- /cuadros-personalizados/collage/: ya no lleva su estilo propio (ahora esta en tienda.css). Se ve igual.
-- No hay galeria todavia en San Valentin, Dia del Padre, Dia del Nino, Nacimiento, Funebre ni Navidad (el plan decia "empieza por" las 4 de arriba); se pueden agregar igual que estas.
+VERSION
+- Como cambio tienda.js, el numero de version de tienda.js y tienda.css subio de 20261227f a 20261227g en las paginas (solo ese numero). Por eso este zip trae todas las paginas.
+
+QUE NO HICE
+- Redireccion de /por-ocasion/ y quitar sus enlaces: sigue pendiente porque dijiste "no redirigir todavia". Cuando lo apruebes, es un paso aparte (redireccion 301 + cambiar esos enlaces).
+- Las fotos que se ven vacias en las capturas del inicio son imagenes que no estan en mi copia del sitio (ya faltaban antes); en tu sitio si estan.
 
 PRUEBAS
-- Prueba nueva (ronda 10): 98 comprobaciones (archivos que cambian, H2 exacto, un boton por cada numero del menu del producto, orientacion y "una foto/varias fotos" correctas, textos alternativos distintos y sin marcas, miniaturas livianas con su tamano real, tocar un diseno lo elige y sube a la compra en computador y celular, el precio y el carrito son los del catalogo, 2 columnas en celular 360/390/430 sin desbordes, horizontales centrados, la pagina de collage se ve igual, sin errores de JS).
-- Toda la bateria anterior en verde (se actualizo 1 prueba vieja que esperaba la version 20261227e del CSS/JS: ahora 20261227f; y las pruebas de las rondas 8 y 9 corren contra la copia congelada de su zip). La revision de todas las paginas solo marca las meta descriptions largas de siempre.
+- Prueba nueva (ronda 11): 58 comprobaciones (archivos que cambian, solo 2 lineas en catalogo.js y 1 en tienda.js, cada pagina cambia solo en version/pie/lo propio, enlace del pie en las 53 paginas y funciona al tocarlo, tarjeta del inicio igual escrita que dibujada y sin desbordes en celular 360/390/430, textos de enlace en las 12 paginas de cuadro, H2 de /cuadros-con-foto/, sitemap, sin errores de JS).
+- Toda la bateria anterior en verde (la prueba de la ronda 10 ahora corre contra la copia congelada de su zip, y la del calendario espera la version 20261227g).

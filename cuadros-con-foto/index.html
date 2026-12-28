@@ -24,7 +24,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227f"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227g"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261227f">
+<link rel="stylesheet" href="tienda.css?v=20261227g">
 </head>
 <body>
 
@@ -242,6 +242,9 @@
 <h3>Para decorar dormitorios</h3>
 <p>Un cuadro con fotografía también sirve para decorar dormitorios, un living o un rincón de la casa. Si buscas algo más grande para la pared, mira nuestros <a href="/posters-personalizados/">posters personalizados</a>.</p>
 
+<h2>Cuadros para fotos en 8 tamaños</h2>
+<p>Elige entre 8 tamaños, desde 10x15 hasta 33x48 cm. Cada cuadro se entrega con tu foto ya impresa y puesta en el marco que escogiste: tú solo nos envías la foto después de pagar. Si prefieres un diseño ya armado con varias fotos, mira los <a href="/cuadros-personalizados/">cuadros personalizados con fotos</a>.</p>
+
 <h2>Tamaños y marcos</h2>
 <p>Hay 5 tipos de cuadro, según el marco: los ves arriba, <span data-precios-pagina>desde $3.500</span>. En cada uno eliges el tamaño y, cuando el marco viene en varios colores, también el color:</p>
 <ul>
@@ -312,6 +315,7 @@
           <li><a href="/">Inicio</a></li>
           <li><a href="/#catalogo">Productos</a></li>
           <li><a href="/#personalizar">Personalizados</a></li>
+          <li><a href="/cuadros-personalizados/">Cuadros personalizados</a></li>
           <li><a href="/ideas/">Ideas y guías</a></li>
           <li><a href="/pedidos-reales/">Pedidos reales y opiniones</a></li>
           <li><a href="/envios/">Envíos y plazos</a></li>
@@ -441,7 +445,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227f"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227g"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");
