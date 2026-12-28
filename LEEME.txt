@@ -1,24 +1,24 @@
-ZIP 49 - FASE 3 (pagina /cuadros-personalizados/collage/)
-==========================================================
-Este zip incluye TODO lo de los zips 41 al 48 mas la Fase 3. Si ya subiste el 48, basta con subir este 49 completo (lo que no cambia queda igual).
-Sigues revisando al final, asi que NO hay nada que redirigir todavia. No toca ocultos.js, pago-config.js, opiniones.js ni precios.json. No cambia precios, stock, envios, el boton de WhatsApp ni el carrito. El worker no cambia. tienda.js y tienda.css tampoco cambian (el estilo de la pagina nueva va dentro de la propia pagina, asi no hay que cambiar la version del CSS en todo el sitio).
+ZIP 50 - FASE 4 (galeria "Todos los disenos" en 4 paginas de cuadros)
+======================================================================
+Este zip incluye TODO lo de los zips 41 al 49 mas la Fase 4. Si ya subiste el 49, basta con subir este 50 completo (lo que no cambia queda igual).
+Sigues revisando al final, asi que NO hay nada que redirigir todavia. No toca ocultos.js, pago-config.js, opiniones.js ni precios.json. No cambia precios, stock, envios, el boton de WhatsApp ni el carrito. El worker no cambia. tienda.js no cambia.
 
-QUE HAY DE NUEVO (solo Fase 3)
-- Pagina nueva: /cuadros-personalizados/collage/ (carpeta cuadros-personalizados/collage/index.html).
-- Title: "Cuadros collage con tus fotos desde $9.990". Meta description: la del plan (156 caracteres). H1: "Cuadros collage personalizados con tus fotos".
-- H2 en el orden del plan: Collage para parejas / Collage de cumpleanos / Collage familiar / Cuantas fotos lleva cada diseno / Tamanos, marcos y precios / Como elegir las fotos / Preguntas frecuentes.
-- Muestra 63 disenos con 4 fotos o mas, cada uno con su miniatura, numero, orientacion (vertical u horizontal), rango de fotos y texto alternativo propio (distinto en cada uno, sin marcas ni personajes con derechos). Tocar un diseno lleva a la pagina de su cuadro. Son: Enamorados 14, San Valentin 6, Cumpleanos 1 (solo el 4), Dia de la Madre 9, Dia del Padre 9, Dia del Nino y de la Nina 14, Nacimiento 10.
-- La cantidad de fotos NO se publica exacta: va en 3 rangos (4 a 6, 7 a 12, mas de 12) porque en los mosaicos densos mi conteo es aproximado. Si me confirmas la lista (te mande el PDF para confirmar) la ajusto.
-- Dejados fuera a proposito: Funebre y Navidad (tema sensible / de temporada), Spotify (ninguno llega a 4 fotos) y los disenos con 1 a 3 fotos. Si quieres incluir Navidad o Funebre, lo agrego.
-- Precios: la tabla de la pagina sale del catalogo (desde $9.990 / $9.990 / $12.990 / $16.990) y los 7 cuadros tienen exactamente la misma tabla de precios. El stock sigue siendo compartido.
-- Textos propios: no repiten frases de 7 palabras de San Valentin, cumpleanos ni aniversario (prueba automatica). Envios y pago son los mismos datos de la tienda. No hay resenas inventadas ni medidas nuevas.
-- Enlaza a la pagina principal con el texto "cuadros personalizados con fotos". No enlaza a /por-ocasion/. Migas: Inicio > Cuadros > Cuadros collage.
+QUE HAY DE NUEVO (solo Fase 4)
+- Galeria con el H2 "Todos los disenos" en las 4 paginas con las que partia el plan:
+  /cuadros-personalizados/aniversario/ (Enamorados, 19 disenos), /cuadros-personalizados/spotify/ (14), /cuadros-personalizados/cumpleanos/ (20; ya tenia galeria desde el zip 47, ahora con este titulo y con pie) y /cuadros-personalizados/dia-de-la-madre/ (12).
+- Cada diseno: una imagen, su numero, y un pie corto como "Diseno 7 - Vertical - Varias fotos" (o "Horizontal - Una foto"). El texto alternativo de cada imagen es distinto y empieza igual que el pie: "Diseno 7, vertical, varias fotos: ..." y describe el diseno (sin marcas ni personajes con derechos).
+- Al tocar un diseno se elige ese numero en el producto (el mismo producto, los mismos precios y el mismo stock) y la pagina sube hasta la tarjeta de compra. Si cambias el numero desde el menu, la galeria marca el mismo diseno. Funciona con teclado y en celular.
+- 2 columnas en celular y 4 en computador; imagenes livianas (360 px, WebP) con carga diferida. Los disenos horizontales (Dia de la Madre 3 al 12) se ven completos y centrados dentro de su cuadro.
+- "Una foto" / "Varias fotos" sale de mi conteo de cada diseno (1 foto = una foto; 2 o mas = varias). Todos los de Spotify llevan una sola foto. Si ves alguno mal clasificado, dime el numero y lo corrijo. No se publican cantidades exactas.
+- 22 miniaturas nuevas: Enamorados 8, 9, 11, 18 y 19; Spotify 1 al 14; Dia de la Madre 3, 4 y 7.
 
-QUE CAMBIA EN OTRAS PAGINAS (solo enlaces)
-- /cuadros-personalizados/: en el parrafo "Cuadros con varias fotos o con una sola" se agrego una frase con el enlace a "cuadros collage". Nada mas cambia.
-- Sitemap: se agrega /cuadros-personalizados/collage/ (fecha 2026-12-27). No se tocan las demas fechas.
-- Imagenes nuevas: 62 miniaturas (imagenes/...-diseno-N-miniatura.webp, 360 px, todas de 45 KB o menos; 1,9 MB en total), con carga diferida.
+QUE CAMBIA EN OTROS ARCHIVOS
+- tienda.css: se agrego un bloque de reglas (marco de la miniatura, pie, alturas parejas y los estilos de /cuadros-personalizados/collage/, que antes iban dentro de esa pagina). No se quito ni cambio nada de lo anterior.
+- Como tienda.css cambio, el numero de version subio de 20261227e a 20261227f en las paginas (solo ese numero), para que los navegadores y Cloudflare traigan el CSS nuevo. Por eso este zip trae todas las paginas con ese cambio.
+- Sitemap: la fecha de las 4 paginas con galeria pasa a 2026-12-28; ninguna otra fecha ni URL cambia.
+- /cuadros-personalizados/collage/: ya no lleva su estilo propio (ahora esta en tienda.css). Se ve igual.
+- No hay galeria todavia en San Valentin, Dia del Padre, Dia del Nino, Nacimiento, Funebre ni Navidad (el plan decia "empieza por" las 4 de arriba); se pueden agregar igual que estas.
 
 PRUEBAS
-- Prueba nueva (ronda 9): 90 comprobaciones (archivos que cambian, textos exactos del plan, cada diseno en su lista y enlazado a su pagina, orientacion y rango, miniaturas livianas y con su tamano real, textos alternativos, tabla de precios = catalogo, 4 columnas en computador y 2 en celular, 360/390/430 sin desbordes, teclado, sin errores de JS).
-- Toda la bateria anterior en verde (se actualizo 1 prueba vieja que contaba las paginas con el aviso: ahora son 40). La revision de todas las paginas solo marca las meta descriptions largas de siempre.
+- Prueba nueva (ronda 10): 98 comprobaciones (archivos que cambian, H2 exacto, un boton por cada numero del menu del producto, orientacion y "una foto/varias fotos" correctas, textos alternativos distintos y sin marcas, miniaturas livianas con su tamano real, tocar un diseno lo elige y sube a la compra en computador y celular, el precio y el carrito son los del catalogo, 2 columnas en celular 360/390/430 sin desbordes, horizontales centrados, la pagina de collage se ve igual, sin errores de JS).
+- Toda la bateria anterior en verde (se actualizo 1 prueba vieja que esperaba la version 20261227e del CSS/JS: ahora 20261227f; y las pruebas de las rondas 8 y 9 corren contra la copia congelada de su zip). La revision de todas las paginas solo marca las meta descriptions largas de siempre.

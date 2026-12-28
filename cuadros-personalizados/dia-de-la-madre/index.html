@@ -25,7 +25,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227e"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227f"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261227e">
+<link rel="stylesheet" href="tienda.css?v=20261227f">
 </head>
 <body>
 
@@ -121,6 +121,28 @@
       <div class="zoom-panel" hidden="" aria-hidden="true"></div>
     </article>
   </div></div></section></div></main>
+
+<section class="galeria-disenos esperar-catalogo" id="disenos" data-galeria-disenos="cuadro-diamadre">
+  <div class="wrap">
+    <h2>Todos los diseños</h2>
+    <p>Estos son los 12 diseños del cuadro del Día de la Madre: algunos son verticales y otros horizontales, y cada uno dice cuál es. Toca el que más te guste: se elige solo en el cuadro de arriba y ahí escoges el tamaño y el marco.</p>
+    <p class="galeria-aviso" data-galeria-aviso role="status" aria-live="polite"></p>
+    <ul class="galeria-disenos-lista">
+      <li><button type="button" data-diseno="1" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-dia-de-la-madre-mama-diseno-1-miniatura.webp" width="360" height="509" alt="Diseño 1, vertical, varias fotos: fotos en marcos blancos sobre fondo negro tipo pizarra, con flores y «Feliz día mamá»" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">1</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 1</strong>Vertical · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="2" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-dia-de-la-madre-mama-diseno-2-miniatura.webp" width="360" height="509" alt="Diseño 2, vertical, varias fotos: fotos en marcos blancos sobre fondo pizarra con flores, y la palabra MAMÁ como acróstico" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">2</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 2</strong>Vertical · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="3" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-dia-de-la-madre-mama-diseno-3-miniatura.webp" width="360" height="254" alt="Diseño 3, horizontal, una foto: una foto dentro de un corazón rojo sobre fondo con flores, con «Feliz día Mamá» y una fecha al pie" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">3</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 3</strong>Horizontal · Una foto</span></button></li>
+      <li><button type="button" data-diseno="4" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-dia-de-la-madre-mama-diseno-4-miniatura.webp" width="360" height="254" alt="Diseño 4, horizontal, varias fotos: fotos en una tira de película sobre fondo rosado con flores, con el mensaje «Los mejores recuerdos de mi vida» y la palabra Mamá" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">4</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 4</strong>Horizontal · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="5" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-dia-de-la-madre-mama-diseno-5-miniatura.webp" width="360" height="254" alt="Diseño 5, horizontal, varias fotos: fotos tipo polaroid inclinadas en tonos morados, con «Te mereces todo mamá»" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">5</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 5</strong>Horizontal · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="6" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-dia-de-la-madre-mama-diseno-6-miniatura.webp" width="360" height="254" alt="Diseño 6, horizontal, varias fotos: fotos grandes de mamá con su bebé sobre la palabra MAMÁ, con rosas y «Felicidades en tu día»" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">6</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 6</strong>Horizontal · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="7" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-dia-de-la-madre-mama-diseno-7-miniatura.webp" width="360" height="254" alt="Diseño 7, horizontal, una foto: una foto grande de mamá con su hijo sobre fondo de flores azules, con «Feliz día Mamá, tú eres la mejor»" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">7</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 7</strong>Horizontal · Una foto</span></button></li>
+      <li><button type="button" data-diseno="8" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-dia-de-la-madre-mama-diseno-8-miniatura.webp" width="360" height="254" alt="Diseño 8, horizontal, varias fotos: fotos en marcos blancos con flores rosadas y «Feliz día mamá»" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">8</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 8</strong>Horizontal · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="9" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-dia-de-la-madre-mama-diseno-9-miniatura.webp" width="360" height="254" alt="Diseño 9, horizontal, varias fotos: fotos en marcos blancos sobre fondo verde agua, con «Feliz día mamá» y el nombre" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">9</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 9</strong>Horizontal · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="10" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-dia-de-la-madre-mama-diseno-10-miniatura.webp" width="360" height="254" alt="Diseño 10, horizontal, varias fotos: fotos en marcos blancos con rosas y la palabra MAMÁ al costado" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">10</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 10</strong>Horizontal · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="11" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-dia-de-la-madre-mama-diseno-11-miniatura.webp" width="360" height="254" alt="Diseño 11, horizontal, varias fotos: fotos en marcos con girasoles y el mensaje «Te amo hasta el infinito mamá»" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">11</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 11</strong>Horizontal · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="12" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-dia-de-la-madre-mama-diseno-12-miniatura.webp" width="360" height="254" alt="Diseño 12, horizontal, varias fotos: fotos tipo polaroid sobre mármol blanco con flores grises y detalles dorados" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">12</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 12</strong>Horizontal · Varias fotos</span></button></li>
+    </ul>
+  </div>
+</section>
 
 <section class="contenido-cat esperar-catalogo">
   <div class="wrap">
@@ -334,7 +356,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227e"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227f"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");

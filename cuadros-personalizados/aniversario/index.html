@@ -25,7 +25,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227e"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227f"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261227e">
+<link rel="stylesheet" href="tienda.css?v=20261227f">
 </head>
 <body>
 
@@ -121,6 +121,35 @@
       <div class="zoom-panel" hidden="" aria-hidden="true"></div>
     </article>
   </div></div></section></div></main>
+
+<section class="galeria-disenos esperar-catalogo" id="disenos" data-galeria-disenos="cuadro-enamorados">
+  <div class="wrap">
+    <h2>Todos los diseños</h2>
+    <p>Estos son los 19 diseños del cuadro de enamorados, con su número, su orientación y si llevan una foto o varias. Toca el que más te guste: se elige solo en el cuadro de arriba y ahí escoges el tamaño y el marco.</p>
+    <p class="galeria-aviso" data-galeria-aviso role="status" aria-live="polite"></p>
+    <ul class="galeria-disenos-lista">
+      <li><button type="button" data-diseno="1" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-enamorados-diseno-1-miniatura.webp" width="360" height="509" alt="Diseño 1, vertical, varias fotos: cuadrícula de fotos de pareja con un recuadro tipo pizarra con los nombres y la fecha" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">1</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 1</strong>Vertical · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="2" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-enamorados-diseno-2-miniatura.webp" width="360" height="509" alt="Diseño 2, vertical, varias fotos: corazón armado con fotos pequeñas, con los nombres y el tiempo juntos en años, meses, días y horas" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">2</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 2</strong>Vertical · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="3" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-enamorados-diseno-3-miniatura.webp" width="360" height="509" alt="Diseño 3, vertical, varias fotos: fotos grandes sobre un corazón rojo en fondo negro, con la frase «Si el amor fuera una pregunta»" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">3</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 3</strong>Vertical · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="4" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-enamorados-diseno-4-miniatura.webp" width="360" height="509" alt="Diseño 4, vertical, varias fotos: letra S formada por fotos, con más fotos a un lado y la frase «Él hizo una pregunta y ella le respondió»" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">4</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 4</strong>Vertical · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="5" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-enamorados-diseno-5-miniatura.webp" width="360" height="509" alt="Diseño 5, vertical, varias fotos: fotos en marcos blancos bajo el título «Mi amor eres», con personajes de superhéroes en dibujo" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">5</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 5</strong>Vertical · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="6" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-enamorados-diseno-6-miniatura.webp" width="360" height="509" alt="Diseño 6, vertical, varias fotos: corazón hecho con fotos pequeñas, con la palabra «love» y los nombres de la pareja" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">6</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 6</strong>Vertical · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="7" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-enamorados-diseno-7-miniatura.webp" width="360" height="509" alt="Diseño 7, vertical, varias fotos: cuadrícula de fotos con un dibujo de pareja y los nombres al pie" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">7</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 7</strong>Vertical · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="8" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-enamorados-diseno-8-miniatura.webp" width="360" height="509" alt="Diseño 8, vertical, una foto: una foto grande de la pareja sobre un fondo rosado con pinceladas doradas, con los nombres arriba y «Feliz aniversario» al pie, sobre negro" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">8</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 8</strong>Vertical · Una foto</span></button></li>
+      <li><button type="button" data-diseno="9" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-enamorados-diseno-9-miniatura.webp" width="360" height="509" alt="Diseño 9, vertical, varias fotos: fondo negro con el título «Los mejores momentos», fotos tipo polaroid colgadas de un cordel con las palabras «Confianza», «Respeto» y «Amor», y los nombres" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">9</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 9</strong>Vertical · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="10" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-enamorados-diseno-10-miniatura.webp" width="360" height="509" alt="Diseño 10, vertical, varias fotos: fotos junto a la palabra LOVE en letras blancas, con «Feliz 11 meses» y los nombres" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">10</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 10</strong>Vertical · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="11" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-enamorados-diseno-11-miniatura.webp" width="360" height="509" alt="Diseño 11, vertical, varias fotos: fondo blanco con un calendario de febrero, fotos con marcos redondeados, un dibujo de una pareja de ancianos y de dos monitos con un corazón, y el mensaje «Te amo»" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">11</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 11</strong>Vertical · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="12" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-enamorados-diseno-12-miniatura.webp" width="360" height="509" alt="Diseño 12, vertical, varias fotos: fotos tipo polaroid colgadas de un cordel sobre fondo negro, con la frase «Es posible volar hasta el cielo»" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">12</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 12</strong>Vertical · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="13" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-enamorados-diseno-13-miniatura.webp" width="360" height="509" alt="Diseño 13, vertical, varias fotos: fotos tipo polaroid colgadas de un cordel sobre fondo rojo, con la frase «Es posible volar hasta el cielo»" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">13</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 13</strong>Vertical · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="14" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-enamorados-diseno-14-miniatura.webp" width="360" height="509" alt="Diseño 14, vertical, varias fotos: tira de fotos junto a un texto de «14 febrero amor» con los años juntos, en fondo negro" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">14</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 14</strong>Vertical · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="15" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-enamorados-diseno-15-miniatura.webp" width="360" height="509" alt="Diseño 15, vertical, varias fotos: tira de fotos junto a un texto de «14 febrero amor» con los años juntos, en fondo rojo" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">15</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 15</strong>Vertical · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="16" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-enamorados-diseno-16-miniatura.webp" width="360" height="509" alt="Diseño 16, vertical, varias fotos: fotos alrededor de un corazón con una foto central y «Feliz aniversario», en fondo negro" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">16</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 16</strong>Vertical · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="17" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-enamorados-diseno-17-miniatura.webp" width="360" height="509" alt="Diseño 17, vertical, varias fotos: fotos alrededor de un corazón con una foto central y «Feliz aniversario», en fondo rojo" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">17</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 17</strong>Vertical · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="18" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-enamorados-diseno-18-miniatura.webp" width="360" height="509" alt="Diseño 18, vertical, varias fotos: fotos tipo polaroid sobre fondo negro con corazones dorados, las iniciales y los nombres de la pareja y un mensaje de «Feliz día de los enamorados»" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">18</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 18</strong>Vertical · Varias fotos</span></button></li>
+      <li><button type="button" data-diseno="19" aria-pressed="false"><span class="diseno-marco"><img src="imagenes/cuadro-enamorados-diseno-19-miniatura.webp" width="360" height="509" alt="Diseño 19, vertical, varias fotos: fotos tipo polaroid colgadas de un cordel bajo «Mi amor eres», con personajes de superhéroes en dibujo y «Te amo 3.000»" loading="lazy" decoding="async"></span><span class="galeria-numero" aria-hidden="true">19</span><span class="galeria-pie" aria-hidden="true"><strong>Diseño 19</strong>Vertical · Varias fotos</span></button></li>
+    </ul>
+  </div>
+</section>
 
 <section class="contenido-cat esperar-catalogo">
   <div class="wrap">
@@ -344,7 +373,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227e"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227f"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");

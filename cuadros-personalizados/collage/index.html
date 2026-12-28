@@ -24,7 +24,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227e"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227f"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -36,22 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261227e">
-<style id="estilo-collage">
-/* Página de cuadros collage: cada diseño es un enlace a la página de su cuadro. Va aquí y no en tienda.css para no cambiar la versión del CSS de todo el sitio. */
-.collage-seccion h3 { font-size: 1.15rem; margin: 26px 0 0; }
-.collage-seccion h3 a { color: inherit; text-decoration: none; }
-.collage-seccion h3 a:hover { text-decoration: underline; }
-.collage-seccion .galeria-cuenta { margin: 2px 0 0; color: var(--ink-soft); font-size: 0.92rem; }
-.collage-seccion .galeria-disenos-lista { margin-top: 12px; }
-.diseno-enlace { position: relative; display: block; border: 2px solid var(--line); background: var(--bg-alt); color: inherit; text-decoration: none; }
-.diseno-enlace:hover { border-color: var(--accent); }
-.diseno-enlace:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.diseno-marco { display: flex; align-items: center; justify-content: center; aspect-ratio: 360 / 509; background: #fff; }
-.galeria-disenos-lista .diseno-marco img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; }
-.diseno-pie { display: block; padding: 8px 10px 10px; font-size: 0.86rem; line-height: 1.35; color: var(--ink-soft); }
-.diseno-pie strong { display: block; color: var(--ink); font-size: 0.95rem; }
-</style>
+<link rel="stylesheet" href="tienda.css?v=20261227f">
 </head>
 <body>
 
@@ -431,7 +416,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227e"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227f"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");

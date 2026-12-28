@@ -321,6 +321,22 @@
   .galeria-disenos-lista button.elegido { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
   .galeria-disenos-lista button.elegido .galeria-numero { background: var(--accent); color: var(--accent-ink); }
   .galeria-aviso { min-height: 1.5em; margin: 12px 0 0; font-size: 0.92rem; color: var(--accent); font-weight: 600; }
+  /* Galería de diseños: marco de la miniatura (los horizontales quedan centrados) y pie con número, orientación y cantidad de fotos. También lo usan los enlaces de /cuadros-personalizados/collage/. */
+  .diseno-marco { display: flex; align-items: center; justify-content: center; aspect-ratio: 360 / 509; background: #fff; }
+  .galeria-disenos-lista .diseno-marco img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; }
+  .galeria-pie, .diseno-pie { display: block; padding: 8px 10px 10px; font-size: 0.86rem; line-height: 1.35; color: var(--ink-soft); text-align: left; }
+  .galeria-pie strong, .diseno-pie strong { display: block; color: var(--ink); font-size: 0.95rem; }
+  .diseno-enlace { position: relative; display: block; border: 2px solid var(--line); background: var(--bg-alt); color: inherit; text-decoration: none; }
+  .diseno-enlace:hover { border-color: var(--accent); }
+  .diseno-enlace:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .galeria-disenos-lista li { display: flex; }
+  .galeria-disenos-lista li > button, .galeria-disenos-lista li > a { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+  .galeria-disenos-lista li > button .galeria-pie, .galeria-disenos-lista li > a .diseno-pie { flex: 1 1 auto; }
+  .collage-seccion h3 { font-size: 1.15rem; margin: 26px 0 0; }
+  .collage-seccion h3 a { color: inherit; text-decoration: none; }
+  .collage-seccion h3 a:hover { text-decoration: underline; }
+  .collage-seccion .galeria-cuenta { margin: 2px 0 0; color: var(--ink-soft); font-size: 0.92rem; }
+  .collage-seccion .galeria-disenos-lista { margin-top: 12px; }
   .card[tabindex="-1"]:focus { outline: none; }
   /* Tabla de tamaños y precios de /cuadros-personalizados/: el tamaño y el precio no se parten; la lista de marcos sí. */
   .tabla-precios tbody th, .tabla-precios td:last-child { white-space: nowrap; }
