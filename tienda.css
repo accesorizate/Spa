@@ -337,6 +337,10 @@
   .collage-seccion h3 a:hover { text-decoration: underline; }
   .collage-seccion .galeria-cuenta { margin: 2px 0 0; color: var(--ink-soft); font-size: 0.92rem; }
   .collage-seccion .galeria-disenos-lista { margin-top: 12px; }
+  /* Galería de graduación (se cotiza: los diseños se muestran sin botón) y enlace al pie de la galería de San Valentín */
+  .galeria-disenos-lista li > .diseno-estatico { position: relative; display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; width: 100%; border: 2px solid var(--line); background: var(--bg-alt); color: inherit; }
+  .galeria-disenos-lista li > .diseno-estatico .galeria-pie { flex: 1 1 auto; }
+  .galeria-disenos .wrap > p.galeria-mas { margin: 16px 0 0; }
   .card[tabindex="-1"]:focus { outline: none; }
   /* Tabla de tamaños y precios de /cuadros-personalizados/: el tamaño y el precio no se parten; la lista de marcos sí. */
   .tabla-precios tbody th, .tabla-precios td:last-child { white-space: nowrap; }

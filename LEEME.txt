@@ -1,25 +1,49 @@
-ZIP 52 - TEXTOS DE META DESCRIPTION (4 paginas)
-===============================================
-Este zip incluye TODO lo de los zips 41 al 51 mas este cambio. Si ya subiste el 51, basta subir este 52 completo (lo que no cambia queda igual).
-No cambia contenido, H1, otros titulos, precios, stock ni codigo (tienda.js, tienda.css y catalogo.js son los mismos del 51; la version de los archivos sigue en 20261227g).
+ZIP 53 - PEDIDO DEL 28-DIC (PUNTOS 1 AL 5; EL 6 ESPERA TUS DATOS)
+=================================================================
+Este zip incluye TODO lo de los zips 41 al 52 mas este pedido. Si ya subiste el 52, basta subir este 53 completo (lo que no cambia queda igual).
+No toca ocultos.js, pago-config.js, opiniones.js ni precios.json. No cambia precios, stock, envios, el boton de WhatsApp ni el carrito. tienda.js y el worker no cambian. Ninguna URL de cuadro cambia.
 
-QUE CAMBIA
-En cada pagina cambian solo 2 etiquetas: <meta name="description"> y <meta property="og:description">, con tus textos exactos:
-- /fotografias/ (142 caracteres): "Imprime tus fotos en papel fotografico desde $400, de 10x15 a A3+, o en formato estilo Polaroid. Envios a todo Chile o retiro gratis en Maipu."
-- /impresion-de-fotos/ (131): "Imprime tus fotos online desde $400, en 6 tamanos de 10x15 a A3+. Envio gratis en Santiago desde 100 fotos. Despachos a todo Chile."
-- /fotos-polaroid/ (139): "Fotos estilo Polaroid de 5,5x8,5 cm y tiras de 3 fotos: normales, laminadas o imantadas, desde $990. Envios a todo Chile o retiro en Maipu."
-- /cuadros-personalizados/graduacion/ (134): "Cuadros de graduacion con fotos, para un nino o todo el curso. 12 disenos. Cotiza por WhatsApp. Envios a todo Chile o retiro en Maipu."
-(con las tildes y enes correctas en las paginas)
+1) /cuadros-personalizados/por-ocasion/  ->  /cuadros-personalizados/
+- Ya ninguna pagina, ni catalogo.js, ni el sitemap enlazan a la pagina vieja. Se cambiaron las 11 paginas que la usaban:
+  * 10 paginas de cuadros (cumpleanos, dia de la madre, dia del nino, dia del padre, fúnebre, graduacion, nacimiento, navidad, san valentin y spotify): migas de pan "Inicio > Cuadros > pagina" (se quito el nivel "Cuadros por ocasion", tambien en las migas que lee Google, ahora numeradas 1, 2, 3); la frase "si buscas otro cuadro..." ya no repite el mismo enlace dos veces; y se quito "Cuadros por ocasion" de la lista "Mas productos personalizados" (ya estaba "Cuadros", que lleva al mismo lugar).
+  * /cuadros-con-foto/: las 2 frases y la lista "Mas productos" ahora llevan a /cuadros-personalizados/.
+- catalogo.js: PAGINAS_DE_CATEGORIA, "Cuadros personalizados" ahora apunta a "cuadros-personalizados/". Es la unica linea que cambia en ese archivo.
+- Sitemap: se saco /cuadros-personalizados/por-ocasion/.
+- La pagina vieja (cuadros-personalizados/por-ocasion/index.html) queda como un aviso chiquito que lleva sola a /cuadros-personalizados/ (respaldo). OJO: GitHub Pages NO puede hacer una redireccion 301 de verdad; eso se hace en Cloudflare, sin claves, asi:
+    1. Sube este zip a GitHub (primero esto, para que ningun enlace del sitio apunte ya a la pagina vieja).
+    2. Entra a dash.cloudflare.com y elige el dominio accesorizate.cl.
+    3. Menu de la izquierda: Rules > Redirect Rules > Create rule (en algunos paneles: Rules > Overview > Create rule > Redirect Rule).
+    4. Nombre de la regla: por-ocasion a cuadros.
+    5. "If incoming requests match...": elige "Custom filter expression". Campo: URI Path. Operador: is in. Valores: /cuadros-personalizados/por-ocasion/ y /cuadros-personalizados/por-ocasion (esta ultima sin la barra final). Si tu panel no tiene "is in", usa "equals" y agrega la segunda con "Or".
+    6. "Then...": Type = Static. URL = https://accesorizate.cl/cuadros-personalizados/ . Status code = 301. Si aparece, marca "Preserve query string".
+    7. Deploy.
+    8. Prueba: abre accesorizate.cl/cuadros-personalizados/por-ocasion/ en una ventana privada; debe llevarte a /cuadros-personalizados/. En F12 > Network, la primera linea debe decir 301.
+  Mientras no hagas la regla, la pagina vieja igual te lleva al destino con el aviso (no es 301, pero no se pierde nadie). No hace falta pegar ninguna clave.
 
-TITULO DE GRADUACION
-En tu mensaje quedo el marcador "[pega aqui la tabla y el titulo]" sin el titulo, asi que puse uno mio, que es el titulo de antes acortado a 62 caracteres (el de antes tenia 77 y Google lo corta en 70):
-  Antes:  Cuadro personalizado de graduacion, para colegio y universidad | Accesorizate
-  Ahora:  Cuadro de graduacion para colegio y universidad | Accesorizate
-Cambian <title> y og:title (iguales entre si). Si tienes otro titulo en mente, dimelo y lo cambio (maximo 70 caracteres).
+2) Galeria "Todos los disenos" en /cuadros-personalizados/san-valentin/
+- Los 12 disenos de San Valentin, igual que en cumpleanos (numero, orientacion, "una foto" o "varias fotos"; al tocar uno se elige solo en la tarjeta del cuadro de San Valentin y la pagina sube hasta ella).
+- Esa pagina vende dos series (enamorados, 19 disenos, y San Valentin, 12). La galeria es solo de la serie San Valentin; debajo lleva el enlace "cuadros de aniversario" para los 19 de enamorados.
+
+3) Enlaces
+- Collage ("cuadros collage"): desde cumpleanos, dia de la madre, dia del padre, aniversario y san valentin (una frase en el texto de cada una, no en las preguntas frecuentes).
+- Aniversario: desde Spotify ("cuadros de aniversario"), desde collage (en el texto de "Collage para parejas"; ademas ya lo enlazaba desde los disenos), desde la portada (el slide "Cuadro de enamorados y aniversario" ahora lleva a /cuadros-personalizados/aniversario/ en vez de San Valentin) y desde la guia de como crear un cuadro (nueva linea "Cuadro personalizado de aniversario" en la lista de cuadros por ocasion).
+
+4) "desde $3.500" -> "desde $4.500" (mientras el 10x15 este agotado)
+- Portada (tarjeta Cuadros personalizados), /cuadros-personalizados/ (tarjeta Cuadro + foto y la frase de 8 tamanos), /cuadros-con-foto/ (titulo, og:title, meta description, og:description y la frase de los 5 tipos de cuadro) y la guia de profesores ("Cuadro con la foto del curso").
+- NO cambie: el precio del 10x15 ($3.500) en las tarjetas y en el catalogo, ni la frase de la guia de amigo secreto ("en 10x15 cuesta $3.500 y en 13x18, $4.500"), porque son precios del producto y no "desde". Cuando vuelva el stock del 10x15, avisame y lo devuelvo a $3.500 en un solo paso.
+
+5) Galeria "Todos los disenos" en 6 paginas mas
+- Nacimiento (15), Dia del Padre (17), Dia del Nino (14), fúnebre (10), Navidad (12): igual que en cumpleanos.
+- Graduacion (12): como graduacion se cotiza y no tiene selector de diseno, los 12 se muestran SIN boton, con su numero, y el texto pide anotar el numero en "Algo mas que debamos saber?" del formulario (ese campo ya existe). No cambie el formulario ni el mensaje de WhatsApp.
+- 53 miniaturas nuevas (360 px de ancho, WebP, todas de 45 KB o menos), con carga diferida. Cada diseno tiene su propio texto alternativo (sin marcas ni plataformas). Los de 4 fotos o mas no dicen la cantidad exacta.
+- Estilos nuevos en tienda.css (un bloque agregado) y la version de tienda.js y tienda.css pasa de 20261227g a 20261227h en todas las paginas (para que los navegadores bajen el CSS nuevo).
+
+6) 3 fotos de pedidos y 3 resenas en /cuadros-personalizados/  -> PENDIENTE (no lo hice)
+- En mi copia del sitio opiniones.js esta vacio (es tu archivo) y no hay resenas ni fotos de pedidos escritas en ninguna pagina, y no voy a inventar ninguna. Necesito que me pegues las 3 lineas de OPINIONES_TEXTO (estrellas | nombre | producto | opinion) y las 3 lineas de PEDIDOS_REALES_TEXTO (ruta | que se ve | producto) que quieres mostrar, y que las fotos esten en imagenes/pedidos/ (si no estan en el zip, adjuntalas). Con eso las escribo en el HTML de la pagina.
 
 SITEMAP
-- La fecha de las 4 paginas queda en 2026-12-28 (graduacion ya la tenia). No cambia ninguna otra fecha ni URL.
+- Fecha 2026-12-28 en las 17 paginas cuyo contenido cambio (los cuadros, /cuadros-con-foto/, /cuadros-personalizados/, collage, la portada y las 2 guias). Se quita /por-ocasion/. No cambia ninguna otra fecha.
 
 PRUEBAS
-- Prueba nueva (ronda 12): 21 comprobaciones: texto exacto en description y og:description, titulo y og:title, H1 y contenido iguales (fuera de esas etiquetas no cambia nada), la descripcion no se repite en otra pagina, sitemap, y que ninguna pagina publica del sitio tenga descripcion fuera de 50 a 160 caracteres ni titulo de mas de 70.
+- Prueba nueva (ronda 13): 216 comprobaciones (archivos que cambian, ningun enlace a por-ocasion, migas visibles y de Google, cada galeria: 4 columnas en PC y 2 en celular 360/390/430, tocar un diseno lo elige y sube a la compra, comprar desde la galeria deja el mismo producto y precio, textos alternativos, enlaces nuevos, "desde $4.500", sin errores de JavaScript).
 - Toda la bateria anterior en verde.

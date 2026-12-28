@@ -1267,7 +1267,7 @@ const PAGINAS_DE_CATEGORIA = {
   "Calendarios": "calendarios-personalizados/",
   "Etiquetas navideñas": "etiquetas-navidenas/",
   "Cuadros": "cuadros-con-foto/",
-  "Cuadros personalizados": "cuadros-personalizados/por-ocasion/",
+  "Cuadros personalizados": "cuadros-personalizados/",
   "Fotografías": "impresion-de-fotos/",
   "Fotografías Polaroid": "fotos-polaroid/",
   "Posters": "posters-personalizados/",

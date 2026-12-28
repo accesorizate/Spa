@@ -23,7 +23,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227g"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227h"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261227g">
+<link rel="stylesheet" href="tienda.css?v=20261227h">
 </head>
 <body>
 
@@ -87,7 +87,7 @@
           </a>
         </div>
         <div class="hero-slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 6">
-          <a class="hero-slide-link" href="cuadros-personalizados/san-valentin/">
+          <a class="hero-slide-link" href="cuadros-personalizados/aniversario/">
             <img src="imagenes/cuadro-enamorados-personalizado-afiche.webp" data-respaldo="imagenes/cuadro-san-valentin-personalizado-afiche.webp" alt="Cuadros personalizados de enamorados y aniversario con fotos de pareja en distintos diseños y marcos, bajo el título «Nuestra Historia»" width="600" height="600" loading="lazy" decoding="async">
             <span class="hero-slide-texto"><strong>Cuadro de enamorados y aniversario</strong><span>Ver cuadros para enamorados</span></span>
           </a>
@@ -129,7 +129,7 @@
     <h2 id="tituloSecciones">Elige qué quieres personalizar</h2>
     <!--tarjetas--><div id="tarjetasPortada" class="portada-tarjetas n-8"><a class="tarjeta-portada" href="cuadros-personalizados/">
     <div class="tarjeta-portada-media"><img src="imagenes/cuadro-con-foto-elige-tu-cuadro-afiche.webp" data-respaldo="imagenes/cuadro-con-foto-10x15-13x18-15x20-18x24-marco-cafe-con-blanco.webp" alt="Elige tu cuadro: marcos vacíos de madera en tres estilos, plano grande café, gris y beige, y con profundidad en cuatro colores" loading="lazy" decoding="async"></div>
-    <div class="tarjeta-portada-body"><h3>Cuadros personalizados</h3><span class="desde">Desde $3.500</span></div>
+    <div class="tarjeta-portada-body"><h3>Cuadros personalizados</h3><span class="desde">Desde $4.500</span></div>
   </a><a class="tarjeta-portada" href="stickers/">
     <div class="tarjeta-portada-media"><img src="imagenes/stickers-anime-portada.webp" data-respaldo="imagenes/sticker-anime-portada.webp" alt="Dos sets de stickers de anime y varios stickers troquelados sueltos" loading="lazy" decoding="async"></div>
     <div class="tarjeta-portada-body"><h3>Stickers</h3><span class="desde">Desde $1.000</span></div>
@@ -373,7 +373,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227g"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227h"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");
