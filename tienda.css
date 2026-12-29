@@ -341,6 +341,16 @@
   .galeria-disenos-lista li > .diseno-estatico { position: relative; display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; width: 100%; border: 2px solid var(--line); background: var(--bg-alt); color: inherit; }
   .galeria-disenos-lista li > .diseno-estatico .galeria-pie { flex: 1 1 auto; }
   .galeria-disenos .wrap > p.galeria-mas { margin: 16px 0 0; }
+  /* Fotos de pedidos y opiniones dentro del texto de una página (cuadros-personalizados) */
+  .contenido-cat .galeria-pedidos { margin: 14px 0 1.4em; padding: 0; max-width: 68ch; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .contenido-cat .galeria-pedidos li { margin: 0; }
+  .contenido-cat .galeria-pedidos figcaption { font-size: 0.8rem; }
+  .contenido-cat .op-lista { max-width: 68ch; grid-template-columns: 1fr; gap: 12px; margin: 14px 0 1em; }
+  .contenido-cat .opinion { padding: 14px 16px; }
+  @media (max-width: 600px) {
+    .contenido-cat .galeria-pedidos { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; -webkit-overflow-scrolling: touch; }
+    .contenido-cat .galeria-pedidos li { flex: 0 0 72%; scroll-snap-align: start; }
+  }
   .card[tabindex="-1"]:focus { outline: none; }
   /* Tabla de tamaños y precios de /cuadros-personalizados/: el tamaño y el precio no se parten; la lista de marcos sí. */
   .tabla-precios tbody th, .tabla-precios td:last-child { white-space: nowrap; }
