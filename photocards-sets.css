@@ -1,0 +1,40 @@
+/* Photocards de un artista o grupo (/photocards-cantantes/lana-del-rey/, /photocards-kpop/bts/…) y los botones y enlaces que llevan a esas páginas desde /photocards-cantantes/ y /photocards-kpop/.
+   Usa los colores, las fuentes y los botones de tienda.css; aquí solo está lo que esas páginas necesitan de más. */
+
+/* Copia de los bloques escrita en el HTML (la reemplaza photocards-sets.js al cargar): no agrega ninguna caja. */
+[data-sets] { display: contents; }
+
+/* Al bajar a un set o a un artista con los botones de salto, el título no queda tapado por el menú fijo. */
+section.categoria[id] { scroll-margin-top: 112px; }
+@media (max-width: 1279px) { section.categoria[id] { scroll-margin-top: 120px; } }
+
+/* Celular: tienda.css limita el ancho de todo <nav> a 42vw; los botones de tipo de photocards quedaban cortados. Aquí ocupan todo el ancho. */
+@media (max-width: 640px) { .tabs-photocards { max-width: none; } }
+
+/* Enlace dentro del texto de una sección («Ver todas las photocards de…»). */
+.seccion-texto a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Un set: foto a la izquierda; a la derecha, precio y botones. */
+.set-bloque { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.set-fotos { display: grid; gap: 16px; width: 100%; max-width: 560px; }
+.set-foto { margin: 0; aspect-ratio: 1 / 1; width: 100%; background: #fff; border: 1px solid var(--line); overflow: hidden; }
+.set-foto img { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.set-datos { display: flex; flex-direction: column; gap: 14px; max-width: 460px; }
+.set-datos h3 { font-size: 1.5rem; line-height: 1.2; margin: 0; }
+.set-datos p { margin: 0; }
+.set-datos .precio-grande .price { font-size: 2.1rem; }
+.set-datos .add-btn { width: 100%; padding: 14px 18px; font-size: 1rem; }
+.set-datos .opcion { font-size: 0.9rem; }
+.set-datos .opcion select { font-size: 0.95rem; padding: 10px; }
+.set-suelta { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--line); }
+.set-suelta h3 { font-size: 1.15rem; }
+.add-btn.add-btn-suelta { background: transparent; color: var(--ink); }
+.add-btn.add-btn-suelta:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+@media (max-width: 899px) {
+  .set-bloque { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .set-fotos { max-width: none; }
+  .set-datos { max-width: none; }
+  .set-datos h3 { font-size: 1.35rem; }
+  .set-datos .precio-grande .price { font-size: 1.8rem; }
+}

@@ -24,7 +24,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227h"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261228a"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -36,7 +36,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261227h">
+<link rel="stylesheet" href="tienda.css?v=20261228a">
+<link rel="stylesheet" href="photocards-sets.css?v=20261231a">
 </head>
 <body>
 
@@ -68,10 +69,11 @@
     <h1>Photocards de cantantes</h1>
     <p class="intro">Elige tu photocard favorita a $500 o llévate el set completo con descuento. Todas miden 5,5 x 8,5 cm, van impresas por ambos lados y laminadas. Son photocards hechas por fans, no productos oficiales.</p>
     <nav class="cat-nav tabs-photocards" aria-label="Tipos de photocards"><a href="/photocards-personalizadas/">Photocards personalizadas</a><a href="/photocards-kpop/">Photocards K-pop</a><a href="/photocards-cantantes/" aria-current="page">Photocards de cantantes</a></nav>
+    <nav class="cat-nav tabs-photocards saltos-seccion" data-saltos aria-label="Ir a las photocards de un artista"><a href="/photocards-cantantes/#taylor-swift">Taylor Swift</a><a href="/photocards-cantantes/#billie-eilish">Billie Eilish</a><a href="/photocards-cantantes/#lana-del-rey">Lana Del Rey</a><a href="/photocards-cantantes/#sabrina-carpenter">Sabrina Carpenter</a></nav>
   </div>
 </section>
 
-<main id="catalogo" class="wrap"><div data-catalogo-base><section class="categoria" id="taylor-swift"><div class="wrap"><h2>Photocards Taylor Swift</h2><p class="seccion-texto">Sets disponibles: 1989, folklore, Lover y Modelo 4. Llévate el set completo o elige una suelta a $500.</p><div class="grid">
+<main id="catalogo" class="wrap"><div data-catalogo-base><section class="categoria" id="taylor-swift"><div class="wrap"><h2>Photocards Taylor Swift</h2><p class="seccion-texto">Sets disponibles: 1989, folklore, Lover y Modelo 4. Llévate el set completo o elige una suelta a $500. <a href="/photocards-cantantes/taylor-swift/">Ver todas las photocards de Taylor Swift</a></p><div class="grid">
     <article class="card card-grande" data-card-id="photocards-taylor-swift">
       <div class="galeria">
         <div class="galeria-miniaturas" role="group" aria-label="Fotos del producto"><button type="button" class="miniatura active" data-indice="0" aria-label="Ver foto 1" aria-current="true"><img src="imagenes/photocards-taylor-swift-1989-set-completo.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/photocards-taylor-swift-1989-set-completo.webp"></button><button type="button" class="miniatura" data-indice="1" aria-label="Ver foto 2" aria-current="false"><img src="imagenes/photocards-taylor-swift-1989-medidas-material.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/photocards-taylor-swift-1989-set-completo.webp"></button></div>
@@ -167,7 +169,7 @@
       </div>
       <div class="zoom-panel" hidden="" aria-hidden="true"></div>
     </article>
-  </div></div></section><section class="categoria" id="lana-del-rey"><div class="wrap"><h2>Photocards Lana Del Rey</h2><p class="seccion-texto">Sets disponibles: Lust for Life y Ultraviolence. Llévate el set completo o elige una suelta a $500.</p><div class="grid">
+  </div></div></section><section class="categoria" id="lana-del-rey"><div class="wrap"><h2>Photocards Lana Del Rey</h2><p class="seccion-texto">Sets disponibles: Lust for Life y Ultraviolence. Llévate el set completo o elige una suelta a $500. <a href="/photocards-cantantes/lana-del-rey/">Ver todas las photocards de Lana Del Rey</a></p><div class="grid">
     <article class="card card-grande" data-card-id="photocards-lana-del-rey">
       <div class="galeria">
         <div class="galeria-miniaturas" role="group" aria-label="Fotos del producto"><button type="button" class="miniatura active" data-indice="0" aria-label="Ver foto 1" aria-current="true"><img src="imagenes/photocards-lana-del-rey-lust-for-life-set-completo.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/photocards-lana-del-rey-lust-for-life-set-completo.webp"></button><button type="button" class="miniatura" data-indice="1" aria-label="Ver foto 2" aria-current="false"><img src="imagenes/photocards-lana-del-rey-lust-for-life-medidas-material.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/photocards-lana-del-rey-lust-for-life-set-completo.webp"></button></div>
@@ -460,7 +462,7 @@
   </div>
 </aside>
 
-<script>window.CONFIG_PAGINA = {"grande":true,"seccionActiva":"photocards","secciones":[{"id":"taylor-swift","titulo":"Photocards Taylor Swift","texto":"Sets disponibles: 1989, folklore, Lover y Modelo 4. Llévate el set completo o elige una suelta a $500.","productos":["photocards-taylor-swift"]},{"id":"billie-eilish","titulo":"Photocards Billie Eilish","texto":"Set disponible: Modelo 1. Llévate el set completo o elige una suelta a $500.","productos":["photocards-billie-eilish"]},{"id":"lana-del-rey","titulo":"Photocards Lana Del Rey","texto":"Sets disponibles: Lust for Life y Ultraviolence. Llévate el set completo o elige una suelta a $500.","productos":["photocards-lana-del-rey"]},{"id":"sabrina-carpenter","titulo":"Photocards Sabrina Carpenter","texto":"Set disponible: Modelo 1. Llévate el set completo o elige una suelta a $500.","productos":["photocards-sabrina-carpenter"]}]};</script>
+<script>window.CONFIG_PAGINA = {"grande":true,"seccionActiva":"photocards","secciones":[{"id":"taylor-swift","titulo":"Photocards Taylor Swift","texto":"Sets disponibles: 1989, folklore, Lover y Modelo 4. Llévate el set completo o elige una suelta a $500. <a href=\"/photocards-cantantes/taylor-swift/\">Ver todas las photocards de Taylor Swift</a>","productos":["photocards-taylor-swift"]},{"id":"billie-eilish","titulo":"Photocards Billie Eilish","texto":"Set disponible: Modelo 1. Llévate el set completo o elige una suelta a $500.","productos":["photocards-billie-eilish"]},{"id":"lana-del-rey","titulo":"Photocards Lana Del Rey","texto":"Sets disponibles: Lust for Life y Ultraviolence. Llévate el set completo o elige una suelta a $500. <a href=\"/photocards-cantantes/lana-del-rey/\">Ver todas las photocards de Lana Del Rey</a>","productos":["photocards-lana-del-rey"]},{"id":"sabrina-carpenter","titulo":"Photocards Sabrina Carpenter","texto":"Set disponible: Modelo 1. Llévate el set completo o elige una suelta a $500.","productos":["photocards-sabrina-carpenter"]}]};</script>
 <script>
 // Carga los archivos de la tienda en orden (ya se pidieron desde la cabecera, ver más arriba).
 // Si algo falla, a los 6 segundos se muestra igual el resto de la página.
@@ -468,7 +470,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227h"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261228a"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");

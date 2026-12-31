@@ -24,7 +24,7 @@
 // y no quedan guardados en la memoria (caché) de Cloudflare ni del navegador.
 (function () {
   var minuto = Math.floor(Date.now() / 60000);
-  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227h"];
+  window.ARCHIVOS_TIENDA = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261228a"];
   window.ARCHIVOS_TIENDA.forEach(function (src) {
     var l = document.createElement("link");
     l.rel = "preload"; l.as = "script"; l.href = src;
@@ -36,7 +36,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="tienda.css?v=20261227h">
+<link rel="stylesheet" href="tienda.css?v=20261228a">
+<link rel="stylesheet" href="photocards-sets.css?v=20261231a">
 </head>
 <body>
 
@@ -68,10 +69,11 @@
     <h1>Photocards de K-pop</h1>
     <p class="intro">Elige tu photocard favorita a $500 o llévate el set completo con descuento. Todas miden 5,5 x 8,5 cm, van impresas por ambos lados y laminadas. Son photocards hechas por fans, no productos oficiales.</p>
     <nav class="cat-nav tabs-photocards" aria-label="Tipos de photocards"><a href="/photocards-personalizadas/">Photocards personalizadas</a><a href="/photocards-kpop/" aria-current="page">Photocards K-pop</a><a href="/photocards-cantantes/">Photocards de cantantes</a></nav>
+    <nav class="cat-nav tabs-photocards saltos-seccion" data-saltos aria-label="Ir a las photocards de un grupo"><a href="/photocards-kpop/#bts">BTS</a><a href="/photocards-kpop/#blackpink">BLACKPINK</a><a href="/photocards-kpop/#stray-kids">Stray Kids</a><a href="/photocards-kpop/#twice">TWICE</a><a href="/photocards-kpop/#seventeen">SEVENTEEN</a><a href="/photocards-kpop/#exo">EXO</a></nav>
   </div>
 </section>
 
-<main id="catalogo" class="wrap"><div data-catalogo-base><section class="categoria" id="bts"><div class="wrap"><h2>Photocards BTS</h2><p class="seccion-texto">Sets disponibles: Map of the Soul 7, Arirang, Modelo 4, Modelo 5 y Navidad. Llévate el set completo o elige una suelta a $500.</p><div class="grid">
+<main id="catalogo" class="wrap"><div data-catalogo-base><section class="categoria" id="bts"><div class="wrap"><h2>Photocards BTS</h2><p class="seccion-texto">Sets disponibles: Map of the Soul 7, Arirang, Modelo 4, Modelo 5 y Navidad. Llévate el set completo o elige una suelta a $500. <a href="/photocards-kpop/bts/">Ver todas las photocards de BTS</a></p><div class="grid">
     <article class="card card-grande" data-card-id="photocards-bts">
       <div class="galeria">
         <div class="galeria-miniaturas" role="group" aria-label="Fotos del producto"><button type="button" class="miniatura active" data-indice="0" aria-label="Ver foto 1" aria-current="true"><img src="imagenes/photocards-bts-map-of-the-soul-7-set-completo.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/photocards-bts-map-of-the-soul-7-set-completo.webp"></button><button type="button" class="miniatura" data-indice="1" aria-label="Ver foto 2" aria-current="false"><img src="imagenes/photocards-bts-map-of-the-soul-7-medidas-material.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/photocards-bts-map-of-the-soul-7-set-completo.webp"></button></div>
@@ -119,7 +121,7 @@
       </div>
       <div class="zoom-panel" hidden="" aria-hidden="true"></div>
     </article>
-  </div></div></section><section class="categoria" id="blackpink"><div class="wrap"><h2>Photocards BLACKPINK</h2><p class="seccion-texto">Sets disponibles: Modelo 1, Modelo 2, Modelo 3, Jump, Jump selfies, The Girls y Con nombre. Llévate el set completo o elige una suelta a $500.</p><div class="grid">
+  </div></div></section><section class="categoria" id="blackpink"><div class="wrap"><h2>Photocards BLACKPINK</h2><p class="seccion-texto">Sets disponibles: Modelo 1, Modelo 2, Modelo 3, Jump, Jump selfies, The Girls y Con nombre. Llévate el set completo o elige una suelta a $500. <a href="/photocards-kpop/blackpink/">Ver todas las photocards de BLACKPINK</a></p><div class="grid">
     <article class="card card-grande" data-card-id="photocards-blackpink">
       <div class="galeria">
         <div class="galeria-miniaturas" role="group" aria-label="Fotos del producto"><button type="button" class="miniatura active" data-indice="0" aria-label="Ver foto 1" aria-current="true"><img src="imagenes/photocards-blackpink-modelo-1-set-completo.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/photocards-blackpink-modelo-1-set-completo.webp"></button><button type="button" class="miniatura" data-indice="1" aria-label="Ver foto 2" aria-current="false"><img src="imagenes/photocards-blackpink-modelo-1-medidas-material.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/photocards-blackpink-modelo-1-set-completo.webp"></button></div>
@@ -167,7 +169,7 @@
       </div>
       <div class="zoom-panel" hidden="" aria-hidden="true"></div>
     </article>
-  </div></div></section><section class="categoria" id="stray-kids"><div class="wrap"><h2>Photocards Stray Kids</h2><p class="seccion-texto">Sets disponibles: Modelo 1, Modelo 2, Modelo 3, Modelo 4, Modelo 5 y Hallow. Llévate el set completo o elige una suelta a $500.</p><div class="grid">
+  </div></div></section><section class="categoria" id="stray-kids"><div class="wrap"><h2>Photocards Stray Kids</h2><p class="seccion-texto">Sets disponibles: Modelo 1, Modelo 2, Modelo 3, Modelo 4, Modelo 5 y Hallow. Llévate el set completo o elige una suelta a $500. <a href="/photocards-kpop/stray-kids/">Ver todas las photocards de Stray Kids</a></p><div class="grid">
     <article class="card card-grande" data-card-id="photocards-stray-kids">
       <div class="galeria">
         <div class="galeria-miniaturas" role="group" aria-label="Fotos del producto"><button type="button" class="miniatura active" data-indice="0" aria-label="Ver foto 1" aria-current="true"><img src="imagenes/photocards-stray-kids-modelo-1-set-completo.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/photocards-stray-kids-modelo-1-set-completo.webp"></button><button type="button" class="miniatura" data-indice="1" aria-label="Ver foto 2" aria-current="false"><img src="imagenes/photocards-stray-kids-modelo-1-medidas-material.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/photocards-stray-kids-modelo-1-set-completo.webp"></button></div>
@@ -215,7 +217,7 @@
       </div>
       <div class="zoom-panel" hidden="" aria-hidden="true"></div>
     </article>
-  </div></div></section><section class="categoria" id="twice"><div class="wrap"><h2>Photocards TWICE</h2><p class="seccion-texto">Sets disponibles: Modelo 1, Dive, Modelo 3, Modelo 4 y Modelo 5. Llévate el set completo o elige una suelta a $500.</p><div class="grid">
+  </div></div></section><section class="categoria" id="twice"><div class="wrap"><h2>Photocards TWICE</h2><p class="seccion-texto">Sets disponibles: Modelo 1, Dive, Modelo 3, Modelo 4 y Modelo 5. Llévate el set completo o elige una suelta a $500. <a href="/photocards-kpop/twice/">Ver todas las photocards de TWICE</a></p><div class="grid">
     <article class="card card-grande" data-card-id="photocards-twice">
       <div class="galeria">
         <div class="galeria-miniaturas" role="group" aria-label="Fotos del producto"><button type="button" class="miniatura active" data-indice="0" aria-label="Ver foto 1" aria-current="true"><img src="imagenes/photocards-twice-modelo-1-set-completo.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/photocards-twice-modelo-1-set-completo.webp"></button><button type="button" class="miniatura" data-indice="1" aria-label="Ver foto 2" aria-current="false"><img src="imagenes/photocards-twice-modelo-1-medidas-material.webp" alt="" width="64" height="64" loading="lazy" fetchpriority="low" decoding="async" data-respaldo="imagenes/photocards-twice-modelo-1-set-completo.webp"></button></div>
@@ -556,7 +558,7 @@
   </div>
 </aside>
 
-<script>window.CONFIG_PAGINA = {"grande":true,"seccionActiva":"photocards","secciones":[{"id":"bts","titulo":"Photocards BTS","texto":"Sets disponibles: Map of the Soul 7, Arirang, Modelo 4, Modelo 5 y Navidad. Llévate el set completo o elige una suelta a $500.","productos":["photocards-bts"]},{"id":"blackpink","titulo":"Photocards BLACKPINK","texto":"Sets disponibles: Modelo 1, Modelo 2, Modelo 3, Jump, Jump selfies, The Girls y Con nombre. Llévate el set completo o elige una suelta a $500.","productos":["photocards-blackpink"]},{"id":"stray-kids","titulo":"Photocards Stray Kids","texto":"Sets disponibles: Modelo 1, Modelo 2, Modelo 3, Modelo 4, Modelo 5 y Hallow. Llévate el set completo o elige una suelta a $500.","productos":["photocards-stray-kids"]},{"id":"twice","titulo":"Photocards TWICE","texto":"Sets disponibles: Modelo 1, Dive, Modelo 3, Modelo 4 y Modelo 5. Llévate el set completo o elige una suelta a $500.","productos":["photocards-twice"]},{"id":"seventeen","titulo":"Photocards SEVENTEEN","texto":"Sets disponibles: Modelo 1 y Modelo 2. Llévate el set completo o elige una suelta a $500.","productos":["photocards-seventeen"]},{"id":"exo","titulo":"Photocards EXO","texto":"Set disponible: Modelo 1. Llévate el set completo o elige una suelta a $500.","productos":["photocards-exo"]}]};</script>
+<script>window.CONFIG_PAGINA = {"grande":true,"seccionActiva":"photocards","secciones":[{"id":"bts","titulo":"Photocards BTS","texto":"Sets disponibles: Map of the Soul 7, Arirang, Modelo 4, Modelo 5 y Navidad. Llévate el set completo o elige una suelta a $500. <a href=\"/photocards-kpop/bts/\">Ver todas las photocards de BTS</a>","productos":["photocards-bts"]},{"id":"blackpink","titulo":"Photocards BLACKPINK","texto":"Sets disponibles: Modelo 1, Modelo 2, Modelo 3, Jump, Jump selfies, The Girls y Con nombre. Llévate el set completo o elige una suelta a $500. <a href=\"/photocards-kpop/blackpink/\">Ver todas las photocards de BLACKPINK</a>","productos":["photocards-blackpink"]},{"id":"stray-kids","titulo":"Photocards Stray Kids","texto":"Sets disponibles: Modelo 1, Modelo 2, Modelo 3, Modelo 4, Modelo 5 y Hallow. Llévate el set completo o elige una suelta a $500. <a href=\"/photocards-kpop/stray-kids/\">Ver todas las photocards de Stray Kids</a>","productos":["photocards-stray-kids"]},{"id":"twice","titulo":"Photocards TWICE","texto":"Sets disponibles: Modelo 1, Dive, Modelo 3, Modelo 4 y Modelo 5. Llévate el set completo o elige una suelta a $500. <a href=\"/photocards-kpop/twice/\">Ver todas las photocards de TWICE</a>","productos":["photocards-twice"]},{"id":"seventeen","titulo":"Photocards SEVENTEEN","texto":"Sets disponibles: Modelo 1 y Modelo 2. Llévate el set completo o elige una suelta a $500.","productos":["photocards-seventeen"]},{"id":"exo","titulo":"Photocards EXO","texto":"Set disponible: Modelo 1. Llévate el set completo o elige una suelta a $500.","productos":["photocards-exo"]}]};</script>
 <script>
 // Carga los archivos de la tienda en orden (ya se pidieron desde la cabecera, ver más arriba).
 // Si algo falla, a los 6 segundos se muestra igual el resto de la página.
@@ -564,7 +566,7 @@
   var archivos = window.ARCHIVOS_TIENDA;
   if (!archivos) {
     var minuto = Math.floor(Date.now() / 60000);
-    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261227h"];
+    archivos = ["ocultos.js?t=" + minuto, "pago-config.js?t=" + minuto, "catalogo.js?t=" + minuto, "tienda.js?v=20261228a"];
   }
   archivos.forEach(function (src) {
     var s = document.createElement("script");
